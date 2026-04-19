@@ -23,7 +23,7 @@ Dummy task added to let the user evaluate the proposed HTML-comment variant of t
 
 Third candidate format for Home.md headings. Slug lives in square brackets after the title â€” visible in GitHub render, unambiguous, still parseable via regex `^##\s+(.+?)\s+\[([a-z][a-z0-9-]*)\]\s*$`. Delete this entry once the format decision lands.
 
-## Preview the linked-slug format [[demo-task-linked-slug]](proposals/demo-task-linked-slug)
+## Preview the linked-slug format [[demo-task-linked-slug]](proposals/demo-task-linked-slug.md)
 
 Short summary lives here in Home.md. The slug in brackets is a link because a proposal file exists for this task â€” click it to jump to the full background.
 
