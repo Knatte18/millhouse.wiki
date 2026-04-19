@@ -30,3 +30,11 @@ Short summary lives here in Home.md. The slug in brackets is a link because a pr
 ## Preview the same format without proposal [demo-task-plain-slug]
 
 Short summary lives here. No proposal file for this one, so the slug is plain text â€” no link. Still parseable by the same regex.
+
+## Variant A: flat, slug as filename [[demo-flat-slug-a]](demo-flat-slug-a)
+
+Slug in brackets is a link to `<wiki-root>/demo-flat-slug-a.md`. Wiki rendering should resolve this.
+
+## Variant B: flat, prefixed filename [[demo-flat-slug-b]](proposal-demo-flat-slug-b)
+
+Same idea but the file on disk is `proposal-demo-flat-slug-b.md` so proposal files are disambiguated from other wiki pages.
