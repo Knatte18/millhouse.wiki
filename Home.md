@@ -19,3 +19,11 @@ Regenerate `SKILLS.md` at repo root from each skill's frontmatter, once the v2 s
 ## Implement mill-list (M1.4) [m1-4-mill-list]
 
 Parse task headings from Home.md and print one line per task (slug, title, proposal marker). Shares the heading regex with mill-add and _sidebar. Targeted ~30-60 LOC per roadmap/M1-bootstrap.md.
+
+## Update roadmap to reflect Layer 02 done [roadmap-sync-layer-02]
+
+Roadmap files under `specs/roadmap/` are stale after Layer 02 — M2 still reads "not started" and M2-review.md lists the old M2.1–M2.5 sub-milestones we did not follow. Decide: rewrite roadmap to match the converged Layer 02 design (as captured in `specs/active/layer-02/`), or scrap the per-M files and keep only `roadmap/README.md` as a high-level status index.
+
+## Migrate Layer 02 integration tests from PowerShell to Python [integration-tests-ps1-to-py]
+
+Batch 06 landed `test-review-discussion.ps1`, `test-review-plan.ps1`, `test-review-code.ps1` under `plugins/mill/integration_tests/`. PowerShell qualifies as "shell scripts" per the discipline rule, but v2 is otherwise consistent Python. Rewrite the three `.ps1` tests as `.py` scripts so the whole stack is one language. Preserve the fixture setup (temp dir, wiki junction, `.<slug>.slug.md`, git repo for code test). Delete the `.ps1` files after the Python equivalents pass.
