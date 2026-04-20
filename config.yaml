@@ -1,0 +1,35 @@
+# wiki/config.yaml — shared configuration for the millhouse hub.
+#
+# Layer 01 keys (task management) and Layer 02 keys (review API) live here.
+# Local non-secret overrides go in .millhouse/config.local.yaml (gitignored).
+#
+# Path placeholders use <SLUG> (uppercase). Substituted via str.replace in
+# _review_common.resolve_path() — NOT via _render.render().
+
+# ---------------------------------------------------------------------------
+# Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
+# ---------------------------------------------------------------------------
+
+paths:
+  discussion_file: active/<SLUG>/discussion.md
+  plan_dir:        active/<SLUG>/plan/
+  reviews_dir:     active/<SLUG>/reviews/
+
+# ---------------------------------------------------------------------------
+# Layer 02: review settings
+# ---------------------------------------------------------------------------
+
+review:
+  discussion:
+    rounds: 2
+    holistic: sonnetmax_tool    # reviewer module suffix; MODE must be "tool-use"
+
+  plan:
+    rounds: 3
+    batch: sonnetmax            # per-batch reviewer; MODE must be "bulk"
+    holistic: sonnetmax         # holistic reviewer; MODE must be "bulk"
+
+  code:
+    rounds: 3
+    reviewer: sonnetmax         # reviewer module suffix; MODE must be "bulk"
+    style: single               # "single" | "multi" — selects template variant
