@@ -7,6 +7,18 @@
 # _review_common.resolve_path() — NOT via _render.render().
 
 # ---------------------------------------------------------------------------
+# Junction locations (cwd-relative in each worktree/hub)
+# ---------------------------------------------------------------------------
+# mill-setup reads these BEFORE creating the wiki junction in the hub.
+# mill-spawn reads these when creating the per-worktree .active junction.
+# Both paths are IDE/terminal-convenience only — scripts always resolve to
+# the real wiki repo path. Edit to move junctions under .millhouse/.
+
+junctions:
+  wiki:   .millhouse/wiki    # hub + worktrees (default: .millhouse/wiki)
+  active: .active            # per-worktree only (default: .active)
+
+# ---------------------------------------------------------------------------
 # Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
 # ---------------------------------------------------------------------------
 
