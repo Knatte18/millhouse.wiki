@@ -10,32 +10,34 @@
 # Junctions
 # ---------------------------------------------------------------------------
 # Each entry is `<junction-path>: <target-template>`.
-#   junction-path  — where the junction is created (relative to <hub> or
-#                    <worktree-cwd>; typically under .millhouse/ or at cwd-root).
+#   junction-path   — where the junction is created (relative to <HUB_PATH> or
+#                     <CWD_PATH>; typically under .millhouse/ or at cwd-root).
 #   target-template — where the junction points, with tokens substituted.
 #
-# Scope is INFERRED from token case:
-#   * Target contains <SLUG> (UPPERCASE) → per-worktree, created by mill-spawn.
-#   * Target has only lowercase tokens   → hub + worktrees, created by mill-setup
-#                                          (and propagated by mill-spawn).
+# Scope is INFERRED from token presence:
+#   * Target contains <SLUG>   → per-worktree, created by mill-spawn.
+#   * Target has no <SLUG>     → hub + worktrees, created by mill-setup
+#                                (and propagated by mill-spawn).
 #
-# Tokens (substituted verbatim as strings):
-#   Paths (lowercase, always resolvable):
-#     <hub>   — absolute path to the primary clone (repo root). Resolved via
-#               git even when the caller runs from a subfolder.
-#     <cwd>   — cwd at resolution time.
-#     <repo>  — short repo name derived from origin URL (e.g. "millhouse").
-#     <wiki>  — absolute path to the wiki clone. Default: <hub>/../<repo>.wiki/.
-#               Override via .millhouse/config.local.yaml → wiki_path:.
-#   Task variable (UPPERCASE, per-worktree only):
-#     <SLUG>  — task slug. Valid only in junctions created by mill-spawn.
+# Tokens (substituted verbatim as strings; trailing "_PATH" marks paths):
+#   Paths (absolute, always resolvable):
+#     <HUB_PATH>        — the primary clone (repo root). Resolved via git
+#                         even when the caller runs from a subfolder.
+#     <CWD_PATH>        — cwd at resolution time.
+#     <CONTAINER_PATH>  — parent of <HUB_PATH> (holds hub/, wiki/, worktrees/).
+#     <WIKI_PATH>       — the wiki clone. Default:
+#                         <CONTAINER_PATH>/<REPO>.wiki/. Override via
+#                         .millhouse/config.local.yaml → wiki_path:.
+#   Names (strings):
+#     <REPO>  — short repo name from origin URL (e.g. "millhouse").
+#     <SLUG>  — task slug. Valid only in mill-spawn-created junctions.
 #
 # Junctions are IDE/terminal convenience — scripts always resolve to the
 # real wiki path and never treat the junction as authoritative.
 
 junctions:
-  .millhouse/wiki: <wiki>
-  .active: <wiki>/active/<SLUG>/
+  .millhouse/wiki: <WIKI_PATH>
+  .active: <WIKI_PATH>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
 # Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
