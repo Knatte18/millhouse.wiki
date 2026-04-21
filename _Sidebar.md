@@ -6,5 +6,4 @@
 
 - [Rebuild skills index](proposal-skills-index-rebuild)
 - Implement mill-list (M1.4)
-- Update roadmap to reflect Layer 02 done
 - Review-finding severity vocabulary — revisit
