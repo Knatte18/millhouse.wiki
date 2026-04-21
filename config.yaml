@@ -7,16 +7,35 @@
 # _review_common.resolve_path() — NOT via _render.render().
 
 # ---------------------------------------------------------------------------
-# Junction locations (cwd-relative in each worktree/hub)
+# Junctions
 # ---------------------------------------------------------------------------
-# mill-setup reads these BEFORE creating the wiki junction in the hub.
-# mill-spawn reads these when creating the per-worktree .active junction.
-# Both paths are IDE/terminal-convenience only — scripts always resolve to
-# the real wiki repo path. Edit to move junctions under .millhouse/.
+# Each entry is `<junction-path>: <target-template>`.
+#   junction-path  — where the junction is created (relative to <hub> or
+#                    <worktree-cwd>; typically under .millhouse/ or at cwd-root).
+#   target-template — where the junction points, with tokens substituted.
+#
+# Scope is INFERRED from token case:
+#   * Target contains <SLUG> (UPPERCASE) → per-worktree, created by mill-spawn.
+#   * Target has only lowercase tokens   → hub + worktrees, created by mill-setup
+#                                          (and propagated by mill-spawn).
+#
+# Tokens (substituted verbatim as strings):
+#   Paths (lowercase, always resolvable):
+#     <hub>   — absolute path to the primary clone (repo root). Resolved via
+#               git even when the caller runs from a subfolder.
+#     <cwd>   — cwd at resolution time.
+#     <repo>  — short repo name derived from origin URL (e.g. "millhouse").
+#     <wiki>  — absolute path to the wiki clone. Default: <hub>/../<repo>.wiki/.
+#               Override via .millhouse/config.local.yaml → wiki_path:.
+#   Task variable (UPPERCASE, per-worktree only):
+#     <SLUG>  — task slug. Valid only in junctions created by mill-spawn.
+#
+# Junctions are IDE/terminal convenience — scripts always resolve to the
+# real wiki path and never treat the junction as authoritative.
 
 junctions:
-  wiki:   .millhouse/wiki    # hub + worktrees (default: .millhouse/wiki)
-  active: .active            # per-worktree only (default: .active)
+  .millhouse/wiki: <wiki>
+  .active: <wiki>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
 # Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
