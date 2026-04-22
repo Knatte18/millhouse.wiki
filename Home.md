@@ -12,6 +12,10 @@ Archived (completed) tasks live under `archive/<slug>/` in this wiki.
 Abandoned tasks return here with a note.
 -->
 
+## Rebase main history periodically [rebase-main-history]
+
+Recurring maintenance: Millhouse commits every tiny housekeeping change (spec renames, status markers, tweaks) directly on `main`, which is correct on a feature branch but creates noise on `main`. Periodically walk recent history and squash tight clusters into single logical commits before they pile up. Going forward: prefer worktree+branch for all non-trivial work so squashing happens naturally at merge time.
+
 ## Rebuild skills index [[skills-index-rebuild]](proposal-skills-index-rebuild)
 
 Regenerate `SKILLS.md` at repo root from each skill's frontmatter, once the v2 skill catalog is stable. Deferred from v1 per `ref-v1-reuse.md`.
