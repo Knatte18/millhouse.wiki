@@ -40,6 +40,20 @@ junctions:
   .active: <WIKI_PATH>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
+# mill-spawn
+# ---------------------------------------------------------------------------
+# branch_prefix — prepended to the slug when creating the task branch,
+#   joined with "/". Empty string → branch == slug. Typical value per
+#   developer is their initials or short nick.
+# worktrees_dir — directory where mill-spawn creates per-task worktrees.
+#   Uses the same token set as the junctions block (<CONTAINER_PATH>,
+#   <REPO>). Default = sibling of hub; mill-spawn creates missing parents.
+
+spawn:
+  branch_prefix: ""
+  worktrees_dir: <CONTAINER_PATH>/<REPO>.worktrees
+
+# ---------------------------------------------------------------------------
 # Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
 # ---------------------------------------------------------------------------
 
