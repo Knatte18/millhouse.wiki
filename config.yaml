@@ -72,7 +72,7 @@ paths:
 llm:
   bulk_timeout: 600          # run_bulk — reviews with no tool access
   tool_use_timeout: 900      # run_tool_use — reviews with Read/Grep/Glob
-  implementer_timeout: 1800  # run_implementer — mill-go per-batch worker
+  implementer_timeout: 3600  # run_implementer — mill-go per-batch worker
 
 # ---------------------------------------------------------------------------
 # Implementers
@@ -82,6 +82,26 @@ llm:
 #   code — the per-batch worker used by mill-go.
 implementers:
   code: sonnet
+
+# ---------------------------------------------------------------------------
+# Layer 03: mill-go pipeline
+# ---------------------------------------------------------------------------
+# builder — module name that orchestrates batches. Legit values today:
+#   sonnet | opus — picked by the builder role in mill-go SKILL.md.
+# implementer — overrides implementers.code for the per-batch worker if
+#   set; leave null to inherit from the implementers: block.
+# auto_merge — if true, mill-go invokes /mill-merge automatically after
+#   every batch approves and self-report completes. Set false to keep
+#   merges explicit.
+# auto_report — if true, mill-plan + mill-go auto-fire /mill-self-report
+#   at end-of-work. The skill's manual invocation path always works
+#   regardless.
+
+pipeline:
+  builder: sonnet
+  implementer: null
+  auto_merge: false
+  auto_report: true
 
 # ---------------------------------------------------------------------------
 # Layer 02: review settings
@@ -100,4 +120,15 @@ review:
   code:
     rounds: 3
     reviewer: sonnetmax         # reviewer module suffix; MODE must be "bulk"
-    style: single               # "single" | "multi" — selects template variant
+    holistic: true              # run one end-of-task holistic code review after all batches approve
+    self_fix_rounds: 2          # how many times the implementer self-fixes a failing `verify:` before reporting stuck
+
+# ---------------------------------------------------------------------------
+# Notifications
+# ---------------------------------------------------------------------------
+# backend — module name (`_notify_<backend>.py`) to route notify() calls
+#   through. `stdout` writes one line per event to stderr; future
+#   backends (toast, slack, email) are additive.
+
+notify:
+  backend: stdout
