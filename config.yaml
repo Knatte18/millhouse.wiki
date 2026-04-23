@@ -26,8 +26,10 @@
 #     <CWD_PATH>        — cwd at resolution time.
 #     <CONTAINER_PATH>  — parent of <HUB_PATH> (holds hub/, wiki/, worktrees/).
 #     <WIKI_PATH>       — the wiki clone. Default:
-#                         <CONTAINER_PATH>/<REPO>.wiki/. Override via
-#                         .millhouse/config.local.yaml → wiki_path:.
+#                         _sibling.resolve_path('wiki', repo_root) —
+#                         hub-form yields <CONTAINER_PATH>/wiki/,
+#                         prefix-form yields <CONTAINER_PATH>/<REPO>.wiki/.
+#                         Override via .millhouse/config.local.yaml → wiki_path:.
 #   Names (strings):
 #     <REPO>  — short repo name from origin URL (e.g. "millhouse").
 #     <SLUG>  — task slug. Valid only in mill-spawn-created junctions.
@@ -45,13 +47,14 @@ junctions:
 # branch_prefix — prepended to the slug when creating the task branch,
 #   joined with "/". Empty string → branch == slug. Typical value per
 #   developer is their initials or short nick.
-# worktrees_dir — directory where mill-spawn creates per-task worktrees.
-#   Uses the same token set as the junctions block (<CONTAINER_PATH>,
-#   <REPO>). Default = sibling of hub; mill-spawn creates missing parents.
+# worktrees_dir (optional) — absolute path, or a <CONTAINER_PATH>/<REPO>.worktrees
+#   token template to override the default. Omit to use the default from
+#   _sibling.resolve_path('worktrees', repo_root) — hub-form yields
+#   <CONTAINER_PATH>/worktrees/, prefix-form yields
+#   <CONTAINER_PATH>/<REPO>.worktrees/. mill-spawn creates missing parents.
 
 spawn:
   branch_prefix: ""
-  worktrees_dir: <CONTAINER_PATH>/<REPO>.worktrees
 
 # ---------------------------------------------------------------------------
 # Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
