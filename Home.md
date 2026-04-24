@@ -11,3 +11,7 @@ List active tasks with `/mill-list`.
 Archived (completed) tasks live under `archive/<slug>/` in this wiki.
 Abandoned tasks return here with a note.
 -->
+
+## Handler/cluster reviewer [[cluster-reviewer]](proposal-cluster-reviewer)
+
+Add Gemini-backed cluster reviewer: N parallel workers share a cached-content upload, a Claude handler aggregates their outputs into one verdict. Purely additive — same reviewer interface, no changes to existing backends.
