@@ -19,3 +19,7 @@ Add Gemini-backed cluster reviewer: N parallel workers share a cached-content up
 ## Codeguide seed for the hub repo [[codeguide-seed]](proposal-codeguide-seed)
 
 One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide/ tree. Deferred until mill-go can orchestrate its first real task — the codeguide plugin is already shipped, only the seeding remains.
+
+## mill-spawn in-place mode (no worktree) [[spawn-inplace]](proposal-spawn-inplace)
+
+Allow mill-spawn to claim a task on a new branch in the current folder instead of creating a worktree — for the common single-task hub workflow.
