@@ -38,3 +38,8 @@ mill-setup only adds hardlink paths to .gitignore (Phase 4.5). It should also gu
 [workflow-wiki-mutation-rule]
 
 Add an explicit rule to mill:workflow skill: never edit Home.md, tasks.md, or _Sidebar.md directly — always use the appropriate mill script (mill-add, mill-merge, mill-abandon, etc.). Without this rule, compliance depends on context and habit rather than a loaded, session-start instruction.
+
+## Add shortcut scripts for common hub operations
+[shortcut-scripts]
+
+Bring back the v1 convenience scripts — small PowerShell/bash one-liners for frequent tasks (e.g. update-plugins, open wiki, show task status). Catalogue what v1 had, decide which carry over to v2, and add them to the repo root or a scripts/ folder.
