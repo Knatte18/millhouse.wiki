@@ -43,3 +43,8 @@ Add an explicit rule to mill:workflow skill: never edit Home.md, tasks.md, or _S
 [shortcut-scripts]
 
 Bring back the v1 convenience scripts — small PowerShell/bash one-liners for frequent tasks (e.g. update-plugins, open wiki, show task status). Catalogue what v1 had, decide which carry over to v2, and add them to the repo root or a scripts/ folder.
+
+## Remove HTML comment header from Home.md
+[remove-home-comment-block]
+
+The <!-- --> block at the top of Home.md documents the heading format but adds visual clutter. The format is already specified in ref-formats.md and _tasks_md.py. Remove it from the template and from the live Home.md.

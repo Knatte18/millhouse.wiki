@@ -10,3 +10,4 @@
 - mill-setup: ensure standard mill paths are gitignored
 - mill:workflow: enforce mill scripts for all wiki mutations
 - Add shortcut scripts for common hub operations
+- Remove HTML comment header from Home.md
