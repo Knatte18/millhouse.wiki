@@ -42,6 +42,17 @@ junctions:
   .active: <WIKI_PATH>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
+# Hardlinks
+# ---------------------------------------------------------------------------
+# Each entry: `<link-path>: <target-template>`.
+# Created by mill-setup at hub root. Same token substitution as junctions.
+# Entries are automatically added to .gitignore so they are never committed.
+# Windows hardlinks require source and target on the same volume.
+
+hardlinks:
+  tasks.md: <WIKI_PATH>/Home.md
+
+# ---------------------------------------------------------------------------
 # mill-spawn
 # ---------------------------------------------------------------------------
 # branch_prefix — prepended to the slug when creating the task branch,
