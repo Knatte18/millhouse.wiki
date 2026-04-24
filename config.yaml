@@ -135,3 +135,14 @@ review:
 
 notify:
   backend: stdout
+
+# ---------------------------------------------------------------------------
+# mill-groom: backlog cleanup thresholds
+# ---------------------------------------------------------------------------
+# brevity-threshold-lines — entries with body line count above this are
+#   flagged as long and presented as shorten/extract candidates.
+# brevity-threshold-chars — same check by character count.
+
+groom:
+  brevity-threshold-lines: 5
+  brevity-threshold-chars: 500
