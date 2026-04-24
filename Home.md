@@ -28,3 +28,8 @@ One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide
 [[spawn-inplace]](proposal-spawn-inplace)
 
 Allow mill-spawn to claim a task on a new branch in the current folder instead of creating a worktree — for the common single-task hub workflow.
+
+## mill-setup: ensure standard mill paths are gitignored
+[setup-gitignore]
+
+mill-setup only adds hardlink paths to .gitignore (Phase 4.5). It should also guarantee that .millhouse/, .active, and .scratch/ are gitignored — even if they don't exist yet at setup time. Currently these entries must be added manually.

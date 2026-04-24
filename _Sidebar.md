@@ -7,3 +7,4 @@
 - [Handler/cluster reviewer](proposal-cluster-reviewer)
 - [Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [mill-spawn in-place mode (no worktree)](proposal-spawn-inplace)
+- mill-setup: ensure standard mill paths are gitignored
