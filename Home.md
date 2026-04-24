@@ -33,3 +33,8 @@ Allow mill-spawn to claim a task on a new branch in the current folder instead o
 [setup-gitignore]
 
 mill-setup only adds hardlink paths to .gitignore (Phase 4.5). It should also guarantee that .millhouse/, .active, and .scratch/ are gitignored — even if they don't exist yet at setup time. Currently these entries must be added manually.
+
+## mill:workflow: enforce mill scripts for all wiki mutations
+[workflow-wiki-mutation-rule]
+
+Add an explicit rule to mill:workflow skill: never edit Home.md, tasks.md, or _Sidebar.md directly — always use the appropriate mill script (mill-add, mill-merge, mill-abandon, etc.). Without this rule, compliance depends on context and habit rather than a loaded, session-start instruction.

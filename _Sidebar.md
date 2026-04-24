@@ -8,3 +8,4 @@
 - [Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [mill-spawn in-place mode (no worktree)](proposal-spawn-inplace)
 - mill-setup: ensure standard mill paths are gitignored
+- mill:workflow: enforce mill scripts for all wiki mutations
