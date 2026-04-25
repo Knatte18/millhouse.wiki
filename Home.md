@@ -48,3 +48,8 @@ Bring back the v1 convenience scripts — small PowerShell/bash one-liners for f
 [remove-home-comment-block]
 
 The <!-- --> block at the top of Home.md documents the heading format but adds visual clutter. The format is already specified in ref-formats.md and _tasks_md.py. Remove it from the template and from the live Home.md.
+
+## mill-setup: fix PYTHONPATH snippet — use export, not $env:
+[fix-setup-pythonpath-syntax]
+
+The "How to invoke the helpers" section in mill-setup SKILL.md uses PowerShell syntax for setting PYTHONPATH. Claude Code's Bash tool is always a Unix shell — replace with `export PYTHONPATH=...`.

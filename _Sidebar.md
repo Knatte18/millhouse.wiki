@@ -11,3 +11,4 @@
 - mill:workflow: enforce mill scripts for all wiki mutations
 - Add shortcut scripts for common hub operations
 - Remove HTML comment header from Home.md
+- mill-setup: fix PYTHONPATH snippet — use export, not $env:
