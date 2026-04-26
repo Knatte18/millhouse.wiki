@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-helper-modules-r1
+phase: approved-helper-modules
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -26,6 +26,7 @@ reviewing-doc-polish-r1  2026-04-26T11:31:41Z
 reviewing-doc-polish-r2  2026-04-26T11:35:56Z
 approved-doc-polish  2026-04-26T11:37:46Z
 reviewing-helper-modules-r1  2026-04-26T11:53:53Z
+approved-helper-modules  2026-04-26T11:58:58Z
 ```
 
 ## Batches
@@ -39,10 +40,11 @@ batches:
     review_round: 2
     review_file: active/mill-polish/reviews/20260426-113737-code-review-doc-polish-r2.md
   - name: helper-modules
-    state: reviewing
+    state: approved
     implementer_session: 180f566e-0d21-453d-883a-b2216384cbc3
     start_sha: f88da6205b3f8bef524817dff794269e67dc51a2
     review_round: 1
+    review_file: active/mill-polish/reviews/20260426-115847-code-review-helper-modules-r3.md
   - name: mill-setup-phases
     state: pending
   - name: skill-redesigns
