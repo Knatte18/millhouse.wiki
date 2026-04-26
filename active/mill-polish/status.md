@@ -1,11 +1,12 @@
 # Status
 
 ```yaml
-phase: discussed
+phase: planning
 task: mill v2 housekeeping: fix, cleanup, and convenience
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
 parent: main
+plan: active/mill-polish/plan
 ```
 
 ## Timeline
@@ -13,4 +14,5 @@ parent: main
 ```text
 discussing  2026-04-25T13:45:51Z
 discussed  2026-04-26T05:23:54Z
+planning  2026-04-26T09:23:14Z
 ```
