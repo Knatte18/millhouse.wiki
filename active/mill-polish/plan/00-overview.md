@@ -3,7 +3,7 @@
 ```yaml
 task: mill v2 housekeeping: fix, cleanup, and convenience
 slug: mill-polish
-approved: false
+approved: true
 started: 20260426-052530
 parent: main
 root: ""
