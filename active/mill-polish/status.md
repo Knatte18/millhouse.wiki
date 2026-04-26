@@ -79,7 +79,7 @@ batches:
     review_file: active/mill-polish/reviews/20260426-125937-code-review-mill-claim-multiselect-r7.md
   - name: merge-abandon-inplace
     state: running
-    implementer_session: 238a1d61-2ec1-433a-8e08-063ce6a3c2b9
+    implementer_session: 9bb9c700-7a09-4ddf-9598-7527711fc84e
     start_sha: 6458352c3d8b7319303cf8956986a262eb80dbf5
   - name: repo-shortname-vscode-title
     state: pending
