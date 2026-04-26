@@ -29,7 +29,7 @@ implementing  2026-04-26T11:14:27Z
 batches:
   - name: doc-polish
     state: running
-    implementer_session: a0edf79d-ebaf-4602-9a70-2e9ef2a950d3
+    implementer_session: b44d3e18-1271-4b04-a789-9f6c4bbd3fe4
     start_sha: 9ce4a8fa96af3da6b9d6186826918bf95db5e713
   - name: helper-modules
     state: pending
