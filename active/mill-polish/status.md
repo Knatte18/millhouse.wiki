@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-v1-entrypoints
+phase: reviewing-holistic-r3
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -51,6 +51,7 @@ reviewing-v1-entrypoints-r2  2026-04-26T16:33:35Z
 fixing-v1-entrypoints-r2  2026-04-26T16:38:51Z
 reviewing-v1-entrypoints-r3  2026-04-26T16:45:48Z
 approved-v1-entrypoints  2026-04-26T16:51:25Z
+reviewing-holistic-r3  2026-04-26T17:22:35Z
 ```
 
 ## Batches
