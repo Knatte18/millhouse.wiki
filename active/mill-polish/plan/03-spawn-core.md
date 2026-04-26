@@ -30,7 +30,7 @@ Batch-local decisions:
 
 ## Cards
 
-### Card 8: New `_spawn_core.py` with shared helpers
+### Card 9: New `_spawn_core.py` with shared helpers
 
 - **Reads:**
   - `plugins/mill/scripts/mill-spawn.py`
@@ -61,7 +61,7 @@ Batch-local decisions:
   10. Tests in `test-spawn-core.py`: `pick_task_single` with `--slug` matching unmarked task; with `--slug` matching `[done]` (raises); with `--slug` matching no task (raises); single-select fast-path on `[s]`; numbered-prompt path; empty-backlog raises `BacklogEmpty(Exception)`. `claim_in_wiki` against tempdir wiki: pre-stage Home.md, run, assert Home.md gains `[active]`, sidebar regenerated, commit landed. `capture_parent_branch` against tempdir git repo on a branch returns branch name; on non-repo path raises `RuntimeError`. `write_active_marker` writes the file. `write_initial_status` writes status.md, returns abs path, commit lands. `recreate_active_junction` creates the link; running twice keeps it valid.
 - **Commit:** `feat(spawn-core): extract shared spawn helpers into _spawn_core`
 
-### Card 9: Refactor `mill-spawn.py` to delegate to `_spawn_core`
+### Card 10: Refactor `mill-spawn.py` to delegate to `_spawn_core`
 
 - **Reads:**
   - `plugins/mill/scripts/mill-spawn.py`

@@ -29,7 +29,7 @@ Batch-local decisions:
 
 ## Cards
 
-### Card 19: Phase 4.5b — gitignore marker-block helper + SKILL.md
+### Card 20: Phase 4.5b — gitignore marker-block helper + SKILL.md
 
 - **Reads:**
   - `plugins/mill/scripts/_wiki.py`
@@ -50,7 +50,7 @@ Batch-local decisions:
   3. Tests in `test-gitignore-phase.py`: empty `.gitignore` + `upsert(p, [])` → file gets the block at top, STANDARD_ENTRIES only, no extra trailing whitespace, returns True. Empty `.gitignore` + `upsert(p, ["tasks.md"])` → block contains `/tasks.md` after the standard entries, returns True. Existing user content + no marker → block appended after the user content with one blank-line separator, returns True. Re-run `upsert` with same input → returns False. Marker block with stale content → block rewritten with current entries, outside-marker content unchanged, returns True. START present but END missing → `ValueError`. Hardlink entry without leading `/` → normalised. Hardlink entry already `/`-prefixed → kept as-is.
 - **Commit:** `feat(mill-setup): Phase 4.5b — idempotent .gitignore marker block`
 
-### Card 20: Phase 4.7 — shortcut wrappers + template
+### Card 21: Phase 4.7 — shortcut wrappers + template
 
 - **Reads:**
   - `plugins/mill/skills/mill-setup/SKILL.md`

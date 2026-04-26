@@ -86,7 +86,7 @@ batches:
 
 ### Decision: Slug-file convention is `active.slug.md` (canonical, no leading dot)
 
-- **Decision:** every reader of the marker file uses `_active.read_slug` / `_active.read_all`. Tests fixture `active.slug.md` only. Legacy `.<slug>.slug.md` is never written by NEW code. The temporary `.millhouse/.mill-polish.slug.md` workaround in this clone is removed by the implementer of Card 5 (Batch 02) as part of A13.
+- **Decision:** every reader of the marker file uses `_active.read_slug` / `_active.read_all`. Tests fixture `active.slug.md` only. Legacy `.<slug>.slug.md` is never written by NEW code. The temporary `.millhouse/.mill-polish.slug.md` workaround in this clone is removed by the implementer of Card 6 (Batch 02) as part of A13.
 - **Rationale:** A13. Two conventions today; collapse to one.
 - **Applies to:** all batches reading the slug marker (02 primarily; 03, 04, 05 inherit)
 
@@ -100,7 +100,7 @@ batches:
 
 - `.gitignore`
 - `<WIKI_PATH>/Home.md` (one-shot live edit; Card 1)
-- `<WIKI_PATH>/config.yaml` (one-shot live edit; Card 18)
+- `<WIKI_PATH>/config.yaml` (one-shot live edit; Card 19)
 - `plugins/mill/scripts/_review_common.py`
 - `plugins/mill/scripts/_spawn_core.py`
 - `plugins/mill/scripts/_tasks_md.py`

@@ -30,7 +30,7 @@ Verify is null because nothing here is executable; `mill-skills-index` does not 
 - **Modifies:**
   - `plugins/mill/templates/Home.md`
 - **Creates:** none
-- **Requirements:** drop lines 2-10 of `plugins/mill/templates/Home.md` (the blank line on line 2 PLUS the `<!-- … -->` block on lines 3-10) so the file becomes `# Tasks\n` + trailing newline. Drop the analogous blank-line + `<!-- … -->` block from the live wiki Home.md (locate the `<!--` opener and `-->` closer, drop the leading blank line + the comment block so the file remains `# Tasks` followed by exactly one blank line and then the first `## <task>` heading, byte-clean). The live wiki edit uses `_wiki.write_commit_push(wiki, ['Home.md'], 'chore: drop HTML comment block from Home.md')` via a Python snippet read+resolve via `_paths.resolve_wiki_path`. Raw `Edit`/`Write` against the wiki path is forbidden (Shared Decision). The template edit is a regular file edit. Sidebar regeneration is not required (sidebar derives from headings, not the comment block). Note: the live `<WIKI_PATH>/Home.md` is also touched by this card via `_wiki.write_commit_push` — not listed in `Modifies:` because Modifies is for in-tree files only; the wiki touch is described in Requirements.
+- **Requirements:** drop lines 2-10 of `plugins/mill/templates/Home.md` (the blank line on line 2 PLUS the `<!-- … -->` block on lines 3-10) so the file becomes `# Tasks\n` + trailing newline. Drop the analogous blank-line + `<!-- … -->` block from the live wiki Home.md. The live wiki edit MUST hold the wiki lock (per Shared Decision "Wiki writes go through `_wiki.write_commit_push`": Home.md is a shared file). Pattern: `_wiki.acquire_lock(wiki, 'mill-polish')`, then `_wiki.write_commit_push(wiki, ['Home.md'], 'chore: drop HTML comment block from Home.md')`, then `_wiki.release_lock(wiki)` in a `try`/`finally`. The wiki path resolves via `_paths.resolve_wiki_path`. Raw `Edit`/`Write` against the wiki path is forbidden. The template edit is a regular file edit. Sidebar regeneration is not required.
 - **Commit:** `docs(home): drop comment block from Home.md (template + live wiki)`
 
 ### Card 2: A2 — fix mill-setup PYTHONPATH snippet
@@ -66,7 +66,7 @@ Verify is null because nothing here is executable; `mill-skills-index` does not 
 - **Requirements:** add a new paragraph at the end of the existing "User Choices" section, immediately before the next top-level `## File Writing` heading. Paragraph text: `**Skill authors:** any new skill that prompts the user MUST present options as a numbered text list per the rules above. This is non-negotiable for new skills and applies retroactively — when you touch an existing skill that uses prose prompts, convert them.`. No reformatting of surrounding rules; do not move or renumber existing bullets.
 - **Commit:** `docs(conversation): mandate numbered text lists for any user choice`
 
-### Card 28: A14 — card-reference format strictness in template + mill-plan
+### Card 5: A14 — card-reference format strictness in template + mill-plan
 
 - **Reads:**
   - `plugins/mill/templates/plan-batch.md`

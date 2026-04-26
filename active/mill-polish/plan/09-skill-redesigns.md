@@ -26,7 +26,7 @@ Batch-local decisions:
 
 ## Cards
 
-### Card 26: `mill-groom` Steps 3-4 redesign
+### Card 27: `mill-groom` Steps 3-4 redesign
 
 - **Reads:**
   - `plugins/mill/skills/mill-groom/SKILL.md`
@@ -48,7 +48,7 @@ Batch-local decisions:
   5. Out-of-scope list at end of SKILL.md: keep, no changes.
 - **Commit:** `feat(mill-groom): redesign as all-tasks numbered picker (A8)`
 
-### Card 27: `mill-ghissues-to-tasks` Step 3 numbered options
+### Card 28: `mill-ghissues-to-tasks` Step 3 numbered options
 
 - **Reads:**
   - `plugins/mill/skills/mill-ghissues-to-tasks/SKILL.md`

@@ -10,7 +10,7 @@ depends-on: []
 
 ## Batch Scope
 
-Pure helper-module changes. Existing call sites (`mill-spawn.py` and any other `_vscode` consumer) get migrated to the new keyword-only form in Card 7 — backward-compat is via the keyword path, not positional. TDD-friendly: the cards add tests first, then the implementation.
+Pure helper-module changes. Existing call sites (`mill-spawn.py` and any other `_vscode` consumer) get migrated to the new keyword-only form in Card 8 — backward-compat is via the keyword path, not positional. TDD-friendly: the cards add tests first, then the implementation.
 
 External interface for downstream batches:
 
@@ -18,11 +18,11 @@ External interface for downstream batches:
 - `_tasks_md.append_entry(text, slug, title, body, has_proposal=False) -> str` and `_tasks_md.remove_entry(text, slug) -> str` available for the multi-select drop+append pattern (Batch 04).
 - `_vscode.write_settings` accepts an optional keyword-only `(short_name=, slug=)` pair instead of an explicit `window_title=`; backward-compatible.
 
-Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.slug.md` discovery branch entirely (no shim). Tests covering that branch are deleted. The temporary `.millhouse/.mill-polish.slug.md` workaround in this clone is removed at the end of Card 5 — by then `_active.read_slug` resolves `mill-polish` from `active.slug.md` directly.
+Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.slug.md` discovery branch entirely (no shim). Tests covering that branch are deleted. The temporary `.millhouse/.mill-polish.slug.md` workaround in this clone is removed at the end of Card 6 — by then `_active.read_slug` resolves `mill-polish` from `active.slug.md` directly.
 
 ## Cards
 
-### Card 5: A13 — `_review_common` slug-file delegation to `_active`
+### Card 6: A13 — `_review_common` slug-file delegation to `_active`
 
 - **Reads:**
   - `plugins/mill/scripts/_review_common.py`
@@ -40,7 +40,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
   5. Delete `<HUB>/.millhouse/.mill-polish.slug.md` (the temporary legacy workaround in this clone) ONLY AFTER confirming the canonical marker is in place: `assert (mill_dir / "active.slug.md").exists()` and `assert _active.read_slug(mill_dir) == "mill-polish"`. If either check fails, halt with `RuntimeError("legacy slug-file deletion aborted: canonical active.slug.md missing or corrupt")` and leave both files alone. Path resolution: `_paths.resolve_git_root() / ".millhouse" / ".mill-polish.slug.md"`.
   6. While in `_review_common.py`, fix `parse_batch_refs` to:
      a. Filter out the literal token `none` (the convention plan cards use for empty `Modifies:`/`Creates:` fields). Today the token gets passed to `resolve_ref_paths` which joins it with `project_root` and emits a `referenced path not found` stderr warning per occurrence. After the comma-split fallback, drop tokens equal to `"none"` (exact, case-sensitive).
-     b. Handle the multi-line bullet form mandated by A14 / Card 28. Today's `_RE_BATCH_REFS` matches only the single-line form `^-\s*\*\*(Reads|Modifies|Creates):\*\*\s+(?P<rest>.+)$`. With the new form `- **Reads:**\n  - \`path\`\n  - \`path\`\n`, the existing regex captures only the FIRST sub-bullet via greedy `\s+` consuming the newline plus indent (the second and later sub-bullets are silently dropped). Rewrite `parse_batch_refs` to:
+     b. Handle the multi-line bullet form mandated by A14 / Card 5. Today's `_RE_BATCH_REFS` matches only the single-line form `^-\s*\*\*(Reads|Modifies|Creates):\*\*\s+(?P<rest>.+)$`. With the new form `- **Reads:**\n  - \`path\`\n  - \`path\`\n`, the existing regex captures only the FIRST sub-bullet via greedy `\s+` consuming the newline plus indent (the second and later sub-bullets are silently dropped). Rewrite `parse_batch_refs` to:
         1. Find header lines matching `^-\s*\*\*(Reads|Modifies|Creates):\*\*(?P<inline>.*)$` (note: `*` instead of `+`, so empty `inline` is allowed for the multi-line form; also match cases like `- **Modifies:** none` where everything is on one line).
         2. For each header line with non-empty `inline`: parse the inline content as before (backtick tokens or comma-split).
         3. For each header line with empty `inline`: walk forward line-by-line, collecting tokens from any line matching `^\s+-\s*` `(rest)` where `rest` starts with a backtick or is `none`. Stop at the first non-bullet line (different indent, blank line, end-of-file, or new field/section heading).
@@ -48,7 +48,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
      c. Tests in `test-review-common.py`: card with bullet form `- **Reads:**\n  - \`path/a\`\n  - \`path/b\`\n` returns BOTH `path/a` and `path/b`; card with `- **Creates:** none` returns no token; card with single-line legacy form `- **Reads:** \`x\`, \`y\`` still returns both `x` and `y`; card with mixed forms in different fields parses each correctly.
 - **Commit:** `feat(review-common): delegate slug lookup to _active.read_slug (A13)`
 
-### Card 6: `_tasks_md.append_entry` + `remove_entry` helpers
+### Card 7: `_tasks_md.append_entry` + `remove_entry` helpers
 
 - **Reads:**
   - `plugins/mill/scripts/_tasks_md.py`
@@ -63,7 +63,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
   3. Tests: `append_entry` round-trip with non-empty body; `append_entry` with empty body (heading + slug line + single newline, no extra blank line); `append_entry` with `has_proposal=True` (link form `[[slug]](proposal-slug)` emitted); slug validation; append into empty Home.md; `remove_entry` round-trip; remove middle entry preserves surrounding entries byte-perfect; remove last entry; remove only entry; unknown slug raises; remove-then-append round-trip.
 - **Commit:** `feat(tasks-md): add append_entry and remove_entry helpers`
 
-### Card 7: `_vscode.write_settings` signature generalisation
+### Card 8: `_vscode.write_settings` signature generalisation
 
 - **Reads:**
   - `plugins/mill/scripts/_vscode.py`
@@ -79,7 +79,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
   2. Apply the same generalisation to `render_settings`.
   3. Tests: `render_settings(color_hex='#000', short_name='MH')` → contains `"window.title": "MH"`. `render_settings(color_hex='#000', short_name='MH', slug='foo')` → contains `"window.title": "MH: foo"`. `render_settings(color_hex='#000', window_title='custom')` → contains `"window.title": "custom"`. Both `window_title` and `short_name` provided → `window_title` wins. Neither provided → `ValueError`. `write_settings` writes to `target`, creates parent dirs.
   4. Update the existing call site in `mill-spawn.py` (lines 380-386) to use the new keyword-only form: `_vscode.write_settings(color_hex=color, target=worktree_path / ".vscode" / "settings.json", window_title=window_title)`. Functionally equivalent to today.
-  5. Call-site audit: confirm `mill-spawn.py` is the ONLY current `_vscode` consumer in `plugins/mill/scripts/`. New consumers added by later batches (`mill-color.py` in Batch 08, `mill-claim.py` indirectly via shared helpers in Batch 04, the SKILL.md illustrative call in `mill-setup` updated by Batch 06's Card 17) all use the new keyword form by design — they are written from scratch against the new signature. The signature change is therefore safe because every existing positional caller is migrated in this card, and no external repos depend on `_vscode` (it is plugin-internal).
+  5. Call-site audit: confirm `mill-spawn.py` is the ONLY current `_vscode` consumer in `plugins/mill/scripts/`. New consumers added by later batches (`mill-color.py` in Batch 08, `mill-claim.py` indirectly via shared helpers in Batch 04, the SKILL.md illustrative call in `mill-setup` updated by Batch 06's Card 18) all use the new keyword form by design — they are written from scratch against the new signature. The signature change is therefore safe because every existing positional caller is migrated in this card, and no external repos depend on `_vscode` (it is plugin-internal).
 - **Commit:** `feat(vscode): generalise write_settings to accept short_name+slug`
 
 ## Batch Tests
