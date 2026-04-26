@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-merge-abandon-inplace-r3
+phase: fixing-merge-abandon-inplace-r3
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -40,6 +40,7 @@ fixing-merge-abandon-inplace-r1  2026-04-26T15:24:23Z
 reviewing-merge-abandon-inplace-r2  2026-04-26T15:29:06Z
 fixing-merge-abandon-inplace-r2  2026-04-26T15:34:12Z
 reviewing-merge-abandon-inplace-r3  2026-04-26T15:39:40Z
+fixing-merge-abandon-inplace-r3  2026-04-26T15:48:57Z
 ```
 
 ## Batches
@@ -83,7 +84,7 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-125937-code-review-mill-claim-multiselect-r7.md
   - name: merge-abandon-inplace
-    state: reviewing
+    state: fixing
     implementer_session: 9bb9c700-7a09-4ddf-9598-7527711fc84e
     start_sha: 6458352c3d8b7319303cf8956986a262eb80dbf5
     review_round: 3
