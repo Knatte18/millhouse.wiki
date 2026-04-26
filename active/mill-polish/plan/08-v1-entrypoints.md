@@ -45,6 +45,7 @@ Batch-local decisions:
   - `plugins/mill/scripts/_config.py`
   - `plugins/mill/scripts/mill-color.py`
   - `plugins/mill/unit_tests/test-mill-color.py`
+  - `plugins/mill/unit_tests/test-config.py`
 - **Requirements:**
   1. Add to `_spawn_core.py` (if not already present from earlier cards): both `WORKTREE_COLOR_NAME_TO_HEX` (a dict, used by `mill-color` for name→hex lookup) AND `WORKTREE_COLOR_PALETTE` (a list derived from the dict's values, used by `pick_worktree_color` for rotation). Define ONCE; the list is built as `WORKTREE_COLOR_PALETTE = list(WORKTREE_COLOR_NAME_TO_HEX.values())` so the two stay synchronised. Mapping: `{"green": "#2d7d46", "purple": "#7d2d6b", "blue": "#2d4f7d", "yellow": "#7d5c2d", "red": "#6b2d2d", "cyan": "#2d6b6b", "indigo": "#4a2d7d", "orange": "#7d462d"}`. Also move `pick_worktree_color` from `mill-spawn.py` into `_spawn_core.py` so `mill-color.py` (this card) and `mill-worktree.py` (Card 25) can import it without cross-entrypoint dependency.
   1b. Update `mill-spawn.py:55-65` to drop the local `_WORKTREE_COLOR_PALETTE` definition and import `WORKTREE_COLOR_PALETTE` from `_spawn_core`. Update `mill-spawn.py`'s `pick_worktree_color` call sites to import the function from `_spawn_core` instead of using the local copy. Verify `mill-spawn.py:380-386` still works with the new import.
