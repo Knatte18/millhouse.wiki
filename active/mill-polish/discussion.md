@@ -121,7 +121,7 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 - Decision: when the picker offers candidates (no `--slug` short-circuit, no `[s]` fast-path, mode `numbered`), accept comma-separated multi-select (`1, 3, 4`). When N>1 selected:
   1. The calling Claude session (frontend, not the script) proposes a merged title + slug for the combined task. The user edits inline or accepts. Slug must satisfy `_tasks_md`'s slug regex (`[a-z][a-z0-9-]*`).
   2. The merged body is the concatenation of source bodies under sub-bullets, one bullet per absorbed task: `- (from <slug-X>) <first non-empty line>`. If concat exceeds `groom.brevity-threshold-lines` or `-chars`, the script offers a numbered prompt to extract to `proposal-<slug>.md` (1 = extract, 2 = keep inline).
-  3. `_spawn_core.multi_select_groom_then_claim` writes the wiki transaction: drop the N source entries via `_tasks_md.set_phase(text, slug, None)` per slug; append the new entry via `_tasks_md.append_entry` (NEW helper to add); regenerate sidebar; one commit.
+  3. `_spawn_core.multi_select_groom_then_claim` writes the wiki transaction: drop the N source entries via `_tasks_md.remove_entry(text, slug)` per slug (NEW helper — `set_phase(slug, None)` only strips the phase marker, it does NOT delete the `## heading + [slug] + body` block); append the new entry via `_tasks_md.append_entry` (NEW helper to add); regenerate sidebar; one commit.
   4. Then proceed with the standard claim + spawn-or-claim flow on the merged slug.
 - Single-select path is unchanged (one slug → one task).
 - Wiki commit message format: `task: groom-and-claim <N>->1 (<merged-slug>; absorbed <slug-1>, <slug-2>, ...)`.
@@ -208,7 +208,7 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 
 - Decision: rewrite `_review_common.find_active_slug` and `_review_common.load_task_title` to delegate to `_active.read_slug` and `_active.read_all` against the canonical `active.slug.md` (no leading dot, no slug-named file). Remove the legacy `.<slug>.slug.md` discovery branch.
 - Rationale: today the review subsystem cannot find the slug written by `mill-spawn` because the two modules disagree on the marker filename. `_active.py` is the newer module (committed in `61a3f01 feat(spawn): write active.slug.md marker`); the review code predates it and was never migrated.
-- Migration: search for callers of `find_active_slug` / `load_task_title` and confirm they pass `mill_dir`. The signatures stay the same; only the internal lookup changes. Tests in `plugins/mill/unit_tests/` that fixture `.millhouse/.<slug>.slug.md` files must be updated to write `active.slug.md` instead.
+- Migration: search for callers of `find_active_slug` / `load_task_title` and confirm they pass `mill_dir`. The signatures stay the same; only the internal lookup changes. The rewrite catches `_active.ActiveError` (raised by `read_slug` / `read_all` when the marker is missing or malformed) and re-raises as `ReviewError` so existing callers' `except ReviewError:` blocks remain valid. Tests in `plugins/mill/unit_tests/` that fixture `.millhouse/.<slug>.slug.md` files must be updated to write `active.slug.md` instead.
 - Rejected: keep both conventions (silently confusing); add a compatibility shim that tries new-then-old (carries the legacy convention forward forever).
 
 ### A12 — Bootstrap path for this task itself
@@ -241,7 +241,7 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 | `plugins/mill/scripts/mill-fetch-issues.py` | NEW — port from v1 `fetch_issues`; thin CLI over existing `_gh_issues.fetch`. |
 | `plugins/mill/scripts/mill-merge.py` (or skill) | Detect in-place via `_active` + cwd; skip `git worktree remove`. |
 | `plugins/mill/scripts/mill-abandon.py` | Same in-place detection. |
-| `plugins/mill/scripts/_tasks_md.py` | Add `append_entry(text, slug, title, body, has_proposal=False) -> str` helper for the multi-select merge step. |
+| `plugins/mill/scripts/_tasks_md.py` | Add `append_entry(text, slug, title, body, has_proposal=False) -> str` AND `remove_entry(text, slug) -> str` helpers for the multi-select merge step. `remove_entry` deletes the heading + slug line + body block (everything from the `## <title>` line up to but not including the next `##` heading or EOF) — the existing `_HEADING_RE` only spans heading+slug, so a separate body-spanning regex is needed. |
 | `plugins/mill/scripts/_vscode.py` | Accept `short_name` and `slug` to build the title; existing `window_title` parameter generalised. |
 | `plugins/mill/scripts/_review_common.py` | Replace `find_active_slug` / `load_task_title` legacy `.<slug>.slug.md` lookup with `_active.read_slug` / `_active.read_all` against `active.slug.md` (A13). |
 | `plugins/mill/unit_tests/test-review-*.py` (and any other affected tests) | Adapt fixtures from `.<slug>.slug.md` to `active.slug.md`. |
