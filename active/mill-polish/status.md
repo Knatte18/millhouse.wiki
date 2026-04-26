@@ -92,7 +92,9 @@ batches:
     review_round: 4
     review_file: active/mill-polish/reviews/20260426-155721-code-review-merge-abandon-inplace-r11.md
   - name: repo-shortname-vscode-title
-    state: pending
+    state: running
+    implementer_session: 2059b7b0-df17-4e76-ba1b-6bc93ff60caa
+    start_sha: 45b015cfc3a19ce71eeb7b1f4e5cc712bb8ec528
   - name: v1-entrypoints
     state: pending
 ```
