@@ -76,7 +76,7 @@ Batch-local decisions:
 
 ### Card 9: Refactor `mill-spawn.py` to delegate to `_spawn_core`
 
-- **Reads:** `plugins/mill/scripts/mill-spawn.py` (full), `plugins/mill/scripts/_spawn_core.py` (just landed in Card 8), `plugins/mill/unit_tests/test-spawn-core.py` (Card 8) for shape, `plugins/mill/integration_tests/` (look for any existing mill-spawn integration test; check `test-spawn*.py` if present).
+- **Reads:** `plugins/mill/scripts/mill-spawn.py`, `plugins/mill/scripts/_spawn_core.py` (just landed in Card 8), `plugins/mill/unit_tests/test-spawn-core.py` (Card 8) for shape. Note: implementer should run `Glob plugins/mill/integration_tests/test-spawn*.py` to check for an existing mill-spawn integration test before creating new ones.
 - **Modifies:** `plugins/mill/scripts/mill-spawn.py`.
 - **Creates:** `plugins/mill/unit_tests/test-mill-spawn.py` (new — top-level smoke for `main()` flow).
 - **Requirements:**

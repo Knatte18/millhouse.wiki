@@ -145,7 +145,7 @@ Batch-local decisions:
 
 ### Card 13: mill-claim — finalize dirty-tree handling + integration test
 
-- **Reads:** `plugins/mill/scripts/mill-claim.py` (Cards 11, 12), `plugins/mill/integration_tests/` (look for an existing `test-claim*.py`; create new).
+- **Reads:** `plugins/mill/scripts/mill-claim.py` (Cards 11, 12). Note: implementer should run `Glob plugins/mill/integration_tests/test-claim*.py` to check for an existing claim integration test before creating new ones.
 - **Modifies:** `plugins/mill/scripts/mill-claim.py` (only if Cards 11/12 left rough edges).
 - **Creates:** `plugins/mill/integration_tests/test-mill-claim.py`.
 - **Requirements:**

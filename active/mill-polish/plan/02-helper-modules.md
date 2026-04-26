@@ -67,7 +67,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
 
 ### Card 7: `_vscode.write_settings` signature generalisation
 
-- **Reads:** `plugins/mill/scripts/_vscode.py` (full), `plugins/mill/templates/vscode-settings.json`, `plugins/mill/unit_tests/` (look for an existing `test-vscode.py` — create new file if absent), call sites: `plugins/mill/scripts/mill-spawn.py:380-386`, `plugins/mill/skills/mill-setup/SKILL.md` line 271 (illustrative call only — not a runtime caller).
+- **Reads:** `plugins/mill/scripts/_vscode.py`, `plugins/mill/templates/vscode-settings.json`, `plugins/mill/scripts/mill-spawn.py` (call site at lines 380-386), `plugins/mill/skills/mill-setup/SKILL.md` (line 271, illustrative call only — not a runtime caller). Note: `plugins/mill/unit_tests/test-vscode.py` does not yet exist; create as part of this card.
 - **Modifies:** `plugins/mill/scripts/_vscode.py`.
 - **Creates:** `plugins/mill/unit_tests/test-vscode.py` (new test file).
 - **Requirements:**
