@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-v1-entrypoints-r1
+phase: fixing-v1-entrypoints-r1
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -46,6 +46,7 @@ approved-merge-abandon-inplace  2026-04-26T15:57:27Z
 reviewing-repo-shortname-vscode-title-r1  2026-04-26T16:07:13Z
 approved-repo-shortname-vscode-title  2026-04-26T16:10:42Z
 reviewing-v1-entrypoints-r1  2026-04-26T16:25:25Z
+fixing-v1-entrypoints-r1  2026-04-26T16:30:01Z
 ```
 
 ## Batches
@@ -101,7 +102,7 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-161036-code-review-repo-shortname-vscode-title-r12.md
   - name: v1-entrypoints
-    state: reviewing
+    state: fixing
     implementer_session: e544faac-b24e-431d-be8e-b5effb3b9510
     start_sha: c99fefbf8dc63715e43a3bbb4667f60f74d75432
     review_round: 1
