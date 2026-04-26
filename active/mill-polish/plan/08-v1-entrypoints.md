@@ -40,6 +40,7 @@ Batch-local decisions:
 - **Modifies:**
   - `plugins/mill/scripts/_spawn_core.py`
   - `plugins/mill/scripts/mill-spawn.py`
+  - `plugins/mill/unit_tests/test-mill-spawn.py`
 - **Creates:**
   - `plugins/mill/scripts/mill-color.py`
   - `plugins/mill/unit_tests/test-mill-color.py`
