@@ -54,7 +54,9 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-121009-code-review-mill-setup-phases-r4.md
   - name: skill-redesigns
-    state: pending
+    state: running
+    implementer_session: fa7f1469-0e88-40b7-bbf3-32fa2e436ea9
+    start_sha: 1bdc41738781524012d29361d1a894351d44e619
   - name: spawn-core
     state: pending
   - name: mill-claim-multiselect
