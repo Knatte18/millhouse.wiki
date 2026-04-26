@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -20,4 +20,29 @@ plan-fix-r4  2026-04-26T10:16:21Z
 plan-fix-r5  2026-04-26T10:29:34Z
 plan-fix-r6  2026-04-26T10:57:29Z
 planned  2026-04-26T10:57:54Z
+implementing  2026-04-26T11:14:27Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: doc-polish
+    state: pending
+  - name: helper-modules
+    state: pending
+  - name: mill-setup-phases
+    state: pending
+  - name: skill-redesigns
+    state: pending
+  - name: spawn-core
+    state: pending
+  - name: mill-claim-multiselect
+    state: pending
+  - name: merge-abandon-inplace
+    state: pending
+  - name: repo-shortname-vscode-title
+    state: pending
+  - name: v1-entrypoints
+    state: pending
 ```
