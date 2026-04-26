@@ -101,6 +101,7 @@ batches:
 - `.gitignore`
 - `<WIKI_PATH>/Home.md` (one-shot live edit; Card 1)
 - `<WIKI_PATH>/config.yaml` (one-shot live edit; Card 19)
+- `plugins/mill/scripts/_config.py`
 - `plugins/mill/scripts/_review_common.py`
 - `plugins/mill/scripts/_spawn_core.py`
 - `plugins/mill/scripts/_tasks_md.py`
