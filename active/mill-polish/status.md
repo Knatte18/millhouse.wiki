@@ -70,7 +70,9 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-123056-code-review-spawn-core-r6.md
   - name: mill-claim-multiselect
-    state: pending
+    state: running
+    implementer_session: a393a33e-4cf1-4e8d-a840-d23e9762f0ed
+    start_sha: 96327a623d2382fe4f30aa8ce8e3c05bea4b8032
   - name: merge-abandon-inplace
     state: pending
   - name: repo-shortname-vscode-title
