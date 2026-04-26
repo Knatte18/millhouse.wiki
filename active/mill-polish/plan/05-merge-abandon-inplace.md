@@ -73,6 +73,7 @@ Batch-local decisions:
   - `plugins/mill/scripts/_status.py`
 - **Modifies:**
   - `plugins/mill/scripts/mill-cleanup.py`
+  - `plugins/mill/scripts/_status.py`
   - `plugins/mill/unit_tests/test-cleanup.py`
 - **Creates:** none
 - **Requirements:**
