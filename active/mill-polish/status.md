@@ -22,6 +22,7 @@ plan-fix-r6  2026-04-26T10:57:29Z
 planned  2026-04-26T10:57:54Z
 implementing  2026-04-26T11:14:27Z
 reviewing-doc-polish-r1  2026-04-26T11:26:32Z
+reviewing-doc-polish-r1  2026-04-26T11:31:41Z
 ```
 
 ## Batches
