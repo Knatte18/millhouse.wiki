@@ -31,6 +31,7 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 - Multi-select picker in both `mill-spawn` and `mill-claim`: when N>1 tasks selected, fold them into one new task (LLM proposes title+slug, user edits), drop the source N from Home.md, then proceed with claim+spawn/claim on the merged task.
 - New config field `repo.short_name` in wiki/config.yaml. mill-setup (hub) and mill-spawn / mill-claim (worktree, in-place) use it as the FIRST element of VS Code's `window.title`. Format: `"<short>: <slug>"` for task workspaces, `"<short>"` for the hub.
 - Adjust `mill-merge` and `mill-abandon` to detect in-place tasks and skip `git worktree remove` (use `git branch -d` / `-D` instead).
+- Fix slug-file convention mismatch: `_review_common.find_active_slug` / `load_task_title` look for legacy `.<slug>.slug.md` files; rewrite them to use `_active.read_slug` / `_active.read_all` against the canonical `active.slug.md` written by `_active.write`.
 
 **Out:**
 
@@ -203,6 +204,13 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
   When option 2 is picked, a follow-up prompt asks for the target slug (free text). When option 1, follow-up prompts for slug + summary (free text). Approve/reject of the consolidated proposal stays typed.
 - Rationale: enforces A9's mandate; consistent with mill-groom's redesign.
 
+### A13 — Slug-file convention unification
+
+- Decision: rewrite `_review_common.find_active_slug` and `_review_common.load_task_title` to delegate to `_active.read_slug` and `_active.read_all` against the canonical `active.slug.md` (no leading dot, no slug-named file). Remove the legacy `.<slug>.slug.md` discovery branch.
+- Rationale: today the review subsystem cannot find the slug written by `mill-spawn` because the two modules disagree on the marker filename. `_active.py` is the newer module (committed in `61a3f01 feat(spawn): write active.slug.md marker`); the review code predates it and was never migrated.
+- Migration: search for callers of `find_active_slug` / `load_task_title` and confirm they pass `mill_dir`. The signatures stay the same; only the internal lookup changes. Tests in `plugins/mill/unit_tests/` that fixture `.millhouse/.<slug>.slug.md` files must be updated to write `active.slug.md` instead.
+- Rejected: keep both conventions (silently confusing); add a compatibility shim that tries new-then-old (carries the legacy convention forward forever).
+
 ### A12 — Bootstrap path for this task itself
 
 - Decision: this task was started via a "fake spawn" (manual creation of `.millhouse/active.slug.md`, claim of `[mill-polish]` in Home.md, and write of `wiki/active/mill-polish/status.md`) because the very feature this task adds — `mill-claim` — does not yet exist. The branch `small_enchancements` is treated as the in-place mill-claim branch; the parent is `main`. mill-merge will see `branch == small_enchancements`, no `<container>/worktrees/mill-polish/` directory, and apply the in-place merge path (decision A6).
@@ -235,6 +243,8 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 | `plugins/mill/scripts/mill-abandon.py` | Same in-place detection. |
 | `plugins/mill/scripts/_tasks_md.py` | Add `append_entry(text, slug, title, body, has_proposal=False) -> str` helper for the multi-select merge step. |
 | `plugins/mill/scripts/_vscode.py` | Accept `short_name` and `slug` to build the title; existing `window_title` parameter generalised. |
+| `plugins/mill/scripts/_review_common.py` | Replace `find_active_slug` / `load_task_title` legacy `.<slug>.slug.md` lookup with `_active.read_slug` / `_active.read_all` against `active.slug.md` (A13). |
+| `plugins/mill/unit_tests/test-review-*.py` (and any other affected tests) | Adapt fixtures from `.<slug>.slug.md` to `active.slug.md`. |
 | `<WIKI_PATH>/Home.md` | One-shot manual edit (drop comment block). Done as a wiki commit. |
 | `<WIKI_PATH>/config.yaml` | Add `repo.short_name: MH` for this wiki. Done as a wiki commit. |
 | `plugins/mill/unit_tests/test-*.py` | New tests per the Testing section. |
@@ -331,3 +341,4 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 - **Q:** Repo short name for VS Code title? **A:** New `repo.short_name` config key in wiki/config.yaml; this wiki's value is `MH`; format `"<short>: <slug>"` for tasks, `"<short>"` for hub (A10; user: "kortnavn 'MH', og da blir tittelen 'MH: <short slug for task>'").
 - **Q:** Wrappers excluded? **A:** `mill-skills-index` (rare manual), `mill-review-*` (orchestration only), `mill-merge` (slash command only).
 - **Q:** Bootstrap path for THIS task itself? **A:** "Fake spawn" treated as in-place mill-claim on `small_enchancements`; mill-merge will see in-place at task end; proposal-spawn-inplace.md is superseded by this discussion (A12).
+- **Q:** Slug-file convention mismatch (review subsystem can't find `active.slug.md`)? **A:** In scope. Rewrite `_review_common.find_active_slug` / `load_task_title` to delegate to `_active` against `active.slug.md`; drop the legacy `.<slug>.slug.md` lookup (A13). Surfaced when mill-review-discussion couldn't find the slug for THIS task — workaround was to write a one-shot legacy file at `.millhouse/.mill-polish.slug.md`.
