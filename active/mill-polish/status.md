@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-spawn-core
+phase: reviewing-mill-claim-multiselect-r1
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -33,6 +33,7 @@ reviewing-skill-redesigns-r1  2026-04-26T12:16:29Z
 approved-skill-redesigns  2026-04-26T12:19:19Z
 reviewing-spawn-core-r1  2026-04-26T12:27:32Z
 approved-spawn-core  2026-04-26T12:31:04Z
+reviewing-mill-claim-multiselect-r1  2026-04-26T12:55:54Z
 ```
 
 ## Batches
@@ -70,9 +71,10 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-123056-code-review-spawn-core-r6.md
   - name: mill-claim-multiselect
-    state: running
+    state: reviewing
     implementer_session: a393a33e-4cf1-4e8d-a840-d23e9762f0ed
     start_sha: 96327a623d2382fe4f30aa8ce8e3c05bea4b8032
+    review_round: 1
   - name: merge-abandon-inplace
     state: pending
   - name: repo-shortname-vscode-title
