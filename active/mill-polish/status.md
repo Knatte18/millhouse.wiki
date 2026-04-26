@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-spawn-core-r1
+phase: approved-spawn-core
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -32,6 +32,7 @@ approved-mill-setup-phases  2026-04-26T12:10:22Z
 reviewing-skill-redesigns-r1  2026-04-26T12:16:29Z
 approved-skill-redesigns  2026-04-26T12:19:19Z
 reviewing-spawn-core-r1  2026-04-26T12:27:32Z
+approved-spawn-core  2026-04-26T12:31:04Z
 ```
 
 ## Batches
@@ -63,10 +64,11 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-121912-code-review-skill-redesigns-r5.md
   - name: spawn-core
-    state: reviewing
+    state: approved
     implementer_session: 79cc517f-8c75-44cd-bc3f-d6476ddcf85f
     start_sha: 949701de33b20ae4d4bc51ba9fde1d96b61ca7ea
     review_round: 1
+    review_file: active/mill-polish/reviews/20260426-123056-code-review-spawn-core-r6.md
   - name: mill-claim-multiselect
     state: pending
   - name: merge-abandon-inplace
