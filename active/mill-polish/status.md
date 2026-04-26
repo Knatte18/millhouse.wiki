@@ -28,7 +28,9 @@ implementing  2026-04-26T11:14:27Z
 ```yaml
 batches:
   - name: doc-polish
-    state: pending
+    state: running
+    implementer_session: a0edf79d-ebaf-4602-9a70-2e9ef2a950d3
+    start_sha: 9ce4a8fa96af3da6b9d6186826918bf95db5e713
   - name: helper-modules
     state: pending
   - name: mill-setup-phases
