@@ -105,7 +105,6 @@ batches:
 - `plugins/mill/scripts/_spawn_core.py`
 - `plugins/mill/scripts/_tasks_md.py`
 - `plugins/mill/scripts/_vscode.py`
-- `plugins/mill/scripts/mill-abandon.py`
 - `plugins/mill/scripts/mill-claim.py`
 - `plugins/mill/scripts/mill-color.py`
 - `plugins/mill/scripts/mill-fetch-issues.py`
@@ -133,7 +132,6 @@ batches:
 - `plugins/mill/unit_tests/test-inplace.py`
 - `plugins/mill/unit_tests/test-cleanup.py`
 - `plugins/mill/unit_tests/test-mill-merge-inplace.py`
-- `plugins/mill/unit_tests/test-mill-abandon.py`
 - `plugins/mill/unit_tests/test-mill-fetch-issues.py`
 - `plugins/mill/unit_tests/test-mill-color.py`
 - `plugins/mill/unit_tests/test-mill-terminal.py`

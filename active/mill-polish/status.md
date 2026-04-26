@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: plan-fix-r4
+phase: plan-fix-r5
 task: mill v2 housekeeping: fix, cleanup, and convenience
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -17,4 +17,5 @@ discussed  2026-04-26T05:23:54Z
 planning  2026-04-26T09:23:14Z
 plan-fix-r3  2026-04-26T09:55:42Z
 plan-fix-r4  2026-04-26T10:16:21Z
+plan-fix-r5  2026-04-26T10:29:34Z
 ```
