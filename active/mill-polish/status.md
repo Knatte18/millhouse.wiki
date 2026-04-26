@@ -62,7 +62,9 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-121912-code-review-skill-redesigns-r5.md
   - name: spawn-core
-    state: pending
+    state: running
+    implementer_session: 79cc517f-8c75-44cd-bc3f-d6476ddcf85f
+    start_sha: 949701de33b20ae4d4bc51ba9fde1d96b61ca7ea
   - name: mill-claim-multiselect
     state: pending
   - name: merge-abandon-inplace
