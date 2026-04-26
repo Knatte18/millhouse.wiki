@@ -38,7 +38,9 @@ batches:
     review_round: 2
     review_file: active/mill-polish/reviews/20260426-113737-code-review-doc-polish-r2.md
   - name: helper-modules
-    state: pending
+    state: running
+    implementer_session: 180f566e-0d21-453d-883a-b2216384cbc3
+    start_sha: f88da6205b3f8bef524817dff794269e67dc51a2
   - name: mill-setup-phases
     state: pending
   - name: skill-redesigns
