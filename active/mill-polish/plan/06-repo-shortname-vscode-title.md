@@ -49,10 +49,14 @@ Batch-local decisions:
   - `plugins/mill/scripts/mill-spawn.py`
   - `plugins/mill/scripts/mill-claim.py`
   - `plugins/mill/skills/mill-setup/SKILL.md`
+  - `plugins/mill/unit_tests/test-mill-spawn.py`
+  - `plugins/mill/unit_tests/test-mill-claim.py`
 - **Modifies:**
   - `plugins/mill/scripts/mill-spawn.py`
   - `plugins/mill/scripts/mill-claim.py`
   - `plugins/mill/skills/mill-setup/SKILL.md`
+  - `plugins/mill/unit_tests/test-mill-spawn.py`
+  - `plugins/mill/unit_tests/test-mill-claim.py`
 - **Creates:** none
 - **Requirements:**
   1. `mill-spawn.py` lines 380-386: replace the existing `window_title` computation and `_vscode.write_settings(...)` call with the new `short_name + slug` form. Compute `short = resolve_short_name(cfg, git_root.name)` (import from `_paths`). Call `_vscode.write_settings(color_hex=color, target=worktree_path / ".vscode" / "settings.json", short_name=short, slug=slug)`. Drop the `picked.title` interpolation entirely. The previous `${activeEditorShort}` per-file suffix is gone.
