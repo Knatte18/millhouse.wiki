@@ -36,7 +36,7 @@ batches:
     verify: python plugins/mill/unit_tests/run-all.py
   - name: repo-shortname-vscode-title
     file: 06-repo-shortname-vscode-title.md
-    depends-on: [helper-modules]
+    depends-on: [helper-modules, mill-claim-multiselect]
     verify: python plugins/mill/unit_tests/run-all.py
   - name: mill-setup-phases
     file: 07-mill-setup-phases.md
@@ -44,7 +44,7 @@ batches:
     verify: python plugins/mill/unit_tests/run-all.py
   - name: v1-entrypoints
     file: 08-v1-entrypoints.md
-    depends-on: [helper-modules]
+    depends-on: [helper-modules, repo-shortname-vscode-title]
     verify: python plugins/mill/unit_tests/run-all.py
   - name: skill-redesigns
     file: 09-skill-redesigns.md
@@ -131,7 +131,7 @@ batches:
 - `plugins/mill/unit_tests/test-mill-claim.py`
 - `plugins/mill/unit_tests/test-mill-spawn.py`
 - `plugins/mill/unit_tests/test-inplace.py`
-- `plugins/mill/unit_tests/test-mill-cleanup.py`
+- `plugins/mill/unit_tests/test-cleanup.py`
 - `plugins/mill/unit_tests/test-mill-merge-inplace.py`
 - `plugins/mill/unit_tests/test-mill-abandon.py`
 - `plugins/mill/unit_tests/test-mill-fetch-issues.py`

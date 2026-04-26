@@ -34,6 +34,8 @@ Batch-local decisions:
 - **Reads:**
   - `plugins/mill/scripts/_spawn_core.py`
   - `plugins/mill/scripts/_tasks_md.py`
+  - `plugins/mill/scripts/_subprocess_util.py`
+  - `plugins/mill/scripts/_active.py`
   - `plugins/mill/unit_tests/test-spawn-core.py`
 - **Modifies:**
   - `plugins/mill/scripts/_spawn_core.py`
@@ -87,19 +89,18 @@ Batch-local decisions:
   5. Add tests for `prompt_merged_entry` in `test-spawn-core.py` (mock stdin via `monkeypatch.setattr("sys.stdin", io.StringIO(...))`). Add an integration-shape test in `test-mill-claim.py` for the full multi path against a fixture wiki + git repo (via mocks where the test can stand in).
 - **Commit:** `feat(spawn,claim): wire multi-select groom-and-claim into both entrypoints`
 
-### Card 13: mill-claim — finalize dirty-tree handling + integration test
+### Card 13: mill-claim — finalize dirty-tree handling
 
 - **Reads:**
   - `plugins/mill/scripts/mill-claim.py`
 - **Modifies:**
   - `plugins/mill/scripts/mill-claim.py`
-- **Creates:**
-  - `plugins/mill/integration_tests/test-mill-claim.py`
+- **Creates:** none
 - **Requirements:**
   1. Polish the dirty-tree prompt to use the canonical numbered-list format from `mill:conversation`: `1) Stash, create branch, then unstash on the new branch (Recommended)  2) Carry the changes onto the new branch (no stash)  3) Abort`.
   2. Stash failure handling: if `git stash push` succeeds but `git stash pop` fails after checkout (merge conflict on restore), print `Stash created but pop failed. Stash list: <output of git stash list>. Resolve manually.`. Exit 1; do NOT roll back the branch creation.
-  3. Integration test: use `.scratch/test-mill-claim-<id>/` as a tempdir holding a real bare wiki repo + a real working hub clone. Initialise via `git init --bare wiki.git` then clone into `wiki/`, seed Home.md with one task entry, commit, push. Run the actual `mill-claim.py` as a subprocess. Assert: branch exists locally, `<hub>/.millhouse/active.slug.md` exists with the slug, `<wiki>/active/<slug>/status.md` exists, sidebar regen landed, single commit on the wiki for the claim, Home.md shows `[<slug>] [active]`. Skip multi-select integration with a `# TODO(integration): multi-select integration test pending PTY harness` comment — rely on unit-level tests for multi.
-- **Commit:** `test(mill-claim): integration test for in-place single-select claim`
+  3. Integration test deferred — leave a one-line `# TODO(integration): full mill-claim integration test pending PTY harness for the dirty-tree prompt` comment at the top of `mill-claim.py`. Do NOT create `plugins/mill/integration_tests/test-mill-claim.py` in this batch (would land outside the batch's `verify:` reach). Coverage of the in-place claim flow comes from unit-level tests added in Cards 11/12.
+- **Commit:** `feat(mill-claim): finalize dirty-tree prompt + stash error handling`
 
 ## Batch Tests
 

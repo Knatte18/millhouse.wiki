@@ -53,7 +53,7 @@ Verify is null because nothing here is executable; `mill-skills-index` does not 
 - **Modifies:**
   - `plugins/mill/skills/workflow/SKILL.md`
 - **Creates:** none
-- **Requirements:** append a new row to the "Skill Invocation Table" between the existing last row (`For response style guidelines`) and the `---` divider. New row text: `| When mutating wiki state (Home.md, sidebar, status, per-task files) | Use _wiki.write_commit_push. Hold _wiki.acquire_lock only for shared wiki files (Home.md / _Sidebar.md); per-task files don't need the lock. Never edit wiki files via raw Edit/Write. |`. Then add a 2-3 line explanatory paragraph immediately below the table (above the existing `---`): shared files (Home.md, `_Sidebar.md`) need the lock because concurrent task-claim writers race on them; per-task files (`active/<slug>/...`) do not because each task has a single writer. Keep the paragraph terse.
+- **Requirements:** rather than adding the wiki-mutation rule as a TABLE row (which would mix prose into a column meant for `@skill-name` references), add it as a separate "Wiki mutations" subsection AFTER the existing Skill Invocation Table. The subsection contains: a short heading `## Wiki mutations`, then a 3-5 line paragraph stating the rule — wiki edits (`Home.md`, `_Sidebar.md`, `status`, per-task files under `active/<slug>/...`) MUST go through `_wiki.write_commit_push`. Hold `_wiki.acquire_lock` only for shared wiki files (Home.md and `_Sidebar.md`); per-task files don't need the lock because each task has a single writer. Never edit wiki files via raw `Edit`/`Write` — that bypasses the commit+push and the lock, leaving the wiki out of sync across machines. Keep the paragraph terse but concrete.
 - **Commit:** `docs(workflow): mandate _wiki.write_commit_push for wiki mutations`
 
 ### Card 4: A9 — numbered-list mandate paragraph in mill:conversation
@@ -98,4 +98,4 @@ Verify is null because nothing here is executable; `mill-skills-index` does not 
 
 ## Batch Tests
 
-`verify: null`. Pure documentation; no runnable surface. Manual smoke: render the touched SKILL.md files in a markdown viewer to confirm formatting. Confirm `git diff plugins/mill/templates/ plugins/mill/skills/` is the expected five edits.
+`verify: null`. Pure documentation; no runnable surface. Manual smoke: render the touched SKILL.md files in a markdown viewer to confirm formatting. Confirm `git diff plugins/mill/templates/ plugins/mill/skills/` is the expected six edits (template Home.md, plan-batch template, mill-setup SKILL.md, workflow SKILL.md, conversation SKILL.md, mill-plan SKILL.md). Plus the live wiki Home.md edit (one extra wiki-side commit).
