@@ -1,19 +1,5 @@
 # Tasks
 
-<!--
-Tasks appear below as two-line blocks:
-  ## <Title>
-  [<slug>]                           (plain, no proposal)
-  ## <Title>
-  [[<slug>]](proposal-<slug>)        (linked, proposal file exists)
-
-Add new tasks with `/mill-add`.
-List active tasks with `/mill-list`.
-
-Archived (completed) tasks live under `archive/<slug>/` in this wiki.
-Abandoned tasks return here with a note.
--->
-
 ## Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer)
 
