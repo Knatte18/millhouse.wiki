@@ -2,7 +2,7 @@
 
 ```yaml
 phase: planned
-task: mill v2 housekeeping: fix, cleanup, and convenience
+task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
 parent: main
