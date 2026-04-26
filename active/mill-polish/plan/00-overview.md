@@ -117,9 +117,11 @@ batches:
 - `plugins/mill/skills/mill-ghissues-to-tasks/SKILL.md`
 - `plugins/mill/skills/mill-groom/SKILL.md`
 - `plugins/mill/skills/mill-merge/SKILL.md`
+- `plugins/mill/skills/mill-plan/SKILL.md`
 - `plugins/mill/skills/mill-setup/SKILL.md`
 - `plugins/mill/skills/workflow/SKILL.md`
 - `plugins/mill/templates/Home.md`
+- `plugins/mill/templates/plan-batch.md`
 - `plugins/mill/templates/shortcut-wrapper.py`
 - `plugins/mill/templates/wiki-config.yaml`
 - `plugins/mill/unit_tests/test-review-common.py`

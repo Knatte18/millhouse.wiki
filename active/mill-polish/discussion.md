@@ -32,6 +32,7 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 - New config field `repo.short_name` in wiki/config.yaml. mill-setup (hub) and mill-spawn / mill-claim (worktree, in-place) use it as the FIRST element of VS Code's `window.title`. Format: `"<short>: <slug>"` for task workspaces, `"<short>"` for the hub.
 - Adjust `mill-merge` and `mill-abandon` to detect in-place tasks and skip `git worktree remove` (use `git branch -d` / `-D` instead).
 - Fix slug-file convention mismatch: `_review_common.find_active_slug` / `load_task_title` look for legacy `.<slug>.slug.md` files; rewrite them to use `_active.read_slug` / `_active.read_all` against the canonical `active.slug.md` written by `_active.write`.
+- Codify card-reference format strictness: every plan card's `Reads:` / `Modifies:` / `Creates:` field must contain ONLY a comma-separated list of backtick-wrapped paths (or the literal `none`). No inline parenthetical commentary. The reviewer's bulker (`_review_common.parse_batch_refs`) extracts backtick tokens and treats any non-existent or directory path as a warning-then-skip. Inline commentary belongs in the `Requirements:` body, never in the path-list fields.
 
 **Out:**
 
@@ -210,6 +211,31 @@ A batch of small tooling improvements accumulated during the initial v2 setup. N
 - Rationale: today the review subsystem cannot find the slug written by `mill-spawn` because the two modules disagree on the marker filename. `_active.py` is the newer module (committed in `61a3f01 feat(spawn): write active.slug.md marker`); the review code predates it and was never migrated.
 - Migration: search for callers of `find_active_slug` / `load_task_title` and confirm they pass `mill_dir`. The signatures stay the same; only the internal lookup changes. The rewrite catches `_active.ActiveError` (raised by `read_slug` / `read_all` when the marker is missing or malformed) and re-raises as `ReviewError` so existing callers' `except ReviewError:` blocks remain valid. Tests in `plugins/mill/unit_tests/` that fixture `.millhouse/.<slug>.slug.md` files must be updated to write `active.slug.md` instead.
 - Rejected: keep both conventions (silently confusing); add a compatibility shim that tries new-then-old (carries the legacy convention forward forever).
+
+### A14 — Card-reference format strictness (simple bullet lists)
+
+- Decision: every plan card's `Reads:` / `Modifies:` / `Creates:` field is a SIMPLE BULLET LIST — one backtick-wrapped path per indented bullet line, no inline prose, no line-range suffixes (`:55-65`), no parenthetical notes (`(Card 7's signature)`), no commas separating multiple paths on one line. Form:
+
+  ```
+  - **Reads:**
+    - `path/a`
+    - `path/b`
+  - **Modifies:**
+    - `path/c`
+  - **Creates:**
+    - `path/d`
+  ```
+
+  When the field has nothing, write the literal:
+
+  ```
+  - **Modifies:** none
+  ```
+
+  Inline commentary belongs in the `Requirements:` body. Update the `plan-batch.md` template to show the new bullet form. Update `mill-plan` SKILL.md to mandate this format.
+- Rationale: `_review_common.parse_batch_refs` extracts backtick tokens via regex; loose prose silently drops on the floor but obscures the format. Line-range suffixes (`mill-spawn.py:55-65`) inside backticks do not resolve as files, producing stderr warnings during bulking. Bullet-per-path makes the field scannable for humans AND keeps the parser unambiguous.
+- Migration: this task's plan cards are themselves rewritten to the new form during mill-plan's bootstrap polish. The new rule lives in the template and SKILL.md so future plans land clean.
+- Rejected: comma-separated single-line list (current format — messy when many paths); lenient parser (would mask real format errors); allow line-ranges (interesting metadata, but path-list fields are the wrong place — reviewers and implementers can read the whole file).
 
 ### A12 — Bootstrap path for this task itself
 
