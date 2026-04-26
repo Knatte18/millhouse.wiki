@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-mill-setup-phases
+phase: reviewing-skill-redesigns-r1
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -29,6 +29,7 @@ reviewing-helper-modules-r1  2026-04-26T11:53:53Z
 approved-helper-modules  2026-04-26T11:58:58Z
 reviewing-mill-setup-phases-r1  2026-04-26T12:05:03Z
 approved-mill-setup-phases  2026-04-26T12:10:22Z
+reviewing-skill-redesigns-r1  2026-04-26T12:16:29Z
 ```
 
 ## Batches
@@ -54,9 +55,10 @@ batches:
     review_round: 1
     review_file: active/mill-polish/reviews/20260426-121009-code-review-mill-setup-phases-r4.md
   - name: skill-redesigns
-    state: running
+    state: reviewing
     implementer_session: fa7f1469-0e88-40b7-bbf3-32fa2e436ea9
     start_sha: 1bdc41738781524012d29361d1a894351d44e619
+    review_round: 1
   - name: spawn-core
     state: pending
   - name: mill-claim-multiselect
