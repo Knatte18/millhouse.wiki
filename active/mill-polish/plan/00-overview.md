@@ -130,6 +130,8 @@ batches:
 - `plugins/mill/unit_tests/test-vscode.py`
 - `plugins/mill/unit_tests/test-mill-claim.py`
 - `plugins/mill/unit_tests/test-mill-spawn.py`
+- `plugins/mill/unit_tests/test-inplace.py`
+- `plugins/mill/unit_tests/test-mill-cleanup.py`
 - `plugins/mill/unit_tests/test-mill-merge-inplace.py`
 - `plugins/mill/unit_tests/test-mill-abandon.py`
 - `plugins/mill/unit_tests/test-mill-fetch-issues.py`

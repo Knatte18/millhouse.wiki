@@ -5,14 +5,20 @@ task: mill v2 housekeeping: fix, cleanup, and convenience
 batch: v1-entrypoints
 cards: 5
 verify: python plugins/mill/unit_tests/run-all.py
-depends-on: [helper-modules]
+depends-on: [helper-modules, repo-shortname-vscode-title]
 ```
 
 ## Batch Scope
 
 Ports five v1 user-callable entrypoints into v2's flat `plugins/mill/scripts/` layout. Reference source at `C:\Code\millhouse-legacy\plugins\mill\scripts\millpy\entrypoints\` — port the logic, NOT the `millpy/core/` infrastructure (v2 has equivalents in flat helpers `_subprocess_util`, `_paths`, `_vscode`, `_active`).
 
-Each entrypoint is independent of the others. Cards 21-25 may be implemented in any order within the batch (no inter-card deps inside this batch). The batch as a whole depends on Batch 02 because `mill-color` consumes the new `_vscode.write_settings` keyword form.
+Card-level ordering inside this batch:
+
+- Card 21 (mill-color) and Card 25 (mill-fetch-issues) are independent of each other and of 22/23/24.
+- Card 22 (mill-terminal) MUST land before Card 23 (mill-vscode) — Card 23 imports `_spawn_core.discover_active_worktrees` which Card 22 adds to `_spawn_core.py`.
+- Card 24 (mill-worktree) is independent of 21-23.
+
+The batch as a whole depends on Batch 02 because `mill-color` consumes the new `_vscode.write_settings` keyword form, AND on Batch 06 because Cards 21 and 24 use `_paths.resolve_short_name` (added in Batch 06's Card 16).
 
 External interface: each `mill-<name>.py` exposes a `main(argv: list[str] | None = None) -> int` and a `if __name__ == "__main__": sys.exit(main())` block — the standard v2 entrypoint shape.
 
@@ -64,6 +70,8 @@ Batch-local decisions:
 - **Commit:** `feat(mill-terminal): port v1 entrypoint — Claude launcher across worktrees`
 
 ### Card 23: `mill-vscode.py` — open VS Code in worktree
+
+Note: Card 23 depends on Card 22 (must run after) — Card 22 adds `_spawn_core.discover_active_worktrees` which Card 23 imports.
 
 - **Reads:**
   - `plugins/mill/scripts/_subprocess_util.py`
@@ -118,7 +126,7 @@ Batch-local decisions:
   2. Flow: `git_root = _paths.resolve_git_root()`; `out = Path(args.out) if args.out else git_root / ".scratch" / "issues.json"`; ensure `out.parent` exists; `issues = _gh_issues.fetch(limit=args.limit)`; `out.write_text(json.dumps(issues, indent=2), encoding="utf-8")`; print absolute path as last stdout line (parity with v1).
   3. Exit codes: 0 success; 1 on `_gh_issues.fetch` raising or `gh` not authed.
   4. Reference v1 implementation at `C:\Code\millhouse-legacy\plugins\mill\scripts\millpy\entrypoints\fetch_issues.py`.
-  5. Tests: mock `_gh_issues.fetch` to return fixture list; assert JSON written; assert path printed.
+  5. Tests: mock `_gh_issues.fetch` to return fixture list; assert JSON written; assert path printed. Add a second test for the failure path: mock `_gh_issues.fetch` to raise `GhError("auth failure")`; assert `main([])` returns `1`.
 - **Commit:** `feat(mill-fetch-issues): port v1 entrypoint — thin CLI over _gh_issues.fetch`
 
 ## Batch Tests

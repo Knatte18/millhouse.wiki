@@ -10,7 +10,7 @@ depends-on: []
 
 ## Batch Scope
 
-Pure helper-module changes. No callers touched in this batch — every existing caller continues to work because the helper signatures stay backward-compatible. TDD-friendly: the cards add tests first, then the implementation.
+Pure helper-module changes. Existing call sites (`mill-spawn.py` and any other `_vscode` consumer) get migrated to the new keyword-only form in Card 7 — backward-compat is via the keyword path, not positional. TDD-friendly: the cards add tests first, then the implementation.
 
 External interface for downstream batches:
 
@@ -35,7 +35,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
 - **Requirements:**
   1. Rewrite `find_active_slug(mill_dir: Path) -> str` to delegate to `_active.read_slug(mill_dir)`. Catch `_active.ActiveError` and re-raise as `ReviewError(<original message>)` so callers using `except ReviewError:` keep working unchanged.
   2. Rewrite `load_task_title(mill_dir: Path, slug: str) -> str` to call `_active.read_all(mill_dir)` and return `data["task_title"]` if present, else fall back to `slug`. The `slug` arg is kept for signature compatibility but not used as a filename anymore. Catch `_active.ActiveError` and return `slug`.
-  3. Update the module-level docstring (lines 14-15): replace "locate the single .<slug>.slug.md in .millhouse/" with "delegate to _active.read_slug for the canonical active.slug.md".
+  3. Update the module-level docstring: replace "locate the single .<slug>.slug.md in .millhouse/" (line 14) with "delegate to _active.read_slug for the canonical active.slug.md", AND replace "read task_title from slug-file frontmatter" (line 15) with "delegate to _active.read_all for task_title; fall back to slug on missing/malformed marker".
   4. In tests, replace any fixture writing `.<slug>.slug.md` with calls to `_active.write(mill_dir, slug=..., task_title=..., branch=..., spawned_at=...)` so the new lookup path is exercised. Add a test for the `ActiveError -> ReviewError` translation. Add a test for the title fallback path (marker missing → returns slug).
   5. Delete `<HUB>/.millhouse/.mill-polish.slug.md` (the temporary legacy workaround in this clone). The canonical `active.slug.md` already exists in the same directory and resolves correctly with the new delegation. Path resolution: `_paths.resolve_git_root() / ".millhouse" / ".mill-polish.slug.md"`.
 - **Commit:** `feat(review-common): delegate slug lookup to _active.read_slug (A13)`
@@ -50,9 +50,9 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
   - `plugins/mill/unit_tests/test-tasks-md.py`
 - **Creates:** none
 - **Requirements:**
-  1. Add `append_entry(text: str, slug: str, title: str, body: str, has_proposal: bool = False) -> str`. Validate slug against `[a-z][a-z0-9-]*` (raise `ValueError` on miss). Append the new entry at end-of-file in the canonical mill-add format (heading + bracketed slug-or-proposal-link + blank line + body). Ensure exactly one blank line between the previous entry's body and the new heading; ensure trailing newline. If `text` does not end with `\n`, add one before appending. Body may be empty (just the heading + slug line).
+  1. Add `append_entry(text: str, slug: str, title: str, body: str, has_proposal: bool = False) -> str`. Validate slug against `[a-z][a-z0-9-]*` (raise `ValueError` on miss). Append the new entry at end-of-file in the canonical mill-add format. With non-empty body: emit `## <title>\n[<slug>]\n\n<body>\n` (heading + slug line + blank line + body + trailing newline). With empty body: emit `## <title>\n[<slug>]\n` (heading + slug line + ONE trailing newline only — no extra blank line, no body line). Ensure exactly one blank line between the previous entry's body and the new heading; ensure final trailing newline. If `text` does not end with `\n`, add one before appending.
   2. Add `remove_entry(text: str, slug: str) -> str`. Locate the heading whose slug line matches `slug` via the existing `_HEADING_RE`; delete from the heading line through the line BEFORE the next `##` heading (or EOF). Raise `ValueError` on unknown slug. Always end the result with exactly one trailing newline. Handle the edge case where the removed entry is the last entry in the file (no following heading): drop trailing whitespace cleanly so the file remains terminated with one newline.
-  3. Tests: `append_entry` round-trip; `append_entry` with `has_proposal=True` (link form `[[slug]](proposal-slug)` emitted); slug validation; append into empty Home.md; `remove_entry` round-trip; remove middle entry preserves surrounding entries byte-perfect; remove last entry; remove only entry; unknown slug raises; remove-then-append round-trip.
+  3. Tests: `append_entry` round-trip with non-empty body; `append_entry` with empty body (heading + slug line + single newline, no extra blank line); `append_entry` with `has_proposal=True` (link form `[[slug]](proposal-slug)` emitted); slug validation; append into empty Home.md; `remove_entry` round-trip; remove middle entry preserves surrounding entries byte-perfect; remove last entry; remove only entry; unknown slug raises; remove-then-append round-trip.
 - **Commit:** `feat(tasks-md): add append_entry and remove_entry helpers`
 
 ### Card 7: `_vscode.write_settings` signature generalisation
@@ -71,6 +71,7 @@ Batch-local decision: the `_review_common` rewrite removes the legacy `.<slug>.s
   2. Apply the same generalisation to `render_settings`.
   3. Tests: `render_settings(color_hex='#000', short_name='MH')` → contains `"window.title": "MH"`. `render_settings(color_hex='#000', short_name='MH', slug='foo')` → contains `"window.title": "MH: foo"`. `render_settings(color_hex='#000', window_title='custom')` → contains `"window.title": "custom"`. Both `window_title` and `short_name` provided → `window_title` wins. Neither provided → `ValueError`. `write_settings` writes to `target`, creates parent dirs.
   4. Update the existing call site in `mill-spawn.py` (lines 380-386) to use the new keyword-only form: `_vscode.write_settings(color_hex=color, target=worktree_path / ".vscode" / "settings.json", window_title=window_title)`. Functionally equivalent to today.
+  5. Call-site audit: confirm `mill-spawn.py` is the ONLY current `_vscode` consumer in `plugins/mill/scripts/`. New consumers added by later batches (`mill-color.py` in Batch 08, `mill-claim.py` indirectly via shared helpers in Batch 04, the SKILL.md illustrative call in `mill-setup` updated by Batch 06's Card 17) all use the new keyword form by design — they are written from scratch against the new signature. The signature change is therefore safe because every existing positional caller is migrated in this card, and no external repos depend on `_vscode` (it is plugin-internal).
 - **Commit:** `feat(vscode): generalise write_settings to accept short_name+slug`
 
 ## Batch Tests

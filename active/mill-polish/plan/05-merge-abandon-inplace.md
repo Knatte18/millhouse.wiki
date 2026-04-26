@@ -10,14 +10,15 @@ depends-on: [mill-claim-multiselect]
 
 ## Batch Scope
 
-Adds in-place support to `mill-merge` and `mill-abandon`. After this batch, when a task was claimed via `mill-claim` (no separate worktree dir at `<container>/worktrees/<slug>/`), the merge / abandon flows skip `git worktree remove` and use `git branch -d` / `git branch -D` after squash-merging back to parent.
+Adds in-place support to `mill-merge` and `mill-cleanup`. After this batch, when a task was claimed via `mill-claim` (no separate worktree dir at `<container>/worktrees/<slug>/`), the merge / cleanup flows skip `git worktree remove` and use `git branch -d` / `git branch -D` instead.
 
 External interface: none — these are end-of-task orchestration scripts/skills; downstream batches do not consume them.
 
 Batch-local decisions:
 
 - `mill-merge` is implemented as a SKILL.md (no Python entrypoint today). Detection logic lives in instructions; the skill instructs the assistant to call a Python helper `_inplace.is_inplace(active_data, git_root, cfg) -> bool` that does the override-aware worktree-dir check.
-- `mill-abandon.py` IS a Python script — extend its main flow.
+- `mill-merge` Entry Step 1 currently halts when cwd matches the main worktree (the hub). For in-place tasks running from the hub, this guard fires before the new "Resolve in-place mode" step. Card 14 explicitly rewrites the guard so it skips the halt when an active slug is present and `is_inplace` returns True.
+- `mill-cleanup.py` IS the Python script that actually removes worktrees and active dirs (NOT `mill-abandon.py` — that script only marks the task abandoned in status.md and pushes; cleanup is a separate sweep). Card 15 targets `mill-cleanup.py`. `mill-abandon.py` itself does not need changes — it works identically for in-place and worktree tasks because it only edits status.md.
 - `.active` junction is at the hub root (`git_root / ".active"`), NOT inside `.millhouse/`. Per `wiki/config.yaml`'s `junctions:` block.
 - Stale-worktree edge case: if branch matches cwd AND `<container>/worktrees/<slug>/` exists, prompt user numbered: `1) Treat as in-place (skip worktree remove)  2) Treat as worktree (run git worktree remove)  3) Abort`. Default option 3.
 
@@ -41,34 +42,37 @@ Batch-local decisions:
   - `plugins/mill/unit_tests/test-mill-merge-inplace.py`
 - **Requirements:**
   1. New helper `_inplace.py`. Public surface: `is_inplace(active_data: dict, git_root: Path, cfg: dict) -> bool` — reuses `_spawn_core.detect_inplace` if cfg has no override, otherwise resolves the worktrees-dir via the same code path that `mill-spawn._resolve_worktrees_dir` uses. Returns True only when branch matches cwd AND no directory exists at `<resolved-worktrees-dir>/<slug>/`. `prompt_stale_worktree(slug: str, worktree_path: Path) -> str` — numbered prompt returning `"inplace"`, `"worktree"`, or `"abort"`.
-  2. Update `mill-merge/SKILL.md`. Add a new step early in the flow (after wiki sync, before worktree remove): "Resolve in-place mode" — instructs the assistant to load `_active.read_all(.millhouse)` and call `_inplace.is_inplace`. If True, set `mode = "inplace"`; if False, `mode = "worktree"`. If branch matches AND worktree dir exists, call `_inplace.prompt_stale_worktree` and follow the user's choice. In the merge step itself, when `mode == "inplace"`: skip `git worktree remove`; from cwd `git checkout <parent_branch>`; squash-merge `<task_branch>` per existing skill's commit-message rules; `git branch -d <task_branch>`. After branch deletion: `_junction.remove(git_root / ".active")`. Move `wiki/active/<slug>/` → `wiki/archive/<slug>/` per existing skill rules. Document the proposal-spawn-inplace.md cleanup: "If `wiki/proposal-spawn-inplace.md` exists, drop it as part of the squash-merge — it is superseded by the discussion that produced this task." (One-shot side effect specific to the mill-polish merge.)
+  2. Update `mill-merge/SKILL.md` Entry section. Rewrite Step 1 (the "Verify this is a worktree, not the main repo" guard) to skip the halt when cwd is the main worktree AND `_active.read_all(.millhouse)` returns a slug AND `_inplace.is_inplace(active_data, git_root, cfg)` returns True. New Step 1 wording: "Read active slug via `_active.read_slug`. Load deep-merged config. Call `_inplace.is_inplace(active_data, git_root, cfg)`. Set `mode = 'inplace'` if True else `mode = 'worktree'`. If `mode == 'worktree'` AND `git worktree list --porcelain` shows the cwd is the main worktree → halt with: 'mill-merge from the main worktree requires in-place mode (no separate worktree exists for the active slug). The active marker says <slug> is on branch <branch>; mill-merge cannot proceed.'." If branch matches AND worktree dir exists, call `_inplace.prompt_stale_worktree` and follow the user's choice (override `mode` accordingly). Add a new step in the merge body: when `mode == "inplace"`, skip `git worktree remove`; from cwd `git checkout <parent_branch>`; squash-merge `<task_branch>` per existing skill's commit-message rules; `git branch -d <task_branch>`. After branch deletion: `_junction.remove(git_root / ".active")`. Move `wiki/active/<slug>/` → `wiki/archive/<slug>/` per existing skill rules. Document the proposal-spawn-inplace.md cleanup: "If `wiki/proposal-spawn-inplace.md` exists, drop it as part of the squash-merge — it is superseded by the discussion that produced this task." (One-shot side effect specific to the mill-polish merge.)
   3. Tests in `test-inplace.py`: `is_inplace` returns True when branch matches and worktrees-dir override absent and dir absent; False on branch mismatch; False when worktree dir exists (default location); False when worktree dir exists at overridden location. `prompt_stale_worktree` with mocked `input("1")` returns `"inplace"`.
   4. Smoke test `test-mill-merge-inplace.py`: imports `_inplace`, asserts public surface (functions exist with expected signatures). The actual merge SKILL.md flow is exercised manually.
 - **Commit:** `feat(mill-merge): in-place mode detection and merge path`
 
-### Card 15: mill-abandon in-place support
+### Card 15: mill-cleanup in-place support
 
 - **Reads:**
-  - `plugins/mill/scripts/mill-abandon.py`
+  - `plugins/mill/scripts/mill-cleanup.py`
   - `plugins/mill/scripts/_inplace.py`
   - `plugins/mill/scripts/_active.py`
   - `plugins/mill/scripts/_junction.py`
   - `plugins/mill/scripts/_subprocess_util.py`
+  - `plugins/mill/scripts/_paths.py`
+  - `plugins/mill/scripts/_status.py`
 - **Modifies:**
-  - `plugins/mill/scripts/mill-abandon.py`
-  - `plugins/mill/unit_tests/test-abandon.py`
+  - `plugins/mill/scripts/mill-cleanup.py`
+  - `plugins/mill/unit_tests/test-cleanup.py`
 - **Creates:** none
 - **Requirements:**
-  1. Read `mill-abandon.py`'s current main flow. Identify where the worktree removal happens.
-  2. Before the worktree-remove step, add: `inplace = _inplace.is_inplace(active_data, git_root, cfg)`.
-  3. If `inplace`: skip `git worktree remove`; `git -C <git_root> checkout <parent_branch>`; `git -C <git_root> branch -D <task_branch>`. Remove `.active` junction at `git_root / ".active"`. Remove `<wiki>/active/<slug>/` (existing flow). Remove `<git_root>/.millhouse/active.slug.md`.
-  4. If `not inplace`: existing flow unchanged.
-  5. Stale-worktree-dir-with-matching-branch edge: same prompt as Card 14 via `_inplace.prompt_stale_worktree`. Honour the choice.
-  6. Tests in `test-abandon.py`: extend with two new cases. In-place abandon: branch matches cwd, no worktree dir → asserts no `git worktree remove` call (mock `_subprocess_util.run` and inspect args), `git branch -D` called, `.active` junction removed, `active.slug.md` deleted. Stale-worktree-dir abandon: pre-create the worktree dir; mock `input` to return `1` (inplace); assert in-place flow taken.
-- **Commit:** `feat(mill-abandon): in-place mode support`
+  1. Read `mill-cleanup.py` to identify where it sweeps abandoned/done tasks: typically iterates over `wiki/active/<slug>/` entries with `phase: abandoned` or `phase: done`, removes the corresponding worktree at `<container>/worktrees/<slug>/`, then removes the wiki active dir.
+  2. For each sweep candidate, load `active_data` via `_active.read_all(<worktree-or-hub>/.millhouse)` and `cfg` via the same deep-merge pattern used elsewhere (`<wiki>/config.yaml` deep-merged with `<git_root>/.millhouse/config.local.yaml`).
+  3. Before the worktree-remove step, branch on `_inplace.is_inplace(active_data, git_root, cfg)`.
+  4. If `inplace == True`: skip `git worktree remove`; from the hub `git -C <git_root> checkout <parent_branch>`; `git -C <git_root> branch -D <task_branch>` (force, since the task was abandoned/done and may not be merged for abandoned ones; `-d` for done — pick `-D` for abandoned and `-d` for done based on `active_data["phase"]` or the wiki status). Remove `.active` junction at `git_root / ".active"` via `_junction.remove`. Remove `<git_root>/.millhouse/active.slug.md` (the canonical marker). Remove `<wiki>/active/<slug>/` (existing flow continues for the wiki side).
+  5. If `inplace == False`: existing flow unchanged.
+  6. Stale-worktree-dir edge: same prompt as Card 14 via `_inplace.prompt_stale_worktree`. Honour the choice.
+  7. Tests in `test-cleanup.py`: extend with two new cases. In-place cleanup: branch matches cwd, no worktree dir → asserts no `git worktree remove` call (mock `_subprocess_util.run` and inspect args), `git branch -D` (or `-d`) called, `.active` junction removed, `active.slug.md` deleted. Stale-worktree-dir cleanup: pre-create the worktree dir; mock `input` to return `1` (inplace); assert in-place flow taken.
+- **Commit:** `feat(mill-cleanup): in-place mode support`
 
 ## Batch Tests
 
-`verify: python plugins/mill/unit_tests/run-all.py`. Covers `test-inplace.py`, `test-abandon.py`, `test-mill-merge-inplace.py`. The mill-merge SKILL.md change is exercised manually when the user runs `/mill-merge` at end of mill-polish.
+`verify: python plugins/mill/unit_tests/run-all.py`. Covers `test-inplace.py`, `test-cleanup.py`, `test-mill-merge-inplace.py`. The mill-merge SKILL.md change is exercised manually when the user runs `/mill-merge` at end of mill-polish.
 
 Manual smoke at end of task: when this whole task finishes, the user runs `/mill-merge` from this hub. The skill detects in-place (no worktrees dir for `mill-polish`), squash-merges `small_enchancements` into `main`, deletes the branch, removes the `.active` junction at hub root, archives the wiki state, and drops `wiki/proposal-spawn-inplace.md`.

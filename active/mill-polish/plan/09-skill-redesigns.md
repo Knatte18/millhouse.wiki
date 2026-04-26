@@ -36,7 +36,8 @@ Batch-local decisions:
   - `plugins/mill/skills/mill-groom/SKILL.md`
 - **Creates:** none
 - **Requirements:**
-  1. Replace existing Step 3 (Identify candidates) and Step 4 (Interactive decisions) with the new combined flow. Keep Steps 1 (Read config), 2 (Parse Home.md), 5 (Write proposal), 6 (Apply), 7 (Report) intact.
+  1. Replace existing Step 3 (Identify candidates) and Step 4 (Interactive decisions) with the new combined flow. Keep Steps 1 (Read config), 2 (Parse Home.md), 5 (Write proposal), 6 (Apply), 7 (Report). Update Step 2's scope table row for `"active"` from `Never / skip entirely / —` to `Yes (listed, read-only) / none` so the new Step 3 can list active tasks for context. Update the row for `"protected"` similarly: listed but not actionable.
+  1b. Replace every `PYTHONPATH=plugins/mill/scripts` snippet in `mill-groom/SKILL.md` with `PYTHONPATH=$CLAUDE_PLUGIN_ROOT/scripts` (bash) per Shared Decision "Plugin-root path resolution". Audit the whole file (Steps 1, 2, 5, 6) and convert each occurrence.
   2. New Step 3 — "List all tasks". Render every Home.md entry as a numbered list, in file order, showing slug + title. Append `(active — read-only)` for `[active]` entries, `(done — drop only)` for `[done]`, `(proposal)` for entries with proposal links, `(protected — skipped)` if body contains `<!-- protected -->`. Print: `Pick a task number to act on, or "done" to commit the proposal:`.
   3. New Step 4 — "Per-task action menu". On a number, look up the task. Active / protected → print "Active/protected tasks are read-only — pick another." and re-prompt at Step 3. Otherwise show the action menu with numbered options 1) Keep as-is, 2) Shorten, 3) Fold into <slug>, 4) Drop, 5) Extract to proposal. Append `(Recommended)` to the action whose heuristic fires (see Batch Scope). User picks 1-5. For 2 prompt for the new body inline. For 3 prompt for target slug; validate against existing slugs (re-prompt on miss). For 4 prompt for one-line reason (recorded in commit message). For 5 confirm proposal-<slug>.md does not yet exist (Step 6 enforces; flag at this step). Record decision in memory; do NOT modify Home.md yet. Return to Step 3 for next task. User types `done` → fall through to Step 5.
   4. Update Step 5 prologue: there is no longer a flagging pre-pass; the user has already worked through entries by number.
@@ -58,6 +59,8 @@ Batch-local decisions:
   4. On selection 3: record reason in memory for the final report. No comment posted to GH.
   5. Approve / reject of consolidated proposal stays as typed words (commit clarity, per Shared Decision).
   6. Step 5 (Apply) and Step 6 (Report) flows unchanged.
+  7. Replace every `PYTHONPATH=plugins/mill/scripts` snippet in `mill-ghissues-to-tasks/SKILL.md` with `PYTHONPATH=$CLAUDE_PLUGIN_ROOT/scripts` (bash) per Shared Decision "Plugin-root path resolution". Audit the whole file and convert each occurrence.
+  8. Replace Step 2's junction-based wiki resolution prose ("Resolve the wiki path via the `junctions:` block in `<wiki>/config.yaml`") with `_paths.resolve_wiki_path(_paths.resolve_git_root())` matching the entry-checks pattern already used in `mill-groom`. CLAUDE.md path invariant requires this — junctions are convenience-only, never authoritative.
 - **Commit:** `feat(mill-ghissues-to-tasks): numbered options for per-issue decision (A11)`
 
 ## Batch Tests

@@ -26,7 +26,7 @@ Batch-local decisions:
 - `_spawn_core` does NOT touch the VS Code settings or the worktree-creation step. Those stay in `mill-spawn.py` because `mill-claim.py` skips both.
 - The numbered-prompt UI (`_prompt_numbered` currently in `mill-spawn.py`) MOVES to `_spawn_core` so both spawn and claim share the same picker UX.
 - The colour-palette logic (`pick_worktree_color`) stays in `mill-spawn.py` — it is worktree-specific.
-- Junction-helper edge case: `_junction.create` raises if the link path already exists. `recreate_active_junction` calls `_junction.remove` first then `_junction.create`. If `_junction.remove` does not exist on the public surface yet, the implementer adds it (one-liner that handles "not found" silently, then platform-removes the junction). Confirm presence by reading `_junction.py` first; only add if absent.
+- Junction-helper edge case: `_junction.create` raises if the link path already exists. `recreate_active_junction` calls `_junction.remove` first then `_junction.create`. `_junction.remove` already exists in `_junction.py:134` — no addition needed.
 
 ## Cards
 
@@ -44,8 +44,7 @@ Batch-local decisions:
   - `plugins/mill/scripts/_paths.py`
   - `plugins/mill/unit_tests/test-active.py`
   - `plugins/mill/unit_tests/test-status.py`
-- **Modifies:**
-  - `plugins/mill/scripts/_junction.py`
+- **Modifies:** none
 - **Creates:**
   - `plugins/mill/scripts/_spawn_core.py`
   - `plugins/mill/unit_tests/test-spawn-core.py`
@@ -58,7 +57,7 @@ Batch-local decisions:
   6. `write_active_marker` wraps `_active.write`.
   7. `write_initial_status` renders via `_status.render_initial`, writes the file, locks + write_commit_push. Returns the absolute status path.
   8. `recreate_active_junction(wiki_path, slug, mill_dir)`: target = `wiki_path / "active" / slug`; link path = `mill_dir.parent / ".active"`; if link exists, `_junction.remove(link)`; then `_junction.create(target, link)`. Ensure target's parent exists (`target.mkdir(parents=True, exist_ok=True)`).
-  9. If `_junction.py` does not yet expose `remove`, add it: a function that handles "not found" silently, then on Windows uses `Path.rmdir()` for junctions and `Path.unlink()` as a fallback for symlinks. Add a unit test for it; on Windows, create a real junction in a tempdir + assert `remove` clears it; on non-Windows fall back to symlink semantics.
+  9. `_junction.remove` already exists in `_junction.py` (line 134) — no need to add it. `recreate_active_junction` calls the existing helper directly. Skip any test additions for `_junction.remove` in this batch (existing function presumed working; covered indirectly by `recreate_active_junction` tests).
   10. Tests in `test-spawn-core.py`: `pick_task_single` with `--slug` matching unmarked task; with `--slug` matching `[done]` (raises); with `--slug` matching no task (raises); single-select fast-path on `[s]`; numbered-prompt path; empty-backlog raises `BacklogEmpty(Exception)`. `claim_in_wiki` against tempdir wiki: pre-stage Home.md, run, assert Home.md gains `[active]`, sidebar regenerated, commit landed. `capture_parent_branch` against tempdir git repo on a branch returns branch name; on non-repo path raises `RuntimeError`. `write_active_marker` writes the file. `write_initial_status` writes status.md, returns abs path, commit lands. `recreate_active_junction` creates the link; running twice keeps it valid.
 - **Commit:** `feat(spawn-core): extract shared spawn helpers into _spawn_core`
 
@@ -74,6 +73,7 @@ Batch-local decisions:
   - `plugins/mill/unit_tests/test-mill-spawn.py`
 - **Requirements:**
   1. Replace the local `pick_task` + `_prompt_numbered` definitions with imports from `_spawn_core`. Drop the in-file definitions.
+  1b. Replace the `--slug` short-circuit block AND the `mode, picked, candidates = pick_task(tasks)` call in `main()` with a single call: `picked = _spawn_core.pick_task_single(tasks, slug=args.slug)`. Wrap with two exception handlers: `except _spawn_core.BacklogEmpty: print("[spawn] No pickable tasks. Mark a task [s] or leave one unmarked (see /mill-add). Exiting.", file=sys.stderr); return 0` and `except ValueError as exc: print(f"[spawn] {exc}", file=sys.stderr); return 1`. The old tuple-unpacking + `_prompt_numbered` flow is gone; `_spawn_core.pick_task_single` handles fast-path / numbered prompt internally.
   2. Replace the inline wiki-claim block (lines 322-331) with `_spawn_core.claim_in_wiki(wiki_path, slug)`.
   3. Replace the parent-branch capture (lines 336-343) with `parent_branch = _spawn_core.capture_parent_branch(git_root)`. Translate `RuntimeError` raised back into `SystemExit` to keep main()'s error surface unchanged.
   4. Replace the `_active.write(...)` block (lines 391-397) with `_spawn_core.write_active_marker(...)`.

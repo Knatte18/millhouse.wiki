@@ -5,7 +5,7 @@ task: mill v2 housekeeping: fix, cleanup, and convenience
 batch: repo-shortname-vscode-title
 cards: 3
 verify: python plugins/mill/unit_tests/run-all.py
-depends-on: [helper-modules]
+depends-on: [helper-modules, mill-claim-multiselect]
 ```
 
 ## Batch Scope
@@ -37,7 +37,7 @@ Batch-local decisions:
 - **Creates:** none
 - **Requirements:**
   1. Add a new top-level section to `plugins/mill/templates/wiki-config.yaml` between the `# ---` divider above `junctions:` and `junctions:` itself. Section shape: a `# ---` divider, a section header `# Repo identity`, a documentation comment block explaining `short_name` (2-4 character prefix, format `"<short>"` for hub and `"<short>: <slug>"` for tasks, default `<repo>[:2].upper()`), then `repo:` block with `short_name: ""    # e.g. "MH" for millhouse`.
-  2. Add `resolve_short_name(cfg: dict, repo_name: str) -> str` to `_paths.py`. Returns `cfg["repo"]["short_name"]` if non-empty truthy; else `repo_name[:2].upper()`. Handles missing `repo:` block, missing `short_name:` key, and empty-string value all as fallback.
+  2. Add `resolve_short_name(cfg: dict, repo_name: str) -> str` to `_paths.py`. Returns `cfg["repo"]["short_name"]` if non-empty truthy; else `repo_name[:2].upper()`. Handles missing `repo:` block, missing `short_name:` key, and empty-string value all as fallback. Update the module-level `__all__` list (line 34) to include `"resolve_short_name"`: `__all__ = ["resolve_path", "resolve_git_root", "resolve_wiki_path", "resolve_short_name"]`.
   3. Tests in `test-paths.py`: configured `repo.short_name: "MH"` → `"MH"`; configured empty string → fallback; missing `repo:` block → fallback; missing `repo.short_name:` → fallback; `repo_name="foobar"` → `"FO"`; `repo_name="x"` → `"X"`.
 - **Commit:** `feat(paths): add repo.short_name config field and resolver`
 
@@ -57,7 +57,7 @@ Batch-local decisions:
 - **Requirements:**
   1. `mill-spawn.py` lines 380-386: replace the existing `window_title` computation and `_vscode.write_settings(...)` call with the new `short_name + slug` form. Compute `short = resolve_short_name(cfg, git_root.name)` (import from `_paths`). Call `_vscode.write_settings(color_hex=color, target=worktree_path / ".vscode" / "settings.json", short_name=short, slug=slug)`. Drop the `picked.title` interpolation entirely. The previous `${activeEditorShort}` per-file suffix is gone.
   2. `mill-claim.py`: when cwd IS the hub (detected via existing settings.json's `titleBar.activeBackground == "#2d7d46"`), update `<git_root>/.vscode/settings.json` title to `"<short>: <slug>"`. Skip when cwd is in some other coloured worktree. Skip the colour bump in both cases. Use a small inline helper for JSON read/edit. Do NOT introduce a backup file.
-  3. `mill-setup` SKILL.md Phase 7 update: read `repo.short_name` from `<wiki-dir>/config.yaml` deep-merged with `.millhouse/config.local.yaml`. Pass it to `_vscode.write_settings` as `short_name=<short>`, no `slug=` (hub form). Title becomes `"<short>"`. Update the SKILL.md table around line 261 to mention "Title format for the hub: `<short_name>` from `repo.short_name` config (default: `<repo>[:2].upper()`)" instead of "**just the repo short-name** (e.g. `millhouse`)". Update the example call on line 271 to the new keyword form using `resolve_short_name`.
+  3. `mill-setup` SKILL.md Phase 7 update: read `repo.short_name` from `<wiki-dir>/config.yaml` deep-merged with `.millhouse/config.local.yaml`. Pass it to `_vscode.write_settings` as `short_name=<short>`, no `slug=` (hub form). Title becomes `"<short>"`. Update the SKILL.md table around line 261 to mention "Title format for the hub: `<short_name>` from `repo.short_name` config (default: `<repo>[:2].upper()`)" instead of "**just the repo short-name** (e.g. `millhouse`)". Update the example call on line 271 to the new keyword form using `resolve_short_name`. The example MUST be runnable: load cfg first via a leading `python -c` line such as `import yaml; cfg = yaml.safe_load(Path('<wiki-dir>/config.yaml').read_text(encoding='utf-8'))`; then call `_vscode.write_settings(color_hex='#2d7d46', target=Path('.vscode/settings.json'), short_name=resolve_short_name(cfg, '<short-name>'))`. Do NOT leave `cfg` undefined in the example.
   4. Update tests `test-mill-spawn.py` and `test-mill-claim.py` to assert the new keyword args. `test-mill-claim.py` also asserts hub-title flip when cwd is the hub.
   5. Acceptance: after Card 18 lands, opening the hub workspace shows `"MH"`. `mill-spawn --slug foo` produces a worktree with title `"MH: foo"`. `mill-claim --slug bar` from hub flips hub title to `"MH: bar"`.
 - **Commit:** `feat(vscode-title): wire repo.short_name through mill-setup, spawn, claim`
