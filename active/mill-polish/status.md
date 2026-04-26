@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-doc-polish-r1
+phase: reviewing-doc-polish-r2
 task: "mill v2 housekeeping: fix, cleanup, and convenience"
 task_description: |
   mill v2 housekeeping: fix, cleanup, and convenience
@@ -23,6 +23,7 @@ planned  2026-04-26T10:57:54Z
 implementing  2026-04-26T11:14:27Z
 reviewing-doc-polish-r1  2026-04-26T11:26:32Z
 reviewing-doc-polish-r1  2026-04-26T11:31:41Z
+reviewing-doc-polish-r2  2026-04-26T11:35:56Z
 ```
 
 ## Batches
@@ -33,7 +34,7 @@ batches:
     state: reviewing
     implementer_session: b44d3e18-1271-4b04-a789-9f6c4bbd3fe4
     start_sha: 9ce4a8fa96af3da6b9d6186826918bf95db5e713
-    review_round: 1
+    review_round: 2
   - name: helper-modules
     state: pending
   - name: mill-setup-phases
