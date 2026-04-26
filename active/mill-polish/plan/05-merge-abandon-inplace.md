@@ -39,6 +39,8 @@ Batch-local decisions:
   - `plugins/mill/skills/mill-merge/SKILL.md`
   - `plugins/mill/scripts/_paths.py`
   - `plugins/mill/scripts/mill-spawn.py`
+  - `plugins/mill/unit_tests/test-mill-spawn.py`
+  - `plugins/mill/unit_tests/run-all.py`
 - **Creates:**
   - `plugins/mill/scripts/_inplace.py`
   - `plugins/mill/unit_tests/test-inplace.py`
