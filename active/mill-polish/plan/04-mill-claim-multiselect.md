@@ -77,10 +77,16 @@ Batch-local decisions:
   - `plugins/mill/scripts/mill-claim.py`
   - `plugins/mill/scripts/mill-spawn.py`
   - `plugins/mill/scripts/_spawn_core.py`
+  - `plugins/mill/unit_tests/test-spawn-core.py`
+  - `plugins/mill/unit_tests/test-mill-spawn.py`
+  - `plugins/mill/unit_tests/test-mill-claim.py`
 - **Modifies:**
   - `plugins/mill/scripts/mill-claim.py`
   - `plugins/mill/scripts/mill-spawn.py`
   - `plugins/mill/scripts/_spawn_core.py`
+  - `plugins/mill/unit_tests/test-spawn-core.py`
+  - `plugins/mill/unit_tests/test-mill-spawn.py`
+  - `plugins/mill/unit_tests/test-mill-claim.py`
 - **Creates:** none
 - **Requirements:**
   1. In both `mill-claim.py` and `mill-spawn.py`, after `pick_task_single_or_multi` returns, branch on `mode`. `single`: existing flow. `empty`: print "No pickable tasks" and exit 0. `multi`: NEW path described below; then continue with the merged Task as if it were a single-select.
