@@ -7,6 +7,14 @@
 # _review_common.resolve_path() — NOT via _render.render().
 
 # ---------------------------------------------------------------------------
+# Repo identity
+# ---------------------------------------------------------------------------
+# See template wiki-config.yaml for documentation.
+
+repo:
+  short_name: MH
+
+# ---------------------------------------------------------------------------
 # Junctions
 # ---------------------------------------------------------------------------
 # Each entry is `<junction-path>: <target-template>`.
