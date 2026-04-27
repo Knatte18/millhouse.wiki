@@ -12,3 +12,4 @@
 - [Implementer dispatch-CLI + Agent-resume fix](proposal-dispatch-cli-and-resume)
 - [Fallback til parent.txt i merge/cleanup](proposal-mill-merge-parent-fallback)
 - [PowerShell → bash i mill-setup SKILL.md](proposal-mill-setup-skill-bash)
+- [Rydd døde nøkler i wiki/config.yaml](proposal-wiki-config-cleanup)

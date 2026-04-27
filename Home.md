@@ -40,3 +40,8 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 [[mill-setup-skill-bash]](proposal-mill-setup-skill-bash)
 
 mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path ...)` og `${env:CLAUDE_PLUGIN_ROOT}`) som krasjer i Bash-tool-et. Allerede rapportert to ganger (#3 lukket uten fix, #35 ny). Søk-og-erstatt i én SKILL.md.
+
+## Rydd døde nøkler i wiki/config.yaml
+[[wiki-config-cleanup]](proposal-wiki-config-cleanup)
+
+`pipeline.builder` er en død config-nøkkel — ingen script leser den (`grep -rn` returnerer null treff). `implementers.code` og `pipeline.implementer` er redundante — to steder å konfigurere det samme implementer-modulet. Rydd template + config-laster.
