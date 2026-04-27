@@ -21,3 +21,4 @@
 - [Implementer self-spawner reviewer i varm session](proposal-implementer-self-review)
 - [Reduser wiki commit-støy](proposal-wiki-commit-noise)
 - [Rename mill-* scripts to millpy-* to disambiguate from skills](proposal-rename-scripts-to-millpy)
+- [Separate bugs and enhancements in the wiki](proposal-split-bugs-tasks-lists)
