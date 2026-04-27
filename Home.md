@@ -25,3 +25,8 @@ Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call not
 [[review-bugs]](proposal-review-bugs)
 
 Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar).
+
+## Implementer dispatch-CLI + Agent-resume fix
+[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume)
+
+Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
