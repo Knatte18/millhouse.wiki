@@ -1,0 +1,147 @@
+## Summary
+
+Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10).
+
+## Scope
+
+Alle handler om plan-review-flyt og terminering.
+
+## Foreslåtte batches
+
+1. **CLI-flag + konvergensregel** — legg `--max-rounds N` i `mill-review-discussion.py`, `mill-review-plan.py`, `mill-review-code.py`. Dokument 0-BLOCKING-regelen i mill-plan SKILL.md (#4, #6)
+2. **Pre-validator-modul** — ny `_plan_validate.py` som sjekker mekaniske ting før LLM-kall: filer eksisterer, batches sekvensielle, DAG-refs gyldige, ingen Modifies-konflikt mellom parallelle batches (#10)
+
+## Original GitHub issues (verbatim)
+
+### Issue #4 — mill-review-discussion: no CLI flag to override round cap
+
+**Labels:** enhancement
+
+## Feedback
+
+mill-review-discussion: no CLI flag to override round cap
+
+The script enforces `review.discussion.rounds` from config only. Once the cap is hit it errors out with `Round N exceeds max M for discussion review`. To run an additional round I had to edit `.millhouse/config.local.yaml` to bump the value, then revert.
+
+Suggested fix: accept a CLI override (e.g. `--max-rounds N` or `--force-round N`) so a user can do a one-shot extra round without config edits. Same applies to mill-review-plan and mill-review-code if they have analogous caps.
+
+Repro:
+1. Configure rounds=2.
+2. Run mill-review-discussion until round 2.
+3. Run again — script refuses round 3.
+
+Expected: a CLI override path. Observed: hard error with no flag in `--help`.
+
+## Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** small_enchancements
+- **Timestamp:** 2026-04-26T05:23:30Z
+
+### Issue #6 — mill-plan review-loop missing convergence rule: 0-BLOCKING round = ship, regardless of NIT count
+
+**Labels:** enhancement
+
+## Feedback
+
+The mill-plan review-loop spec lacks an explicit convergence rule. The expected behavior (per user expectation, "slik har det alltid vært"):
+
+- **Every round: fix ALL findings (BLOCKING + NIT).**
+- **If the round produced 1+ BLOCKING → run the next round** (because a BLOCKING fix may itself introduce new gaps).
+- **If the round produced 0 BLOCKING (only NITs) → fix the NITs, done. NO further round.**
+
+Today's `plugins/mill/skills/mill-plan/SKILL.md` documents:
+- A round cap (`max_review_rounds` = `review.plan.rounds`)
+- A non-progress halt (identical pushed-back set across rounds)
+- A max-rounds escape (user picks A/B/C)
+
+But it does NOT document the 0-BLOCKING termination rule. As a result, a frontend that fixes everything per round still keeps looping until the cap is hit, accumulating cosmetic noise (NITs that re-emerge as the reviewer encounters new prose introduced by the fix passes). The current behavior makes plan-review feel circular even when the plan is converging.
+
+This was just experienced concretely on the `mill-polish` task: rounds 1-6 ran, each finding 4-19 items, with NITs sometimes escalating to BLOCKING in later rounds because the frontend pushed back instead of fixing them. With the convergence rule formalized, the loop would have terminated cleanly at the first 0-BLOCKING round.
+
+## Suggested fix
+
+1. Add to `mill-plan/SKILL.md` Phase: Plan Review under the loop description: "After applying fixes for round N: if NO `[BLOCKING]` findings appeared in round N, treat the loop as converged. Apply NIT fixes in a final pass, write the fixer report, set `approved: true`, and proceed to Handoff. Do NOT run round N+1."
+2. Update `_review_plan.run` (or a wrapper in the calling skill) to surface the BLOCKING-count to the frontend so the convergence check is unambiguous.
+3. Update `mill-receiving-review` to clarify that NITs MUST be fixed (no push-back on cosmetic preference). Currently the spec says "default: fix everything" but the forbidden-dismissals list could call out "this is just a NIT" explicitly to reinforce.
+
+## Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** small_enchancements
+- **Timestamp:** 2026-04-26T11:00:00Z
+
+#### Comment from Knatte18
+
+**Concrete oscillation example from this run â€” \`merge-abandon-inplace\`:**
+
+| Round | Verdict | Findings |
+|---|---|---|
+| r1 | RC | 4 findings (BLOCKING + 3 NIT) |
+| r2 | RC | 4 different findings (re-classified after r1 fix) |
+| r3 | RC | 2 findings (1 BLOCKING, 1 NIT) â€” reviewer kept shifting on the stale-worktree test |
+| r4 | APPROVE | (after implementer pushed back on r3 BLOCKING with documented rationale) |
+
+Across r1â†’r2â†’r3, the reviewer's "stale-worktree test" critique mutated three times:
+- r1: "junction/marker assertions missing"
+- r2: "exercise real detection, don't patch _resolve_inplace_mode"
+- r3: "patch resolve_worktrees_dir or assertion will fail"
+
+Each round closed the previous critique and produced a new one. Total cost: 4 reviews + 3 fix cycles = ~1,939s on a single batch. Per a "0-BLOCKING = ship" rule, the run could have terminated after r1 (when only NITs remained â€” but reviewer kept escalating new BLOCKINGs from prior fixes).
+
+**Operationally, what would have saved time here:**
+
+1. **Confidence-monotonic gate.** If round N has fewer BLOCKINGs than round N-1, accept. If round N introduces a NEW BLOCKING category not present in round N-1, treat it as a regression introduced by the fix, not a fresh finding â€” and have the implementer revert the offending change rather than apply yet another fix.
+
+2. **Push-back-friendly default.** The r3 BLOCKING was wrong (the implementer pushed back successfully on r4) â€” meaning the reviewer was hallucinating not just files (#7) but factual claims about test paths. If a reviewer keeps shifting goalposts within a batch, lower the bar for accepting push-backs.
+
+3. **The 0-BLOCKING-rule could be combined with NIT-budgeting:** \"approve if (BLOCKINGs == 0) OR (no new BLOCKINGs vs prior round AND total findings â‰¤ N).\" Avoids the failure mode where a new NIT each round prolongs the loop indefinitely.
+
+For the v1-entrypoints batch, the pattern was different but same family:
+- r1: 1 BLOCKING + 2 NIT â€” implementer fixed BLOCKING but only added a TODO for one NIT
+- r2: TWO new BLOCKINGs, including the one r1 had downgraded with a TODO
+
+In retrospect, r2's escalation was correct â€” the implementer's r1 TODO was insufficient. But the rule \"0-BLOCKING = ship\" would have approved r1 and lost a structural fix (\`_config.py\` extraction). So the rule needs nuance: \"0-BLOCKING that wasn't downgraded from prior round\" or similar.
+
+Suggestion for refinement: the convergence rule should encode "no NEW BLOCKINGs introduced by the fix step" rather than "0 BLOCKINGs absolute." That way r1's RC â†’ fix â†’ r2's RC-with-different-findings is treated as legit progress, but r1's RC â†’ fix â†’ r2's RC-with-the-SAME-finding-rephrased is detected as oscillation and forces operator escalation.
+
+### Issue #10 — mill-plan: add pre-review validator to catch obvious NITs before invoking the reviewer
+
+**Labels:** enhancement
+
+## Feedback
+
+Plan reviews currently rely entirely on the LLM reviewer (sonnetmax bulk → eventually Gemini Flash bulk) to find every issue. Many findings are mechanical:
+
+- Backtick path in `Reads:` / `Modifies:` / `Creates:` doesn't exist on disk AND isn't a `Creates:` target in the same/earlier batch.
+- Card missing one of: `Reads:`, `Modifies:`, `Creates:`, `Requirements:`, `Commit:`.
+- Card numbering not sequential / unique.
+- DAG references a non-existent batch name in `depends-on`.
+- Same file in `Modifies:` of two parallel-eligible batches (concurrency hazard).
+- `Reads:` references contain inline prose / line-range suffixes / non-backtick paths — violating the bullet-list invariant from A14 (mill-polish).
+- New file is in `Creates:` but no test coverage on `Creates:`.
+
+Each LLM round costs ~5-10 minutes and has a non-determinism cost (NITs come and go between rounds). A pre-review validator could catch the mechanical findings in seconds.
+
+## Suggested fix
+
+Add `plugins/mill/scripts/mill-validate-plan.py`. Run automatically by `mill-review-plan.py` BEFORE invoking the LLM:
+
+1. Parse 00-overview's batch index DAG.
+2. For each batch file:
+   - Confirm header yaml exists with `task`, `batch`, `cards`, `verify`, `depends-on`.
+   - For each `### Card N` section: confirm Reads/Modifies/Creates/Requirements/Commit fields all present.
+   - Confirm Reads/Modifies/Creates contain only backtick-wrapped paths in bullet form (per A14).
+   - Resolve each backtick path: if it doesn't exist AND isn't listed in any earlier card's `Creates:`, flag.
+3. Across all batches: check global card-number uniqueness (and optionally sequentiality, by config flag).
+4. Cross-check All Files Touched in 00-overview matches the union of every card's Modifies+Creates.
+
+If the validator finds any issue, print a structured report and EXIT NON-ZERO before calling the reviewer. Frontend reads the report, fixes mechanically, re-runs — no LLM tokens spent.
+
+Pairs naturally with the convergence rule (issue #6): pre-review catches NITs deterministically; LLM review focuses on BLOCKING-class semantic gaps; convergence rule terminates cleanly.
+
+## Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** small_enchancements
+- **Timestamp:** 2026-04-26T11:15:00Z

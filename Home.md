@@ -45,3 +45,8 @@ mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path 
 [[wiki-config-cleanup]](proposal-wiki-config-cleanup)
 
 `pipeline.builder` er en død config-nøkkel — ingen script leser den (`grep -rn` returnerer null treff). `implementers.code` og `pipeline.implementer` er redundante — to steder å konfigurere det samme implementer-modulet. Rydd template + config-laster.
+
+## Round-cap CLI + konvergensregel + pre-validator
+[[review-flow-control]](proposal-review-flow-control)
+
+Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10).
