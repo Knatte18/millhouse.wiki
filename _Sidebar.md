@@ -23,3 +23,4 @@
 - [Rename mill-* scripts to millpy-* to disambiguate from skills](proposal-rename-scripts-to-millpy)
 - [Separate bugs and enhancements in the wiki](proposal-split-bugs-tasks-lists)
 - [Autonomous bug-fix pipeline (mill-autofix)](proposal-mill-autofix-bugs)
+- [Wiki-enhance: structure, organization, commit-hygiene](proposal-wiki-enhance)

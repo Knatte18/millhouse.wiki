@@ -98,3 +98,8 @@ Bugs and enhancements have different work shapes: bugs are quick-fixes CC can re
 [[mill-autofix-bugs]](proposal-mill-autofix-bugs.md)
 
 Single entrypoint invoked in a fresh thread that drains the GitHub bug queue and fixes them autonomously: fetches open bugs (label-filtered, skips enhancements), turns each into a wiki task with auto-derived slug + verbatim issue body as proposal, then chains mill-spawn / mill-start (autonomous mode — needs new flag) / mill-plan / mill-go / mill-merge per task. Stuck tasks left as [active] for manual continuation. Reports summary to .scratch/autofix-report.md. Dependencies: mill-start needs an --autonomous mode that skips clarifying questions; _gh_issues.fetch needs a label_filter param. Open questions on grouping aggressiveness, killswitch, and cost cap.
+
+## Wiki-enhance: structure, organization, commit-hygiene
+[[wiki-enhance]](proposal-wiki-enhance)
+
+Consolidates four wiki-organization concerns into one task: (1) wiki/config.yaml dead-key cleanup + .md-suffix on proposal links (folds wiki-config-cleanup, issues #12 #13), (2) replace deep .millhouse/wiki/ + tasks.md hardlink with a .wiki/ junction at hub root (so Home.md is shallow-navigable AND its proposal links resolve correctly), (3) make the bugs/enhancements section split in Home.md a permanent contract with auto-classification in mill-ghissues-to-tasks (folds split-bugs-tasks-lists), (4) reduce wiki commit noise by pushing only at batch-completion plus an explicit mill-checkpoint command for cross-machine sync (folds wiki-commit-noise, issue #34; Alt B split-storage ruled out because it breaks cross-worktree visibility for mill-terminal et al).
