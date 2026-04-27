@@ -3,7 +3,7 @@
 ```yaml
 task: "(bug 1) Worktree context-fixes: parent.txt fallback + path resolution"
 slug: mill-merge-parent-fallback
-approved: false
+approved: true
 started: 20260427-180037
 parent: main
 root: ""
