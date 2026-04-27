@@ -25,5 +25,7 @@ implementing  2026-04-27T10:14:54Z
 ```yaml
 batches:
   - name: skill-md-fixes
-    state: pending
+    state: running
+    implementer_session: 6bb67ec2-17a0-4fa2-b6d7-924289ad0689
+    start_sha: c606a5ae0a7a46dbb0a915da5757a41247738d84
 ```
