@@ -30,3 +30,8 @@ Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-ba
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume)
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
+
+## Fallback til parent.txt i merge/cleanup
+[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback)
+
+`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback.
