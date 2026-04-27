@@ -10,3 +10,8 @@ Add Gemini-backed cluster reviewer: N parallel workers share a cached-content up
 
 One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide/ tree. Deferred until mill-go can orchestrate its first real task — the codeguide plugin is already shipped, only the seeding remains.
 
+
+## YAML-quoting i alle writers
+[[yaml-colon-quoting]](proposal-yaml-colon-quoting)
+
+Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon.
