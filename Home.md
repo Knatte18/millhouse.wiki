@@ -20,3 +20,8 @@ Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til 
 [[mill-go-fixes]](proposal-mill-go-fixes)
 
 Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff.
+
+## Bug-rydding i review-subsystem
+[[review-bugs]](proposal-review-bugs)
+
+Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar).
