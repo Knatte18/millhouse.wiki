@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-skill-md-fixes
+phase: done
 task: (bug 1) PowerShell → bash i mill-setup SKILL.md
 task_description: |
   (bug 1) PowerShell → bash i mill-setup SKILL.md
@@ -20,6 +20,7 @@ planned  2026-04-27T10:04:31Z
 implementing  2026-04-27T10:14:54Z
 reviewing-skill-md-fixes-r1  2026-04-27T10:20:20Z
 approved-skill-md-fixes  2026-04-27T10:21:36Z
+done  2026-04-27T10:22:35Z
 ```
 
 ## Batches
