@@ -20,3 +20,4 @@
 - [Holistic-fix agent for cross-batch funn](proposal-holistic-fix-agent)
 - [Implementer self-spawner reviewer i varm session](proposal-implementer-self-review)
 - [Reduser wiki commit-støy](proposal-wiki-commit-noise)
+- [Rename mill-* scripts to millpy-* to disambiguate from skills](proposal-rename-scripts-to-millpy)
