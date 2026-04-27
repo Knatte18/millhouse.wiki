@@ -114,7 +114,7 @@ Implisitte constraints fra eksisterende kode-base:
 **Bug 1 (SKILL.md-fixen):**
 
 - Manuell røyktest (ikke unit-test): `export PYTHONPATH="${CLAUDE_PLUGIN_ROOT}/scripts" && python -c "import _wiki"` i bash. Suksess = ingen exception, ingen feilkode.
-- Visuell lesetest: `grep -nE "\\\$env:|powershell" plugins/mill/skills/mill-setup/SKILL.md` returnerer null treff i kommando-eksempel-fences.
+- Visuell lesetest: `grep -nE "\\\$env:|\\\$\\{env:|powershell" plugins/mill/skills/mill-setup/SKILL.md` returnerer null treff i kommando-eksempel-fences. Mønsteret må fange både `$env:` (linje 47-48) og `${env:CLAUDE_PLUGIN_ROOT}` (linje 79 og 215) — uten `\\\$\\{env:`-grenen ville fixen kunne slippe gjennom med uendrede `${env:...}`-referanser.
 
 **`mill:cli` og `mill:linting` SKILL.md-utvidelser:**
 
