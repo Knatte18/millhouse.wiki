@@ -1,82 +1,82 @@
 # Tasks
 
 ## Handler/cluster reviewer
-[[cluster-reviewer]](proposal-cluster-reviewer)
+[[cluster-reviewer]](proposal-cluster-reviewer.md)
 
 Add Gemini-backed cluster reviewer: N parallel workers share a cached-content upload, a Claude handler aggregates their outputs into one verdict. Purely additive — same reviewer interface, no changes to existing backends.
 
 ## Codeguide seed for the hub repo
-[[codeguide-seed]](proposal-codeguide-seed)
+[[codeguide-seed]](proposal-codeguide-seed.md)
 
 One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide/ tree. Deferred until mill-go can orchestrate its first real task — the codeguide plugin is already shipped, only the seeding remains.
 
 
-## YAML-quoting i alle writers
-[[yaml-colon-quoting]](proposal-yaml-colon-quoting)
+## (bug 2) YAML-quoting i alle writers
+[[yaml-colon-quoting]](proposal-yaml-colon-quoting.md)
 
 Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon.
 
-## mill-go SKILL.md prose + lock-API + Builder-oppførsel
-[[mill-go-fixes]](proposal-mill-go-fixes)
+## (bug 3) mill-go SKILL.md prose + lock-API + Builder-oppførsel
+[[mill-go-fixes]](proposal-mill-go-fixes.md)
 
 Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff.
 
-## Bug-rydding i review-subsystem
-[[review-bugs]](proposal-review-bugs)
+## (bug 4) Bug-rydding i review-subsystem
+[[review-bugs]](proposal-review-bugs.md)
 
 Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar).
 
-## Implementer dispatch-CLI + Agent-resume fix
-[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume)
+## (bug 6) Implementer dispatch-CLI + Agent-resume fix
+[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
 
-## Fallback til parent.txt i merge/cleanup
-[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback)
+## (bug 5) Fallback til parent.txt i merge/cleanup
+[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md)
 
 `mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback.
 
-## PowerShell → bash i mill-setup SKILL.md
-[[mill-setup-skill-bash]](proposal-mill-setup-skill-bash)
+## (bug 1) PowerShell → bash i mill-setup SKILL.md
+[[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md)
 
 mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path ...)` og `${env:CLAUDE_PLUGIN_ROOT}`) som krasjer i Bash-tool-et. Allerede rapportert to ganger (#3 lukket uten fix, #35 ny). Søk-og-erstatt i én SKILL.md.
 
-## Rydd døde nøkler i wiki/config.yaml
-[[wiki-config-cleanup]](proposal-wiki-config-cleanup)
+## Wiki-housekeeping: døde config-nøkler + VS-Code-friendly proposal-lenker
+[[wiki-config-cleanup]](proposal-wiki-config-cleanup.md)
 
-`pipeline.builder` er en død config-nøkkel — ingen script leser den (`grep -rn` returnerer null treff). `implementers.code` og `pipeline.implementer` er redundante — to steder å konfigurere det samme implementer-modulet. Rydd template + config-laster.
+Tre wiki-housekeeping-fixes: fjerne `pipeline.builder` (død config-nøkkel — ingen script leser den), konsolidere `implementers.code` og `pipeline.implementer` til én nøkkel, og legge til `.md`-suffiks i proposal-lenker så VS Code kan navigere dem (oppdaget 2026-04-27 — i dag fungerer lenkene kun i GH-wiki).
 
 ## Round-cap CLI + konvergensregel + pre-validator
-[[review-flow-control]](proposal-review-flow-control)
+[[review-flow-control]](proposal-review-flow-control.md)
 
 Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10).
 
 ## Plan-template format-forbedringer
-[[plan-template-quality]](proposal-plan-template-quality)
+[[plan-template-quality]](proposal-plan-template-quality.md)
 
 Tre forbedringer i plan-template og mill-plan: batch-nummer i `depends-on` og overview (#17), skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33), og krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
 
 ## mill-bg.py: project-lokal backgrounding
-[[mill-bg-helper]](proposal-mill-bg-helper)
+[[mill-bg-helper]](proposal-mill-bg-helper.md)
 
 Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\Temp\claude\<session>\tasks\<id>.output` — bryter mill:conversation-regelen om at ephemerals hører til `.scratch/`. Ny `mill-bg.py` som wrapper en prosess og skriver output til `.scratch/<slug>.output`.
 
 ## _gh_issues.fetch() inkluderer kommentarer
-[[gh-issues-comments]](proposal-gh-issues-comments)
+[[gh-issues-comments]](proposal-gh-issues-comments.md)
 
 `_gh_issues.fetch()` henter kun `number,title,body,labels,createdAt`. Kommentarer på issues er ikke med, så kontekst lagt til i diskusjonstråder mistes når mill-ghissues-to-tasks gjør triage. Fix: legg til `comments`-felt med liste av `{author, body, createdAt}`.
 
 ## Holistic-fix agent for cross-batch funn
-[[holistic-fix-agent]](proposal-holistic-fix-agent)
+[[holistic-fix-agent]](proposal-holistic-fix-agent.md)
 
 Holistic review-funn er per definisjon cross-batch — ingen enkelt batch-implementer eier dem (e.g. "tre filer i tre batches dupliserer samme helper"). I dag: mill-go surface-er funn til bruker manuelt på REQUEST_CHANGES — nullifiserer automasjonsgevinsten. Forslag: ny holistic-fix-agent som kan fikse på tvers. Runtime-analysen i #26 viser at fix-sykler er 35% av total kjøretid og er dominerende kostnad.
 
 ## Implementer self-spawner reviewer i varm session
-[[implementer-self-review]](proposal-implementer-self-review)
+[[implementer-self-review]](proposal-implementer-self-review.md)
 
 I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent starter kaldt (uten kontekst fra implementeringen). Forslag: implementer kaller selv reviewer i samme varme session, og kjører fix-syklus uten Builder-roundtrip. Gir varm kontekst, billigere fix-cycles, krasj-resume mulig. Stor arkitekturell endring i mill-go-modellen.
 
 ## Reduser wiki commit-støy
-[[wiki-commit-noise]](proposal-wiki-commit-noise)
+[[wiki-commit-noise]](proposal-wiki-commit-noise.md)
 
 mill-go committer og pusher wiki etter hver state-transisjon (running, reviewing r1, fixing r1, ...) → 40+ wiki-commits per task, uleselig historikk. Forslag (lett): commit lokalt per transisjon, push kun ved batch-completion. Forslag (tungt, fra kommentar på #34): split wiki vs ephemeral storage — wiki for delt task-state, hub/`.scratch/` for review-filer og micro-transisjoner. Bør designes som plan-task.

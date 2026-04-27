@@ -1,17 +1,30 @@
 ## Summary
 
-`pipeline.builder` er en død config-nøkkel — ingen script leser den (`grep -rn` returnerer null treff). `implementers.code` og `pipeline.implementer` er redundante — to steder å konfigurere det samme implementer-modulet. Rydd template + config-laster.
+Tre wiki-housekeeping-fixes i samme task: fjerne `pipeline.builder` (død config-nøkkel — ingen script leser den), konsolidere `implementers.code` og `pipeline.implementer` til én nøkkel, og legge til `.md`-suffiks i proposal-lenker så VS Code kan navigere dem.
 
 ## Scope
+
+### 1. Wiki config-rydding (#12, #13)
 
 To redigeringer i `plugins/mill/templates/wiki-config.yaml` (og evt. allerede-deployerte `wiki/config.yaml`-filer):
 
 1. Fjern `pipeline.builder` (#13) — død nøkkel
 2. Konsolider `implementers.code` og `pipeline.implementer` til én nøkkel (#12)
 
-## Migration note
-
 Konfigfiler som allerede har de gamle nøklene må håndteres gracefully av config-laster — enten ignorer dem stille eller advar.
+
+### 2. VS-Code-friendly proposal-lenker (oppdaget 2026-04-27)
+
+I dag skriver `mill-add.py` lenker som `[[<slug>]](proposal-<slug>)` — uten `.md`-suffiks. GitHub Wiki resolver det automatisk til `.md`, men VS Code's markdown-preview kan ikke følge lenken og viser "file not found".
+
+Fix:
+- `mill-add.py` line ~86: `slug_line = f"[[{slug}]](proposal-{slug}.md)"`
+- `_sidebar.py` line ~100: `lines.append(f"- [{task['title']}](proposal-{task['slug']}.md)")`
+- Migrer eksisterende lenker i `Home.md` (17 stk per 2026-04-27): regex-erstatt `(proposal-<slug>)` → `(proposal-<slug>.md)`. Sidebar regenereres av `_sidebar.regenerate`.
+
+Proposals BLIR LIGGENDE FLATT i wiki root — ikke flytt til subdir. `_sidebar.py` har eksplisitt note (line 11) om at GitHub Wiki ikke renderer subdir-pages pålitelig. `_Sidebar.md` er navigasjonsmekanismen, ikke filhierarki.
+
+Verifiser at `.md`-suffiks fungerer i GH-wiki før migrering — det BØR funke (markdown-standard), men sjekk en lenke etter første push.
 
 ## Original GitHub issues (verbatim)
 
