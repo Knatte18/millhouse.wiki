@@ -19,3 +19,4 @@
 - [_gh_issues.fetch() inkluderer kommentarer](proposal-gh-issues-comments)
 - [Holistic-fix agent for cross-batch funn](proposal-holistic-fix-agent)
 - [Implementer self-spawner reviewer i varm session](proposal-implementer-self-review)
+- [Reduser wiki commit-støy](proposal-wiki-commit-noise)

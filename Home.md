@@ -75,3 +75,8 @@ Holistic review-funn er per definisjon cross-batch — ingen enkelt batch-implem
 [[implementer-self-review]](proposal-implementer-self-review)
 
 I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent starter kaldt (uten kontekst fra implementeringen). Forslag: implementer kaller selv reviewer i samme varme session, og kjører fix-syklus uten Builder-roundtrip. Gir varm kontekst, billigere fix-cycles, krasj-resume mulig. Stor arkitekturell endring i mill-go-modellen.
+
+## Reduser wiki commit-støy
+[[wiki-commit-noise]](proposal-wiki-commit-noise)
+
+mill-go committer og pusher wiki etter hver state-transisjon (running, reviewing r1, fixing r1, ...) → 40+ wiki-commits per task, uleselig historikk. Forslag (lett): commit lokalt per transisjon, push kun ved batch-completion. Forslag (tungt, fra kommentar på #34): split wiki vs ephemeral storage — wiki for delt task-state, hub/`.scratch/` for review-filer og micro-transisjoner. Bør designes som plan-task.
