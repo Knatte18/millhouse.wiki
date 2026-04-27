@@ -27,12 +27,14 @@ New skill `mill-autofix` (or similar). Invoked in a new thread with no prior con
    - Auto-derive slug from title (no user prompt)
    - Auto-write proposal file with verbatim issue body + comments
    - Run `mill-add` with the constructed fields
-3. **Per-task autonomous execution** — for each new task in the resulting backlog:
-   - `mill-spawn --slug <slug>` (no picker)
-   - `mill-start` (autonomous — write discussion.md from issue body without user back-and-forth; the `mill-start` skill needs an `--autonomous` mode that skips clarifying questions)
-   - `mill-plan` (autonomous — already designed to run without user input once discussion is committed)
+3. **Per-task in-place execution** — for each new task in the resulting backlog (sequential, single checkout):
+   - `mill-claim --slug <slug>` (in-place — new branch in current checkout, no worktree directory; in-place mode is already supported by mill-claim, mill-merge, mill-cleanup as of 2026-04-27)
+   - Write `discussion.md` directly from the proposal file content (skip mill-start's clarifying-questions flow; either via `mill-start --from-proposal` or by autofix writing discussion.md itself)
+   - `mill-plan` (already autonomous once discussion is committed)
    - `mill-go` (already autonomous)
-   - `mill-merge` (already autonomous)
+   - `mill-merge` (already autonomous; works in-place)
+
+**Why in-place over worktrees:** mill-autofix is sequential by design (one bug at a time), so worktree isolation gains nothing. In-place avoids the worktree-creation ceremony, the per-task VS Code window, and the cleanup overhead. mill-merge in-place mode merges back to the parent branch in the same checkout.
 4. **Stop conditions:**
    - Plan-review can't converge after N rounds → leave task in `[active]`, move on, report at end
    - Code-review can't converge after N rounds → same
@@ -48,10 +50,16 @@ A summary report at `.scratch/autofix-report.md`:
 
 ## Dependencies
 
-- **mill-start needs an `--autonomous` mode** — currently mill-start asks the user clarifying questions before producing discussion.md. For mill-autofix it must construct discussion.md straight from the issue body without prompts.
+- **discussion.md ingest path** — current mill-start asks clarifying questions before producing discussion.md. For mill-autofix, the proposal file (which contains the verbatim issue body + comments) IS the discussion. Three options to wire this up:
+  1. `mill-start --from-proposal <slug>` — copies proposal content into discussion.md with minimal framing, no LLM calls.
+  2. mill-autofix writes discussion.md directly, skipping mill-start.
+  3. Real autonomous mode that LLM-synthesises a structured discussion from the proposal (more expensive, only if (1) produces poor input to mill-plan).
+
+  Recommended: start with (1).
+
 - **Bug-only filter in `_gh_issues.fetch`** — currently fetches all open issues. Add `label_filter` parameter.
 - **Conservative grouping** — don't auto-merge bugs that touch different subsystems. Cross-cutting bugs become single tasks; isolated bugs stay separate. Heuristic: same file-path prefix or same module → merge candidate.
-- **Lock concurrency** — autofix shouldn't fight other CC sessions. Acquire wiki lock during the triage phase, release between tasks.
+- **Lock concurrency** — autofix shouldn't fight other CC sessions. Acquire wiki lock during the triage phase, release between tasks. In-place mode means no worktree-level concurrency issues.
 
 ## Open questions
 
