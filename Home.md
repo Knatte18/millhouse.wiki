@@ -37,7 +37,7 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 `mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback.
 
 ## (bug 1) PowerShell → bash i mill-setup SKILL.md
-[[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md) [active]
+[[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md) [done]
 
 mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path ...)` og `${env:CLAUDE_PLUGIN_ROOT}`) som krasjer i Bash-tool-et. Allerede rapportert to ganger (#3 lukket uten fix, #35 ny). Søk-og-erstatt i én SKILL.md.
 
