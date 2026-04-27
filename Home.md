@@ -95,6 +95,6 @@ Both Python scripts in plugins/mill/scripts/ and skills in plugins/mill/skills/ 
 Bugs and enhancements have different work shapes: bugs are quick-fixes CC can resolve autonomously (pick → plan → go → merge), while enhancements are design changes requiring user discussion in mill-start. They share Home.md today under temporary `## Bugs` / `## Enhancements` headings (added 2026-04-27). A permanent split — distinct data model, sidebar shape, spawn flow, ghissues routing — would unblock an autonomous bug-runner without derailing the human-driven enhancement flow.
 
 ## Autonomous bug-fix pipeline (mill-autofix)
-[[mill-autofix-bugs]](proposal-mill-autofix-bugs)
+[[mill-autofix-bugs]](proposal-mill-autofix-bugs.md)
 
 Single entrypoint invoked in a fresh thread that drains the GitHub bug queue and fixes them autonomously: fetches open bugs (label-filtered, skips enhancements), turns each into a wiki task with auto-derived slug + verbatim issue body as proposal, then chains mill-spawn / mill-start (autonomous mode — needs new flag) / mill-plan / mill-go / mill-merge per task. Stuck tasks left as [active] for manual continuation. Reports summary to .scratch/autofix-report.md. Dependencies: mill-start needs an --autonomous mode that skips clarifying questions; _gh_issues.fetch needs a label_filter param. Open questions on grouping aggressiveness, killswitch, and cost cap.
