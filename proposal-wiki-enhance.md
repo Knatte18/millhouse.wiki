@@ -45,6 +45,23 @@ Replace both with a single `.wiki/` junction at the hub root:
 - Migration: existing clones run `/mill-setup` which is idempotent — adds `.wiki/`, removes stale `tasks.md` hardlink (or leaves it as gitignored leftover)
 - Keep `.millhouse/wiki/` as alias if useful for scripts that reference it, OR drop it too if `_paths.resolve_wiki_path` already handles via origin URL
 
+#### Sub-batch 2b: drop `active/` directory layer
+
+Currently task workdirs live at `wiki/active/<slug>/`. The `active/` parent was meaningful when we anticipated a sibling `archive/` or `done/` directory, but in practice every slug-dir at `active/` IS active (mill-merge deletes the dir at completion). The extra path component is noise.
+
+Proposal: collapse `wiki/active/<slug>/` → `wiki/<slug>/`. So `.wiki/<slug>/status.md` instead of `.wiki/active/<slug>/status.md`.
+
+- Update `wiki/config.yaml` per-worktree junction template: `.active: <WIKI_PATH>/<SLUG>/` (drop `active/`)
+- Update mill-spawn / mill-claim to write to `wiki/<slug>/` instead of `wiki/active/<slug>/`
+- Update mill-merge cleanup to delete `wiki/<slug>/` instead
+- Update every script that resolves task workdirs (`_paths.resolve_active_dir` or equivalent) — likely a single helper
+- Update `_sidebar.py` if it reads `active/*/status.md` for any sidebar-rendering
+- Migration: existing in-flight tasks (`active/<slug>/`) need to be moved one-shot. Either: (a) Batch 2 includes a migration script that moves them, OR (b) declare a clean cutoff: complete or abandon all in-flight tasks before the wiki-enhance task ships. (b) is simpler if the in-flight count is small.
+
+**Tradeoff:** wiki-root namespace becomes more crowded — `Home.md`, `_Sidebar.md`, `config.yaml`, `proposal-*.md`, AND now `<slug>/` directories all at the same level. Slug names like `home` or `sidebar` would collide with reserved files; document the slug-pattern restriction (`[a-z][a-z0-9-]*` already excludes uppercase, but also forbid the literal reserved names).
+
+If we later add Layer-2 option 3 (append-only `done/<slug>/`), `done/` becomes another top-level dir alongside the active `<slug>/` dirs — slightly asymmetric but tolerable. Alternatively, keep the `active/` layer for that future symmetry. User judgment: drop `active/` now (cleaner today), add `done/` if/when needed (asymmetric but not painful).
+
 ### Batch 3: bugs/enhancements split + auto-classification
 
 From task `split-bugs-tasks-lists`.
