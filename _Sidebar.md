@@ -14,3 +14,4 @@
 - [PowerShell → bash i mill-setup SKILL.md](proposal-mill-setup-skill-bash)
 - [Rydd døde nøkler i wiki/config.yaml](proposal-wiki-config-cleanup)
 - [Round-cap CLI + konvergensregel + pre-validator](proposal-review-flow-control)
+- [Plan-template format-forbedringer](proposal-plan-template-quality)
