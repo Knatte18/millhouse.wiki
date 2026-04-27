@@ -55,3 +55,8 @@ Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-scr
 [[plan-template-quality]](proposal-plan-template-quality)
 
 Tre forbedringer i plan-template og mill-plan: batch-nummer i `depends-on` og overview (#17), skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33), og krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
+
+## mill-bg.py: project-lokal backgrounding
+[[mill-bg-helper]](proposal-mill-bg-helper)
+
+Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\Temp\claude\<session>\tasks\<id>.output` — bryter mill:conversation-regelen om at ephemerals hører til `.scratch/`. Ny `mill-bg.py` som wrapper en prosess og skriver output til `.scratch/<slug>.output`.
