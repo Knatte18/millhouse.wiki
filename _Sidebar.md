@@ -4,12 +4,12 @@
 
 ### Tasks
 
-- [(bug 5) Worktree context-fixes: parent.txt fallback + path resolution](proposal-mill-merge-parent-fallback)
+- [(bug 1) Worktree context-fixes: parent.txt fallback + path resolution](proposal-mill-merge-parent-fallback)
 - [(bug 2) YAML-quoting i alle writers](proposal-yaml-colon-quoting)
-- [(bug 4) Bug-rydding i review-subsystem](proposal-review-bugs)
-- [(bug 3) mill-go SKILL.md prose + lock-API + Builder-oppførsel](proposal-mill-go-fixes)
-- [(bug 6) Implementer dispatch-CLI + Agent-resume fix](proposal-dispatch-cli-and-resume)
-- [(bug 1) PowerShell → bash i mill-setup SKILL.md](proposal-mill-setup-skill-bash)
+- [(bug 3) Bug-rydding i review-subsystem](proposal-review-bugs)
+- [(bug 4) mill-go SKILL.md prose + lock-API + Builder-oppførsel](proposal-mill-go-fixes)
+- [(bug 5) Implementer dispatch-CLI + Agent-resume fix](proposal-dispatch-cli-and-resume)
+- [(bug 6) PowerShell → bash i mill-setup SKILL.md](proposal-mill-setup-skill-bash)
 - [Handler/cluster reviewer](proposal-cluster-reviewer)
 - [Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [Wiki-housekeeping: døde config-nøkler + VS-Code-friendly proposal-lenker](proposal-wiki-config-cleanup)
