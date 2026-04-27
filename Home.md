@@ -60,3 +60,8 @@ Tre forbedringer i plan-template og mill-plan: batch-nummer i `depends-on` og ov
 [[mill-bg-helper]](proposal-mill-bg-helper)
 
 Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\Temp\claude\<session>\tasks\<id>.output` — bryter mill:conversation-regelen om at ephemerals hører til `.scratch/`. Ny `mill-bg.py` som wrapper en prosess og skriver output til `.scratch/<slug>.output`.
+
+## _gh_issues.fetch() inkluderer kommentarer
+[[gh-issues-comments]](proposal-gh-issues-comments)
+
+`_gh_issues.fetch()` henter kun `number,title,body,labels,createdAt`. Kommentarer på issues er ikke med, så kontekst lagt til i diskusjonstråder mistes når mill-ghissues-to-tasks gjør triage. Fix: legg til `comments`-felt med liste av `{author, body, createdAt}`.
