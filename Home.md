@@ -14,27 +14,27 @@ One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide
 ## (bug 2) YAML-quoting i alle writers
 [[yaml-colon-quoting]](proposal-yaml-colon-quoting.md)
 
-Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon.
+Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon. Folded: #40 (`_status.update_field` rejects new keys; mill-plan SKILL.md instruction krasjer på første plan-write) — pre-seed `plan: null` i `templates/status-discussing.md`, samme `_status.py`-område.
 
 ## (bug 3) mill-go SKILL.md prose + lock-API + Builder-oppførsel
 [[mill-go-fixes]](proposal-mill-go-fixes.md)
 
-Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff.
+Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid.
 
 ## (bug 4) Bug-rydding i review-subsystem
 [[review-bugs]](proposal-review-bugs.md)
 
-Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar).
+Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar). Folded: #41 (mill-review-plan.py path-resolution + silent skip) og #43 (`_review_common.resolve_ref_paths` dropper `wiki/...` referanser i cards) — felles fix: silent-skip → hard-fail på alle tre review-scripts.
 
 ## (bug 6) Implementer dispatch-CLI + Agent-resume fix
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
 
-## (bug 5) Fallback til parent.txt i merge/cleanup
+## (bug 5) Worktree context-fixes: parent.txt fallback + path resolution
 [[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md)
 
-`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback.
+`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback. Folded: #42 (`_paths.resolve_wiki_path` returnerer feil sti fra worktree — faller til prefix-form `<container>/worktrees/<slug>.wiki`, påvirker 13+ mill-scripts) — `_paths.resolve_git_root` (eller ny `resolve_hub_root`) må bruke `git rev-parse --git-common-dir` for å detektere worktree-state og resolve siblings mot hub.
 
 ## (bug 1) PowerShell → bash i mill-setup SKILL.md
 [[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md) [done]
@@ -49,7 +49,7 @@ Tre wiki-housekeeping-fixes: fjerne `pipeline.builder` (død config-nøkkel — 
 ## Round-cap CLI + konvergensregel + pre-validator
 [[review-flow-control]](proposal-review-flow-control.md)
 
-Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10).
+Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10). Folded: #39 (mill-start SKILL.md kaller review-script med ikke-eksisterende `--slug`/`--round` flags) — fix sammen med argparse-utvidelsen.
 
 ## Plan-template format-forbedringer
 [[plan-template-quality]](proposal-plan-template-quality.md)
@@ -84,4 +84,4 @@ mill-go committer og pusher wiki etter hver state-transisjon (running, reviewing
 ## Rename mill-* scripts to millpy-* to disambiguate from skills
 [[rename-scripts-to-millpy]](proposal-rename-scripts-to-millpy.md)
 
-Both Python scripts in plugins/mill/scripts/ and skills in plugins/mill/skills/ share the mill-* prefix, causing recurring confusion (CC reflexively looks for a script when user means a skill, and vice versa). Rename all 17 scripts from mill-X.py to millpy-X.py so the suffix unambiguously signals "Python script". Skills keep mill-X. Touches: 17 script files, _shortcuts.py SHORTCUT_SCRIPTS, all SKILL.md script-invocation examples, .millhouse/ shortcut wrappers (re-generated by mill-setup Phase 4.7).
+Both Python scripts in plugins/mill/scripts/ and skills in plugins/mill/skills/ share the mill-* prefix, causing recurring confusion (CC reflexively looks for a script when user means a skill, and vice versa). Rename all 17 scripts from mill-X.py to millpy-X.py so the suffix unambiguously signals "Python script". Skills keep mill-X. Touches: 17 script files, _shortcuts.py SHORTCUT_SCRIPTS, all SKILL.md script-invocation examples, .millhouse/ shortcut wrappers (re-generated by mill-setup Phase 4.7). Folded: #37 (mill-add proposal-body backticks lost in bash heredoc) — add `--proposal-body-file <path>` flag to millpy-add.py during the rename.

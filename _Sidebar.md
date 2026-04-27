@@ -10,7 +10,7 @@
 - [(bug 3) mill-go SKILL.md prose + lock-API + Builder-oppførsel](proposal-mill-go-fixes)
 - [(bug 4) Bug-rydding i review-subsystem](proposal-review-bugs)
 - [(bug 6) Implementer dispatch-CLI + Agent-resume fix](proposal-dispatch-cli-and-resume)
-- [(bug 5) Fallback til parent.txt i merge/cleanup](proposal-mill-merge-parent-fallback)
+- [(bug 5) Worktree context-fixes: parent.txt fallback + path resolution](proposal-mill-merge-parent-fallback)
 - [(bug 1) PowerShell → bash i mill-setup SKILL.md](proposal-mill-setup-skill-bash)
 - [Wiki-housekeeping: døde config-nøkler + VS-Code-friendly proposal-lenker](proposal-wiki-config-cleanup)
 - [Round-cap CLI + konvergensregel + pre-validator](proposal-review-flow-control)
