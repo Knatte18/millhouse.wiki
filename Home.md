@@ -1,5 +1,39 @@
 # Tasks
 
+## Bugs
+
+## (bug 5) Worktree context-fixes: parent.txt fallback + path resolution
+[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md)
+
+`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback. Folded: #42 (`_paths.resolve_wiki_path` returnerer feil sti fra worktree — faller til prefix-form `<container>/worktrees/<slug>.wiki`, påvirker 13+ mill-scripts) — `_paths.resolve_git_root` (eller ny `resolve_hub_root`) må bruke `git rev-parse --git-common-dir` for å detektere worktree-state og resolve siblings mot hub.
+
+## (bug 2) YAML-quoting i alle writers
+[[yaml-colon-quoting]](proposal-yaml-colon-quoting.md)
+
+Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon. Folded: #40 (`_status.update_field` rejects new keys; mill-plan SKILL.md instruction krasjer på første plan-write) — pre-seed `plan: null` i `templates/status-discussing.md`, samme `_status.py`-område.
+
+## (bug 4) Bug-rydding i review-subsystem
+[[review-bugs]](proposal-review-bugs.md)
+
+Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar). Folded: #41 (mill-review-plan.py path-resolution + silent skip) og #43 (`_review_common.resolve_ref_paths` dropper `wiki/...` referanser i cards) — felles fix: silent-skip → hard-fail på alle tre review-scripts.
+
+## (bug 3) mill-go SKILL.md prose + lock-API + Builder-oppførsel
+[[mill-go-fixes]](proposal-mill-go-fixes.md)
+
+Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid.
+
+## (bug 6) Implementer dispatch-CLI + Agent-resume fix
+[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
+
+Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
+
+## (bug 1) PowerShell → bash i mill-setup SKILL.md
+[[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md) [done]
+
+mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path ...)` og `${env:CLAUDE_PLUGIN_ROOT}`) som krasjer i Bash-tool-et. Allerede rapportert to ganger (#3 lukket uten fix, #35 ny). Søk-og-erstatt i én SKILL.md.
+
+## Enhancements
+
 ## Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
@@ -9,37 +43,6 @@ Add Gemini-backed cluster reviewer: N parallel workers share a cached-content up
 [[codeguide-seed]](proposal-codeguide-seed.md)
 
 One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide/ tree. Deferred until mill-go can orchestrate its first real task — the codeguide plugin is already shipped, only the seeding remains.
-
-
-## (bug 2) YAML-quoting i alle writers
-[[yaml-colon-quoting]](proposal-yaml-colon-quoting.md)
-
-Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon. Folded: #40 (`_status.update_field` rejects new keys; mill-plan SKILL.md instruction krasjer på første plan-write) — pre-seed `plan: null` i `templates/status-discussing.md`, samme `_status.py`-område.
-
-## (bug 3) mill-go SKILL.md prose + lock-API + Builder-oppførsel
-[[mill-go-fixes]](proposal-mill-go-fixes.md)
-
-Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid.
-
-## (bug 4) Bug-rydding i review-subsystem
-[[review-bugs]](proposal-review-bugs.md)
-
-Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar). Folded: #41 (mill-review-plan.py path-resolution + silent skip) og #43 (`_review_common.resolve_ref_paths` dropper `wiki/...` referanser i cards) — felles fix: silent-skip → hard-fail på alle tre review-scripts.
-
-## (bug 6) Implementer dispatch-CLI + Agent-resume fix
-[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
-
-Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
-
-## (bug 5) Worktree context-fixes: parent.txt fallback + path resolution
-[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md)
-
-`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback. Folded: #42 (`_paths.resolve_wiki_path` returnerer feil sti fra worktree — faller til prefix-form `<container>/worktrees/<slug>.wiki`, påvirker 13+ mill-scripts) — `_paths.resolve_git_root` (eller ny `resolve_hub_root`) må bruke `git rev-parse --git-common-dir` for å detektere worktree-state og resolve siblings mot hub.
-
-## (bug 1) PowerShell → bash i mill-setup SKILL.md
-[[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md) [done]
-
-mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path ...)` og `${env:CLAUDE_PLUGIN_ROOT}`) som krasjer i Bash-tool-et. Allerede rapportert to ganger (#3 lukket uten fix, #35 ny). Søk-og-erstatt i én SKILL.md.
 
 ## Wiki-housekeeping: døde config-nøkler + VS-Code-friendly proposal-lenker
 [[wiki-config-cleanup]](proposal-wiki-config-cleanup.md)
