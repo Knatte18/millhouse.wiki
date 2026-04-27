@@ -28,9 +28,18 @@ The task therefore has two strands: (1) **collapse parent storage** to status.md
 - `plugins/mill/scripts/_spawn_core.py` — `write_initial_status` gets a `branch:` parameter; pass `slug` (already in scope) and the new `branch` through to `_status.render_initial`.
 - `plugins/mill/scripts/mill-spawn.py` — pass `branch_name` into `write_initial_status` (the variable already exists at line 152).
 - `plugins/mill/scripts/mill-claim.py` — pass `branch_name` into `write_initial_status` (the variable already exists at line 210).
-- `plugins/mill/skills/mill-merge/SKILL.md` — Step 1's `_active.ActiveError` branch currently sets `mode='worktree'` and continues; replace that with an early halt: *"This worktree has no wiki claim — `mill-merge` needs `status.md` to know the parent branch. Run `mill-claim` to convert this worktree to a tracked task, or merge manually."* The `mode='worktree'` path is removed entirely (every reachable mill-merge invocation now requires `active.slug.md`).
+- `plugins/mill/skills/mill-merge/SKILL.md` — Step 1's `_active.ActiveError → mode='worktree'` (unclaimed-worktree) branch is replaced by an early halt: *"This worktree has no wiki claim — `mill-merge` needs `status.md` to know the parent branch. Run `mill-claim` to convert this worktree to a tracked task, or merge manually."* The `mode='worktree'` label itself remains in use for **claimed**-task worktrees — Step 10's "Worktree mode" subsection and the stale-worktree edge handling are unchanged. Only the unclaimed branch is removed.
 - `plugins/mill/scripts/mill-cleanup.py` — update the orphan-worktree report message (line ~120) to mention `mill-worktree remove` as the cleanup avenue.
-- `plugins/mill/unit_tests/test-status.py` — add cases for `read_slug` (present, missing-falls-back-to-path), `read_branch` (present, missing-derives-from-cfg-and-warns), and `render_initial` (renders new fields).
+- **Update every existing `render_initial(...)` and `write_initial_status(...)` caller** to pass the new `slug=` and `branch=` keyword args (required, no defaults). Full list:
+  - `plugins/mill/unit_tests/test-status.py` lines 25, 98, 112, 125, 167, 184 — direct `render_initial(...)` calls.
+  - `plugins/mill/unit_tests/test-abandon.py` line 26 — direct `_status.render_initial(...)` call.
+  - `plugins/mill/unit_tests/test-spawn-core.py` line 372 — `write_initial_status(...)` call.
+  - `plugins/mill/integration_tests/test-abandon.py` line 81 — direct `_status.render_initial(...)` call.
+  - `plugins/mill/integration_tests/test-inspect.py` line 57 — direct `_status.render_initial(...)` call.
+  - `plugins/mill/integration_tests/test-status.py` line 58 — direct `_status.render_initial(...)` call.
+  - `plugins/mill/unit_tests/test-mill-spawn.py` — mocked `write_initial_status`; the existing `call_args` slug/parent_branch assertions (lines ~211–219) extend to assert the new `branch` arg.
+  - `plugins/mill/unit_tests/test-mill-claim.py` — same shape: extend `call_args` assertions (lines ~230–234) to cover the new `branch` arg.
+- `plugins/mill/unit_tests/test-status.py` — also add new cases for `read_slug` (present, missing-falls-back-to-path), `read_branch` (present, missing-derives-from-cfg-and-warns), and `render_initial` (renders new fields).
 
 **Manual step (not code):**
 
@@ -136,7 +145,7 @@ Comment header's `Tokens:` line gets `<SLUG>`, `<BRANCH>` appended.
 - Drop step 9 from the docstring's numbered list (line 67) and the trailing parent.txt write block (lines 162–165).
 - The `_spawn_core` import becomes unused at module level once the parent-branch capture is gone (it's also used for `WORKTREE_COLOR_NAME_TO_HEX, pick_worktree_color` — those stay).
 
-**`mill-merge/SKILL.md`** Step 1: the `_active.ActiveError → mode='worktree'` branch (in the paragraph starting "Try to call `active_data = _active.read_all(...)`...") becomes an early halt. The subsequent main-worktree halt for `active_data is None` is also obsoleted (the early halt covers it). The `## Steps` section's references to `mode='worktree'` (Step 4 PR-vs-direct, Step 10 worktree mode) collapse to "the only mode" — every reachable invocation now has `active_data` set; in-place mode remains. The skill's overall surface area shrinks by one branch.
+**`mill-merge/SKILL.md`** Step 1: the `_active.ActiveError → mode='worktree'` branch (in the paragraph starting "Try to call `active_data = _active.read_all(...)`...") becomes an early halt with the no-claim message. The subsequent main-worktree halt for `active_data is None` is obsoleted (the early halt covers it). The `mode='worktree'` label itself **stays** — it remains the right label for claimed-task worktrees that aren't in-place; Step 10's "Worktree mode" subsection and the stale-worktree edge handling are unchanged. After the change, every reachable mill-merge invocation has `active_data` set: it's either `mode='inplace'` or `mode='worktree'` (claimed) — the unclaimed branch is gone.
 
 **`mill-cleanup.py`** orphan-worktree message at line 120:
 ```python
@@ -185,6 +194,8 @@ No `CONSTRAINTS.md` file at the hub root.
 **Existing tests to update:**
 
 - `unit_tests/test-mill-worktree.py` — delete the parent.txt write check (lines ~103–114, plus the comment at line 40). The remaining assertions (worktree created, branch checked out, `.vscode/settings.json` written) stay.
+- All callers of `render_initial(...)` and `write_initial_status(...)` enumerated in Scope above — the change is mechanical (add `slug=<slug>, branch=<branch>` keyword args) but every one must pass for the test suite to be green. `integration_tests/` files are updated alongside `unit_tests/` since both invoke the same helper signatures.
+- `unit_tests/test-mill-spawn.py` and `unit_tests/test-mill-claim.py` — their existing `call_args` slug + parent_branch assertions get a parallel `branch` assertion. No new test methods needed; the existing happy-path tests already cover the call-site shape.
 
 **Unchanged but should keep passing:**
 
