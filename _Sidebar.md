@@ -17,3 +17,4 @@
 - [Plan-template format-forbedringer](proposal-plan-template-quality)
 - [mill-bg.py: project-lokal backgrounding](proposal-mill-bg-helper)
 - [_gh_issues.fetch() inkluderer kommentarer](proposal-gh-issues-comments)
+- [Holistic-fix agent for cross-batch funn](proposal-holistic-fix-agent)

@@ -65,3 +65,8 @@ Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\T
 [[gh-issues-comments]](proposal-gh-issues-comments)
 
 `_gh_issues.fetch()` henter kun `number,title,body,labels,createdAt`. Kommentarer på issues er ikke med, så kontekst lagt til i diskusjonstråder mistes når mill-ghissues-to-tasks gjør triage. Fix: legg til `comments`-felt med liste av `{author, body, createdAt}`.
+
+## Holistic-fix agent for cross-batch funn
+[[holistic-fix-agent]](proposal-holistic-fix-agent)
+
+Holistic review-funn er per definisjon cross-batch — ingen enkelt batch-implementer eier dem (e.g. "tre filer i tre batches dupliserer samme helper"). I dag: mill-go surface-er funn til bruker manuelt på REQUEST_CHANGES — nullifiserer automasjonsgevinsten. Forslag: ny holistic-fix-agent som kan fikse på tvers. Runtime-analysen i #26 viser at fix-sykler er 35% av total kjøretid og er dominerende kostnad.
