@@ -28,4 +28,5 @@ batches:
     state: running
     implementer_session: 6bb67ec2-17a0-4fa2-b6d7-924289ad0689
     start_sha: c606a5ae0a7a46dbb0a915da5757a41247738d84
+    commit_sha: 7a25e26b95410600a150eac2e04b17d80cd4534a
 ```
