@@ -15,3 +15,8 @@ One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide
 [[yaml-colon-quoting]](proposal-yaml-colon-quoting)
 
 Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon.
+
+## mill-go SKILL.md prose + lock-API + Builder-oppførsel
+[[mill-go-fixes]](proposal-mill-go-fixes)
+
+Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff.
