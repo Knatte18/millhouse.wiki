@@ -3,7 +3,7 @@
 ```yaml
 task: (bug 1) PowerShell → bash i mill-setup SKILL.md
 slug: mill-setup-skill-bash
-approved: false
+approved: true
 started: 20260427-095829
 parent: main
 root: ""
