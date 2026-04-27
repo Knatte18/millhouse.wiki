@@ -2,7 +2,7 @@
 
 ```yaml
 phase: discussing
-task: (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
+task: "(bug 1) Worktree context-fixes: parent.txt fallback + path resolution"
 task_description: |
   (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
 parent: main
