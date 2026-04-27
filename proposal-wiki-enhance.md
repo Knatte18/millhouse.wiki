@@ -58,19 +58,39 @@ From task `split-bugs-tasks-lists`.
 
 This unblocks the `mill-autofix-bugs` task (already on backlog) — autofix needs to filter for bugs only and the section split is the obvious data model.
 
-### Batch 4: commit cadence — push only at batch completion
+### Batch 4: commit cadence — per-batch + per-task squashing
 
 From task `wiki-commit-noise` (folds GitHub issue #34).
 
 **Constraint discovered 2026-04-27:** Alt B (split wiki vs ephemeral storage) is not feasible. Cross-worktree visibility is load-bearing — `mill-terminal.py` and similar tools rely on reading `wiki/active/<slug>/status.md` from one worktree to track another worktree's progress. Moving working state to per-branch storage breaks this.
 
-So scope reduces to **Alt A only**:
+So scope reduces to **Alt A only**, with two layers of squashing:
+
+#### Layer 1: per-batch squash during mill-go
 
 - mill-go commits locally after every state transition (running, reviewing rN, fixing rN — crash-resilience preserved on disk)
 - mill-go pushes the wiki ONLY at batch-completion (state=`approved`), bundling all batch commits + review files into one push
 - Result: remote wiki history becomes one meaningful entry per approved batch instead of 40+
 
-**Open design question** (from issue #34): Local squash before push creates a problem on multi-machine setups if the remote already has some local commits. Three options:
+#### Layer 2: per-task collapse at mill-merge — design constraint
+
+The user proposed: by analogy with squash-merging task branches into parent, collapse the entire `active/<slug>/` history into one wiki commit at mill-merge time.
+
+**The problem with naive squash:** the wiki has only ONE branch (master). Multiple worktrees push to it concurrently. The N commits that touched `active/<slug>/` are interleaved with commits from other tasks (other slugs, mill-add operations, sidebar regenerations). You cannot squash slug A's commits without rewriting wiki history that spans both slugs — which requires `git filter-repo` + force-push, breaking every other clone's state. There is no per-slug branch to squash off of, because all mill-go writes land on wiki master.
+
+So a clean Layer-2 squash on a shared branch is not free. Three honest options:
+
+1. **Accept the noise as the cost of shared visibility.** Per-batch squashing in Layer 1 already reduces N from "40+ per task" to "~1 per batch + completion deletion". A 9-batch task contributes ~10-12 wiki commits instead of 40+. That may be tolerable.
+
+2. **Periodic batch rewrite** — separate `mill-wiki-squash` command run by ONE designated machine when no other mill-go is active. Uses `git filter-repo` to collapse all `active/<slug>/`-touching commits per completed slug into one squash commit. Force-pushes wiki. Requires coordination — every other clone must `git fetch && git reset --hard origin/master` afterwards. Risky on a busy team but workable for a single-developer setup.
+
+3. **Append-only "done log" instead of squash** — at mill-merge, write a single new commit that adds `done/<slug>/<task-final.md>` summarising the task (status.md final, plan overview, list of merged commits) and deletes `active/<slug>/`. The chatty `active/<slug>/` history stays in git but is no longer load-bearing; readers consult `done/<slug>/` for the canonical record. No history rewrite, no force-push. Wiki history grows linearly but `done/` browsing is clean.
+
+Recommend (1) for the initial scope of this task. (2) and (3) become follow-up tasks if Layer 1 alone proves insufficient. (3) is also useful even with (1) — `done/<slug>/<final.md>` gives a cleaner archive than scrolling through interleaved active commits.
+
+#### Open design question (from issue #34, multi-machine sync)
+
+Local squash before push creates a problem on multi-machine setups if the remote already has some local commits. Three options:
 
 1. Never push mid-batch — local commits only until `approved`. Simple, but mid-batch crash on machine B can't resume from remote.
 2. Push squashed with `--force-with-lease` — safe under builder-lock single-machine assumption.
