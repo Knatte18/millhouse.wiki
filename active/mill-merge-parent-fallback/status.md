@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-parent-storage-collapse
+phase: reviewing-status-md-self-describing-r1
 task: "(bug 1) Worktree context-fixes: parent.txt fallback + path resolution"
 task_description: |
   (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
@@ -22,6 +22,7 @@ planned  2026-04-27T18:37:05Z
 implementing  2026-04-28T05:59:33Z
 reviewing-parent-storage-collapse-r1  2026-04-28T06:05:23Z
 approved-parent-storage-collapse  2026-04-28T06:08:08Z
+reviewing-status-md-self-describing-r1  2026-04-28T06:15:42Z
 ```
 
 ## Batches
@@ -36,7 +37,9 @@ batches:
     review_round: 1
     review_file: active/mill-merge-parent-fallback/reviews/20260428-060739-code-review-parent-storage-collapse-r1.md
   - name: status-md-self-describing
-    state: running
+    state: reviewing
     implementer_session: eea32ff2-1fe7-493e-b190-a371451bacfb
     start_sha: 1b49384d08ec4eda73defebfb56848ffd0b5cc6a
+    commit_sha: 6590ba90ab29f91df3ba50f2690ec55c07d5912e
+    review_round: 1
 ```
