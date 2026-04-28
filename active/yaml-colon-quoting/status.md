@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-yaml-writer-helper
+phase: reviewing-adopt-helper-in-writers-r1
 slug: yaml-colon-quoting
 branch: hanf/yaml-colon-quoting
 parent: main
@@ -23,6 +23,7 @@ planned  2026-04-28T09:14:47Z
 implementing  2026-04-28T09:28:18Z
 reviewing-yaml-writer-helper-r1  2026-04-28T09:30:16Z
 approved-yaml-writer-helper  2026-04-28T09:30:27Z
+reviewing-adopt-helper-in-writers-r1  2026-04-28T09:37:55Z
 ```
 
 ## Batches
@@ -37,9 +38,11 @@ batches:
     review_round: 1
     review_file: 20260428-093027-code-review-yaml-writer-helper-r1.md
   - name: adopt-helper-in-writers
-    state: running
+    state: reviewing
     implementer_session: 8618044a-ee96-49cd-838d-1d710799a043
     start_sha: dbf2c37c4568e344dab6548746b2068c718d9358
+    commit_sha: 8c47a43a934773c804c37fd791bcfea14f06e786
+    review_round: 1
   - name: mill-plan-skill-prequote
     state: pending
 ```
