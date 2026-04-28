@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: plan-review-r1
+phase: planned
 slug: worktree-sibling-audit
 branch: hanf/worktree-sibling-audit
 parent: main
@@ -18,4 +18,5 @@ discussing  2026-04-28T08:03:49Z
 discussed  2026-04-28T08:50:58Z
 planning  2026-04-28T08:56:32Z
 plan-review-r1  2026-04-28T09:03:11Z
+planned  2026-04-28T09:03:18Z
 ```
