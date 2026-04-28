@@ -1,10 +1,11 @@
 # Status
 
 ```yaml
-phase: discussed
+phase: planning
 slug: gh-issues-comments
 branch: hanf/gh-issues-comments
 parent: main
+plan: active/gh-issues-comments/plan
 task: 3 — par-A — _gh_issues.fetch() inkluderer kommentarer
 task_description: |
   3 — par-A — _gh_issues.fetch() inkluderer kommentarer
@@ -15,4 +16,5 @@ task_description: |
 ```text
 discussing  2026-04-28T11:53:21Z
 discussed  2026-04-28T12:14:32Z
+planning  2026-04-28T12:26:05Z
 ```
