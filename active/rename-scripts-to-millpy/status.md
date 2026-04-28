@@ -40,7 +40,10 @@ batches:
     review_round: 1
     review_file: C:\Code\millhouse\wiki\active\rename-scripts-to-millpy\reviews\20260428-125656-code-review-foundation-rename-r1.md
   - name: proposal-body-file
-    state: pending
+    state: running
+    implementer_session: 9461086c-1244-4e8b-af0b-71a255e642a8
+    start_sha: e4bff62f4b4984a3702b4ac01851ed21b5b29c15
+    review_round: 0
   - name: skill-generator
     state: pending
   - name: generate-skills
