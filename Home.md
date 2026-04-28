@@ -12,7 +12,7 @@ Tasks numbered 1..15 in suggested execution order. Per-task `par-X` tag = parall
 
 **Phase D — architectural (13–15):** 13 (cluster-reviewer) purely additive, safe with anyone in D. 14 ↔ 15 conflict on mill-go SKILL.md + `_implementer_*`. Safe pairs: {13, 14} or {13, 15}.
 
-**Phase E — final (16, 17):** 16 (mill-autofix) needs Phase 8 (wiki-enhance Batch 2) shipped first; 17 (rename-scripts-to-millpy) touches every script and must run alone.
+**Phase E — final (16, 17, 18):** 16 (mill-autofix) needs Phase 8 (wiki-enhance Batch 2) shipped first; 17 (rename-scripts-to-millpy) touches every script and must run alone; 18 (migrate-to-uv) touches every invocation linje og bør sekvenseres etter både 17 og 11.
 
 ---
 
@@ -94,3 +94,8 @@ Single entrypoint invoked in a fresh thread that drains the GitHub bug queue and
 [[rename-scripts-to-millpy]](proposal-rename-scripts-to-millpy.md) [active]
 
 Both Python scripts in plugins/mill/scripts/ and skills in plugins/mill/skills/ share the mill-* prefix, causing recurring confusion (CC reflexively looks for a script when user means a skill). Original plan: hard-rename all 17 scripts from mill-X.py to millpy-X.py. Folded: #58 — proposes a stronger fix: per-script thin SKILL.md wrappers (`mill:add`, `mill:list`, ...) auto-generated from script docstrings. CC then never reads script source (skill body has the usage block). Three options now in proposal: (A) per-script skills only — drop the rename, low blast radius, additive; (B) rename + skills — both, maximum churn; (C) original rename only. Recommendation in proposal: A. /mill-start should pick. Folded: #37 (mill-add proposal-body backticks lost i bash heredoc) — add `--proposal-body-file <path>` flag uansett valgt option. Conflict-shape depends on option: A er additivt (no conflicts); B/C touches every script (conflicts with anyone editing scripts mid-flight).
+
+## 18 — par-E — Migrate Python invocation to `uv run`
+[[migrate-to-uv]](proposal-migrate-to-uv.md)
+
+Bytt fra `python plugins/mill/scripts/mill-X.py` (~100–200ms oppstart på Windows) til `uv run plugins/mill/scripts/mill-X.py` (~10ms). Lav-risiko: uv kjører eksisterende Python-kode uten endring. Legg til `pyproject.toml` for venv/dependency-håndtering, oppdater alle SKILL.md prose-eksempler, shortcut-wrappers, tester. Sekundær gevinst: fjerner PYTHONPATH-trikset som er kilde til recurring PowerShell-vs-Bash-friction (#35). Blir særlig relevant hvis mill noen gang beveger seg mot subprocess-CLI-arkitektur (jf. ports-and-adapters-diskusjonen 2026-04-28). Sekvenser etter bug 17 (rename) og bug 11 (container-restructure) for å unngå overlappende invocation-endringer.
