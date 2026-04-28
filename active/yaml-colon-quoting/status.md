@@ -28,7 +28,9 @@ implementing  2026-04-28T09:28:18Z
 ```yaml
 batches:
   - name: yaml-writer-helper
-    state: pending
+    state: running
+    implementer_session: 9aeeccb1-2fff-48b2-8d2e-f0fb44f7765e
+    start_sha: f845e0d5da5267285eeccd7c0a712e539ae456ad
   - name: adopt-helper-in-writers
     state: pending
   - name: mill-plan-skill-prequote
