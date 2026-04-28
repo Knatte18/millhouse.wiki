@@ -203,3 +203,46 @@ This works but will be wiped the next time `mill-setup` runs — it regenerates 
 ### Why this fits container-restructure
 
 Same surface area as #53 (mill-setup gitignore + hub-detection). With cwd-as-hub fixed (#53), the gitignore block needs to know there are TWO target directories: repo-root for globs, cwd-hub for anchored entries. Both fixes touch `_gitignore.py` and mill-setup phase 4.5b. Bundle them.
+
+---
+
+## Folded: cwd-vs-toplevel symptoms beyond mill-setup (mill-spawn + mill-vscode)
+
+**Reported:** 2026-04-28 (downstream consumer NORCE-DrillingAndWells/Models, same hub-as-subfolder context as #53/#54)
+**Labels:** bug
+
+### What happens
+
+User ran `mill-spawn` from a subfolder cwd in the NORCE repo (where the hub lives in a subfolder of the git toplevel, not at the toplevel itself). Worktree creation succeeded, but the per-worktree setup landed in the WRONG location inside the new worktree:
+
+- `.millhouse/` ended up at the new worktree's git toplevel, not at the cwd-equivalent path inside the worktree
+- `.vscode/` same — at toplevel, not cwd-equivalent
+- `.active` (junction marking the worktree as a mill-managed task) — same
+
+In addition: `mill-vscode.py` opened VS Code with the worktree's git toplevel as the workspace folder, not the cwd-equivalent path. The user's effective hub inside the new worktree is the cwd-equivalent subfolder, not the toplevel — but mill-vscode opened the wrong directory.
+
+### Root cause — same as #53
+
+Identical pattern to #53: mill operations resolve "the hub" via `git rev-parse --show-toplevel` rather than cwd-equivalent. #53 catches this in mill-setup; this instance catches it in mill-spawn (per-worktree directory placement) and mill-vscode (workspace-folder argument).
+
+The "cwd is the user's effective hub" rule needs to apply EVERYWHERE mill writes hub-relative state, not just in mill-setup. The new hub-form detection (per the container-restructure design) must be the single source of truth, used by every mill script that asks "where is the hub". Audit candidates:
+
+- `mill-spawn` — places `.millhouse/`, `.vscode/`, `.active` inside the new worktree. Needs to derive the cwd-equivalent path inside the worktree (same relative subfolder as in the source hub) and place state there.
+- `mill-vscode` — opens VS Code at the workspace root. Should open at the cwd-equivalent subfolder.
+- `mill-claim` — same per-worktree setup, in-place flavor.
+- `mill-cleanup` — removes `.millhouse/`, `.vscode/`, `.active`. Needs to find them at the cwd-equivalent path.
+- `mill-merge`, `mill-merge-in` — read state from `.millhouse/` and `.active`. Needs cwd-equivalent path.
+- `mill-status`, `mill-list`, `mill-inspect` — same.
+- `mill-terminal` — opens a shell in the worktree. Should cwd into the cwd-equivalent subfolder.
+
+Effectively every mill script that touches per-worktree state needs the same cwd-equivalent helper. Pull it into `_paths.resolve_hub_relative_path(worktree_root, source_hub_relative_path)` or similar — single helper, every caller routes through it.
+
+### Why this fits container-restructure (vs filing as a separate task)
+
+Container-restructure is already the umbrella task for hub-detection rewrite. The original bug-11 scope was layout-overhaul (wts/, portals/, working-state-on-branch); #53/#54 added "mill-setup must respect cwd"; this finding adds "every mill script must respect cwd, not just mill-setup". All three are symptoms of the same root cause — `git rev-parse --show-toplevel` used as a proxy for "the hub" — and the fix is the same single helper applied consistently.
+
+The new effective scope of bug 11 is therefore: **layout overhaul + cwd-as-hub everywhere**. The two are entangled because the layout overhaul itself rewrites how hub detection works (point 5 in Why), and cwd-as-hub is the right rule for the new layout.
+
+### Should this be filed as its own GH issue?
+
+Optional — the symptom is described above and the root cause is shared with #53/#54 which are already filed. Adding a GH issue for tracking is fine; the task itself already covers the fix scope.
