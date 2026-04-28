@@ -36,7 +36,7 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 ## Enhancements
 
 ## 3 — par-A — _gh_issues.fetch() inkluderer kommentarer
-[[gh-issues-comments]](proposal-gh-issues-comments.md) [active]
+[[gh-issues-comments]](proposal-gh-issues-comments.md) [done]
 
 `_gh_issues.fetch()` henter kun `number,title,body,labels,createdAt`. Kommentarer på issues er ikke med, så kontekst lagt til i diskusjonstråder mistes når mill-ghissues-to-tasks gjør triage. Fix: legg til `comments`-felt med liste av `{author, body, createdAt}`.
 

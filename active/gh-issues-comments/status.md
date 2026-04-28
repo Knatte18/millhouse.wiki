@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-comments-rendering
+phase: done
 slug: gh-issues-comments
 branch: hanf/gh-issues-comments
 parent: main
@@ -23,6 +23,7 @@ implementing  2026-04-28T12:32:49Z
 implementing-comments-rendering  2026-04-28T12:33:13Z
 reviewing-comments-rendering-r1  2026-04-28T12:43:22Z
 approved-comments-rendering  2026-04-28T12:46:47Z
+done  2026-04-28T12:48:33Z
 ```
 
 ## Batches
