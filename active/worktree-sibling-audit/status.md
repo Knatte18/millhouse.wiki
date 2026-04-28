@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: discussing
+phase: discussed
 slug: worktree-sibling-audit
 branch: hanf/worktree-sibling-audit
 parent: main
@@ -14,4 +14,5 @@ task_description: |
 
 ```text
 discussing  2026-04-28T08:03:49Z
+discussed  2026-04-28T08:50:58Z
 ```
