@@ -3,7 +3,7 @@
 ```yaml
 task: 2 — par-A — Audit & extend worktree-context fix to all _sibling.resolve_path callers
 slug: worktree-sibling-audit
-approved: false
+approved: true
 started: 20260428-085343
 parent: main
 root: ""
