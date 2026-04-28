@@ -1,162 +1,74 @@
 # Wiki-enhance — background
 
-Consolidates wiki-organization concerns into one task. Touches both the **storage backend** (move from GH Wiki to a dedicated standard repo) and the **structural conventions** (subdirs, sections, commit cadence).
+Three small wiki improvements bundled together. Scope deliberately narrowed (2026-04-28) — most of what was originally in this task moved to the separate `container-restructure` task, which handles the deeper layout overhaul that drives reviews/discussion/plan files OUT of the wiki and ONTO task branches.
+
+With that overhaul in mind, the wiki ends up holding only `tasks.md` + `proposal-*.md` + `_Sidebar.md` + `config.yaml` — no `active/<slug>/` clutter — so the dedicated-repo and subdir-reorganization ideas explored earlier are unnecessary. Wiki stays on GH Wiki.
 
 ## Why
 
-Five concerns accumulated:
+1. Two dead/redundant config keys in `wiki/config.yaml` (issues #12, #13)
+2. Proposal links in `tasks.md` (Home.md) lack `.md`-suffix → VS Code can't navigate them; manual patching every mill-add invocation
+3. Bugs and enhancements share `tasks.md` but have different work shapes — no permanent contract for the section split
+4. mill-go produces 40+ wiki commits per task, making remote history unreadable
 
-1. Dead config keys + proposal-link `.md`-suffix (was task: `wiki-config-cleanup`)
-2. Wiki path is too deep to navigate (`.millhouse/wiki/Home.md`); tasks.md hardlink breaks relative proposal links
-3. Bugs and enhancements share Home.md but have different work shapes (was task: `split-bugs-tasks-lists`)
-4. mill-go produces 40+ wiki commits per task (was task: `wiki-commit-noise`)
-5. **NEW (2026-04-27 discussion):** GH Wiki forces all proposals to live flat at the wiki root because subdir rendering is unreliable. With 16+ proposal files, the wiki root is cluttered. A dedicated standard git repo would give us full directory hierarchy support — the codeguide plugin already supports this exact pattern (`<repo>.codeguide` as a sibling repo, with `--from-url` setup).
-
-The five concerns reinforce each other. Migrating off GH Wiki simplifies #5 directly, and unblocks the cleaner directory layout that makes #1-#4 land in a clean tree.
-
-## Scope — 5 batches
-
-### Batch 0: support dedicated wiki repo (instead of GH Wiki convention)
-
-Add `wiki.url:` config-override that lets the wiki sibling-repo be any URL, not just `<origin>.wiki.git`. The codeguide plugin already has this pattern (`--from-url`); we mirror it for wiki.
-
-- `mill-setup` Phase 1: read `wiki.url` from `.millhouse/config.local.yaml` if present, else fall back to `<origin>.wiki.git` derivation. Same pattern as codeguide's `--from-url`.
-- `mill-setup` first-run: accept a `--from-url <url>` flag for bootstrapping a fresh clone with a non-GH-Wiki repo.
-- `mill-setup` first-run: optional `--create-wiki-repo` flag that runs `gh repo create <owner>/<repo>-tasks --private|--public --source <local-wiki-template>` to bootstrap the dedicated repo. Visibility defaults to matching the parent repo.
-- For millhouse itself: migrate from GH Wiki to `Knatte18/millhouse-tasks` (public, matches parent visibility). One-shot migration script that copies wiki content into the new repo and rewires `.millhouse/config.local.yaml`.
-- For other projects (incl. private): operator runs `mill-setup --from-url <url>` after creating the dedicated repo with appropriate visibility on GitHub.
-- All other mill scripts continue to work unchanged — they use `_paths.resolve_wiki_path` which is already URL-agnostic.
-
-**Why this comes first:** Batches 2 and 3 below assume subdir support. With dedicated repo, subdirs work; with GH Wiki, they don't. Batch 0 unlocks the rest.
+## Scope — 3 batches
 
 ### Batch 1: wiki/config.yaml cleanup + proposal-link .md suffix
 
-From task `wiki-config-cleanup` (folds GitHub issues #12, #13).
+Folds GitHub issues #12, #13.
 
-- Remove `pipeline.builder` (dead config — no script reads it; verified by `grep -rn`)
-- Consolidate `implementers.code` and `pipeline.implementer` into a single key (over-engineered for the single-role state today)
-- Update `mill-add.py` line ~86: `slug_line = f"[[{slug}]](proposals/{slug}.md)"` (NEW path under proposals/, with `.md` suffix)
-- Update `_sidebar.py` line ~100: `lines.append(f"- [{task['title']}](proposals/{task['slug']}.md)")` (same)
-- Migrate existing Home.md links — regex-replace `(proposal-<slug>)` → `(proposals/<slug>.md)`
+- Remove `pipeline.builder` (#13) — dead key, no script reads it (`grep -rn` returns zero matches)
+- Consolidate `implementers.code` and `pipeline.implementer` into a single key (#12) — over-engineered for the single-role state today
+- Update `mill-add.py` link writing: `slug_line = f"[[{slug}]](proposal-{slug}.md)"` (add `.md` suffix)
+- Update `_sidebar.py` link writing: `lines.append(f"- [{task['title']}](proposal-{task['slug']}.md)")` (same)
+- Migrate existing `tasks.md` (Home.md) links — regex-replace `(proposal-<slug>)` → `(proposal-<slug>.md)`
 - Sidebar regenerates via `_sidebar.regenerate`
 
-### Batch 2: dedicated repo layout + `.wiki/` junction
+Config-laster must handle the dropped/renamed keys gracefully — either ignore silently or warn once.
 
-With Batch 0 in place (subdir support), reorganize the wiki repo into a clean hierarchy:
+### Batch 2: bugs/enhancements split + auto-classification
 
-```
-<wiki-repo>/
-  Home.md
-  _Sidebar.md
-  config.yaml
-  proposals/
-    cluster-reviewer.md       (was proposal-cluster-reviewer.md at root)
-    yaml-colon-quoting.md
-    ...
-  active/
-    <slug>/
-      status.md
-      reviews/
-  done/
-    <slug>/                   (added by Layer 2 of Batch 4 if/when implemented)
-```
+Permanent contract for the `## Bugs` / `## Enhancements` section structure currently sitting in `tasks.md` as ad-hoc 2026-04-27 grouping.
 
-Subdir rationale:
-- `proposals/` — long-form background, browsed by humans
-- `active/<slug>/` — current task working state, written by mill-spawn/mill-go
-- `done/<slug>/` — archived task summaries (deferred to Batch 4 Layer 2)
-- Top-level: only `Home.md`, `_Sidebar.md`, `config.yaml` — three files, easy to scan
-
-Implementation:
-- `.wiki/` junction at hub root (replaces `.millhouse/wiki/` for short-path navigation, OR keep both — `.wiki` for human use, `.millhouse/wiki` as legacy alias for any script that hardcodes the deep path during transition)
-- Drop `tasks.md` hardlink entirely (rendered redundant)
-- Update `mill-setup` Phase 4 (junction creation) to add the `.wiki/` junction
-- Update `mill-setup` Phase 4.5 (hardlinks) to skip `tasks.md`
-- Update `wiki/config.yaml` `junctions:` block default: `.wiki: <WIKI_PATH>`, remove `tasks.md` from `hardlinks:`
-- Migration script (one-shot, runs as part of Batch 0's GH-Wiki → dedicated-repo move): `mv proposal-*.md proposals/` and rename to drop the `proposal-` prefix; keep `active/<slug>/` structure as-is.
-- Update mill-spawn / mill-claim / mill-merge / mill-cleanup / `_paths.resolve_active_dir` (or equivalent) for the proposals path change.
-
-**`active/` stays:** dropping it (Sub-batch 2b in earlier draft) gets cleaner with subdir support — `active/` separates working state from long-form proposals. Keeping it makes `done/<slug>/` symmetric later.
-
-### Batch 3: bugs/enhancements split + auto-classification
-
-From task `split-bugs-tasks-lists`.
-
-- Make the existing `## Bugs` / `## Enhancements` section split in Home.md a permanent contract (added 2026-04-27 as ad-hoc grouping)
-- Update `_sidebar.py` to render two sections matching the Home.md structure
+- Document the section contract in `_tasks_md` module docstring
+- `_tasks_md` parser already tolerates non-task `##` headings (verified during the 2026-04-27 regroup) — no parser changes
+- Update `_sidebar.py` to render two sections matching the `tasks.md` structure
 - Update `mill-add.py` to take a `--bug` flag (default: enhancement) that places the new task under the correct section
 - Update `mill-ghissues-to-tasks` to auto-classify incoming GitHub issues by label (`label:bug` → bugs section; everything else → enhancements). Heuristic-only — user can move manually if wrong
-- `_tasks_md` parser already tolerates non-task `##` headings (verified during 2026-04-27 regroup) — no changes needed there
-- Document the section contract in `_tasks_md` module docstring
 
-This unblocks the `mill-autofix-bugs` task (already on backlog) — autofix needs to filter for bugs only and the section split is the obvious data model.
+Unblocks the `mill-autofix-bugs` task (already on backlog) — autofix needs to filter for bugs only and the section split is the obvious data model.
 
-### Batch 4: commit cadence — per-batch + per-task collapsing
+### Batch 3: commit cadence — push wiki only at batch-completion
 
-From task `wiki-commit-noise` (folds GitHub issue #34).
-
-**Constraint discovered 2026-04-27:** Alt B (split wiki vs ephemeral storage) is not feasible. Cross-worktree visibility is load-bearing — `mill-terminal.py` and similar tools rely on reading `wiki/active/<slug>/status.md` from one worktree to track another worktree's progress. Moving working state to per-branch storage breaks this.
-
-So scope reduces to **Alt A only**, with two layers:
-
-#### Layer 1: per-batch squash during mill-go
+Folds GitHub issue #34. Reduced from earlier draft: only Layer 1 here. Layer 2 (`done/<slug>/` archive) is dropped — git log retains review/discussion history once they live on the task branch (handled by container-restructure), so the wiki doesn't need an archive layer.
 
 - mill-go commits locally after every state transition (running, reviewing rN, fixing rN — crash-resilience preserved on disk)
-- mill-go pushes the wiki ONLY at batch-completion (state=`approved`), bundling all batch commits + review files into one push
+- mill-go pushes the wiki ONLY at batch-completion (state=`approved`), bundling all batch commits into one push
 - Result: remote wiki history becomes one meaningful entry per approved batch instead of 40+
 
-#### Layer 2: per-task append-only `done/<slug>/`
+#### Open design question (multi-machine sync)
 
-The wiki is a shared single-branch repo with concurrent commits from different worktrees — squashing past history (collapse `active/<slug>/` commits into one) requires `git filter-repo` + force-push, which is unsafe with concurrent writers.
-
-Honest alternative — append-only "done log":
-
-- At mill-merge time: write a single new commit that adds `done/<slug>/<task-final.md>` (summary of status.md final state, plan overview, list of merged commits) and deletes `active/<slug>/`. The deletion commit IS the canonical per-task entry.
-- The chatty `active/<slug>/` history stays in git but is no longer load-bearing — readers consult `done/<slug>/` for the per-task record. Wiki history grows linearly but `done/` browsing is clean.
-- No history rewrite, no force-push, no concurrency hazard.
-
-#### Open design question (multi-machine sync, from issue #34)
-
-Local squash before push creates a problem on multi-machine setups if the remote already has some local commits. Three options:
+Local-only commits before push create a sync issue if the user switches machines mid-batch. Three options:
 
 1. Never push mid-batch — local commits only until `approved`. Simple, but mid-batch crash on machine B can't resume from remote.
 2. Push squashed with `--force-with-lease` — safe under builder-lock single-machine assumption.
 3. Explicit `mill-checkpoint` command for cross-machine sync — user calls before switching machines.
 
-Recommend option 3 (explicit checkpoint). Pairs well with builder lock: only one machine runs mill-go at a time, so checkpoint is always called from the lock-holding machine.
-
-## Reading affordances (with dedicated repo)
-
-- **GitHub web UI:** `github.com/<owner>/<wiki-repo>` shows file tree + markdown rendering. Subdirs and relative links work. Browse `proposals/`, `active/<slug>/`, `done/<slug>/` like any standard repo.
-- **`.wiki/` junction in VS Code:** local clone, full IDE navigation, click-to-navigate links, edit-in-place. Best for deep work.
-- **Multi-root VS Code workspace:** mill-setup can generate a `.code-workspace` file that includes BOTH hub AND wiki as root folders — one window, both trees in sidebar.
-- **mill CLI:** `mill-list`, `mill-status`, `mill-vscode` etc. continue to work — they use `_paths.resolve_wiki_path` which is path-agnostic.
-
-## Visibility (public vs private wiki repo)
-
-Match the parent repo's visibility:
-
-- millhouse is public → `Knatte18/millhouse-tasks` is public. Consistent, no surprises, task discussions are continuations of already-open code.
-- For private parent repos (e.g. NORCE codebase) → corresponding `<repo>-tasks` repo is private. Operator creates with `gh repo create --private` before running `mill-setup --from-url`.
-
-mill-setup can ask at first-run, OR default to matching parent visibility via `gh repo view --json visibility` (and the user overrides with `--public`/`--private` flags).
-
-**Caveat for any public wiki repo:** task discussions sometimes contain self-observations and half-baked design ideas. Verify no proposal includes PAT fragments, internal-team references, or other leakage before pushing. (Same risk applies to GH Wiki today — this isn't a new exposure.)
+Recommend option 3 (explicit checkpoint). Pairs well with the builder lock: only one machine runs mill-go at a time, so checkpoint is always called from the lock-holding machine.
 
 ## Dependencies / open questions
 
-- Batch 0 is a prerequisite for Batches 1-4 (subdir support unlocks the rest).
-- Migration of in-flight `active/<slug>/` tasks: needs a one-shot move script OR a clean cutoff (complete/abandon all in-flight before running wiki-enhance).
-- Slug-namespace: with proposals/ subdir, slug-collision concerns disappear (no more clash with `Home`/`_Sidebar`/etc. at root).
-- Should the dedicated wiki repo also have a README pointing to Home.md? Probably yes — first-time visitors landing on `github.com/.../millhouse-tasks` need an entry point.
-- Should mill-setup auto-create the dedicated repo via `gh repo create`, or require manual creation first? Manual is safer (operator confirms visibility); auto is more convenient. Likely a `--create-wiki-repo` flag.
+- Batch 1 stops the recurring manual `.md`-suffix patching that's been done 5+ times in 2026-04-27 alone. High-value low-cost fix.
+- Batch 2 is a soft prerequisite for `mill-autofix-bugs` — autofix needs the bug-filtered queue.
+- Batch 3 design question (above) decided in plan-task.
+- Container-restructure (separate task) is what actually moves reviews/discussion/plan files OUT of the wiki onto task branches. Wiki-enhance is independent of that task — both can land in either order.
 
 ## Related
 
-- Codeguide plugin's sibling-mode (`done-00-codeguide-sibling-mode.md`) — exact same pattern, already shipped. wiki-enhance Batch 0 mirrors it.
-- Memory `feedback_skill_first_not_script.md` (background on script-vs-skill confusion in mill repo)
-- Existing `mill-autofix-bugs` task (downstream consumer of bugs/enhancements split in Batch 3)
-- 2026-04-27 ad-hoc Home.md regroup that created the current `## Bugs` / `## Enhancements` sections
+- `container-restructure` — separate task that does the layout overhaul (worktrees/<repo>/, portals/, reviews-on-task-branch, etc.). Discussed and approved 2026-04-27/28.
+- Existing `mill-autofix-bugs` task (downstream consumer of bugs/enhancements split in Batch 2)
+- Memory `feedback_skill_first_not_script.md`
+- 2026-04-27 ad-hoc tasks.md regroup that created the current `## Bugs` / `## Enhancements` sections
 
 ---
 
@@ -216,12 +128,6 @@ mill-go commits and pushes the wiki after every state transition: `running`, `re
 - Commit locally after every state transition (crash-resilience preserved on disk)
 - Push only at batch-completion (state=`approved`), bundling all local batch commits + review files into the push
 
-#### Comment from Knatte18
+#### Comment from Knatte18 (rendered moot 2026-04-28)
 
-Alternative design: split wiki vs ephemeral storage. The wiki repo's original purpose was cross-branch task visibility — all branches see all tasks. But review files, discussion drafts, and status micro-transitions are ephemeral working data that no other branch needs.
-
-Proposed split:
-- Wiki repo — shared task state only
-- Hub repo (or dedicated path) — ephemeral session data
-
-**Why this is now ruled out (2026-04-27):** mill-terminal.py and similar tools read `wiki/active/<slug>/status.md` from one worktree to track another worktree's progress. Moving working state to per-branch storage breaks cross-worktree visibility. Constraint discovered during the wiki-enhance consolidation discussion.
+The comment proposed splitting wiki vs ephemeral storage. With container-restructure moving reviews/discussion/plan files entirely OUT of the wiki and onto the task branch, the original wiki commit-noise problem is largely solved at its source. Batch 3 here only handles the residual noise from the remaining wiki state transitions (status.md updates, sidebar regenerations).
