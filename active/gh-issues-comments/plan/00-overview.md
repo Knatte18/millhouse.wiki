@@ -3,7 +3,7 @@
 ```yaml
 task: 3 — par-A — _gh_issues.fetch() inkluderer kommentarer
 slug: gh-issues-comments
-approved: false
+approved: true
 started: 20260428-122326
 parent: main
 root: ""

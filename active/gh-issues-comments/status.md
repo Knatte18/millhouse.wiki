@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planning
+phase: plan-review-r1
 slug: gh-issues-comments
 branch: hanf/gh-issues-comments
 parent: main
@@ -17,4 +17,5 @@ task_description: |
 discussing  2026-04-28T11:53:21Z
 discussed  2026-04-28T12:14:32Z
 planning  2026-04-28T12:26:05Z
+plan-review-r1  2026-04-28T12:29:14Z
 ```
