@@ -5,7 +5,7 @@
 ## (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
 [[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md) [active]
 
-`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback. Folded: #42 (`_paths.resolve_wiki_path` returnerer feil sti fra worktree — faller til prefix-form `<container>/worktrees/<slug>.wiki`, påvirker 13+ mill-scripts) — `_paths.resolve_git_root` (eller ny `resolve_hub_root`) må bruke `git rev-parse --git-common-dir` for å detektere worktree-state og resolve siblings mot hub.
+`mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback. Folded: #42 (`_paths.resolve_wiki_path` returnerer feil sti fra worktree — faller til prefix-form `<container>/worktrees/<slug>.wiki`, påvirker 13+ mill-scripts) — `_paths.resolve_git_root` (eller ny `resolve_hub_root`) må bruke `git rev-parse --git-common-dir` for å detektere worktree-state og resolve siblings mot hub. Folded: #47 (samme rotårsak som #42, mer detaljert reproducer fra hanf/mill-merge-parent-fallback worktree). Folded: #45 (mill-merge Step 10 kjører `git worktree remove --force <self>` som GUARANTEED feiler på Windows fra inne i target-worktreet — drop steget fra mill-merge SKILL.md helt, branch-deletion er nok; worktree-cleanup hører hjemme i en separat post-session flow).
 
 ## (bug 2) YAML-quoting i alle writers
 [[yaml-colon-quoting]](proposal-yaml-colon-quoting.md)
@@ -20,7 +20,7 @@ Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-ba
 ## (bug 4) mill-go SKILL.md prose + lock-API + Builder-oppførsel
 [[mill-go-fixes]](proposal-mill-go-fixes.md)
 
-Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid.
+Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid. Folded: #38 (mill:cli SKILL.md mangler advarsel om Bash-tool cwd-persistering + parallell-batch cancel-on-first-error) — utvider scope til mill:cli SKILL.md med "Bash cwd-fellen"-seksjon: forby `cd <path> && ...` i parallelle batcher, anbefal `git -C` / absolutt sti.
 
 ## (bug 5) Implementer dispatch-CLI + Agent-resume fix
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
@@ -47,7 +47,7 @@ One-shot /codeguide-setup + /codeguide-generate run to seed the hub's _codeguide
 ## Round-cap CLI + konvergensregel + pre-validator
 [[review-flow-control]](proposal-review-flow-control.md)
 
-Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10). Folded: #39 (mill-start SKILL.md kaller review-script med ikke-eksisterende `--slug`/`--round` flags) — fix sammen med argparse-utvidelsen.
+Tre forbedringer i plan-review-flyten: `--max-rounds N` flag i de tre review-script (#4), dokument 0-BLOCKING konvergensregel i mill-plan SKILL.md (#6), og statisk pre-review validator som fanger mekaniske NITs før LLM-reviewer kalles (#10). Folded: #39 (mill-start SKILL.md kaller review-script med ikke-eksisterende `--slug`/`--round` flags) — fix sammen med argparse-utvidelsen. Folded: #48 (samme mønster som #39: mill-start SKILL.md prescribes `--slug/--round` på `mill-review-discussion.py`, scriptet aksepterer ingen args og krasjer; fix-valg: drop fra SKILL.md prose ELLER add accept-and-ignore i argparse).
 
 ## Plan-template format-forbedringer
 [[plan-template-quality]](proposal-plan-template-quality.md)
@@ -87,7 +87,7 @@ Single entrypoint invoked in a fresh thread that drains the GitHub bug queue and
 ## Wiki-enhance: small wiki cleanups
 [[wiki-enhance]](proposal-wiki-enhance.md)
 
-Three narrow wiki improvements: (1) wiki/config.yaml dead-key cleanup (#13) + redundant implementer-key consolidation (#12) + .md-suffix on proposal-links (stops the recurring manual-patching pain since no script writes the suffix today), (2) make bugs/enhancements section split in tasks.md a permanent contract with auto-classification in mill-ghissues-to-tasks (unblocks mill-autofix-bugs), (3) push wiki only at batch-completion (#34) to reduce 40+ commits per task to ~one per batch. Layout/junction-restructure and the move of working state out of wiki onto task branches now live in the separate container-restructure task.
+Three narrow wiki improvements: (1) wiki/config.yaml dead-key cleanup (#13) + redundant implementer-key consolidation (#12) + .md-suffix on proposal-links (stops the recurring manual-patching pain since no script writes the suffix today), (2) make bugs/enhancements section split in tasks.md a permanent contract with auto-classification in mill-ghissues-to-tasks (unblocks mill-autofix-bugs), (3) push wiki only at batch-completion (#34) to reduce 40+ commits per task to ~one per batch. Folded: #46 (mill-spawn merge-flow `prompt_merged_entry` ber bruker skrive body line-by-line via stdin i stedet for å auto-konstruere fra source-taskenes summary + proposal-content) — relatert UX-fix på samme task-creation-flyt som Batch 2 berører; auto-build body fra source proposals, åpne `$EDITOR` for redigering. Layout/junction-restructure og move av working state ut av wiki onto task branches lever nå i separat container-restructure task.
 
 ## Container layout overhaul: wts/, portals/, working state on task branch
 [[container-restructure]](proposal-container-restructure.md)
