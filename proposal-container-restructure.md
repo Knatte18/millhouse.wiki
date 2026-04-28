@@ -246,3 +246,64 @@ The new effective scope of bug 11 is therefore: **layout overhaul + cwd-as-hub e
 ### Should this be filed as its own GH issue?
 
 Optional — the symptom is described above and the root cause is shared with #53/#54 which are already filed. Adding a GH issue for tracking is fine; the task itself already covers the fix scope.
+
+---
+
+## Folded: mill-spawn skips hardlinks (worktrees lack tasks.md hardlink)
+
+**Reported:** 2026-04-28
+**Labels:** bug
+
+### What happens
+
+User invoked `mill-spawn` to create a new worktree. The worktree was created and got the expected junctions (`.millhouse/wiki`, `.active`, etc), but it did NOT get a `tasks.md` hardlink at its root. The hub gets `tasks.md` (hardlinked to `wiki/Home.md`) via mill-setup Phase 4.5, but mill-spawn never replicates the hardlink for new worktrees.
+
+Verified by code inspection: `mill-spawn.py:197` reads `_wiki.read_junctions(wiki_path)` and creates each junction in the new worktree, but there is no parallel `_wiki.read_hardlinks(wiki_path)` call. Compare with `mill-setup` SKILL.md Phase 4.5, which DOES read both `read_junctions` and `read_hardlinks` and creates entries from both.
+
+`wiki/config.yaml` defines:
+
+```yaml
+hardlinks:
+  tasks.md: <WIKI_PATH>/Home.md
+```
+
+This entry is honoured at the hub but ignored at every worktree.
+
+### Why this matters
+
+`tasks.md` is the file the operator opens to see the backlog. Inside the hub, the workflow is "open tasks.md to find what to work on, then `/mill-spawn` to start one". Inside a worktree, the operator can't see the backlog without going back to the hub or to the wiki — a usability regression that makes worktrees feel less self-contained than they should.
+
+It also breaks symmetry with the cwd-as-hub principle (#53): if every worktree should be a peer of the hub for hub-relative state, every worktree should get the same hardlinks.
+
+### Side bug discovered during investigation
+
+The hub's own `tasks.md` is no longer a hardlink to `wiki/Home.md` — `fsutil hardlink list` returns only the hub path, and inodes (per Cygwin `stat`) differ between hub/tasks.md and wiki/Home.md. Likely cause: filter-repo run + mill-setup idempotency-skip. Phase 4.5 step 1 says "if <link-path> already exists and its inode matches <resolved-target>'s inode: skip". The skip may have triggered on a non-hardlinked existing file, leaving the broken state in place. Worth re-examining the idempotency check during this fix — should it detect "exists but not hardlinked" and remediate, not just skip.
+
+### Suggested fix
+
+In mill-spawn, after `read_junctions(wiki_path)` (line 197 of mill-spawn.py), add a parallel block:
+
+```python
+hardlink_templates = _wiki.read_hardlinks(wiki_path)
+for link_rel, target_template in hardlink_templates.items():
+    target = Path(_junction.resolve_target(target_template, tokens))
+    link_path = worktree_path / link_rel
+    link_path.hardlink_to(target)
+```
+
+(Or factor into a helper `_setup.create_hub_links(worktree_path, wiki_path, tokens)` so mill-setup Phase 4.5 and mill-spawn share the same code path. Reduces drift.)
+
+Same audit applies to `mill-claim` — in-place mode also creates hub-relative state and would hit the same omission. mill-cleanup needs the inverse: remove hardlinks at teardown, not just junctions.
+
+### Why this fits container-restructure
+
+mill-spawn / mill-claim per-worktree setup is already getting overhauled here (the cwd-as-hub fold above). Adding hardlink-creation to the same overhaul costs nothing extra and avoids two passes through the same code. The unified helper that handles cwd-relative path-resolution should also be the single owner of "create hub junctions + hardlinks for this worktree".
+
+### Open question
+
+Should hardlinks be replicated to EVERY worktree, or should worktrees get junctions to the hub's hardlink instead? Tradeoff:
+
+- **Hardlinks per worktree (proposed):** symmetric — every worktree is fully self-contained. Cost: each new worktree creates an extra hardlink (negligible). Tasks.md content stays identical across worktrees because they all hardlink to the same source inode (`wiki/Home.md`).
+- **Junction to hub's tasks.md:** smaller diff — worktree just gets a junction to `<hub>/tasks.md`. Cost: indirection, plus the side-bug above (hub's tasks.md isn't currently hardlinked) propagates to worktrees.
+
+Recommend **hardlinks per worktree** — simpler model, matches the symmetry principle of container-restructure (`wts/<repo>/` is just another worktree).
