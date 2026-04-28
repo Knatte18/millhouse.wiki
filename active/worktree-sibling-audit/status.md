@@ -36,5 +36,7 @@ batches:
     review_round: 1
     review_file: active/worktree-sibling-audit/reviews/20260428-092148-code-review-walk-up-helpers-r1.md
   - name: integration-regression-test
-    state: pending
+    state: running
+    implementer_session: b1fbc31b-2074-4e34-a079-9711bbff0cbb
+    start_sha: 450275a9ff5b269a5c7280bb31f289c5b8aef5a4
 ```
