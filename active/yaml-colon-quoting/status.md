@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-mill-plan-skill-prequote-r1
+phase: approved-mill-plan-skill-prequote
 slug: yaml-colon-quoting
 branch: hanf/yaml-colon-quoting
 parent: main
@@ -28,6 +28,7 @@ blocked  2026-04-28T10:03:57Z
 implementing  2026-04-28T10:09:00Z
 approved-adopt-helper-in-writers  2026-04-28T10:14:55Z
 reviewing-mill-plan-skill-prequote-r1  2026-04-28T10:17:46Z
+approved-mill-plan-skill-prequote  2026-04-28T10:19:01Z
 ```
 
 ## Batches
@@ -49,9 +50,10 @@ batches:
     review_round: 1
     review_file: 20260428-101416-code-review-adopt-helper-in-writers-r2.md
   - name: mill-plan-skill-prequote
-    state: reviewing
+    state: approved
     implementer_session: 1d7b48a8-2e1d-4387-bf14-f8c130411bea
     start_sha: 8c47a43a934773c804c37fd791bcfea14f06e786
     commit_sha: 178b78f
     review_round: 1
+    review_file: 20260428-101901-code-review-mill-plan-skill-prequote-r3.md
 ```
