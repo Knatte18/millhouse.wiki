@@ -3,7 +3,7 @@
 ```yaml
 task: 1 — par-A — YAML-quoting i alle writers
 batch: adopt-helper-in-writers
-cards: 6
+cards: 7
 verify: python plugins/mill/unit_tests/run-all.py
 depends-on: [yaml-writer-helper]
 ```
@@ -11,10 +11,10 @@ depends-on: [yaml-writer-helper]
 ## Batch Scope
 
 Route every existing YAML-emitting writer through the helper added in
-Batch 1. Six cards cover: `_active.write` (1 writer, simple), the
-three writers in `_status.py` (`render_initial`, `update_field`,
-`_serialise_batches` — different shapes per call site),
-`_builder_lock.write_lock` (defensive), and the
+Batch 1. Seven cards cover: `_active.write` (1 writer, simple), the
+four writers in `_status.py` (`render_initial`, `update_field`,
+`append_phase`, `_serialise_batches` — different shapes per call site),
+`_builder_lock.acquire` (defensive), and the
 `templates/status-discussing.md` pre-seed (#40 fold). Each card pairs a
 source-file patch with the matching unit-test extension that asserts
 round-trip with at least one risky scalar. After this batch ships,
@@ -22,7 +22,7 @@ every fenced-yaml writer in the mill plugin owns YAML-safe quoting at
 its boundary.
 
 The batch's verify is the project-wide unit-test runner because the
-patches span six source files plus their test counterparts and a
+patches span multiple source files plus their test counterparts and a
 template; running the entire suite is the cleanest way to catch any
 regression. The full suite already runs in well under a minute on
 fixed fixtures so the cost is negligible.
@@ -94,9 +94,13 @@ fixed fixtures so the cost is negligible.
   1. Render with `task_title="contains: colon"` and assert the YAML
      block parses cleanly: `parsed = yaml.safe_load(<top yaml block>)`,
      `assert parsed["task"] == "contains: colon"`.
-  2. Render with `task_description="line one with: colon\nline two"`
-     and assert `parsed["task_description"]` round-trips to the
-     full multi-line string (literal-block scalar preserves newlines).
+  2. Render with `task_description="single line with: colon"` (single
+     line — multi-line literal-block re-indentation is a pre-existing
+     template limitation outside this batch's scope) and assert
+     `parsed["task_description"] == "single line with: colon"`. This
+     pins the `block-scalar-exclusion` decision: the value goes into
+     a literal block scalar without being quoted, and the colon
+     survives because block scalars treat their body as opaque data.
   3. Render with `task_title="plain title"` and assert the rendered
      `task: plain title` line appears verbatim (no extra quotes — pins
      the output-stability-for-safe-inputs decision).
@@ -136,7 +140,47 @@ fixed fixtures so the cost is negligible.
   stays — the safe-input case still produces the bare scalar.
 - **Commit:** `task: yaml-colon-quoting — _status.update_field quotes value via _yaml_writer`
 
-### Card 5: `_status._serialise_batches` adopts type-aware quoting
+### Card 5: `_status.append_phase` routes phase through `quote_scalar`
+
+- **Reads:**
+  - `plugins/mill/scripts/_yaml_writer.py`
+  - `plugins/mill/scripts/_status.py`
+  - `plugins/mill/unit_tests/test-status.py`
+- **Modifies:**
+  - `plugins/mill/scripts/_status.py`
+  - `plugins/mill/unit_tests/test-status.py`
+- **Creates:** none
+- **Requirements:**
+  In `_status.append_phase`, change the YAML-block phase-rewrite line
+  `lines[i] = f"phase: {phase}{eol}"` to
+  `lines[i] = f"phase: {quote_scalar(phase)}{eol}"`. Use the
+  `quote_scalar` import added in Card 3 (or add here if Card 3 has
+  not landed yet — implementer should de-duplicate imports if
+  re-running on a partially patched file).
+  Do NOT change the timeline-row write
+  (`new_row = f"{phase}  {timestamp}\n"`). The timeline block is a
+  ```text``` fence, not a YAML block — its content is opaque and
+  already handles every Python string verbatim. Touching it would
+  reformat the existing column-aligned timeline rows for no semantic
+  gain.
+  Update the function's docstring `phase` parameter description so
+  the contract is explicit: "Written via `_yaml_writer.quote_scalar`
+  inside the YAML block. Phase names from the closed v2 set
+  (`discussing`, `planning`, `coding`, `done`, plus per-round
+  variants like `plan-review-r1`) are YAML-safe and pass through
+  unquoted; the helper guards against future phase names that might
+  contain YAML-special characters."
+  In `test-status.py`, extend the existing `append_phase` test block
+  with one additional assertion: call
+  `append_phase(sp, "weird: phase", "2026-04-22T16:00:00Z")`, then
+  call `read_full(sp)` and assert
+  `data["yaml"]["phase"] == "weird: phase"`. Add a corresponding
+  `print("PASS: append_phase quotes phase with colon")` line. The
+  existing assertion (`assert "phase: discussed" in contents`) stays
+  unchanged — safe-input round-trip still produces a bare scalar.
+- **Commit:** `task: yaml-colon-quoting — _status.append_phase quotes phase via _yaml_writer`
+
+### Card 6: `_status._serialise_batches` adopts type-aware quoting
 
 - **Reads:**
   - `plugins/mill/scripts/_yaml_writer.py`
@@ -175,7 +219,7 @@ fixed fixtures so the cost is negligible.
   Add `print("PASS: …")` lines for each assertion.
 - **Commit:** `task: yaml-colon-quoting — _status._serialise_batches type-aware quoting`
 
-### Card 6: `_builder_lock.write_lock` adopts `quote_scalar`
+### Card 7: `_builder_lock.acquire` adopts `quote_scalar`
 
 - **Reads:**
   - `plugins/mill/scripts/_yaml_writer.py`
@@ -186,8 +230,8 @@ fixed fixtures so the cost is negligible.
   - `plugins/mill/unit_tests/test-builder-lock.py`
 - **Creates:** none
 - **Requirements:**
-  In `_builder_lock.py` line 141 (the `write_lock`/related function
-  that constructs the lockfile body), change
+  In `_builder_lock.py`, in the `body = f"…"` f-string inside
+  `acquire` that constructs the lockfile yaml block, change
   `body = f"```yaml\nslug: {new.slug}\ntimestamp: {new.timestamp}\n```\n"`
   to
   `body = f"```yaml\nslug: {quote_scalar(new.slug)}\ntimestamp: {quote_scalar(new.timestamp)}\n```\n"`.
@@ -195,12 +239,15 @@ fixed fixtures so the cost is negligible.
   module.
   In `test-builder-lock.py`, extend the existing main() body with a
   block that writes a lock with `slug="injected: colon"` (bypassing
-  the regex by direct construction in the test), then reads the lock
-  back and asserts the slug round-trips. Add the matching
-  `print("PASS: …")` line. Existing tests stay intact.
-- **Commit:** `task: yaml-colon-quoting — _builder_lock.write_lock quotes slug+timestamp`
+  the regex by direct construction in the test — pass it to
+  `acquire` after constructing a synthetic `LockInfo` or call
+  `acquire(mill_dir, "injected: colon")` if the public surface
+  permits), then reads the lock back via `read(mill_dir)` and asserts
+  the slug round-trips. Add the matching `print("PASS: …")` line.
+  Existing tests stay intact.
+- **Commit:** `task: yaml-colon-quoting — _builder_lock.acquire quotes slug+timestamp`
 
-### Card 7: `templates/status-discussing.md` pre-seed `plan: null`
+### Card 8: `templates/status-discussing.md` pre-seed `plan: null`
 
 - **Reads:**
   - `plugins/mill/templates/status-discussing.md`
@@ -246,6 +293,7 @@ existing test plus the new round-trip assertions added to
 the new `test-yaml-writer.py` from Batch 1. Exit 0 means: (a) the
 helper still works, (b) every patched writer round-trips its risky
 scalar, (c) the template pre-seed lets `update_field("plan", …)`
-succeed, (d) no existing assertion regressed (in particular, the
+succeed, (d) `append_phase` round-trips a colon-bearing phase, (e)
+no existing assertion regressed (in particular, the
 output-stability assertions for safe inputs in
 `test-active.py`/`test-status.py` still pass).

@@ -42,7 +42,7 @@ batches:
 
 ### Decision: per-call-site-quoting
 
-- **Decision:** Quote at the call site immediately before token substitution or f-string composition. The helper takes `str` → returns `str`. Callers: `_active.write`, `_status.render_initial`, `_status.update_field`, `_status._serialise_batches`, `_builder_lock.write_lock`, and the `mill-plan` SKILL prose (which the SKILL author updates so the SKILL's runtime caller pre-quotes every token before invoking `_render.render`).
+- **Decision:** Quote at the call site immediately before token substitution or f-string composition. The helper takes `str` → returns `str`. Callers: `_active.write`, `_status.render_initial`, `_status.update_field`, `_status.append_phase`, `_status._serialise_batches`, `_builder_lock.acquire`, and the `mill-plan` SKILL prose (which the SKILL author updates so the SKILL's runtime caller pre-quotes every token before invoking `_render.render`).
 - **Rationale:** Each writer already owns its composition logic. Pushing quoting one layer up keeps `_render.render` format-agnostic (it renders Markdown, prompt templates, and YAML blocks alike — coupling it to YAML semantics would over-reach). Tests stay narrow: one writer per test.
 - **Applies to:** adopt-helper-in-writers, mill-plan-skill-prequote.
 
@@ -60,8 +60,8 @@ batches:
 
 ### Decision: output-stability-for-safe-inputs
 
-- **Decision:** `quote_scalar` output for any value containing only YAML-safe characters MUST be byte-identical to the bare value (no quotes added). Locked by an explicit unit test: `assert quote_scalar("plain") == "plain"`. Applies to existing on-disk YAML files: `status.md` and `active.slug.md` written by prior task runs must not be reformatted at next-write.
-- **Rationale:** Every active task branch on every developer's machine has on-disk YAML files. Reformatting them would dirty the worktree and create commit churn for no semantic change. PyYAML's default emitter already produces bare scalars for safe inputs; this decision pins it as a regression test.
+- **Decision:** `quote_scalar` output for any value containing only YAML-safe characters MUST be byte-identical to the bare value (no quotes added). Locked by explicit unit tests: `assert quote_scalar("plain") == "plain"`, `assert quote_scalar("kebab-case-123") == "kebab-case-123"`, etc. **NOT included in the safe-input set:** ISO-8601 timestamp strings (`"2026-04-28T08:35:28Z"`). PyYAML's `SafeDumper` recognises `YYYY-MM-DDTHH:MM:SSZ` strings as YAML 1.1 timestamps and emits them single-quoted to disambiguate from a parsed `datetime`. ISO timestamps therefore belong in the round-trip parametrized list, where the assertion is `yaml.safe_load(f"k: {quote_scalar(v)}")["k"] == v` (which holds for the quoted form), not the byte-identity assertion. Applies to existing on-disk YAML files: `status.md` and `active.slug.md` written by prior task runs that contain only non-timestamp safe inputs must not be reformatted at next-write; files that historically emitted bare ISO timestamps will pick up single quotes on the next write — that is a one-time, semantically equivalent reformat.
+- **Rationale:** Every active task branch on every developer's machine has on-disk YAML files. Reformatting plain-scalar values would dirty the worktree without changing meaning. PyYAML's default emitter produces bare scalars for non-special inputs; the timestamp exception is intrinsic to YAML 1.1 and not negotiable at the helper layer.
 - **Applies to:** all batches.
 
 ### Decision: test-shape-and-risky-scalar-list
@@ -84,13 +84,13 @@ batches:
 
 ### Decision: builder-lock-defensive-quoting
 
-- **Decision:** `_builder_lock.write_lock` adopts `quote_scalar` for both `slug` and `timestamp` even though both inputs are regex-validated / ISO-formatted today. Defensive — kills the f-string anti-pattern in this last writer so the bug class doesn't survive in any active YAML emitter.
+- **Decision:** `_builder_lock.acquire` adopts `quote_scalar` for both `slug` and `timestamp` even though both inputs are regex-validated / ISO-formatted today. Defensive — kills the f-string anti-pattern in this last writer so the bug class doesn't survive in any active YAML emitter.
 - **Rationale:** A future caller could accidentally pass a non-validated slug. The cost of routing through `quote_scalar` is a single function call per lock write; the benefit is the f-string anti-pattern leaves the codebase entirely.
-- **Applies to:** adopt-helper-in-writers (Card 6).
+- **Applies to:** adopt-helper-in-writers (Card 7).
 
 ### Decision: mill-plan-skill-prose-shape
 
-- **Decision:** `plugins/mill/skills/mill-plan/SKILL.md` Phase: Plan section gets a new line after the existing rendering instructions: "Before calling `_render.render`, pre-quote every YAML-bound token value (`<TASK_TITLE>`, `<SLUG>`, `20260428-085017`, `<PARENT_BRANCH>`, `<BATCH_NAME>`, `<BATCH_SLUG>`) via `_yaml_writer.quote_scalar`. The token's substituted value is what lands in a `key: <value>` line, so it must be YAML-safe before substitution." Same instruction covers both `plan-overview.md` and `plan-batch.md` renders.
+- **Decision:** `plugins/mill/skills/mill-plan/SKILL.md` Phase: Plan section gets a new line after the existing rendering instructions: "Before calling `_render.render`, pre-quote every YAML-bound token value (`<TASK_TITLE>`, `<SLUG>`, `<STARTED>`, `<PARENT_BRANCH>`, `<BATCH_NAME>`, `<BATCH_SLUG>`) via `_yaml_writer.quote_scalar`. The token's substituted value is what lands in a `key: <value>` line, so it must be YAML-safe before substitution." Same instruction covers both `plan-overview.md` and `plan-batch.md` renders.
 - **Rationale:** The renders happen inside the SKILL's Claude-driven Python flow, not inside a script. The SKILL prose is the only place where the convention can be described to the next mill-plan run.
 - **Applies to:** mill-plan-skill-prequote.
 

@@ -77,20 +77,25 @@ runs only the new test, so a failure points at exactly one card.
   - `""` (empty string)
   - `" leading space"`
   - `"trailing space "`
+  - `"2026-04-28T08:35:28Z"` (ISO-8601 timestamp — PyYAML's `SafeDumper` recognises this as a YAML 1.1 timestamp and emits it single-quoted; the round-trip assertion still holds because `safe_load` of the quoted form returns the original string)
   For each value `v` in that list, assert
   `yaml.safe_load(f"k: {quote_scalar(v)}")["k"] == v`. Then assert
   identity-on-output for safe inputs:
   `assert quote_scalar("plain") == "plain"`,
   `assert quote_scalar("kebab-case-123") == "kebab-case-123"`,
   `assert quote_scalar("path/to/file") == "path/to/file"`,
-  `assert quote_scalar("2026-04-28T08:35:28Z") == "2026-04-28T08:35:28Z"`,
   `assert quote_scalar("1 — par-A — YAML-quoting") == "1 — par-A — YAML-quoting"`
   (em-dash + Norwegian text must round-trip and NOT be quoted; this
-  pins the `allow_unicode=True` choice). Also test the rejection
-  paths: assert `TypeError` raised by `quote_scalar(42)`; assert
-  `ValueError` raised by `quote_scalar("a\nb")`. Register the new
-  test in `plugins/mill/unit_tests/run-all.py` (the test runner that
-  collects every `test-*.py` and runs it sequentially).
+  pins the `allow_unicode=True` choice). Do NOT add ISO timestamps to
+  the identity-on-output set: PyYAML quotes them by design (see the
+  round-trip list above and `Decision: output-stability-for-safe-inputs`
+  in `00-overview.md`). Also test the rejection paths: assert
+  `TypeError` raised by `quote_scalar(42)`; assert `ValueError`
+  raised by `quote_scalar("a\nb")`.
+  No registration step is needed in `plugins/mill/unit_tests/run-all.py`
+  — the runner glob-discovers every `test-*.py` in its own directory,
+  so dropping the new test file in `plugins/mill/unit_tests/` is
+  sufficient to wire it into the suite.
 - **Commit:** `task: yaml-colon-quoting — add _yaml_writer.quote_scalar with round-trip test`
 
 ## Batch Tests

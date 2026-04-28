@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planning
+phase: plan-fix-r1
 slug: yaml-colon-quoting
 branch: hanf/yaml-colon-quoting
 parent: main
@@ -16,4 +16,6 @@ task_description: |
 discussing  2026-04-28T07:46:41Z
 discussed  2026-04-28T08:35:28Z
 planning  2026-04-28T08:50:17Z
+plan-review-r1  2026-04-28T09:05:16Z
+plan-fix-r1  2026-04-28T09:05:16Z
 ```

@@ -30,7 +30,7 @@ non-string, etc.).
 
 ## Cards
 
-### Card 8: mill-plan SKILL.md pre-quote tokens prose update
+### Card 9: mill-plan SKILL.md pre-quote tokens prose update
 
 - **Reads:**
   - `plugins/mill/skills/mill-plan/SKILL.md`
