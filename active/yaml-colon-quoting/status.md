@@ -37,7 +37,9 @@ batches:
     review_round: 1
     review_file: 20260428-093027-code-review-yaml-writer-helper-r1.md
   - name: adopt-helper-in-writers
-    state: pending
+    state: running
+    implementer_session: 8618044a-ee96-49cd-838d-1d710799a043
+    start_sha: dbf2c37c4568e344dab6548746b2068c718d9358
   - name: mill-plan-skill-prequote
     state: pending
 ```
