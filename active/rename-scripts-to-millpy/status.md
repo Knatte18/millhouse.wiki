@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: discussing
+phase: discussed
 slug: rename-scripts-to-millpy
 branch: hanf/rename-scripts-to-millpy
 parent: main
@@ -14,4 +14,5 @@ task_description: |
 
 ```text
 discussing  2026-04-28T10:21:51Z
+discussed  2026-04-28T11:39:30Z
 ```
