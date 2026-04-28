@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-adopt-helper-in-writers-r1
+phase: blocked
 slug: yaml-colon-quoting
 branch: hanf/yaml-colon-quoting
 parent: main
@@ -24,6 +24,7 @@ implementing  2026-04-28T09:28:18Z
 reviewing-yaml-writer-helper-r1  2026-04-28T09:30:16Z
 approved-yaml-writer-helper  2026-04-28T09:30:27Z
 reviewing-adopt-helper-in-writers-r1  2026-04-28T09:37:55Z
+blocked  2026-04-28T10:03:57Z
 ```
 
 ## Batches
@@ -38,11 +39,14 @@ batches:
     review_round: 1
     review_file: 20260428-093027-code-review-yaml-writer-helper-r1.md
   - name: adopt-helper-in-writers
-    state: reviewing
+    state: blocked
     implementer_session: 8618044a-ee96-49cd-838d-1d710799a043
     start_sha: dbf2c37c4568e344dab6548746b2068c718d9358
     commit_sha: 8c47a43a934773c804c37fd791bcfea14f06e786
     review_round: 1
+    blocked_reason: reviewer crashed: [_review_code] slug='yaml-colon-quoting' round=2 scope=adopt-helper-in-writers
+[_llm_claude] claude claude-sonnet-4-6 (bulk) starting...
+[subprocess] spawn argv=['C:\\Users\\hanf\\AppData\\Roaming\\np
   - name: mill-plan-skill-prequote
     state: pending
 ```
