@@ -71,15 +71,19 @@ This batch performs the entire rename mechanic in one atomic implementation pass
 - **Requirements:** Edit `SHORTCUT_SCRIPTS` so every entry gains a `py` infix: `"mill-add"` → `"millpy-add"`, `"mill-list"` → `"millpy-list"`, etc. — all 13 entries. Also update the comment on the line above the list (currently `# User-callable v2 scripts and v1-ported entrypoints that are safe to expose / # as shortcuts.  Excluded: mill-skills-index, mill-review-*, mill-merge.`) to use the new prefix in the exclusion list (`millpy-skills-index, millpy-review-*`; `mill-merge` stays as-is because it is a skill, not a script). Verify the rendered shortcut wrapper still works: a fresh run of `_shortcuts.write_all` over a tempdir would now create files like `.millhouse/millpy-add.py` (whose body delegates to `<scripts-dir>/millpy-add.py` via the rendered template token `<SCRIPT>`). The template at `plugins/mill/templates/shortcut-wrapper.py` itself does not need editing — it uses `<SCRIPT>` as a token, not a hardcoded name.
 - **Commit:** `task: update _shortcuts.SHORTCUT_SCRIPTS to millpy-* names`
 
-### Card 4: Update CLAUDE.md review-terminology row
+### Card 4: Update CLAUDE.md script-name references (review terminology + repo layout pointers)
 
 - **Reads:**
   - `CLAUDE.md`
 - **Modifies:**
   - `CLAUDE.md`
 - **Creates:** none
-- **Requirements:** Line 19 (the `**API**` row of the Review terminology table) currently reads `| **API** | The three review CLI scripts: \`mill-review-discussion.py\`, \`mill-review-plan.py\`, \`mill-review-code.py\`. |`. Update each of the three script names to its renamed form: `millpy-review-discussion.py`, `millpy-review-plan.py`, `millpy-review-code.py`. Do NOT alter any other line in CLAUDE.md.
-- **Commit:** `task: CLAUDE.md — update review-terminology API row to millpy-* names`
+- **Requirements:** Two surgical edits in `CLAUDE.md`:
+  1. **Line ~19, Review terminology table:** the `**API**` row currently reads `| **API** | The three review CLI scripts: \`mill-review-discussion.py\`, \`mill-review-plan.py\`, \`mill-review-code.py\`. |`. Update each of the three script names to its renamed form: `millpy-review-discussion.py`, `millpy-review-plan.py`, `millpy-review-code.py`.
+  2. **`## Repo layout pointers` section:** the bullet `- \`plugins/mill/scripts/\` — flat Python (no submodules); \`mill-*.py\` CLI scripts + \`_*.py\` helpers. ...` contains the wildcard `mill-*.py` referring to the CLI script naming convention. Update the wildcard to `millpy-*.py`. The remainder of the bullet (`+ \`_*.py\` helpers. Helpers hold only production code; no \`if __name__ == "__main__":\` smoke-test blocks.`) stays unchanged — `_*.py` for helpers is unaffected by this task.
+
+  Make ONLY these two substitutions. Do not touch unrelated prose, headings, or other lines. After this card, `git grep -E 'mill-[a-z*]+\.py' CLAUDE.md` returns zero matches (any remaining `mill-` matches are skill names like `mill-merge`, `mill-receiving-review`, or terms like `mill-managed`, never `.py` filenames).
+- **Commit:** `task: CLAUDE.md — update script references to millpy-* (API row + repo layout pointers)`
 
 ### Card 5: Update 5 existing SKILL.md files for renamed-script invocations
 

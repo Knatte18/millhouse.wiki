@@ -136,7 +136,7 @@ This task fixes both at once via a single, hard-break design: rename every entry
 
 ### D10 — Single-batch execution
 
-- **Decision:** All 17 script renames + 8 test renames + every reference update + the new `--proposal-body-file` flag + the new `mill-skills-from-scripts` skill ship together. The 12 new SKILL.md files are produced by running the new skill once at the end of the implementation, before the final tests run.
+- **Decision:** All 17 script renames + 7 test renames + every reference update + the new `--proposal-body-file` flag + the new `mill-skills-from-scripts` skill ship together. The 12 new SKILL.md files are produced by running the new skill once at the end of the implementation, before the final tests run.
 - **Rationale:** No logical seam to split on. Every test references a script and most scripts are referenced by skills/CLAUDE.md/_shortcuts. Splitting into multiple batches creates a window where some files use the new name and others use the old, breaking tests in transit.
 - **Rejected:** Per-script staged renames (slow, painful, no risk reduction since rename mechanics are mechanical).
 

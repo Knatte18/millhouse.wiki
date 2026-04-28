@@ -52,7 +52,7 @@ Final batch. The implementer follows the instructions in `plugins/mill/skills/mi
   - `plugins/mill/skills/mill-vscode/SKILL.md`
   - `plugins/mill/skills/mill-worktree/SKILL.md`
   - `plugins/mill/skills/mill-fetch-issues/SKILL.md`
-- **Requirements:** Follow the instructions in `plugins/mill/skills/mill-skills-from-scripts/SKILL.md` exactly. For each of the 12 scripts listed in `Reads:`:
+- **Requirements:** Follow the instructions in `plugins/mill/skills/mill-skills-from-scripts/SKILL.md` for steps 1–4 only. **Do NOT execute steps 5–6 from the SKILL.md** (the skills-index run and commit) — Card 18 owns that step with a separate commit. This card commits ONLY the 12 generated SKILL.md files. For each of the 12 scripts listed in `Reads:`:
   1. Read the script file. Locate the module docstring (the triple-quoted block at file top).
   2. Extract line 1 of the docstring (the first textual line inside the triple quotes). Confirm it matches `mill-<X> — <one-liner>` shape; the substring after `—` is the description.
   3. Draft a SKILL.md body matching the canonical shape from the shared decision `generated-skill body shape`:

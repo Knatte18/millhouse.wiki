@@ -24,6 +24,7 @@ Adds the `--proposal-body-file <path>` flag to `millpy-add.py` (folded scope fro
   - `plugins/mill/scripts/millpy-add.py`
   - `plugins/mill/unit_tests/test-shortcut-wrapper.py`
   - `plugins/mill/unit_tests/test-mill-merge-inplace.py`
+  - `plugins/mill/unit_tests/test-millpy-spawn.py`
   - `.millhouse/wiki/active/rename-scripts-to-millpy/discussion.md`
 - **Modifies:** none
 - **Creates:**
@@ -52,6 +53,7 @@ Adds the `--proposal-body-file <path>` flag to `millpy-add.py` (folded scope fro
   - `plugins/mill/scripts/millpy-add.py`
 - **Creates:** none
 - **Requirements:**
+  - **Preserve / ensure `main(argv)` signature.** `main()` MUST be declared as `def main(argv: list[str] | None = None) -> int` and pass `argv` through to `parser.parse_args(argv)`. The current implementation already has this shape (see line 96 in the pre-rename file); do NOT regress it to `parser.parse_args()` (no-arg) form — Card 11's tests invoke `main([...])` with an argv list, and a regression here breaks all three tests with `TypeError`.
   - In `main()`, replace the existing `parser.add_argument("--proposal-body", ...)` with a mutually-exclusive group containing both flags:
 
     ```python
@@ -108,13 +110,13 @@ Adds the `--proposal-body-file <path>` flag to `millpy-add.py` (folded scope fro
 - **Modifies:**
   - `plugins/mill/skills/mill-add/SKILL.md`
 - **Creates:** none
-- **Requirements:** The skill body already documents `--proposal-body` (and demonstrates heredoc patterns in PowerShell). Add a paragraph in the `## How to call the script` section recommending `--proposal-body-file` as the preferred way to pass long bodies, and update one of the two examples (the "Example — task with proposal" block) to demonstrate the file-based flow:
+- **Requirements:** Card 5 (in `foundation-rename`) already updated `mill-add.py` → `millpy-add.py` references in this SKILL.md; this card adds ONLY the new `--proposal-body-file` flag documentation. The skill body already documents `--proposal-body` (and demonstrates heredoc patterns in PowerShell). Add a paragraph in the `## How to call the script` section recommending `--proposal-body-file` as the preferred way to pass long bodies, and update one of the two examples (the "Example — task with proposal" block) to demonstrate the file-based flow:
 
   - Add a one-line note after the existing `--proposal-body` notes block: "For bodies longer than ~30 chars or containing backticks/quotes, prefer `--proposal-body-file <path>` — write the body to a temp file (e.g. `.scratch/proposal-<slug>.md`) and pass the path. Avoids heredoc-quoting issues that mangle markdown."
   - Replace the "Example — task with proposal" code block (currently uses PowerShell `@"..."@` heredoc) with a two-step example: (1) write a temp file via `Set-Content` or equivalent, (2) invoke `millpy-add.py mill-review-ensemble --title "..." --summary "..." --proposal-body-file .scratch/proposal-mill-review-ensemble.md`. Keep the original heredoc example as well, but mark it explicitly as the "short body" form (renamed from "task with proposal" → "task with short proposal body").
   - The frontmatter `description:` field stays as-is (the description still accurately describes what mill-add does; the new flag is a parameter, not a behavior change).
   - The skill name (`mill-add` in frontmatter) and skip-list-eligibility (mill-add is in `SKILL_GENERATOR_SKIP`) ensure this hand-written content survives generator regeneration.
-  - Do NOT change unrelated prose, examples, error tables, or non-goals sections.
+  - Do NOT change unrelated prose, examples, error tables, or non-goals sections. Do NOT touch the `mill-add.py` → `millpy-add.py` references — those were already substituted in Card 5.
 - **Commit:** `task: mill-add SKILL.md — document --proposal-body-file flag`
 
 ## Batch Tests

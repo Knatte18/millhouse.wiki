@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planning
+phase: plan-fix-r1
 slug: rename-scripts-to-millpy
 branch: hanf/rename-scripts-to-millpy
 parent: main
@@ -17,4 +17,6 @@ task_description: |
 discussing  2026-04-28T10:21:51Z
 discussed  2026-04-28T11:39:30Z
 planning  2026-04-28T11:52:25Z
+plan-review-r1  2026-04-28T12:03:17Z
+plan-fix-r1  2026-04-28T12:05:04Z
 ```
