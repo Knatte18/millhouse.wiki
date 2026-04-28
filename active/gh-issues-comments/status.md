@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: discussing
+phase: discussed
 slug: gh-issues-comments
 branch: hanf/gh-issues-comments
 parent: main
@@ -14,4 +14,5 @@ task_description: |
 
 ```text
 discussing  2026-04-28T11:53:21Z
+discussed  2026-04-28T12:14:32Z
 ```
