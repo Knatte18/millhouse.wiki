@@ -133,6 +133,8 @@ This batch performs the entire rename mechanic in one atomic implementation pass
   - `plugins/mill/unit_tests/test-millpy-vscode.py`
   - `plugins/mill/unit_tests/test-millpy-worktree.py`
   - `plugins/mill/unit_tests/test-mill-merge-inplace.py`
+  - `plugins/mill/unit_tests/test-abandon.py`
+  - `plugins/mill/unit_tests/test-cleanup.py`
 - **Modifies:**
   - `plugins/mill/unit_tests/test-millpy-claim.py`
   - `plugins/mill/unit_tests/test-millpy-color.py`
@@ -141,6 +143,8 @@ This batch performs the entire rename mechanic in one atomic implementation pass
   - `plugins/mill/unit_tests/test-millpy-terminal.py`
   - `plugins/mill/unit_tests/test-millpy-vscode.py`
   - `plugins/mill/unit_tests/test-millpy-worktree.py`
+  - `plugins/mill/unit_tests/test-abandon.py`
+  - `plugins/mill/unit_tests/test-cleanup.py`
 - **Creates:** none
 - **Requirements:** Each renamed unit test contains references to the script it exercises in the form `"mill-<X>.py"` or `"mill-<X>"` (script-stem strings used in path construction, runpy.run_path arguments, or argparse mock setup). Update all such references to the `millpy-` form. Use grep on each file: `grep -nE 'mill-(claim|color|fetch-issues|spawn|terminal|vscode|worktree)' <file>` — every match in a string context that refers to the script being tested gets the `py` infix; matches in unrelated contexts (e.g. branch names like `"mill-merge"`, slug strings like `"some-task"`) stay. The `test-mill-merge-inplace.py` file is included in the Reads list to verify it has NO references to renamed scripts (only to `mill-merge` skill state and `_inplace.py`); if it does have script references, update them too — but do NOT rename the file itself. After this card, `git grep -E 'mill-(claim|color|fetch-issues|spawn|terminal|vscode|worktree)\.py' plugins/mill/unit_tests/` returns no hits.
 - **Commit:** `task: 7 renamed unit tests — update internal millpy-* references`
