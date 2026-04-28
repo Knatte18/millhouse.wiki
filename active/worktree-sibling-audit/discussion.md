@@ -181,6 +181,32 @@ Helper logic relies on this: relative output → resolve against `git_root` → 
 
 **Codeguide unit tests:** none — `codeguide` plugin has no unit-test scaffold and is not getting one in this task. The integration test below provides codeguide regression coverage.
 
+### Existing unit-test impact (mandatory updates)
+
+Adding `resolve_main_worktree_root` unconditionally at the top of `resolve_wiki_path` / `resolve_worktrees_dir` breaks every existing test in `test-paths.py` that uses a plain `mkdir`-only fixture (no `git init`). On the unfixed tempfile-only fixtures, `git rev-parse --git-common-dir` returns `returncode=1` and the wrappers raise `SystemExit`.
+
+Every existing test in `test-paths.py` that calls `resolve_wiki_path(...)` or `resolve_worktrees_dir(...)` MUST be updated to patch the walk-up so the test stays pure (no real `git` subprocess):
+
+```python
+from unittest.mock import patch
+
+with patch("_paths.resolve_main_worktree_root", return_value=hub):
+    got = _paths.resolve_wiki_path(hub)
+```
+
+Specific call sites to patch (verified — these all use `tempfile` + `mkdir` and would fail post-fix):
+- `test-paths.py:30–36` — hub-form default.
+- `test-paths.py:38–44` — prefix-form default.
+- `test-paths.py:46–54` — absolute `paths.wiki:` override.
+- `test-paths.py:56–64` — relative `paths.wiki:` override.
+- `test-paths.py:66–73` — empty `paths:` block fall-through.
+- `test-paths.py:75–82` — no `paths:` key fall-through.
+- `test-paths.py:84–96` — malformed YAML propagation.
+
+The existing `test-inplace.py` already mocks `resolve_worktrees_dir` directly (see [test-inplace.py:49,67,87,108](plugins/mill/unit_tests/test-inplace.py#L49)) so it bypasses the walk-up entirely — no changes needed there. Plan writer must verify this assumption when scoping batches.
+
+New tests for `resolve_main_worktree_root` itself mock `_subprocess_util.run` (one level deeper); the walk-up wrapper tests mock `resolve_main_worktree_root` (one level shallower). Both layers must be present so each function is tested in isolation.
+
 ### Integration test (slow; real git)
 
 **`integration_tests/test-worktree-sibling-resolution.py`** — NEW.
@@ -215,6 +241,7 @@ The wrapper changes (`resolve_wiki_path`, `resolve_worktrees_dir`, codeguide's `
 - **Q:** Should codeguide be fixed in this task or deferred? **A:** Same task. Same bug class, same mechanism, identical-twin module already requires lockstep handling.
 - **Q:** Mock-only or real-git tests? **A:** Both. Mocks for unit-suite speed (`test-paths.py` only — codeguide has no unit-test scaffold); one new integration test against real `git init`/`git worktree add` as the regression guard for mill wrappers AND codeguide's anchor helper.
 - **Q:** Should codeguide get a unit test for the new walk-up helper? **A:** No — codeguide has no unit-test scaffold and is not getting one in this task. The integration test (which exercises real `git worktree`) covers codeguide regression.
+- **Q:** What happens to the existing `test-paths.py` tests after the walk-up lands? **A:** They break (the tempfile-only fixtures aren't real git repos, so `git rev-parse --git-common-dir` fails). Plan must update every existing `resolve_wiki_path` / `resolve_worktrees_dir` test to patch `_paths.resolve_main_worktree_root` so the tests stay pure. `test-inplace.py` already mocks `resolve_worktrees_dir` and is unaffected.
 - **Q:** What does the audit-test assert? **A:** That `resolve_wiki_path` and `resolve_worktrees_dir` return identical paths whether called from the main worktree or from a child worktree, against a real-`git` fixture in both hub-form and prefix-form layouts.
 - **Q:** Land before or after container-restructure? **A:** Before. Live bug today; walk-up is layout-agnostic so container-restructure inherits the fix.
 - **Q:** Did bug 1 actually use a walk-up mechanism that this task generalises? **A:** No — bug 1 only added a config-override escape hatch (`paths.wiki:`) plus `slug`/`branch` fields in `status.md`. The walk-up is new in this task; the proposal's wording ("apply the bug-1 fix mechanism") is misleading and is corrected here.
