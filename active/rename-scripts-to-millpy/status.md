@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: implementing
+phase: reviewing-foundation-rename-r1
 slug: rename-scripts-to-millpy
 branch: hanf/rename-scripts-to-millpy
 parent: main
@@ -24,6 +24,7 @@ plan-fix-r2  2026-04-28T12:16:46Z
 plan-review-r3  2026-04-28T12:23:24Z
 planned  2026-04-28T12:23:41Z
 implementing  2026-04-28T12:30:21Z
+reviewing-foundation-rename-r1  2026-04-28T12:52:38Z
 ```
 
 ## Batches
@@ -31,10 +32,11 @@ implementing  2026-04-28T12:30:21Z
 ```yaml
 batches:
   - name: foundation-rename
-    state: running
+    state: reviewing
     implementer_session: 1777326d-e455-4506-b0b9-0a254924b5dd
     start_sha: e4aa4a8579ce974ec3825baa13ef364c3ff93d35
-    review_round: 0
+    commit_sha: e4bff62f4b4984a3702b4ac01851ed21b5b29c15
+    review_round: 1
   - name: proposal-body-file
     state: pending
   - name: skill-generator
