@@ -1,6 +1,6 @@
 ## Summary
 
-Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff.
+Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Pluss en relatert wiki-concurrency-bug (2026-04-28): `sync_pull` og `write_commit_push` tar IKKE wiki-låsen selv — to parallelle wiki-operasjoner racer på FETCH_HEAD og krasjer med "Cannot fast-forward to multiple branches".
 
 ## Scope
 
@@ -9,7 +9,7 @@ Alle treffer enten mill-go SKILL.md eller direkte støttescript som mill-go bruk
 ## Foreslåtte batches
 
 1. **mill-go SKILL.md prose** — alle prose-fixes (#15, #16, #19, #22, #25, #28)
-2. **`_wiki.py` lock-API** — gjør `acquire_lock`/`release_lock` symmetriske, oppdater mill-go-prose med riktig kallmønster (#27)
+2. **`_wiki.py` lock-API + lock-coverage** — gjør `acquire_lock`/`release_lock` symmetriske (#27), OG få `sync_pull`/`write_commit_push` til selv å ta/slippe låsen så enhver wiki-operasjon er serialisert mot andre prosesser på samme maskin (2026-04-28-funnet, se nedenfor). Oppdater mill-go-prose med riktig kallmønster.
 
 ## Original GitHub issues (verbatim)
 
@@ -447,3 +447,75 @@ Same skill section caused the lock-API confusion in #27. The handoff section of 
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** small_enchancements
 - **Timestamp:** 2026-04-26T17:30:00Z
+
+---
+
+### Bug (2026-04-28) — _wiki.sync_pull / write_commit_push do not acquire the lock; concurrent git operations race on FETCH_HEAD
+
+**Labels:** bug
+
+#### What happened
+
+User spawned worktree A, started `mill-go` inside worktree A, and WHILE mill-go was starting up, ran `mill-spawn` again from the main worktree to start a second task. The second `mill-spawn` crashed with:
+
+```
+WikiPushError: git pull --ff-only failed: 'fatal: Cannot fast-forward to multiple branches.'
+  File "_wiki.py", line 230, in sync_pull
+  File "mill-spawn.py", line 118, in main
+```
+
+After the crash, the wiki repo state was clean (FETCH_HEAD held only `master`, single branch on remote, manual `git pull --ff-only` succeeded). The error happened only at the moment two processes were both running git fetches against the wiki clone simultaneously.
+
+#### Root cause
+
+The wiki clone is shared across every worktree on the developer's machine (per the module docstring of `_wiki.py`). The lock model documented at `_wiki.py:10–20` says writers must serialize via `acquire_lock` / `release_lock`. But neither of the two main wiki-touching helpers actually acquires the lock itself:
+
+- `_wiki.sync_pull(wiki_path)` — runs `git pull --ff-only` directly. No lock.
+- `_wiki.write_commit_push(wiki_path, paths, msg)` — runs `git add` → `git commit` → `git push`, and on push-rejection does `git pull --rebase`. No lock.
+
+Callers like `mill-spawn.py:118`, `mill-claim.py:177`, `mill-cleanup.py:406` call `sync_pull` BEFORE doing any state mutation, which means the pull happens entirely outside the lock window. mill-go's per-batch state writes go through `write_commit_push` — also unlocked.
+
+When two processes overlap — one in `sync_pull`, another in `write_commit_push`'s rebase fallback (or two `sync_pull`s back-to-back) — both run `git fetch` concurrently. Git's FETCH_HEAD file is rewritten by both processes; one of them sees a partially-updated FETCH_HEAD with multiple "for-merge" entries, and `git pull --ff-only` then dies with `Cannot fast-forward to multiple branches.` (this exact error string is from `git/builtin/pull.c` when `merge_heads.nr > 1`).
+
+This is a coverage bug in the wiki concurrency model, not just a signature bug like #27. The lock infrastructure exists; the helpers that need it just don't take it.
+
+#### Why it doesn't surface in single-worktree single-process flows
+
+In normal single-process work, `sync_pull` and `write_commit_push` run sequentially within one process, so there is no race. The bug only manifests when:
+
+1. Two `mill-*` invocations overlap in wall-clock time, OR
+2. mill-go in one worktree is doing per-batch wiki commits (state transitions) while the operator runs `mill-spawn` / `mill-claim` / `mill-cleanup` from another worktree
+
+Both scenarios are entirely legitimate workflows — the whole point of the worktree model is to do tasks in parallel. So the bug will get hit again the moment the operator spawns a second worktree while a long-running mill-go is active in the first.
+
+#### Suggested fix
+
+Move lock acquisition INTO `sync_pull` and `write_commit_push` themselves. Every entry into the wiki clone (read-via-pull or write-via-commit-push) should be wrapped in `acquire_lock` → operation → `release_lock`. The `slug` argument can be derived from the active.slug.md of the calling worktree, OR passed explicitly.
+
+This subsumes #27's lock-API rework: if the helpers manage the lock themselves, callers never need to think about acquire/release at all, and the asymmetric-signature trap from #27 disappears because callers stop touching the lock API directly.
+
+Alternative: keep the lock external, but require every caller to bracket sync_pull/write_commit_push with `acquire_lock`/`release_lock`. Fragile (easy to forget — exactly the failure mode here) and doesn't fix #27's API trap.
+
+Recommended: helpers own the lock. Update mill-go SKILL.md, mill-spawn, mill-claim, mill-cleanup to drop their own acquire/release calls. The helpers are the right level of abstraction for the lock contract.
+
+#### Open questions
+
+- Is there any wiki operation that legitimately wants to NOT take the lock? (E.g. a read-only `git log` query.) — if yes, expose those as separate helpers that document their unlocked status. If no, the lock-everywhere rule is unconditional.
+- Should the lock auto-detect "I'm already held by my own slug" and reclaim instead of waiting? (Cf. #27's stale-self-lock recommendation.) Yes — same fix benefits both bugs.
+
+#### Cleanup
+
+After the crash the wiki was already in a clean state, so the operator just re-ran `mill-spawn` and it succeeded. No data loss; the second mill-spawn just had to be retried manually.
+
+#### Cross-refs
+
+- #27 — same `_wiki.py` lock subsystem, signature side. Fix this together.
+- mill-spawn.py:118, mill-claim.py:177, mill-cleanup.py:406 — current call sites of unlocked `sync_pull`.
+- _spawn_core.py:475, _spawn_core.py:605, _spawn_core.py:712, mill-add.py:178, mill-cleanup.py:387, mill-abandon.py:97 — current call sites of unlocked `write_commit_push`.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** main (post bug-1 merge)
+- **Timestamp:** 2026-04-28
+- **Reproduction:** spawn worktree A → start mill-go in A → run mill-spawn from main while A is starting up → crash in `_wiki.sync_pull`.
