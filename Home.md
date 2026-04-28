@@ -88,3 +88,8 @@ Single entrypoint invoked in a fresh thread that drains the GitHub bug queue and
 [[wiki-enhance]](proposal-wiki-enhance.md)
 
 Consolidates four wiki-organization concerns into one task: (1) wiki/config.yaml dead-key cleanup + .md-suffix on proposal links (folds wiki-config-cleanup, issues #12 #13), (2) replace deep .millhouse/wiki/ + tasks.md hardlink with a .wiki/ junction at hub root (so Home.md is shallow-navigable AND its proposal links resolve correctly), (3) make the bugs/enhancements section split in Home.md a permanent contract with auto-classification in mill-ghissues-to-tasks (folds split-bugs-tasks-lists), (4) reduce wiki commit noise by pushing only at batch-completion plus an explicit mill-checkpoint command for cross-machine sync (folds wiki-commit-noise, issue #34; Alt B split-storage ruled out because it breaks cross-worktree visibility for mill-terminal et al).
+
+## Container layout overhaul: wts/, portals/, working state on task branch
+[[container-restructure]](proposal-container-restructure)
+
+Restructure the container layout for mill-managed projects: every worktree (including the main one, named after the repo) lives in <container>/wts/, with a portals/ sibling holding junctions to all worktrees and a per-worktree .others junction pointing back. Working state (reviews/, discussion.md, plan/, status.md) moves OUT of the wiki and ONTO the task branch in the hub repo — preserved in git history, removed before squash-merge so parent stays clean. Wiki shrinks to just tasks.md + proposal-*.md + _Sidebar.md + config.yaml. Five batches: wts/+main-rename, portals/+.others, move-state-to-branch, update-cross-worktree-consumers, docs+migration. Drives the design discussions from 2026-04-27/28.
