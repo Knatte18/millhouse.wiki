@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-walk-up-helpers-r1
+phase: approved-walk-up-helpers
 slug: worktree-sibling-audit
 branch: hanf/worktree-sibling-audit
 parent: main
@@ -21,6 +21,7 @@ plan-review-r1  2026-04-28T09:03:11Z
 planned  2026-04-28T09:03:18Z
 implementing  2026-04-28T09:10:52Z
 reviewing-walk-up-helpers-r1  2026-04-28T09:19:13Z
+approved-walk-up-helpers  2026-04-28T09:22:24Z
 ```
 
 ## Batches
@@ -28,11 +29,12 @@ reviewing-walk-up-helpers-r1  2026-04-28T09:19:13Z
 ```yaml
 batches:
   - name: walk-up-helpers
-    state: reviewing
+    state: approved
     implementer_session: f40d1ede-c83d-4de2-9f00-1c89e3f12cce
     start_sha: f845e0d5da5267285eeccd7c0a712e539ae456ad
     commit_sha: 450275a9ff5b269a5c7280bb31f289c5b8aef5a4
     review_round: 1
+    review_file: active/worktree-sibling-audit/reviews/20260428-092148-code-review-walk-up-helpers-r1.md
   - name: integration-regression-test
     state: pending
 ```
