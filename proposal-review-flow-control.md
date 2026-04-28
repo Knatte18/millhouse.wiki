@@ -148,6 +148,55 @@ Pairs naturally with the convergence rule (issue #6): pre-review catches NITs de
 
 ---
 
+### 2026-04-28 finding — _review_plan.run() reviews EVERY batch every round, ignoring prior APPROVE verdicts
+
+**Labels:** bug
+
+#### What happens
+
+`_review_plan.run()` has no per-batch state across rounds. At each round it globs `plan_dir / "??-*.md"` and submits a review job for every batch file, regardless of whether the batch already received APPROVE in an earlier round. Plus a holistic review on top.
+
+Code reference (`_review_plan.py:211–258`):
+
+```python
+batch_files = sorted(
+    p for p in plan_dir.glob("??-*.md") if p.name != "00-overview.md"
+)
+...
+for batch_path in batch_files:
+    future = ex.submit(_review_one_batch, ...)
+```
+
+#### Why this matters
+
+Plan reviews can run multiple rounds. With N batches and R rounds, the system fires N×R reviews. If batch K converged on round 1 and only batch K+1 still has REQUEST_CHANGES on round 2, K still gets re-reviewed in round 2 — pure waste. Reviewer LLM cost scales linearly with this.
+
+A typical 5-batch plan that converges in 3 rounds today fires 15 batch-reviews + 3 holistic-reviews = 18 LLM calls. With per-batch state and skip-approved logic, the same plan would fire ~7-8 (batches drop out as they approve). Roughly 2× cost reduction on plan-review.
+
+Same wastefulness pattern likely exists in `_review_code.run()` — worth checking during the fix; if it's there too, fold into the same change.
+
+#### Suggested fix
+
+Track per-batch verdicts in `_review_plan.run` (or read from the existing per-batch `status.md` if available). Each round, only submit reviews for batches with state `not in {APPROVE}`. Holistic continues every round (it's by definition cross-batch and a single APPROVE doesn't cap the view).
+
+If `status.md` is the source of truth: `_review_plan.run` reads each batch's `review_state`, skips the ones already APPROVE'd, queues the rest. If status.md isn't reliable (per the round-counter bug folded into bug 7), the function may need its own scratch state file in `plan_dir/.review-state.json`.
+
+Edge case: a batch that was APPROVE'd in round 1 but where another batch's REQUEST_CHANGES forces a fix that ALSO touches the approved batch's surface. Today this would be re-caught by the next round's blanket re-review. With skip-approved, it would slip through. Mitigation: if any batch's content (mtime or checksum) changes between rounds, force-re-review. Cheap to detect.
+
+#### Why this fits review-flow-control (bug 9)
+
+Bug 9 already handles related review-flow optimizations: `--max-rounds` cap (#4), convergence rule documenting 0-BLOCKING termination (#6), pre-validator to short-circuit mechanical NITs (#10). Skip-approved-across-rounds is the same shape: don't run reviews you don't need to. All four optimizations target `_review_plan.run` and `_review_code.run` — bundling them keeps the change-area cohesive and avoids serial round-trips through the same code.
+
+Bug 7 (review-bugs) is the more natural home, but bug 7 is currently in flight (active worktree); folding into bug 9 lets this proceed without blocking on bug 7's merge.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Reported:** 2026-04-28
+- **Code reference:** `plugins/mill/scripts/_review_plan.py:211-258`
+
+---
+
 ### Issue #59 — mill-start SKILL.md prescribes --slug/--round flags that mill-review-discussion.py CLI rejects
 
 **Labels:** enhancement
