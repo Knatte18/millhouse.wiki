@@ -3,7 +3,7 @@
 ## Bugs
 
 ## (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
-[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md) [active]
+[[mill-merge-parent-fallback]](proposal-mill-merge-parent-fallback.md) [done]
 
 `mill-merge` og `mill-cleanup` leser parent-branch utelukkende fra `status.md`. Worktrees laget av `mill-worktree` har ingen `status.md` og kan dermed ikke merges/cleanup-es automatisk. Fix: les `.millhouse/parent.txt` som fallback. Folded: #42 (`_paths.resolve_wiki_path` returnerer feil sti fra worktree — faller til prefix-form `<container>/worktrees/<slug>.wiki`, påvirker 13+ mill-scripts) — `_paths.resolve_git_root` (eller ny `resolve_hub_root`) må bruke `git rev-parse --git-common-dir` for å detektere worktree-state og resolve siblings mot hub. Folded: #47 (samme rotårsak som #42, mer detaljert reproducer fra hanf/mill-merge-parent-fallback worktree). Folded: #45 (mill-merge Step 10 kjører `git worktree remove --force <self>` som GUARANTEED feiler på Windows fra inne i target-worktreet — drop steget fra mill-merge SKILL.md helt, branch-deletion er nok; worktree-cleanup hører hjemme i en separat post-session flow).
 
