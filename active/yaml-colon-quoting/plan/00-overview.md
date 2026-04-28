@@ -3,7 +3,7 @@
 ```yaml
 task: 1 — par-A — YAML-quoting i alle writers
 slug: yaml-colon-quoting
-approved: false
+approved: true
 started: 20260428-085017
 parent: main
 root: ""
