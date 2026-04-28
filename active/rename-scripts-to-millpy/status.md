@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 slug: rename-scripts-to-millpy
 branch: hanf/rename-scripts-to-millpy
 parent: main
@@ -23,4 +23,19 @@ plan-review-r2  2026-04-28T12:15:30Z
 plan-fix-r2  2026-04-28T12:16:46Z
 plan-review-r3  2026-04-28T12:23:24Z
 planned  2026-04-28T12:23:41Z
+implementing  2026-04-28T12:30:21Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: foundation-rename
+    state: pending
+  - name: proposal-body-file
+    state: pending
+  - name: skill-generator
+    state: pending
+  - name: generate-skills
+    state: pending
 ```
