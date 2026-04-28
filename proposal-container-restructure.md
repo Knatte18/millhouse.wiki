@@ -122,3 +122,84 @@ c:/Code/millhouse/wts/bug-X/
 - `wiki-enhance` (separate task) — narrower wiki-only changes (config cleanup, .md-suffix on links, bugs/enhancements split, push cadence). Lands independently; no blocking dependency in either direction.
 - `mill-autofix-bugs` (downstream) — autonomous bug-runner. Consumes the bugs/enhancements split from wiki-enhance Batch 2; doesn't otherwise depend on container-restructure.
 - 2026-04-27 GH-Wiki dedicated-repo discussion — explored as Batch 0 of the previous wiki-enhance draft, then dropped because the leaner wiki (after container-restructure moves working state out) makes a dedicated repo unnecessary.
+- Folded #53 (mill-setup cwd vs git toplevel) and #54 (gitignore /-anchored entries in wrong file) — see below. Both are mill-setup hub-detection / hub-relative bugs surfaced by a downstream consumer (NORCE-DrillingAndWells/Models) where hub is a subfolder of an existing repo, not a standalone clone. Container-restructure is rewriting hub-form detection anyway (point 5 in Why above), so these belong here.
+
+---
+
+## Folded: #53 — mill-setup must operate relative to cwd, not git rev-parse --show-toplevel
+
+**Labels:** bug
+**Filed:** 2026-04-28T08:22:14Z
+**Source repo:** NORCE-DrillingAndWells/Models — downstream consumer of mill plugins, hub-as-subfolder-of-repo
+
+### What this issue says
+
+mill-setup must operate relative to cwd, not `git rev-parse --show-toplevel`.
+
+Context: user ran `/mill-setup` from a subfolder cwd (`<repo>/src/csharp/NORCE.Models`). The skill's Phase 3.5 derives `<HUB_PATH>` via `git rev-parse --show-toplevel`, which resolved to the repo root and not the cwd. As a result:
+
+- The wiki was cloned as a sibling of the repo root
+- `.millhouse/` directory and shortcut wrappers were created at the repo root
+- `tasks.md` hardlink was created at the repo root
+- `.vscode/settings.json` and the `.gitignore` mill-managed block were written at the repo root
+- None of these landed in the cwd the user was working from
+
+Expected behaviour: when mill-setup is invoked from a subfolder, ALL setup output (junctions, hardlinks, `.millhouse/`, `.vscode/`, `.gitignore` block, wiki sibling location) should be relative to cwd, not the git toplevel. The cwd is the user's effective hub for that session.
+
+This also means `_sibling.py wiki <path>` should be passed cwd rather than the git toplevel — otherwise the wiki ends up beside the repo root instead of beside the user's working directory.
+
+Workaround applied: ran the skill once at repo root, then manually created `.millhouse/wiki` junction in cwd. The pre-existing tracked `tasks.md` in the cwd subfolder also blocks the hardlink phase from running there safely — the skill should at minimum detect that conflict and prompt rather than silently fail or clobber.
+
+### Why this fits container-restructure
+
+Container-restructure is already rewriting hub-form detection (point 5 in Why) because `repo_root.name == "hub"` is brittle. #53 is a related symptom of the same underlying problem: the hub is wherever-the-user-is, not wherever-the-git-toplevel-is. The two fixes are in the same code area (mill-setup phase 3 / hub detection) and should land together.
+
+The new hub-form detection (per container-restructure design) is "main worktree's directory name equals the repo's short-name OR cwd" — which #53 directly informs. Cwd-as-hub is a legitimate use case for downstream consumers where the mill plugins are installed but the project isn't a standalone mill clone.
+
+---
+
+## Folded: #54 — mill-managed .gitignore block places /-anchored entries in the wrong .gitignore
+
+**Labels:** bug
+**Filed:** 2026-04-28T08:28:07Z
+**Related:** #53
+**Source repo:** NORCE-DrillingAndWells/Models — same downstream consumer
+
+### What this issue says
+
+The mill-managed marker block in `_gitignore.py` always writes its full entry list to a single `.gitignore`. Two of those entries are root-anchored:
+
+- `/.active`
+- `/tasks.md` (and any other hardlink from `wiki/config.yaml`, prefixed with `/`)
+
+Root-anchored patterns only ignore files in the same directory as the `.gitignore` they appear in. So when the actual `.active` junction or `tasks.md` hardlink lives at a different location than the `.gitignore`, the entries silently do nothing.
+
+This bites hard in combination with #53:
+
+1. mill-setup writes `.gitignore` at the git toplevel with `/tasks.md` and `/.active`.
+2. The user's effective hub is a subfolder, so the actual `tasks.md` hardlink and `.active` junction belong in that subfolder.
+3. The toplevel `.gitignore` entries do nothing for the subfolder paths.
+4. If a tracked `tasks.md` already exists at the subfolder (as in the NORCE project — a hand-written task list), the hardlink either gets tracked or shows as a modification, depending on prior state.
+
+### Expected behaviour
+
+The mill-managed block should split itself across two locations — or at minimum, the root-anchored entries should land in the same `.gitignore` as the files they describe:
+
+- Glob entries (`**/.millhouse/`, `**/.scratch/`, `**/worktrees/`) → repo-root `.gitignore` (they apply globally).
+- Anchored entries (`/.active`, `/tasks.md`, every hardlink) → the `.gitignore` co-located with the actual files (the hub directory, which under #53's fix would be cwd).
+
+`upsert` would then need a target-directory parameter and would maintain a separate marker block per location — or, equivalently, accept a list of `(path, entries)` tuples.
+
+### Workaround applied
+
+Manually:
+
+1. Removed `/.active` and `/tasks.md` from the repo-root mill-managed block.
+2. Created a second `.gitignore` at the cwd subfolder with its own mill-managed block containing only `/.active` and `/tasks.md`.
+3. Staged the pre-existing tracked `tasks.md` rename so the path is removed from the index, then created the hardlink at the cwd path.
+
+This works but will be wiped the next time `mill-setup` runs — it regenerates the marker block from the hardcoded `STANDARD_ENTRIES` list and the wiki hardlinks.
+
+### Why this fits container-restructure
+
+Same surface area as #53 (mill-setup gitignore + hub-detection). With cwd-as-hub fixed (#53), the gitignore block needs to know there are TWO target directories: repo-root for globs, cwd-hub for anchored entries. Both fixes touch `_gitignore.py` and mill-setup phase 4.5b. Bundle them.

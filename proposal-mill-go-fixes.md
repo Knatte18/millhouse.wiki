@@ -519,3 +519,39 @@ After the crash the wiki was already in a clean state, so the operator just re-r
 - **Branch:** main (post bug-1 merge)
 - **Timestamp:** 2026-04-28
 - **Reproduction:** spawn worktree A → start mill-go in A → run mill-spawn from main while A is starting up → crash in `_wiki.sync_pull`.
+
+---
+
+### Issue #55 — mill-start SKILL.md Entry step 1: prose 'wiki.sync_pull()' is ambiguous and tempts cd-into-junction
+
+**Labels:** bug
+**Filed:** 2026-04-28T08:29:31Z
+
+#### Feedback
+
+mill-start SKILL.md (Entry step 1) writes `wiki.sync_pull()` as prose with no module qualifier, no argument, and no Python-call framing. Read literally that says nothing about how to invoke it. In a 2026-04-28 mill-start run on the `yaml-colon-quoting` task the implementer read it as "do a git pull on the wiki" and ran `cd .millhouse/wiki && git pull` — wrong on two counts at once: (a) treats `.millhouse/wiki` as a real path when it is an IDE-only junction, violating CLAUDE.md's "Path invariants" section, and (b) bypasses the `_wiki.sync_pull(wiki_path)` helper that already wraps the operation with junction-aware path resolution.
+
+Suggested fix: replace the prose `wiki.sync_pull()` with the concrete Python invocation the SKILL expects, e.g.:
+
+```python
+from pathlib import Path
+import sys; sys.path.insert(0, "plugins/mill/scripts")
+from _paths import resolve_git_root, resolve_wiki_path
+import _wiki
+wiki_path = resolve_wiki_path(resolve_git_root(Path.cwd()))
+_wiki.sync_pull(wiki_path)
+```
+
+Same fix shape applies to every SKILL that opens with a `wiki.sync_pull()` line. Audit candidates: mill-start, mill-plan, mill-go (any skill that reads wiki state at entry).
+
+Secondary observation, same root cause: every SKILL that mentions `.millhouse/wiki` in prose risks tempting the reader to treat the junction as a real path. CLAUDE.md "Path invariants" already documents the rule, but the SKILLs themselves don't repeat it at the call site. Worth considering a one-line "(via `_paths.resolve_wiki_path`, never `.millhouse/wiki` directly)" reminder next to every wiki-reference in a SKILL Entry section.
+
+#### Why this fits Batch 1 (mill-go SKILL.md prose)
+
+Same bug class as #15 (pseudo-call notation `wiki.sync_pull()` in mill-go SKILL.md misled the Builder into searching for a non-existent CLI). #55 is the same prose pattern bleeding into mill-start. Fix together: audit ALL skill Entry sections for `wiki.sync_pull()` (and similar pseudo-calls), replace with concrete Python invocation OR imperative prose with explicit junction-warning. mill-start, mill-plan, mill-go all need the audit.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/yaml-colon-quoting
+- **Timestamp:** 2026-04-28T08:29:31Z
