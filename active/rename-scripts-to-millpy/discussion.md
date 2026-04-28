@@ -63,30 +63,31 @@ This task fixes both at once via a single, hard-break design: rename every entry
 
 ### D3 — Test-file rename rule
 
-- **Decision:** `test-mill-X.py` → `test-millpy-X.py` *only when* the test directly exercises a renamed script `mill-X.py`. The 8 matching files in `plugins/mill/unit_tests/`: `test-mill-claim`, `test-mill-color`, `test-mill-fetch-issues`, `test-mill-spawn`, `test-mill-terminal`, `test-mill-vscode`, `test-mill-worktree`. (Note: `test-mill-fetch-issues` is in unit_tests; integration_tests has none with `test-mill-X` form except review tests.)
+- **Decision:** `test-mill-X.py` → `test-millpy-X.py` *only when* the test directly exercises a renamed script `mill-X.py`. The 7 files to rename in `plugins/mill/unit_tests/`: `test-mill-claim`, `test-mill-color`, `test-mill-fetch-issues`, `test-mill-spawn`, `test-mill-terminal`, `test-mill-vscode`, `test-mill-worktree`. (Note: `test-mill-fetch-issues` is in unit_tests; integration_tests has none with `test-mill-X` form except review tests. The pattern matches 8 files total in unit_tests; the 8th — `test-mill-merge-inplace` — is the special case below.)
 - **Rationale:** Keeps the test name → script-under-test mapping obvious. A reader seeing `test-millpy-spawn.py` next to `millpy-spawn.py` understands them as a pair without effort.
 - **Rejected:** Renaming all `test-mill-X.py` regardless of corresponding script (would touch `test-mill-merge-inplace.py`, which tests the `mill-merge` skill's in-place logic — no rename target).
 - **Special case:** `test-mill-merge-inplace.py` stays. It tests `_inplace.py` (used by the `mill-merge` skill); there is no `mill-merge.py` script.
 
 ### D4 — Per-script skill set (12 new skills)
 
-- **Decision:** Generate per-script skills for the 13 user-callable scripts in `_shortcuts.SHORTCUT_SCRIPTS`. Skip the 3 review scripts (internal API) and the existing `mill-skills-index` skill (already hand-written). Skip `mill-add` (existing rich hand-written skill is preserved as-is).
+- **Decision:** Generate per-script skills for the 13 user-callable scripts in `_shortcuts.SHORTCUT_SCRIPTS`. Of those 13, one (`mill-add`) has an existing rich hand-written skill that must be preserved → goes in the skip-list. The remaining 12 get newly-generated skills.
+- **What's already excluded *by virtue of not being in `SHORTCUT_SCRIPTS`*:** the 3 review scripts (`mill-review-{code,discussion,plan}` → renamed `millpy-review-*`) and `mill-skills-index` itself. They never reach the generator. See `_shortcuts.py` line 23 ("Excluded: mill-skills-index, mill-review-*, mill-merge").
 - **Generated skills (12):** `mill-list`, `mill-status`, `mill-inspect`, `mill-spawn`, `mill-claim`, `mill-cleanup`, `mill-abandon`, `mill-color`, `mill-terminal`, `mill-vscode`, `mill-worktree`, `mill-fetch-issues`.
 - **Skill name format:** `name: mill-<X>` (with hyphen, no colon). When CC invokes them they are shown as `mill:mill-<X>` because the plugin namespace is `mill`. This matches existing convention (`mill-add`, `mill-go`, `mill-plan`).
-- **Rationale:** Review scripts are never user-typed; adding skills for them just clutters the skill index. mill-add's existing skill is judgment-heavy (slug derivation, summary writing, proposal-extraction heuristics) — a thin auto-generated wrapper cannot replicate that.
-- **Rejected:** Generating for all 17 (clutter); replacing mill-add's rich skill with auto-generated thin (loses judgment guidance); generating only for those without existing skills as default (same outcome but less explicit; the skip-list approach makes the protected files reviewable in code).
+- **Rationale:** Review scripts are never user-typed; adding skills for them just clutters the skill index. mill-add's existing skill is judgment-heavy (slug derivation, summary writing, proposal-extraction heuristics) — a thin auto-generated wrapper cannot replicate that. Using `SHORTCUT_SCRIPTS` as the canonical source means there is exactly one list of "user-callable scripts" in the codebase; the skip-list shrinks to its narrow purpose (protect rich hand-written skills from clobber).
+- **Rejected:** Generating for all 17 (clutter); replacing mill-add's rich skill with auto-generated thin (loses judgment guidance); a glob-based scan of `millpy-*.py` files (introduces a second source of truth that could drift from `SHORTCUT_SCRIPTS`).
 
 ### D5 — Generator architecture: skill, not script
 
 - **Decision:** The generator is a skill `mill-skills-from-scripts` whose body instructs CC to read each `millpy-*.py` docstring and craft a tight ~10-15 line SKILL.md per script. The skill body contains the template, the skip-list pointer, and the body shape. Execution requires CC's editorial judgment per script.
 - **Rationale:** Tight skill bodies need editorial selection ("which 2-3 constraints are critical?"). A pure Python script cannot do that — it would dump the full docstring verbatim, producing verbose mediocre output. The generator runs rarely (after a script API change), so LLM cost per run is negligible.
 - **What's deterministic:** A small Python helper at `plugins/mill/scripts/_skill_writer.py` (or, equivalently, an extension to `_shortcuts.py`) exposing:
-  - The skip-list constant: `SKILL_GENERATOR_SKIP = ["mill-add", "mill-skills-index"]`.
-  - A function to enumerate the target scripts (e.g. `iter_target_scripts() -> list[Path]` that scans `plugins/mill/scripts/millpy-*.py` and applies the skip-list).
+  - The skip-list constant: `SKILL_GENERATOR_SKIP = ["mill-add"]` — skill names (with hyphen, no `py` infix). Single entry; `mill-skills-index` is already excluded one level up because it isn't in `SHORTCUT_SCRIPTS`.
+  - A function to enumerate the target scripts: `iter_target_scripts() -> list[Path]` reads `_shortcuts.SHORTCUT_SCRIPTS` (post-rename: 13 entries of `millpy-<X>` stems), maps each stem to a `plugins/mill/scripts/<stem>.py` path, filters out any whose corresponding skill name (`mill-<X>`, derived by stripping the `py` from the prefix) is in `SKILL_GENERATOR_SKIP`. Result: 12 paths.
   - A function `write_skill_file(skill_name: str, body: str, plugins_root: Path) -> Path` that writes a file at `plugins/mill/skills/<skill-name>/SKILL.md`, creating the directory if needed. Always overwrites.
 - **What's LLM-driven:** The actual SKILL.md body content. CC reads each script in turn, drafts the body, and calls the helper to write it.
-- **Idempotency:** Always overwrite (no skip-if-exists logic in the helper). Re-running the skill reproduces all 12 skill bodies from current docstrings; the skip-list is the only mechanism that protects mill-add and mill-skills-index.
-- **Rejected:** Pure Python script (output too verbose); markers-based regeneration (more complex than skip-list, no concrete benefit when only 2 files need protection).
+- **Idempotency:** Always overwrite (no skip-if-exists logic in the helper). Re-running the skill reproduces all 12 skill bodies from current docstrings; `SHORTCUT_SCRIPTS` + the skip-list together determine which skills get touched.
+- **Rejected:** Pure Python script (output too verbose); markers-based regeneration (more complex than skip-list, no concrete benefit when only 1 file needs protection); glob-based filesystem scan (introduces a second source of truth — `SHORTCUT_SCRIPTS` is the canonical user-callable list and the generator follows it).
 
 ### D6 — Generated SKILL.md body shape
 
@@ -114,9 +115,10 @@ This task fixes both at once via a single, hard-break design: rename every entry
 
 ### D7 — Idempotency: always overwrite, explicit skip-list
 
-- **Decision:** Generator always overwrites. Skip-list `["mill-add", "mill-skills-index"]` lives in `_skill_writer.py` (or `_shortcuts.py`) as a module-level constant.
-- **Rationale:** Matches the `mill-skills-index` regeneration model. Predictable: re-running always produces the same 12 files from current docstrings. The skip-list is reviewable in code; adding a new protected skill is one-line edit.
-- **Rejected:** Skip-if-exists with `--force` flag (less predictable, requires the operator to remember what's stale); marker-based partial regeneration (overkill for 2 protected files).
+- **Decision:** Generator always overwrites. Skip-list `SKILL_GENERATOR_SKIP = ["mill-add"]` lives in `_skill_writer.py` (or `_shortcuts.py`) as a module-level constant. Skip-list entries are *skill names* (e.g. `"mill-add"`), not script stems (`"millpy-add"`). The generator derives skill name from script stem by stripping the `py` from the `millpy-` prefix.
+- **Two-layer exclusion:** (1) `_shortcuts.SHORTCUT_SCRIPTS` is the canonical "user-callable scripts" list — review scripts and `mill-skills-index` are already absent. (2) `SKILL_GENERATOR_SKIP` strips out scripts within that list whose skill is hand-written and must survive regeneration. Today that's `mill-add` only.
+- **Rationale:** Matches the `mill-skills-index` regeneration model. Predictable: re-running always produces the same 12 files from current docstrings. Single source of truth for "which scripts are user-callable" (`SHORTCUT_SCRIPTS`); narrow purpose for the skip-list (protect hand-written skills). Adding a new script with a hand-written skill is a one-line edit to the skip-list.
+- **Rejected:** Skip-if-exists with `--force` flag (less predictable, requires the operator to remember what's stale); marker-based partial regeneration (overkill for 1 protected file); 5-entry skip-list with glob-based scan (defeats single-source-of-truth).
 
 ### D8 — Docstring tightening: line 1 only
 
@@ -244,7 +246,7 @@ No `CONSTRAINTS.md` at hub root.
 - **Q:** Generator: pure Python script, or skill? **A:** Skill. Editorial judgment is needed for tight bodies; LLM cost is negligible because the generator runs rarely.
 - **Q:** Generated body length? **A:** ~10–15 lines. Frontmatter + 1 paragraph + invocation block + 2–3 critical constraints. Verbatim docstring dumping is rejected as too verbose.
 - **Q:** Source of truth for the skill description? **A:** Line 1 of the script's docstring (after the em-dash). Tighten line 1 on `mill-cleanup.py` and `mill-claim.py`; leave all other docstrings untouched.
-- **Q:** Idempotency model? **A:** Always overwrite, with explicit skip-list `["mill-add", "mill-skills-index"]` in code.
+- **Q:** Idempotency model? **A:** Always overwrite. `_shortcuts.SHORTCUT_SCRIPTS` is the canonical user-callable list (excludes review scripts and mill-skills-index). `SKILL_GENERATOR_SKIP = ["mill-add"]` strips out the one entry whose skill is hand-written. Result: 12 generated skills.
 - **Q:** Pre-commit hook to keep skills in sync with scripts? **A:** No. Manual `/mill-skills-from-scripts` regeneration only. Out of scope for this task.
 - **Q:** Add `--proposal-body-file <path>` to mill-add? **A:** Yes. Mutually exclusive with `--proposal-body`. Folded from issue #37.
 - **Q:** Backwards-compat (symlinks, stub files)? **A:** No. Hard rename. mill-v2 is pre-1.0; no external consumers.
