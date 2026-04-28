@@ -28,10 +28,10 @@ The audit-and-fix needs to:
 
 **In:**
 - New helper `_paths.resolve_main_worktree_root(git_root)` that walks up via `git rev-parse --git-common-dir`.
-- Update `_paths.resolve_wiki_path` and `_paths.resolve_worktrees_dir` to call the new helper before delegating to `_sibling.resolve_path`.
-- Mirror the fix in the `codeguide` plugin: add an equivalent helper in `plugins/codeguide/scripts/resolve.py` and update `_sibling_anchor_default(toplevel)` to use it.
-- Unit tests for the new helper(s) using mocked `_subprocess_util.run` (mill) / `subprocess` (codeguide).
-- One new integration test (`plugins/mill/integration_tests/test-worktree-sibling-resolution.py`) that creates a real `git init` + `git worktree add` fixture and asserts `resolve_wiki_path` and `resolve_worktrees_dir` return identical paths whether called from the main worktree or from a child worktree.
+- Update `_paths.resolve_wiki_path` and `_paths.resolve_worktrees_dir` so that both call `resolve_main_worktree_root(git_root)` **unconditionally at the top**, and use its return value as the anchor for *both* code paths — the config-override branch (`paths.wiki:` override resolution; `spawn.worktrees_dir:` template-token substitution where `HUB_PATH` / `CONTAINER_PATH` / `REPO` are derived from the *main* worktree's root) and the sibling-default fallthrough (`_sibling.resolve_path(role, ...)`). The walk-up is not a fallthrough-only step.
+- Mirror the fix in the `codeguide` plugin: add an equivalent helper in `plugins/codeguide/scripts/resolve.py` and update `_sibling_anchor_default(toplevel)` to walk up before calling `_sibling.resolve_path`.
+- Unit tests (mill only) for the new helper using mocked `_subprocess_util.run` (mill). **Codeguide does not have a unit-test scaffold and will not get one in this task** — codeguide regression coverage comes from the integration test below.
+- One new integration test (`plugins/mill/integration_tests/test-worktree-sibling-resolution.py`) that creates a real `git init` + `git worktree add` fixture and asserts `resolve_wiki_path`, `resolve_worktrees_dir`, AND codeguide's `_sibling_anchor_default` return identical paths whether called from the main worktree or from a child worktree.
 
 **Out:**
 - mill-merge / mill-cleanup orchestration logic — only their `_paths.*` callers are touched indirectly.
@@ -124,7 +124,7 @@ The audit-and-fix needs to:
 - [plugins/mill/integration_tests/test-worktree-sibling-resolution.py](plugins/mill/integration_tests/test-worktree-sibling-resolution.py) — NEW. `git init` + `git worktree add` against `tempfile`; assert `resolve_wiki_path(hub_root) == resolve_wiki_path(worktree_root)` and same for `resolve_worktrees_dir`.
 
 **Codeguide (tests):**
-- A unit test for `_resolve_main_worktree_root` and `_sibling_anchor_default` walk-up. Place under `plugins/codeguide/unit_tests/` if the directory exists; otherwise add a small unit test inline in this task without expanding the codeguide test scaffolding (out of scope).
+- None. The `codeguide` plugin has no unit-test scaffold (no `plugins/codeguide/unit_tests/` directory) and is intentionally not getting one in this task. Codeguide regression coverage is provided by the new mill integration test, which exercises `codeguide.resolve._sibling_anchor_default` against a real `git worktree` fixture from both main-worktree and child-worktree cwd.
 
 ### Touched call sites (no inline edit; they pick up the fix transparently)
 
@@ -179,10 +179,7 @@ Helper logic relies on this: relative output → resolve against `git_root` → 
 - `resolve_worktrees_dir(cfg, <worktree_root>)` same shape — both with `cfg["spawn"]["worktrees_dir"]` set (override path; walk-up still happens for the token substitution context) and unset (sibling default).
 - The `paths.wiki:` override path should still win over the walk-up: mocked walk-up plus a config override → override wins.
 
-**Codeguide unit test** — exercise `_resolve_main_worktree_root` and `_sibling_anchor_default`:
-
-- Same shape as mill's helper tests, with `subprocess.run` mocked instead of `_subprocess_util.run`.
-- One test asserting `_sibling_anchor_default(<worktree_toplevel>)` returns the same path as `_sibling_anchor_default(<hub_toplevel>)` — using mocks to fix the walk-up output.
+**Codeguide unit tests:** none — `codeguide` plugin has no unit-test scaffold and is not getting one in this task. The integration test below provides codeguide regression coverage.
 
 ### Integration test (slow; real git)
 
@@ -198,24 +195,26 @@ Assertions:
 - `resolve_wiki_path(<tmp>/worktrees/feat)` == `<tmp>/wiki` (this is the regression guard — fails on the unfixed code).
 - `resolve_worktrees_dir({}, <tmp>/hub)` == `<tmp>/worktrees`.
 - `resolve_worktrees_dir({}, <tmp>/worktrees/feat)` == `<tmp>/worktrees`.
+- `codeguide.resolve._sibling_anchor_default(<tmp>/hub)` == `<tmp>/codeguide`.
+- `codeguide.resolve._sibling_anchor_default(<tmp>/worktrees/feat)` == `<tmp>/codeguide` (codeguide regression guard).
 
-Repeat the assertions with prefix-form fixture (`<tmp>/foo` instead of `<tmp>/hub`, expecting `<tmp>/foo.wiki`).
+Repeat the wiki/worktrees-dir/codeguide-anchor assertions with prefix-form fixture (`<tmp>/foo` instead of `<tmp>/hub`, expecting `<tmp>/foo.wiki`, `<tmp>/foo.worktrees`, `<tmp>/foo.codeguide`).
 
 Cleanup: `tempfile.TemporaryDirectory` handles teardown; emit `git worktree remove --force` first if `git worktree list --porcelain` shows the worktree still tracked, to keep `tempfile.cleanup` from tripping on locked refs on Windows.
 
 ### TDD candidates
 
-- `resolve_main_worktree_root` itself — pure subprocess-driven function with deterministic outputs given mocked input. Write the unit tests first; implementation falls out.
-- `_resolve_main_worktree_root` (codeguide) — same shape; TDD-friendly.
+- `_paths.resolve_main_worktree_root` — pure subprocess-driven function with deterministic outputs given mocked input. Write the unit tests first; implementation falls out.
 
-The wrapper changes (`resolve_wiki_path`, `resolve_worktrees_dir`, `_sibling_anchor_default`) are simple enough that test-after is fine; the integration test is the durable guard.
+The wrapper changes (`resolve_wiki_path`, `resolve_worktrees_dir`, codeguide's `_sibling_anchor_default`) are simple enough that test-after is fine; the integration test is the durable guard for all three (mill wrappers + codeguide anchor).
 
 ## Q&A log
 
 - **Q:** Where does the walk-up live — inside `_sibling.resolve_path`, in a wrapper helper, or per-call-site? **A:** Wrapper helper in `_paths.py` (mill) and `resolve.py` (codeguide). Keeps `_sibling.py` a pure transform and preserves the identical-twin contract.
 - **Q:** Should the bug-1 escape hatches (`paths.wiki:`, `spawn.worktrees_dir:`) be removed? **A:** No — they remain legitimate overrides for non-default layouts. The walk-up makes the default correct; the overrides stay explicit-opt-in.
 - **Q:** Should codeguide be fixed in this task or deferred? **A:** Same task. Same bug class, same mechanism, identical-twin module already requires lockstep handling.
-- **Q:** Mock-only or real-git tests? **A:** Both. Mocks for unit-suite speed (`test-paths.py`, codeguide unit); one new integration test against real `git init`/`git worktree add` as the regression guard.
+- **Q:** Mock-only or real-git tests? **A:** Both. Mocks for unit-suite speed (`test-paths.py` only — codeguide has no unit-test scaffold); one new integration test against real `git init`/`git worktree add` as the regression guard for mill wrappers AND codeguide's anchor helper.
+- **Q:** Should codeguide get a unit test for the new walk-up helper? **A:** No — codeguide has no unit-test scaffold and is not getting one in this task. The integration test (which exercises real `git worktree`) covers codeguide regression.
 - **Q:** What does the audit-test assert? **A:** That `resolve_wiki_path` and `resolve_worktrees_dir` return identical paths whether called from the main worktree or from a child worktree, against a real-`git` fixture in both hub-form and prefix-form layouts.
 - **Q:** Land before or after container-restructure? **A:** Before. Live bug today; walk-up is layout-agnostic so container-restructure inherits the fix.
 - **Q:** Did bug 1 actually use a walk-up mechanism that this task generalises? **A:** No — bug 1 only added a config-override escape hatch (`paths.wiki:`) plus `slug`/`branch` fields in `status.md`. The walk-up is new in this task; the proposal's wording ("apply the bug-1 fix mechanism") is misleading and is corrected here.
