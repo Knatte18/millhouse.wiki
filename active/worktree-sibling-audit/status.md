@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-integration-regression-test
+phase: done
 slug: worktree-sibling-audit
 branch: hanf/worktree-sibling-audit
 parent: main
@@ -24,6 +24,7 @@ reviewing-walk-up-helpers-r1  2026-04-28T09:19:13Z
 approved-walk-up-helpers  2026-04-28T09:22:24Z
 reviewing-integration-regression-test-r1  2026-04-28T09:26:23Z
 approved-integration-regression-test  2026-04-28T09:29:06Z
+done  2026-04-28T09:32:37Z
 ```
 
 ## Batches
