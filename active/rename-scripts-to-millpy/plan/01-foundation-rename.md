@@ -78,11 +78,12 @@ This batch performs the entire rename mechanic in one atomic implementation pass
 - **Modifies:**
   - `CLAUDE.md`
 - **Creates:** none
-- **Requirements:** Two surgical edits in `CLAUDE.md`:
+- **Requirements:** Three surgical edits in `CLAUDE.md`:
   1. **Line ~19, Review terminology table:** the `**API**` row currently reads `| **API** | The three review CLI scripts: \`mill-review-discussion.py\`, \`mill-review-plan.py\`, \`mill-review-code.py\`. |`. Update each of the three script names to its renamed form: `millpy-review-discussion.py`, `millpy-review-plan.py`, `millpy-review-code.py`.
   2. **`## Repo layout pointers` section:** the bullet `- \`plugins/mill/scripts/\` — flat Python (no submodules); \`mill-*.py\` CLI scripts + \`_*.py\` helpers. ...` contains the wildcard `mill-*.py` referring to the CLI script naming convention. Update the wildcard to `millpy-*.py`. The remainder of the bullet (`+ \`_*.py\` helpers. Helpers hold only production code; no \`if __name__ == "__main__":\` smoke-test blocks.`) stays unchanged — `_*.py` for helpers is unaffected by this task.
+  3. **`## Path invariants` section:** the bullet beginning `- **All path resolution goes through \`_paths.py\`.**` ends with the phrase `do not scatter private \`_resolve_*\` functions across \`mill-*.py\` CLI scripts.` Update the wildcard `mill-*.py` to `millpy-*.py`. Leave the rest of the bullet untouched.
 
-  Make ONLY these two substitutions. Do not touch unrelated prose, headings, or other lines. After this card, `git grep -E 'mill-[a-z*]+\.py' CLAUDE.md` returns zero matches (any remaining `mill-` matches are skill names like `mill-merge`, `mill-receiving-review`, or terms like `mill-managed`, never `.py` filenames).
+  Make these three substitutions. Do not touch unrelated prose, headings, or any other line that mentions `mill-X` if `X` is a skill name (e.g. `mill-merge`, `mill-cleanup`, `mill-receiving-review`) or a marker term (`mill-managed`, `mill-spawn-created`). The substitutions target script-filename patterns only — those always end in `.py` or are wildcards `mill-*.py`. After this card, `git grep -E 'mill-[a-z*]+\.py' CLAUDE.md` returns zero matches.
 - **Commit:** `task: CLAUDE.md — update script references to millpy-* (API row + repo layout pointers)`
 
 ### Card 5: Update 5 existing SKILL.md files for renamed-script invocations
@@ -168,6 +169,8 @@ This batch performs the entire rename mechanic in one atomic implementation pass
   - `plugins/mill/integration_tests/test-review-plan.py`
 - **Creates:** none
 - **Requirements:** Same approach as Card 7 but for integration tests. Each test invokes its script under test via subprocess, runpy, or path construction; update every literal `mill-<X>.py` string to `millpy-<X>.py` where `<X>` is one of the renamed scripts. Use grep per file: `grep -nE 'mill-(abandon|cleanup|inspect|status|spawn|review-code|review-discussion|review-plan)\.py' <file>`. Match scope: anywhere a string literal forms part of a path or subprocess argv pointing at the renamed script. Skip strings that are slugs/branches/wiki content. After this card, `git grep -E 'mill-(abandon|add|claim|cleanup|color|fetch-issues|inspect|list|review-code|review-discussion|review-plan|skills-index|spawn|status|terminal|vscode|worktree)\.py' plugins/mill/integration_tests/` returns no hits.
+
+  **Defensive check for non-`.py` skill-name string assertions.** Some integration tests assert on substrings that look like script names but are actually skill names (no `.py` suffix). Concrete example: `test-abandon.py:139` asserts `"mill-cleanup" in result.stdout` — `mill-cleanup` is the SKILL name (which is unchanged by this task), not the script name (which becomes `millpy-cleanup.py`). The hint message `millpy-abandon.py` prints (`mill-abandon.py:108`: `f"Run 'mill-cleanup' from the hub to remove ..."`) refers to the skill, so the assertion still holds after the rename. The implementer should verify this by reading `millpy-abandon.py` line 108-ish during Card 8 implementation. If any printed string in a renamed script DOES embed `mill-X.py` (the script name with suffix), update it to `millpy-X.py` AND update the corresponding test assertion to match. This guards against silent breakage masked by `verify:` not running integration tests.
 - **Commit:** `task: integration tests — update internal millpy-* references`
 
 ### Card 9: Update test-bootstrap.ps1
