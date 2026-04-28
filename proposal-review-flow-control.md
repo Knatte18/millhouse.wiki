@@ -227,3 +227,36 @@ Fix: drop the flags from the SKILL.md prose, or add the flags to the CLIs (and h
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** hanf/worktree-sibling-audit
 - **Timestamp:** 2026-04-28T09:08:47Z
+
+---
+
+### Issue #64 — mill-start SKILL.md instructs --slug/--round flags but mill-review-discussion.py accepts none
+
+**Labels:** enhancement
+**Filed:** 2026-04-28 (fourth sighting; cf. #39, #48, #59)
+
+#### Feedback
+
+Fourth independent sighting. Fix priority: high — costs every operator a wasted run-attempt on first use. Fix: drop flags from SKILL.md prose OR add accept-and-ignore in argparse. Same fix as Batch 1 of this task.
+
+---
+
+### Issue #66 — mill-plan non-progress check ambiguous when both rounds have empty Pushed Back
+
+**Labels:** enhancement
+**Filed:** 2026-04-28
+
+#### Feedback
+
+Non-progress halt rule fires incorrectly when both rounds have empty Pushed Back (two empty sets are technically identical but signal "addressed everything cleanly", not "stuck loop"). Fix: skip the non-progress check when the latest round's Pushed Back is empty. Add clarification to mill-plan SKILL.md next to the 0-BLOCKING convergence rule (same section, issue #6).
+
+---
+
+### Issue #68 — mill-review-plan.py: no flag to skip per-batch reviews and run holistic-only
+
+**Labels:** enhancement
+**Filed:** 2026-04-28
+
+#### Feedback
+
+No CLI flag to run holistic-only plan review. Suggested fix: add `--holistic-only` (skip per-batch, run only holistic) and `--no-holistic` (run per-batch only). Bundle into Batch 1 alongside `--max-rounds N`.

@@ -582,3 +582,77 @@ This fires at every successful task handoff. Workaround: read Home.md, pass text
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** hanf/worktree-sibling-audit
 - **Timestamp:** 2026-04-28T10:05:07Z
+
+---
+
+### Issue #70 — mill-go skill: helper API call shapes are out of sync with real signatures
+
+**Labels:** bug
+**Filed:** 2026-04-28
+
+#### Feedback
+
+Four TypeErrors in a single mill-go run for slug `gh-issues-comments`:
+1. `_config.load(mill_dir)` → real: `_config.load_config(mill_dir, git_root)`
+2. `_wiki.write_commit_push(wiki_path, msg)` → real: three-arg signature (`wiki_path, paths, msg`)
+3–4. Two more mismatches from the same session.
+
+Fix: audit all SKILL.md call examples against real helper signatures; add a helper call-shape table or keep SKILL.md examples validated against the code.
+
+---
+
+### Issue #71 — mill-go: implementer JSON session_id is implementer-chosen string, not builder UUID
+
+**Labels:** bug
+**Filed:** 2026-04-28 (fourth sighting; cf. #44 original, #51 second sighting)
+
+#### Feedback
+
+Builder passes UUID as `--session-id`; implementer returns a self-chosen human-readable string in `session_id`. Builder uses `returned_session` for resume, so harmless today, but a footgun for any future code expecting the UUID to round-trip. Fix: either document that session_id is implementer-chosen, or enforce that the implementer echoes back the input UUID.
+
+---
+
+### Issue #72 — mill-go: builder lock released after mill-self-report instead of before
+
+**Labels:** bug
+**Filed:** 2026-04-28
+
+#### Feedback
+
+Handoff sequence holds builder lock across auto-report and auto-merge invocations. Both operations interact with shared wiki resources — holding the lock this long risks downstream contention. Fix: release builder lock immediately after state-write + Home.md flip, before invoking `auto_report` / `auto_merge`.
+
+---
+
+### Issue #65 + #67 — mill-plan SKILL + _status.update_field: cannot insert absent keys
+
+**Labels:** bug
+**Filed:** 2026-04-28
+
+#### Feedback
+
+- **#65**: mill-plan SKILL calls `_status.update_field(status_path, "plan", ...)` but `status-discussing.md` template has no `plan:` key → `ValueError: Key 'plan' not found`.
+- **#67**: Root cause — `_status.update_field` can only update existing keys, not insert new ones.
+
+Two-part fix: (1) add empty `plan:` and `discussion:` slots to `status-discussing.md` template, OR change `update_field` to upsert. (2) Confirm mill-plan SKILL.md call shape is correct after the template fix.
+
+---
+
+### Issue #69 — mill-plan SKILL.md: contradictory instruction for flipping approved:true
+
+**Labels:** bug
+**Filed:** 2026-04-28
+
+#### Feedback
+
+Phase: Plan Review says: "`_status.update_field(overview_path_rel_to_wiki, "approved", "true")` via direct Edit (the field is in the overview's fenced-yaml frontmatter, not status.md)." Three inconsistent instructions in one sentence. Fix: pick one approach — recommended: direct Edit of `00-overview.md`'s fenced yaml, since `_status.update_field` has the key-absence footgun from #67.
+
+---
+
+### Issue #74 — mill-go: invokes review scripts from worktree PROJECT_ROOT, not installed plugin
+
+**Labels:** bug
+**Filed:** 2026-04-28
+
+#### Feedback
+
+mill-go invokes `python plugins/mill/scripts/mill-review-code.py` relative to the worktree. When a task renames those scripts (as `rename-scripts-to-millpy` did), the builder can no longer invoke the reviewer — self-referential failure. Violates CLAUDE.md "Plugin scripts reference `${CLAUDE_PLUGIN_ROOT}`". Fix: update mill-go SKILL.md to resolve review-script paths via the installed plugin cache, not the worktree source tree.
