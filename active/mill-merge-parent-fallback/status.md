@@ -36,5 +36,7 @@ batches:
     review_round: 1
     review_file: active/mill-merge-parent-fallback/reviews/20260428-060739-code-review-parent-storage-collapse-r1.md
   - name: status-md-self-describing
-    state: pending
+    state: running
+    implementer_session: eea32ff2-1fe7-493e-b190-a371451bacfb
+    start_sha: 1b49384d08ec4eda73defebfb56848ffd0b5cc6a
 ```
