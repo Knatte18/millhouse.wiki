@@ -24,7 +24,7 @@ Tasks numbered 1..15 in suggested execution order. Per-task `par-X` tag = parall
 Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon. Folded: #40 (`_status.update_field` rejects new keys; mill-plan SKILL.md instruction krasjer på første plan-write) — pre-seed `plan: null` i `templates/status-discussing.md`, samme `_status.py`-område.
 
 ## 2 — par-A — Audit & extend worktree-context fix to all _sibling.resolve_path callers
-[[worktree-sibling-audit]](proposal-worktree-sibling-audit.md)
+[[worktree-sibling-audit]](proposal-worktree-sibling-audit.md) [active]
 
 Bug 1 fikset `_paths.resolve_wiki_path` sin worktree-context-feil (sibling-resolution fra worktreets eget git_root i stedet for main worktree). Men fixen generaliserte ikke til alle `_sibling.resolve_path` callers — issue #52 viser samme klasse av bug i `_inplace.is_inplace`: kalt fra worktree-kontekst, returnerer feil "worktrees-dir", konkluderer falskt med "no worktree dir for this slug → in-place mode" og ville gjort feil ting i mill-merge. Workaround: `spawn.worktrees_dir:` i `.millhouse/config.local.yaml`. Riktig fix: utvid bug-1-mekanismen (`git rev-parse --git-common-dir` for å walke til main worktree før sibling-resolve) til ALLE callers. Audit `_inplace`, mill-spawn, mill-cleanup, mill-status, og andre helpers som tar sibling-relative stier off git_root. Folded: #52.
 
