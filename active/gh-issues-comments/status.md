@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 slug: gh-issues-comments
 branch: hanf/gh-issues-comments
 parent: main
@@ -19,4 +19,13 @@ discussed  2026-04-28T12:14:32Z
 planning  2026-04-28T12:26:05Z
 plan-review-r1  2026-04-28T12:29:14Z
 planned  2026-04-28T12:29:21Z
+implementing  2026-04-28T12:32:49Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: comments-rendering
+    state: pending
 ```
