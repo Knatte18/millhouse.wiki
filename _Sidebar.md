@@ -19,3 +19,4 @@
 - [15 — par-D — Implementer self-spawner reviewer i varm session (conflicts with 14)](proposal-implementer-self-review)
 - [16 — par-E — Autonomous bug-fix pipeline (mill-autofix)](proposal-mill-autofix-bugs)
 - [17 — par-E — Per-script skill wrappers (and/or rename to millpy-*)](proposal-rename-scripts-to-millpy)
+- [18 — par-E — Migrate Python invocation to `uv run`](proposal-migrate-to-uv)
