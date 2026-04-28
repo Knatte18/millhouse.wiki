@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 slug: yaml-colon-quoting
 branch: hanf/yaml-colon-quoting
 parent: main
@@ -20,4 +20,17 @@ plan-review-r1  2026-04-28T09:05:16Z
 plan-fix-r1  2026-04-28T09:05:16Z
 plan-review-r2  2026-04-28T09:14:44Z
 planned  2026-04-28T09:14:47Z
+implementing  2026-04-28T09:28:18Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: yaml-writer-helper
+    state: pending
+  - name: adopt-helper-in-writers
+    state: pending
+  - name: mill-plan-skill-prequote
+    state: pending
 ```
