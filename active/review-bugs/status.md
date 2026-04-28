@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: plan-fix-r1
+phase: plan-fix-r2
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -19,4 +19,6 @@ discussed  2026-04-28T11:47:43Z
 planning  2026-04-28T12:01:42Z
 plan-review-r1  2026-04-28T12:21:41Z
 plan-fix-r1  2026-04-28T12:21:41Z
+plan-review-r2  2026-04-28T12:42:41Z
+plan-fix-r2  2026-04-28T12:42:41Z
 ```

@@ -103,6 +103,7 @@ External interface change consumed by later batches: `resolve_ref_paths` gains t
   - `plugins/mill/scripts/_review_common.py`
   - `plugins/mill/scripts/_review_plan.py`
   - `plugins/mill/scripts/_paths.py`
+  - `plugins/mill/scripts/mill-review-plan.py`
 - **Modifies:**
   - `plugins/mill/scripts/_review_plan.py`
 - **Creates:** none
@@ -113,7 +114,7 @@ External interface change consumed by later batches: `resolve_ref_paths` gains t
   4. Pass `wiki_root` into `_review_plan.run` from the CLI. Update the `mill-review-plan.py` invocation to forward `wiki_root` if it isn't already passed (it currently is — `wiki_root = (mill_dir / "wiki").resolve()`). Update `_review_plan.run`'s signature to accept `wiki_root: Path` (it already does — line 174). Verify nothing changes in the public signature.
   5. Inside `_review_one_batch`: replace the existing `resolve_ref_paths(raw_refs, project_root, root)` call (currently line 123) with `resolve_ref_paths(raw_refs, project_root, root, creates_union=creates_union, wiki_root=wiki_root, caller_label="_review_plan")`. (The `creates_union` and `wiki_root` parameters added in step 3 are now in scope.)
   6. Inside the holistic block: replace the existing `resolve_ref_paths(list(all_raw_refs.keys()), project_root, root)` call (currently line 273) with the same new-kwargs form.
-  7. Wrap the body of `_review_one_batch` in `try/except ReviewError as exc:` to convert hard-fail errors to an ERROR verdict entry (one bad batch must not kill the parallel section). The conversion mirrors the existing LLMError handling pattern: return `{"scope": batch_path.stem, "verdict": "ERROR", "file": None, "error": str(exc)}`. Do NOT wrap the holistic block — a hard-fail there must bubble up to `_review_plan.run` so the orchestrator gets a clear error and can fix the plan.
+  7. Wrap the body of `_review_one_batch` in `try/except ReviewError as exc:` to convert hard-fail errors to an ERROR verdict entry (one bad batch must not kill the parallel section). The conversion mirrors the existing LLMError handling pattern: return `{"scope": batch_path.stem, "verdict": "ERROR", "file": None, "error": str(exc)}`. Do NOT wrap the holistic block — a hard-fail there must bubble up to `_review_plan.run` so the orchestrator gets a clear error and can fix the plan. Note: the full-body wrap also catches `ReviewError` raised by `parse_verdict` (e.g., broken reviewer output) — this is intentional; a malformed review should not kill the parallel section, and the error is preserved in the `"error"` field for operator inspection. Also note: after this change, remove the existing comment `# propagates ReviewError from parse_verdict` at the `future.result()` call in `run()` — ReviewError is now caught inside `_review_one_batch` and turned into an ERROR entry, not propagated outward.
 
   Update the module's docstring at the top of `_review_plan.py` if it claims a local `resolve_ref_paths` — replace with reference to the canonical version.
 - **Commit:** `refactor(review-plan): delete shadow resolve_ref_paths; wire creates_union + wiki_root`
@@ -140,8 +141,8 @@ External interface change consumed by later batches: `resolve_ref_paths` gains t
   5. Hard-fail propagation: ReviewError raised from `resolve_ref_paths` propagates up through `_review_code.run` to the CLI's `try/except ReviewError` (mill-review-code.py:80), which prints the message to stderr and exits 1. This is the desired behaviour — a code review with a typo'd `Reads:` should hard-fail at the CLI boundary, not silently approve with missing context.
 
   Part B — unit tests in `test-review-common.py`:
-  1. Update the import block (currently lines 13–30) to include `compute_creates_union` and to remove anything that no longer exists.
-  2. Existing `parse_batch_refs` test for `'none' token filtered` (currently around line 251) — keep, but ADD coverage for case variants:
+  1. Update the import block (currently lines 13–30) to include `compute_creates_union` and `resolve_ref_paths` and to remove anything that no longer exists.
+  2. Existing `parse_batch_refs` test for `'none' token filtered` — keep, but ADD coverage for case variants:
      - Block A: `- **Creates:** None\n` → `parse_batch_refs` returns `[]`.
      - Block B: `- **Modifies:** NONE\n` → `[]`.
      - Block C: multi-line bullet with `- \`None\`` sub-bullet → `[]`.

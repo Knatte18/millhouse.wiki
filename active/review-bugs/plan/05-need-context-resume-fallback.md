@@ -115,7 +115,7 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
           )
           print(
               f"[_review_code] NEED_CONTEXT round-1; retrying with resume "
-              f"({len(missing_paths)} re-attached file(s)) session={session_id[:8]}",
+              f"({len(missing_paths)} re-attached file(s)) session={(session_id or '?')[:8]}",
               file=sys.stderr,
           )
           try:
@@ -156,7 +156,7 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
   - `caller_label` for `_review_plan` is `"_review_plan"` but `parse_missing_context` doesn't need one.
   - `resolve_existing_paths(missing_raw, project_root, root, wiki_root=wiki_root)` — same args.
   - The retry prompt is `build_reattached_section(missing_paths) + "\n\n" + "Please continue your review using the re-attached files above. The original prompt is already in your session context."` — NOT the full `prompt_text` (warm session already holds it; re-sending wastes tokens).
-  - Stderr log line: `f"[_review_plan] batch {batch_path.stem} NEED_CONTEXT round-1; retrying with resume ({len(missing_paths)} re-attached file(s)) session={session_id[:8]}"`.
+  - Stderr log line: `f"[_review_plan] batch {batch_path.stem} NEED_CONTEXT round-1; retrying with resume ({len(missing_paths)} re-attached file(s)) session={(session_id or '?')[:8]}"`.
   - On LLMError during retry: convert to a per-scope ERROR entry. The dict shape MUST match the existing first-pass ERROR shape in `_review_one_batch` (which carries `{"scope", "verdict", "file", "error", "session_id"}` after batch 03 added the session_id field). The retry-path ERROR uses the same fields:
     ```python
     return {
@@ -167,7 +167,7 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
         "session_id": None,
     }
     ```
-    Do NOT add a `round` field unless batch 02's Card 2 already mandates one across both first-pass and retry paths (it does — the per-batch round_n is included in the success dict; mirror it consistently in both ERROR forms or in neither). Verify by reading the post-batch-02 success-case dict in `_review_one_batch` and matching its key set exactly.
+    Do NOT add a `round` field unless batch 01's Card 2 already mandates one across both first-pass and retry paths (it does — the per-batch `"round"` key is included in the success dict; mirror it consistently in both ERROR forms or in neither). Verify by reading the post-batch-01 success-case dict in `_review_one_batch` and matching its key set exactly.
   - The function signature must already have access to `wiki_root` and `creates_union` (from batch 02 Card 8 step 3); verify the closure / parameter list.
 
   Part B — holistic block in `run()` (the analogous reviewer call from batch 03):
@@ -177,7 +177,7 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
   - `wiki_root`, `project_root`, `root` are in scope already.
   - The `resolve_existing_paths` call uses the same args as Part A.
   - The retry message form matches Part A's (re-attached block + one-line continuation; NOT the full `prompt_text`).
-  - Stderr log line: `f"[_review_plan] holistic NEED_CONTEXT round-1; retrying with resume ({len(missing_paths)} re-attached file(s)) session={session_id[:8]}"`.
+  - Stderr log line: `f"[_review_plan] holistic NEED_CONTEXT round-1; retrying with resume ({len(missing_paths)} re-attached file(s)) session={(session_id or '?')[:8]}"`.
   - On LLMError during retry: append an ERROR entry to `reviews` matching the existing first-pass LLMError dict shape (same key set as the first-pass ERROR added in batch 03). Use `error=f"resume retry failed: {exc}"`. Do NOT add fields not present in the first-pass shape.
 
   Notes:
