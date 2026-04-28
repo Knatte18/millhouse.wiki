@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-generate-skills
+phase: done
 slug: rename-scripts-to-millpy
 branch: hanf/rename-scripts-to-millpy
 parent: main
@@ -32,6 +32,7 @@ reviewing-skill-generator-r1  2026-04-28T13:10:33Z
 approved-skill-generator  2026-04-28T13:13:24Z
 reviewing-generate-skills-r1  2026-04-28T13:18:34Z
 approved-generate-skills  2026-04-28T13:22:15Z
+done  2026-04-28T13:27:33Z
 ```
 
 ## Batches
