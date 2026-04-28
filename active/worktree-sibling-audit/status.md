@@ -1,10 +1,11 @@
 # Status
 
 ```yaml
-phase: discussed
+phase: planning
 slug: worktree-sibling-audit
 branch: hanf/worktree-sibling-audit
 parent: main
+plan: active/worktree-sibling-audit/plan
 task: 2 — par-A — Audit & extend worktree-context fix to all _sibling.resolve_path callers
 task_description: |
   2 — par-A — Audit & extend worktree-context fix to all _sibling.resolve_path callers
@@ -15,4 +16,5 @@ task_description: |
 ```text
 discussing  2026-04-28T08:03:49Z
 discussed  2026-04-28T08:50:58Z
+planning  2026-04-28T08:56:32Z
 ```
