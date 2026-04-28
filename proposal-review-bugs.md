@@ -416,3 +416,32 @@ Bundle all three: shared change-area (`_review_plan` / `_review_common` path-res
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** hanf/yaml-colon-quoting
 - **Timestamp:** 2026-04-28T09:19:04Z
+
+---
+
+### Issue #63 — _review_common.discover_round uses global per-type counter, breaks per-scope round tracking
+
+**Labels:** bug
+**Filed:** 2026-04-28T10:42:49Z (fourth sighting of the round-counter bug class; cf. #21 original, #50 second-sighting, #62 third-sighting; new angle: rounds-cap overflow on holistic review)
+
+#### Feedback
+
+`_review_common.discover_round` returns a global per-type round number across both per-batch and holistic code reviews, which causes two problems:
+
+1. **Holistic exceeds rounds cap.** With `review.code.rounds: 3` and 3 batches, each per-batch review consumes a global round number (r1/r2/r3). The holistic review then lands at r4, and `_review_code.run` (line 144) aborts with `Round 4 exceeds max 3 for code review`. The cap is intended to bound fix iterations per scope, not total reviews.
+
+2. **Per-batch round numbers in status.md disagree with filenames on disk.** `status.md`'s `review_round` is per-batch (starts at 1), but the file is named with the global counter. A batch can have `review_round: 1` while its review file on disk is `-r2.md`. Any orchestrator that looks up "the review for batch X round N" by filename misses it.
+
+Reproduced this run: 3 batches each approved on first review (per-batch r1), filenames on disk became `-r1.md`, `-r2.md`, `-r3.md`. Holistic attempt errored `Round 4 exceeds max 3`. Workaround: bumped `review.code.rounds: 5` in `.millhouse/config.local.yaml`.
+
+Likely fix: scope the round counter by `(review_type, batch_name | "holistic")` rather than by `review_type` alone — both in `discover_round` and in the rounds-cap check.
+
+#### Why this is the fourth sighting AND a new angle
+
+The previous three sightings (#21, #50, #62) all hit the file-name/round mismatch (problem 2). #63 is the first to hit problem 1 — the rounds-cap overflow blocking holistic review entirely. Same root cause, but the cap-check needs the same per-scope fix as `discover_round`. Bundle both fixes — `(review_type, batch_name|"holistic")` is the right scope key for both functions.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/yaml-colon-quoting
+- **Timestamp:** 2026-04-28T10:42:49Z
