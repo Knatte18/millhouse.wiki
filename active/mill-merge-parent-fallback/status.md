@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-status-md-self-describing
+phase: done
 task: "(bug 1) Worktree context-fixes: parent.txt fallback + path resolution"
 task_description: |
   (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
@@ -24,6 +24,7 @@ reviewing-parent-storage-collapse-r1  2026-04-28T06:05:23Z
 approved-parent-storage-collapse  2026-04-28T06:08:08Z
 reviewing-status-md-self-describing-r1  2026-04-28T06:15:42Z
 approved-status-md-self-describing  2026-04-28T06:19:37Z
+done  2026-04-28T06:22:50Z
 ```
 
 ## Batches
