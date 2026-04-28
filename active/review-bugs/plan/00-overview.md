@@ -3,7 +3,7 @@
 ```yaml
 task: 7 — par-B — Bug-rydding i review-subsystem
 slug: review-bugs
-approved: false
+approved: true
 started: 20260428-115231
 parent: main
 root: ""
