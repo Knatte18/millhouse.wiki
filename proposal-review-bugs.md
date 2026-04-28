@@ -346,3 +346,73 @@ Cleaner: track down where "none" is being injected (likely a `str(verify) or "no
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** small_enchancements
 - **Timestamp:** 2026-04-26T17:30:00Z
+
+---
+
+### Issue #62 — mill-review-code: per-slug round counter mismatches mill-go's per-batch round; breaks crash-recovery scan
+
+**Labels:** bug
+**Filed:** 2026-04-28T10:05:07Z (third sighting; cf. #21 original, #50 second-sighting from bug-1 implementer-tråd)
+
+#### Feedback
+
+`mill-review-code.py` numbers output review files by counting all existing reviews for the slug, regardless of batch. mill-go's status tracks a per-batch `review_round` counter and its crash-recovery scan in SKILL.md uses pattern `*-code-review-{batch_name}-r{N}.md` with N from mill-go.
+
+Observed in worktree-sibling-audit (mill-go run 2026-04-28):
+- Batch walk-up-helpers r1 wrote `...-walk-up-helpers-r1.md` (status round=1, CLI round=1) ✓
+- Batch integration-regression-test, first review: status round=1, but CLI emitted `round: 2` and wrote `...-integration-regression-test-r2.md`.
+
+Crash-recovery scan with N=1 misses the file → mill-go would re-fire an already-completed review.
+
+Fix options: (a) make the CLI count by `(slug, batch)` instead of slug-wide, or (b) change mill-go's scan glob to `*-code-review-{batch_name}-r*.md` and parse the largest N seen.
+
+#### Why this is the third sighting
+
+#21 was original. #50 was second sighting from bug-1 implementer-tråd. #62 is the third — same bug, different worktree. Underlines that this is fundamental to per-batch state tracking and not a one-off race.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/worktree-sibling-audit
+- **Timestamp:** 2026-04-28T10:05:07Z
+
+---
+
+### Issue #60 — _review_plan: noisy 'referenced path not found' warnings for plan-internal Creates and cross-batch Reads
+
+**Labels:** bug
+**Filed:** 2026-04-28T09:19:04Z
+
+#### Feedback
+
+`mill-review-plan.py` scans every plan file, extracts every `Reads:`/`Modifies:`/`Creates:` path from cards, and tries to bundle the actual file content as context for the reviewer LLM. When a referenced path is missing on disk, it skips with a stderr warning:
+
+```
+[_review_plan] warning: referenced path not found, skipping: <abs-path>
+```
+
+The reviewer evaluates the plan against the *current on-disk state*, not the plan's expected end-state, and has no model of the batch DAG. So three structurally different cases all collapse into the same warning:
+
+1. **Self-referential** — a card's `Creates:` lists a file that does not yet exist (by definition). Always trips the warning. Pure noise; every plan that creates new files trips it.
+2. **Cross-batch** — Batch N's `Reads:` lists a file that Batch M (a depends-on ancestor) `Creates:`. From the DAG's perspective the file *will* exist when Batch N runs; from the reviewer's POV at review time it does not. Trips the warning misleadingly.
+3. **Genuine planning error** — a card's `Reads:` lists a path that no batch ever creates and the file is missing on disk. This is what the warning *should* flag.
+
+Reproducer: this 2026-04-28 mill-plan run on `yaml-colon-quoting`. Three batches; Batch 1 creates `plugins/mill/scripts/_yaml_writer.py` and `plugins/mill/unit_tests/test-yaml-writer.py`; Batch 2 cards 2–7 list `_yaml_writer.py` under `Reads:`. Both review rounds (r1 and r2) emitted the warnings. Final r2 verdict was APPROVE on every scope despite the reviewer never being able to open the helper file — it approved the contract on plan-prose alone.
+
+Impact: not blocking, but weakens holistic review quality. The reviewer cannot verify that Batch 2's `Reads:`/`Requirements:` actually match the helper's public API, because the helper file does not exist yet. Cross-batch consistency checks become best-effort prose-vs-prose instead of prose-vs-code.
+
+#### Suggested fix
+
+Pre-compute `creates_union = ∪ all Creates: across all cards in all batches` and `disk_set = files actually on disk`. Suppress the warning when `path ∈ creates_union ∪ disk_set`. Keep emitting the warning when `path ∉ either set` — that is the real planning bug worth surfacing. If you want to be extra strict, also check the depends-on DAG to verify the cross-batch Read appears AFTER the creating batch in topological order; otherwise even a creates-union match is a planning error (Batch A Reads a file Batch Z creates, with no edge between them).
+
+#### How #60 relates to #41 and #43
+
+#41 was about silent skip on path-resolution failures (silent-skip → hard-fail). #43 was about `_review_common.resolve_ref_paths` dropping `wiki/...` references. #60 is about the OPPOSITE problem: too-loud warnings even when path-resolution is "correctly" reporting "not on disk". The fix for #60 makes the warning smarter (suppresses false positives via creates_union check), then #41's hard-fail kicks in cleanly on the remaining genuine cases.
+
+Bundle all three: shared change-area (`_review_plan` / `_review_common` path-resolution).
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/yaml-colon-quoting
+- **Timestamp:** 2026-04-28T09:19:04Z

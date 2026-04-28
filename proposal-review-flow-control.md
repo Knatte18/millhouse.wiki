@@ -145,3 +145,36 @@ Pairs naturally with the convergence rule (issue #6): pre-review catches NITs de
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** small_enchancements
 - **Timestamp:** 2026-04-26T11:15:00Z
+
+---
+
+### Issue #59 — mill-start SKILL.md prescribes --slug/--round flags that mill-review-discussion.py CLI rejects
+
+**Labels:** enhancement
+**Filed:** 2026-04-28T09:08:47Z (third sighting; cf. #39 original, #48 second-sighting from bug-1 implementer-tråd)
+
+#### Feedback
+
+mill-start SKILL.md prescribes --slug/--round flags that mill-review-discussion.py CLI rejects.
+
+The mill-start SKILL.md "Phase: Discussion Review" block prescribes:
+
+```
+python plugins/mill/scripts/mill-review-discussion.py --slug <slug> --round <N>
+```
+
+But the CLI's argparse only accepts --help — passing --slug or --round exits 2 with `unrecognized arguments`. The CLI auto-discovers slug from `.millhouse/active.slug.md` and round from `reviews_dir`. A literal copy-paste of the SKILL.md command fails.
+
+Same shape may apply to mill-review-plan.py / mill-review-code.py — worth confirming.
+
+Fix: drop the flags from the SKILL.md prose, or add the flags to the CLIs (and have them validate against auto-discovered values).
+
+#### Why this is the third sighting
+
+#39 was the original report. #48 was the second sighting from bug-1 implementer-tråd. #59 is the third sighting from worktree-sibling-audit-run (2026-04-28). Three independent runs, same friction at mill-start's discussion-review phase. Fix priority is high — it costs every operator a wasted run-attempt on the first usage.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/worktree-sibling-audit
+- **Timestamp:** 2026-04-28T09:08:47Z

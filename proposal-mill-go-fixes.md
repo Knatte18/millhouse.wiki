@@ -555,3 +555,30 @@ Same bug class as #15 (pseudo-call notation `wiki.sync_pull()` in mill-go SKILL.
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** hanf/yaml-colon-quoting
 - **Timestamp:** 2026-04-28T08:29:31Z
+
+---
+
+### Issue #61 — mill-go: SKILL.md Handoff calls _tasks_md.set_phase(path, slug, phase) but signature is (text, slug, phase)
+
+**Labels:** bug
+**Filed:** 2026-04-28T10:05:07Z (third sighting; cf. #28 original, #49 second-sighting from bug-1 implementer-tråd)
+
+#### Feedback
+
+mill-go SKILL.md Handoff section instructs `_tasks_md.set_phase(home_path, slug, "done")`, but the function signature is `set_phase(text, slug, phase) -> str` — it operates on the file's text contents, not a Path. Calling as documented raises:
+
+```
+TypeError: expected string or bytes-like object, got 'WindowsPath'
+```
+
+This fires at every successful task handoff. Workaround: read Home.md, pass text to `set_phase`, write back. Either fix SKILL.md to read/write around the call, or extend `_tasks_md` with a path-taking wrapper.
+
+#### Why this is the third sighting
+
+#28 was the original report from mill-polish (2026-04-26). #49 was the second sighting from bug-1 implementer-tråd (2026-04-28 morning). #61 is the third sighting from worktree-sibling-audit-run (2026-04-28 mid-day). Three independent runs all hit the exact same TypeError on Handoff. The fix is in #28's "Suggested fix" — add `set_phase_at(path, slug, phase)` wrapper that does read/transform/write, update SKILL.md to call it.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/worktree-sibling-audit
+- **Timestamp:** 2026-04-28T10:05:07Z
