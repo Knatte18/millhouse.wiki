@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-skill-generator-r1
+phase: approved-skill-generator
 slug: rename-scripts-to-millpy
 branch: hanf/rename-scripts-to-millpy
 parent: main
@@ -29,6 +29,7 @@ approved-foundation-rename  2026-04-28T12:57:11Z
 reviewing-proposal-body-file-r1  2026-04-28T13:03:42Z
 approved-proposal-body-file  2026-04-28T13:07:12Z
 reviewing-skill-generator-r1  2026-04-28T13:10:33Z
+approved-skill-generator  2026-04-28T13:13:24Z
 ```
 
 ## Batches
@@ -50,11 +51,15 @@ batches:
     review_round: 1
     review_file: C:\Code\millhouse\wiki\active\rename-scripts-to-millpy\reviews\20260428-130658-code-review-proposal-body-file-r2.md
   - name: skill-generator
-    state: reviewing
+    state: approved
     implementer_session: 6c2aefe3-7fec-4cd5-a9f3-c9afe1000aac
     start_sha: 7f08ce7466e37781dbabd120187a2a3db81948f8
     commit_sha: 4125292a2604869d3b5a08d0241939653bfb077e
     review_round: 1
+    review_file: C:\Code\millhouse\wiki\active\rename-scripts-to-millpy\reviews\20260428-131313-code-review-skill-generator-r3.md
   - name: generate-skills
-    state: pending
+    state: running
+    implementer_session: daee8c30-538e-4184-8fbe-771b8ea76a3e
+    start_sha: 4125292a2604869d3b5a08d0241939653bfb077e
+    review_round: 0
 ```
