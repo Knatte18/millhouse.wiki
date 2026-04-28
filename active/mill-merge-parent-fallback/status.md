@@ -27,7 +27,9 @@ implementing  2026-04-28T05:59:33Z
 ```yaml
 batches:
   - name: parent-storage-collapse
-    state: pending
+    state: running
+    implementer_session: 6bf19a88-8b20-42df-8f63-996d829f3a3f
+    start_sha: f351157707b56104b95fe0c21c81596e9f3707e3
   - name: status-md-self-describing
     state: pending
 ```
