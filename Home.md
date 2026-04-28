@@ -15,12 +15,12 @@ Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til 
 ## (bug 3) Bug-rydding i review-subsystem
 [[review-bugs]](proposal-review-bugs.md)
 
-Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar). Folded: #41 (mill-review-plan.py path-resolution + silent skip) og #43 (`_review_common.resolve_ref_paths` dropper `wiki/...` referanser i cards) — felles fix: silent-skip → hard-fail på alle tre review-scripts.
+Fem bugs i review-subsystemet: round-counter er slug-globalt i stedet for per-batch i både mill-review-plan.py og mill-review-code.py, `verify: null` tolkes som filsti `<hub>/none`, og bulk-reviewer hevder bulket fil er "not provided" (samme symptom i plan- og code-review). #20 lukkes som duplikat av #7 (per egen kommentar). Folded: #41 (mill-review-plan.py path-resolution + silent skip) og #43 (`_review_common.resolve_ref_paths` dropper `wiki/...` referanser i cards) — felles fix: silent-skip → hard-fail på alle tre review-scripts. Folded: #50 (bekreftelse av #21 fra bug-1 implementer-tråd 2026-04-28; nytt angle: mill-go SKILL.md "Crash-recovery check" forventer per-batch round-N i fil-navn, men CLI skriver global N — crash-recovery vil MISS filen og re-fyre reviewer ved restart mid-batch).
 
 ## (bug 4) mill-go SKILL.md prose + lock-API + Builder-oppførsel
 [[mill-go-fixes]](proposal-mill-go-fixes.md)
 
-Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid. Folded: #38 (mill:cli SKILL.md mangler advarsel om Bash-tool cwd-persistering + parallell-batch cancel-on-first-error) — utvider scope til mill:cli SKILL.md med "Bash cwd-fellen"-seksjon: forby `cd <path> && ...` i parallelle batcher, anbefal `git -C` / absolutt sti.
+Sju issues sentrert rundt mill-go-flyten: prose-feil i SKILL.md (pseudo-call notasjon, Builder leser source, holistic-asymmetri, feil set_phase-signatur), Builder skriver unødvendig (review-loop wrapper-script og brief-filer som aldri leses), og asymmetriske `_wiki.acquire_lock`/`release_lock` signaturer som forårsaket lock-kaskade i mill-go handoff. Folded: #44 (implementer-brief session_id-placeholder hallusinert) — drop `session_id` fra implementer-brief JSON-shape eller dokumenter som orkestrator-eid. Folded: #38 (mill:cli SKILL.md mangler advarsel om Bash-tool cwd-persistering + parallell-batch cancel-on-first-error) — utvider scope til mill:cli SKILL.md med "Bash cwd-fellen"-seksjon: forby `cd <path> && ...` i parallelle batcher, anbefal `git -C` / absolutt sti. Folded: #49 (bekreftelse av #28 fra bug-1 implementer-tråd: `_tasks_md.set_phase` er `set_phase(text, slug, phase)->text`, ikke `set_phase(home_path, slug, phase)`; krasjer med TypeError som beskrevet). Folded: #51 (bekreftelse av #44 fra bug-1 implementer-tråd: implementer kan ikke vite egen session_id, sender placeholder-strenger; harmless i dag siden Builder bruker `returned_session` fra `_implementer_sonnet.run`, men footgun for fremtidig kode).
 
 ## (bug 5) Implementer dispatch-CLI + Agent-resume fix
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
@@ -31,6 +31,11 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 [[mill-setup-skill-bash]](proposal-mill-setup-skill-bash.md) [done]
 
 mill-setup SKILL.md bruker PowerShell-syntaks (`$env:PYTHONPATH = (Resolve-Path ...)` og `${env:CLAUDE_PLUGIN_ROOT}`) som krasjer i Bash-tool-et. Allerede rapportert to ganger (#3 lukket uten fix, #35 ny). Søk-og-erstatt i én SKILL.md.
+
+## (bug 7) Audit & extend worktree-context fix to all _sibling.resolve_path callers
+[[worktree-sibling-audit]](proposal-worktree-sibling-audit.md)
+
+Bug 1 fikset `_paths.resolve_wiki_path` sin worktree-context-feil (sibling-resolution fra worktreets eget git_root i stedet for main worktree). Men fixen generaliserte ikke til alle `_sibling.resolve_path` callers — issue #52 viser samme klasse av bug i `_inplace.is_inplace`: kalt fra worktree-kontekst, returnerer feil "worktrees-dir", konkluderer falskt med "no worktree dir for this slug → in-place mode" og ville gjort feil ting i mill-merge. Workaround: `spawn.worktrees_dir:` i `.millhouse/config.local.yaml`. Riktig fix: utvid bug-1-mekanismen (`git rev-parse --git-common-dir` for å walke til main worktree før sibling-resolve) til ALLE callers. Audit `_inplace`, mill-spawn, mill-cleanup, mill-status, og andre helpers som tar sibling-relative stier off git_root. Folded: #52.
 
 ## Enhancements
 
