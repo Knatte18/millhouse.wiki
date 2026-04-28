@@ -27,7 +27,9 @@ implementing  2026-04-28T09:10:52Z
 ```yaml
 batches:
   - name: walk-up-helpers
-    state: pending
+    state: running
+    implementer_session: f40d1ede-c83d-4de2-9f00-1c89e3f12cce
+    start_sha: f845e0d5da5267285eeccd7c0a712e539ae456ad
   - name: integration-regression-test
     state: pending
 ```
