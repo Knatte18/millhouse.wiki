@@ -48,5 +48,7 @@ batches:
     review_round: 1
     review_file: 20260428-101416-code-review-adopt-helper-in-writers-r2.md
   - name: mill-plan-skill-prequote
-    state: pending
+    state: running
+    implementer_session: 1d7b48a8-2e1d-4387-bf14-f8c130411bea
+    start_sha: 8c47a43a934773c804c37fd791bcfea14f06e786
 ```
