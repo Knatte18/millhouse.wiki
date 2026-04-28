@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: implementing
+phase: reviewing-parent-storage-collapse-r1
 task: "(bug 1) Worktree context-fixes: parent.txt fallback + path resolution"
 task_description: |
   (bug 1) Worktree context-fixes: parent.txt fallback + path resolution
@@ -20,6 +20,7 @@ plan-fix-r1  2026-04-27T18:23:07Z
 plan-review-r2  2026-04-27T18:36:53Z
 planned  2026-04-27T18:37:05Z
 implementing  2026-04-28T05:59:33Z
+reviewing-parent-storage-collapse-r1  2026-04-28T06:05:23Z
 ```
 
 ## Batches
@@ -27,9 +28,11 @@ implementing  2026-04-28T05:59:33Z
 ```yaml
 batches:
   - name: parent-storage-collapse
-    state: running
+    state: reviewing
     implementer_session: 6bf19a88-8b20-42df-8f63-996d829f3a3f
     start_sha: f351157707b56104b95fe0c21c81596e9f3707e3
+    commit_sha: 1b49384d08ec4eda73defebfb56848ffd0b5cc6a
+    review_round: 1
   - name: status-md-self-describing
     state: pending
 ```
