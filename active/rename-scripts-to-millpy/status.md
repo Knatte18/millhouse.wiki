@@ -31,7 +31,10 @@ implementing  2026-04-28T12:30:21Z
 ```yaml
 batches:
   - name: foundation-rename
-    state: pending
+    state: running
+    implementer_session: 1777326d-e455-4506-b0b9-0a254924b5dd
+    start_sha: e4aa4a8579ce974ec3825baa13ef364c3ff93d35
+    review_round: 0
   - name: proposal-body-file
     state: pending
   - name: skill-generator
