@@ -3,7 +3,7 @@
 ```yaml
 task: 17 — par-E — Per-script skill wrappers (and/or rename to millpy-*)
 slug: rename-scripts-to-millpy
-approved: false
+approved: true
 started: 20260428-114554
 parent: main
 root: ""
