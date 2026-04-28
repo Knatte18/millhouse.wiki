@@ -53,7 +53,51 @@ This batch does NOT change the resume-retry logic — it ONLY changes what the r
   Place the function next to `bulk_files` in the file (group bulk-related helpers). Add it to the module-level public-API docstring.
 - **Commit:** `feat(review-common): build_manifest_section helper for prompt manifests`
 
-### Card 15: prepend manifest + expand bulking in `_review_plan`
+### Card 15: add `resolve_existing_paths` helper used by Cards 16 and 17
+
+- **Reads:**
+  - `plugins/mill/scripts/_review_common.py`
+- **Modifies:**
+  - `plugins/mill/scripts/_review_common.py`
+- **Creates:** none
+- **Requirements:** Add `resolve_existing_paths(raw_paths, project_root, root, *, wiki_root) -> list[Path]` to `_review_common.py`. Implementation:
+
+  ```python
+  def resolve_existing_paths(
+      raw_paths: list[str],
+      project_root: Path,
+      root: str | None,
+      *,
+      wiki_root: Path | None = None,
+  ) -> list[Path]:
+      """Resolve raw paths and return only those that already exist on disk.
+
+      Mirrors resolve_ref_paths's standard-vs-wiki routing (wiki/ prefix
+      routes through wiki_root; otherwise project_root + root). Unlike
+      resolve_ref_paths, missing paths and routing failures are silently
+      dropped — no warning, no error, no creates_union check. Used to
+      expand the bulk with cross-batch ancestor creates that already
+      exist; missing creates are not an error here, they just aren't
+      included.
+      """
+  ```
+
+  Body:
+  1. Apply the same defensive `None` + case-insensitive `"none"` filter as `resolve_ref_paths` (skip silently before any path computation).
+  2. Wiki-prefix routing: if `raw.startswith("wiki/")`:
+     - If `wiki_root is None`: skip silently (this is the key divergence from `resolve_ref_paths`, which raises in this case). The candidate cannot be computed; treat as non-existent.
+     - Else: `candidate = wiki_root / raw[len("wiki/"):]`.
+  3. Standard routing: else:
+     - If `root`: `candidate = project_root / root / raw`. Else: `candidate = project_root / raw`.
+  4. If `candidate.exists()`: append to result. Else: skip silently.
+  5. Return the list.
+
+  Add to the module-level public-API docstring. Place after `resolve_ref_paths`.
+
+  This helper is the safe alternative for the bulk-expansion case where missing files are expected (a sibling batch's Creates: that hasn't been implemented yet → file legitimately missing → just don't bulk it). The silent drop on `wiki_root=None` is the deliberate divergence from `resolve_ref_paths`'s hard-fail policy: bulk expansion is best-effort, not validation.
+- **Commit:** `feat(review-common): resolve_existing_paths helper (silent drop, no creates_union)`
+
+### Card 16: prepend manifest + expand bulking in `_review_plan`
 
 - **Reads:**
   - `plugins/mill/scripts/_review_common.py`
@@ -64,17 +108,20 @@ This batch does NOT change the resume-retry logic — it ONLY changes what the r
 - **Requirements:** Two changes inside `_review_plan.py`:
 
   Part A — `_review_one_batch` (per-batch worker, currently lines 109–171):
-  1. Add `build_manifest_section` to the imports from `_review_common`.
-  2. After `reads = resolve_ref_paths(...)` (now using the new kwargs from batch 02): compute the set of cross-batch ancestor-creates files that ALREADY exist on disk:
+  1. Add `build_manifest_section` and `resolve_existing_paths` to the imports from `_review_common`.
+  2. After `reads = resolve_ref_paths(...)` (now using the new kwargs from batch 02): compute the set of cross-batch ancestor-creates files that ALREADY exist on disk via the helper introduced in Card 15:
      ```python
-     ancestors_on_disk = [
-         project_root / (root or "") / raw
-         for raw in creates_union
-         if (project_root / (root or "") / raw).exists()
-         and (project_root / (root or "") / raw) not in {overview_path, batch_path, *reads}
-     ]
+     ancestors_on_disk = resolve_existing_paths(
+         [raw for raw in creates_union if raw not in raw_refs],
+         project_root,
+         root,
+         wiki_root=wiki_root,
+     )
+     # Drop any path already in the per-batch read list to avoid double-bulking.
+     reads_set = {*reads, overview_path, batch_path}
+     ancestors_on_disk = [p for p in ancestors_on_disk if p not in reads_set]
      ```
-     The `not in {...}` guard prevents double-bulking files already in the per-batch list.
+     The `[raw for raw in creates_union if raw not in raw_refs]` filter avoids re-computing files this batch's own cards already declare via Reads/Modifies/Creates. The `reads_set` filter handles the corner case where a creates_union entry resolves to the same Path as an existing per-batch read.
   3. Construct the artefact section. For tool-use mode (mode == "tool-use"): include the manifest as the very first block, then the existing structured prose. For bulk mode: include the manifest as the first block, then `bulk_files([overview_path, batch_path, *reads, *ancestors_on_disk])` as the bulk content. Both modes use the same manifest helper.
 
      Concretely:
@@ -103,53 +150,29 @@ This batch does NOT change the resume-retry logic — it ONLY changes what the r
      ```
 
   Part B — holistic block in `run()` (currently lines 264–325):
-  1. Compute `all_creates_on_disk` similarly: ancestor-creates already on disk that aren't already in `all_reads` or in `[overview_path, *batch_files]`.
+  1. Compute `all_creates_on_disk` using the same helper:
+     ```python
+     all_creates_on_disk = resolve_existing_paths(
+         [r for r in creates_union if r not in all_raw_refs],
+         project_root,
+         root,
+         wiki_root=wiki_root,
+     )
+     # Filter paths already in all_reads and the overview/batch list to avoid double-bulking.
+     reads_set = {*all_reads, overview_path, *batch_files}
+     all_creates_on_disk = [p for p in all_creates_on_disk if p not in reads_set]
+     ```
   2. Prepend the manifest to the artefact section using `build_manifest_section([overview_path, *batch_files, *all_reads, *all_creates_on_disk])`.
   3. The bulk content for the bulk-mode case becomes `bulk_files([overview_path, *batch_files, *all_reads, *all_creates_on_disk])`.
 
   Notes:
-  - `creates_union` is computed in `run()` (from batch 02) — the parameter must be passed into `_review_one_batch` (already done in batch 02). Verify the closure captures it.
-  - `project_root / root / raw` resolution inside the `ancestors_on_disk` comprehension must mirror `resolve_ref_paths`'s standard-resolution branch — wiki-prefixed Creates entries (rare but possible) take the wiki-resolution branch instead. The simplest approach: factor the resolve-only-don't-fail logic out, OR call `resolve_ref_paths` with creates_union pre-populated so it returns just the on-disk subset. Pick whichever reads cleanest; the goal is to avoid duplicating the wiki-vs-project resolution logic.
-
-  **Recommended:** add a new helper `_review_common.resolve_existing_paths(raw_paths, project_root, root, *, wiki_root) -> list[Path]` that resolves and returns ONLY paths that exist on disk (silently dropping anything that doesn't). Call this from both `_review_plan` and `_review_code` for the cross-batch-ancestors-on-disk computation. This avoids duplicating the wiki/standard branching.
+  - Verify batch 02 added BOTH `creates_union` and `wiki_root` to `_review_one_batch`'s parameter list (it does — Card 8 step 3 of batch 02). The closure / parameter forwarding in `ex.submit(...)` must include both.
 - **Commit:** `feat(review-plan): manifest section + cross-batch creates_union bulk expansion`
 
-### Card 16: add `resolve_existing_paths` helper used by Card 15 and Card 17
-
-- **Reads:**
-  - `plugins/mill/scripts/_review_common.py`
-- **Modifies:**
-  - `plugins/mill/scripts/_review_common.py`
-- **Creates:** none
-- **Requirements:** Add `resolve_existing_paths(raw_paths, project_root, root, *, wiki_root) -> list[Path]` to `_review_common.py`. Implementation:
-
-  ```python
-  def resolve_existing_paths(
-      raw_paths: list[str],
-      project_root: Path,
-      root: str | None,
-      *,
-      wiki_root: Path | None = None,
-  ) -> list[Path]:
-      """Resolve raw paths and return only those that already exist on disk.
-
-      Mirrors resolve_ref_paths's resolution logic (wiki/ prefix routes
-      through wiki_root; otherwise project_root + root). Unlike
-      resolve_ref_paths, missing paths are silently dropped — no warning,
-      no error, no creates_union check. Used to expand the bulk with
-      cross-batch ancestor creates that already exist; missing creates
-      are not an error here, they just aren't included.
-      """
-  ```
-
-  Body: same defensive None+lower-case-none filter as `resolve_ref_paths`; same wiki-prefix routing; for each candidate, if `candidate.exists()` append it, else skip silently. Return the list.
-
-  Add to the module-level public-API docstring. Place after `resolve_ref_paths`.
-
-  This helper is the safe alternative for the bulk-expansion case where missing files are expected (a sibling batch's Creates: that hasn't been implemented yet → file legitimately missing → just don't bulk it).
-- **Commit:** `feat(review-common): resolve_existing_paths helper (silent drop, no creates_union)`
-
 ### Card 17: prepend manifest + expand bulking in `_review_code`
+
+(Note: Card 15 introduced `resolve_existing_paths`; Card 16 wired it into `_review_plan`. This card mirrors Card 16's wiring for `_review_code`.)
+
 
 - **Reads:**
   - `plugins/mill/scripts/_review_common.py`
@@ -158,7 +181,7 @@ This batch does NOT change the resume-retry logic — it ONLY changes what the r
 - **Modifies:**
   - `plugins/mill/scripts/_review_code.py`
 - **Creates:** none
-- **Requirements:** Mirror Card 15's changes in `_review_code._build_artefact_section` (currently lines 93–119) and `_review_code.run`.
+- **Requirements:** Mirror Card 16's changes in `_review_code._build_artefact_section` (currently lines 93–119) and `_review_code.run`.
 
   1. Add `build_manifest_section`, `resolve_existing_paths` to the imports from `_review_common`.
   2. In `_review_code.run`: after `referenced = resolve_ref_paths(...)` and the dedup pass that builds `source_files`, compute `ancestors_on_disk = resolve_existing_paths([raw for raw in creates_union if raw not in all_raw_refs], project_root, root, wiki_root=wiki_root)`. Filter out anything already in `source_files`.
@@ -239,6 +262,7 @@ This batch does NOT change the resume-retry logic — it ONLY changes what the r
   - Path NOT on disk → silently dropped (no error, not in result).
   - Wiki-prefixed path that exists under wiki_root → returned.
   - Wiki-prefixed path missing → silently dropped (no `wiki_root provided` error — this helper is for non-fatal expansion).
+  - Wiki-prefixed path with `wiki_root=None` → silently dropped: `resolve_existing_paths(["wiki/active/slug/foo.md"], project_root, None, wiki_root=None) == []`. Does NOT raise (deliberate divergence from `resolve_ref_paths`).
   - `None` and `"none"` (any case) tokens silently dropped.
   - Mixed: `[<exists>, <missing>, "none", None, <wiki-exists>]` → returns `[<exists>, <wiki-exists>]`.
 

@@ -10,9 +10,9 @@ depends-on: [manifest-and-bulk-expansion]
 
 ## Batch Scope
 
-Add the resume-based NEED_CONTEXT fallback to every reviewer call site that produces findings. On a first-pass `NEED_CONTEXT` verdict, the backend parses the `## Missing context` section out of the review text, resolves the listed paths against `project_root` / `wiki_root`, and re-fires the SAME reviewer module with `resume=True, session_id=<from prior call>` and a `## Re-attached files (you said these were missing): ...` block prepended to the prompt. If the second pass still returns NEED_CONTEXT, the verdict propagates to the caller (mill-go's existing skill-side branch handles a third pass with `--extra-file`). Two attempts max per call site; the second uses the warm session so the bulk doesn't reload.
+Add the resume-based NEED_CONTEXT fallback to every reviewer call site that produces findings. On a first-pass `NEED_CONTEXT` verdict, the backend parses the `## Missing context` section out of the review text, resolves the listed paths against `project_root` / `wiki_root` via `resolve_existing_paths` (defined in batch 04 Card 15 and available in `_review_common` by the time this batch runs), and re-fires the SAME reviewer module with `resume=True, session_id=<from prior call>`. The retry message is a SHORT follow-up that contains ONLY the `## Re-attached files (you said these were missing)` block plus a one-line instruction — NOT the full original `prompt_text`. The warm session already holds the original prompt server-side; re-sending the bulk would double the token cost and defeat the point of resume. If the second pass still returns NEED_CONTEXT, the verdict propagates to the caller (mill-go's existing skill-side branch handles a third pass with `--extra-file`). Two attempts max per call site.
 
-This batch consumes the reviewer-interface change from batch 03 (session_id capture, `resume=True` support) and the manifest expansion from batch 04 (pre-prevention layer). It is the safety net for residual hallucinations after prevention.
+This batch consumes the reviewer-interface change from batch 03 (session_id capture, `resume=True` support) and the manifest + `resolve_existing_paths` helper from batch 04 (pre-prevention layer). It is the safety net for residual hallucinations after prevention.
 
 Discussion review is NOT changed — discussion has no refs path and no NEED_CONTEXT semantics in practice.
 
@@ -110,7 +110,8 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
           retry_prompt = (
               build_reattached_section(missing_paths)
               + "\n\n"
-              + prompt_text
+              + "Please continue your review using the re-attached files above. "
+              + "The original prompt is already in your session context."
           )
           print(
               f"[_review_code] NEED_CONTEXT round-1; retrying with resume "
@@ -132,8 +133,8 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
   - If `parse_missing_context` returns an empty list (reviewer emitted NEED_CONTEXT but the section is missing or malformed), there's nothing to re-attach. Skip the retry and propagate verdict — that's a reviewer bug, not a recovery target.
   - If `resolve_existing_paths` returns empty (every claimed-missing path is missing on disk too), skip the retry — those paths weren't bulkable anyway, the orchestrator must add them via `--extra-file`.
   - Use `session_id` from the captured tuple. The retry `reviewer.run(retry_prompt, session_id=session_id, resume=True)` reuses the warm session.
-  - The `prompt_text` from the first call is rebuilt for the retry by prepending the re-attached section (the manifest at the top is unchanged — same artefact_section as before, just with the re-attached files glued on top).
-  - Add `parse_missing_context`, `build_reattached_section`, `resolve_existing_paths` to the imports from `_review_common`.
+  - **The retry message MUST NOT re-include the original `prompt_text`.** With `resume=True`, the warm session already holds the original conversation server-side; re-sending the bulk doubles token cost and erases the speed benefit of warm-session resume. The retry message contains ONLY the `## Re-attached files` block plus the one-line continuation instruction shown above.
+  - Add `parse_missing_context`, `build_reattached_section`, `resolve_existing_paths` to the imports from `_review_common`. (`resolve_existing_paths` was added to `_review_common` in batch 04 Card 15 and is available by the time this batch runs.)
   - The eventual `path = write_review_file(...)` call uses `raw` from whichever attempt ran last (first or retry). The retry's text overwrites — only the final review is persisted on disk. The first-pass review text is discarded; this matches the NEED_CONTEXT-as-non-terminal-state semantics.
   - The reviews[] entry's `session_id` is set to the post-retry value (so a third pass via mill-go can resume the same session if desired).
 - **Commit:** `feat(review-code): NEED_CONTEXT resume fallback (1 retry, warm session)`
@@ -154,9 +155,9 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
   After `verdict = parse_verdict(raw)`, add the same retry block. The arguments differ:
   - `caller_label` for `_review_plan` is `"_review_plan"` but `parse_missing_context` doesn't need one.
   - `resolve_existing_paths(missing_raw, project_root, root, wiki_root=wiki_root)` — same args.
-  - The retry prompt is `build_reattached_section(missing_paths) + "\n\n" + prompt_text`.
+  - The retry prompt is `build_reattached_section(missing_paths) + "\n\n" + "Please continue your review using the re-attached files above. The original prompt is already in your session context."` — NOT the full `prompt_text` (warm session already holds it; re-sending wastes tokens).
   - Stderr log line: `f"[_review_plan] batch {batch_path.stem} NEED_CONTEXT round-1; retrying with resume ({len(missing_paths)} re-attached file(s)) session={session_id[:8]}"`.
-  - On LLMError during retry: convert to a per-scope ERROR entry (matches the existing pattern in `_review_one_batch` for first-pass LLMError):
+  - On LLMError during retry: convert to a per-scope ERROR entry. The dict shape MUST match the existing first-pass ERROR shape in `_review_one_batch` (which carries `{"scope", "verdict", "file", "error", "session_id"}` after batch 03 added the session_id field). The retry-path ERROR uses the same fields:
     ```python
     return {
         "scope": batch_path.stem,
@@ -164,10 +165,10 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
         "file": None,
         "error": f"resume retry failed: {exc}",
         "session_id": None,
-        "round": round_n,
     }
     ```
-  - The function signature must already have access to `wiki_root` and `creates_union` (from batch 02); verify the closure / parameter list.
+    Do NOT add a `round` field unless batch 02's Card 2 already mandates one across both first-pass and retry paths (it does — the per-batch round_n is included in the success dict; mirror it consistently in both ERROR forms or in neither). Verify by reading the post-batch-02 success-case dict in `_review_one_batch` and matching its key set exactly.
+  - The function signature must already have access to `wiki_root` and `creates_union` (from batch 02 Card 8 step 3); verify the closure / parameter list.
 
   Part B — holistic block in `run()` (the analogous reviewer call from batch 03):
 
@@ -175,8 +176,9 @@ Discussion review is NOT changed — discussion has no refs path and no NEED_CON
   - Uses `holistic_reviewer.run` for the first call and the retry.
   - `wiki_root`, `project_root`, `root` are in scope already.
   - The `resolve_existing_paths` call uses the same args as Part A.
+  - The retry message form matches Part A's (re-attached block + one-line continuation; NOT the full `prompt_text`).
   - Stderr log line: `f"[_review_plan] holistic NEED_CONTEXT round-1; retrying with resume ({len(missing_paths)} re-attached file(s)) session={session_id[:8]}"`.
-  - On LLMError during retry: append an ERROR entry to `reviews` (matching the existing first-pass LLMError pattern around lines 305–311) with `error=f"resume retry failed: {exc}"`.
+  - On LLMError during retry: append an ERROR entry to `reviews` matching the existing first-pass LLMError dict shape (same key set as the first-pass ERROR added in batch 03). Use `error=f"resume retry failed: {exc}"`. Do NOT add fields not present in the first-pass shape.
 
   Notes:
   - Discussion review is NOT changed — its call site in `_review_discussion.py` does not get a retry.

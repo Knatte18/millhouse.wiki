@@ -12,7 +12,7 @@ depends-on: [discover-round-per-scope]
 
 Refactor path-reference resolution into a single hard-failing helper. Replaces silent skip + warning behaviour (#41) with raise-`ReviewError` on genuinely missing refs. Adds suppression for plan-internal Creates and cross-batch Reads via a `creates_union` set computed once per `run()` (#60). Adds wiki-path prefix resolution against `wiki_root` (#43). Strengthens the `none`-token filter to be case-insensitive in `parse_batch_refs`, and adds a defensive None+lower-case-none filter in `resolve_ref_paths` (#29 regression-guard). Deletes the shadow `_review_plan.resolve_ref_paths` and routes both `_review_plan` and `_review_code` through the canonical helper using a `caller_label` keyword for the warning prefix.
 
-External interface change consumed by later batches: `resolve_ref_paths` gains four keyword-args (`creates_union`, `wiki_root`, `caller_label`) and a new behaviour (raise instead of warn on unresolved refs). Adds `compute_creates_union(plan_dir: Path) -> set[str]` to `_review_common`. The signature change is breaking for any caller, but only `_review_plan` and `_review_code` call it inside the codebase today.
+External interface change consumed by later batches: `resolve_ref_paths` gains three keyword-args (`creates_union`, `wiki_root`, `caller_label`) and a new behaviour (raise instead of warn on unresolved refs). Adds `compute_creates_union(plan_dir: Path) -> set[str]` to `_review_common`. The signature change is breaking for any caller, but only `_review_plan` and `_review_code` call it inside the codebase today.
 
 ## Cards
 
@@ -27,7 +27,7 @@ External interface change consumed by later batches: `resolve_ref_paths` gains f
 - **Requirements:** Add a new public helper `compute_creates_union(plan_dir: Path) -> set[str]` to `_review_common.py`. Implementation:
 
   1. Iterate every `??-*.md` under `plan_dir` except `00-overview.md` (use the same glob+filter the backends already use).
-  2. For each batch file, run a Creates-only variant of the existing `parse_batch_refs` extraction. Easiest: copy the regex constants (`_RE_REFS_HEADER`, `_RE_REFS_SUB`) and the inner loop, but only collect tokens when the header's matched group is `"Creates"`. Keep token-extraction identical (backtick paths, comma-split fallback, sub-bullet form).
+  2. For each batch file, run a Creates-only variant of the existing `parse_batch_refs` extraction. Use the existing module-level `_RE_REFS_HEADER` / `_RE_REFS_SUB` constants directly (do NOT redefine them locally) and reuse the same inner loop, but only collect tokens when the header's matched group is `"Creates"`. Keep token-extraction identical (backtick paths, comma-split fallback, sub-bullet form).
   3. Apply the same case-insensitive `none` filter (`t.lower() != "none"`) to drop literal `none`/`None`/`NONE` tokens.
   4. Return the union as a `set[str]` of raw token strings (NOT resolved Paths). Order does not matter; downstream callers do membership checks.
   5. Tolerate missing or empty `plan_dir`: return an empty set if `plan_dir` doesn't exist or is empty.
@@ -86,7 +86,7 @@ External interface change consumed by later batches: `resolve_ref_paths` gains f
        - Else: `candidate = project_root / raw`.
      - **Hit on disk:** if `candidate.exists()`: `resolved.append(candidate)`; continue.
      - **Suppression via creates_union:** elif `raw in creates`: continue silently — file will exist after the creating batch runs (#60).
-     - **Hard-fail:** else: raise `ReviewError(f"[{caller_label}] referenced path not found: {raw!r}; not in plan creates_union; resolved candidate: {candidate}")`.
+     - **Hard-fail:** else: raise `ReviewError(f"[{caller_label}] referenced path not found: {raw!r}; not in plan creates_union, not on disk; resolved candidate: {candidate}")`.
   3. Return `resolved`.
 
   Notes:
@@ -109,11 +109,11 @@ External interface change consumed by later batches: `resolve_ref_paths` gains f
 - **Requirements:**
   1. Delete the local `def resolve_ref_paths(...)` definition in `_review_plan.py` (currently lines 82–106). The import from `_review_common` (line 34) already brings in the canonical version; the local def was shadowing it.
   2. Add `compute_creates_union` to the imports from `_review_common`.
-  3. In `_review_plan.run`: after `plan_dir = resolve_path(...)` and before the per-batch parallel section, compute `creates_union = compute_creates_union(plan_dir)`. Pass it into `_review_one_batch` as a new positional argument and into the holistic block via local closure.
+  3. In `_review_plan.run`: after `plan_dir = resolve_path(...)` and before the per-batch parallel section, compute `creates_union = compute_creates_union(plan_dir)`. Add `creates_union` AND `wiki_root` to `_review_one_batch`'s parameter list (both are new positional arguments) and forward them from the `ex.submit(...)` call site inside the parallel section. Both also remain available to the holistic block via local closure on `run()`.
   4. Pass `wiki_root` into `_review_plan.run` from the CLI. Update the `mill-review-plan.py` invocation to forward `wiki_root` if it isn't already passed (it currently is — `wiki_root = (mill_dir / "wiki").resolve()`). Update `_review_plan.run`'s signature to accept `wiki_root: Path` (it already does — line 174). Verify nothing changes in the public signature.
-  5. Inside `_review_one_batch`: replace the existing `resolve_ref_paths(raw_refs, project_root, root)` call (currently line 123) with `resolve_ref_paths(raw_refs, project_root, root, creates_union=creates_union, wiki_root=wiki_root, caller_label="_review_plan")`.
+  5. Inside `_review_one_batch`: replace the existing `resolve_ref_paths(raw_refs, project_root, root)` call (currently line 123) with `resolve_ref_paths(raw_refs, project_root, root, creates_union=creates_union, wiki_root=wiki_root, caller_label="_review_plan")`. (The `creates_union` and `wiki_root` parameters added in step 3 are now in scope.)
   6. Inside the holistic block: replace the existing `resolve_ref_paths(list(all_raw_refs.keys()), project_root, root)` call (currently line 273) with the same new-kwargs form.
-  7. Both call-sites now propagate `ReviewError` on hard-fail. Wrap each in `try/except ReviewError as exc:` only if you want to convert the error into a per-scope reviews[] entry with `verdict: "ERROR"` (matching the existing LLMError handling pattern). Do this for `_review_one_batch` (so one bad batch doesn't kill the parallel section) but NOT for the holistic block (a hard-fail there should bubble up — the orchestrator gets a clear error and can fix the plan).
+  7. Wrap the body of `_review_one_batch` in `try/except ReviewError as exc:` to convert hard-fail errors to an ERROR verdict entry (one bad batch must not kill the parallel section). The conversion mirrors the existing LLMError handling pattern: return `{"scope": batch_path.stem, "verdict": "ERROR", "file": None, "error": str(exc)}`. Do NOT wrap the holistic block — a hard-fail there must bubble up to `_review_plan.run` so the orchestrator gets a clear error and can fix the plan.
 
   Update the module's docstring at the top of `_review_plan.py` if it claims a local `resolve_ref_paths` — replace with reference to the canonical version.
 - **Commit:** `refactor(review-plan): delete shadow resolve_ref_paths; wire creates_union + wiki_root`

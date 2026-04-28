@@ -30,12 +30,12 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
   ```python
   """In-process stub reviewer used by unit-test flow harnesses.
 
-  The stub does not call any LLM. Tests seed a thread-local queue
-  with `(text, session_id)` tuples via `seed(...)`; each call to
-  `run(...)` pops the next tuple and returns it. The optional
-  `prompt_observer` callback receives every prompt the backend sends,
-  letting tests assert on prompt shape (manifest presence,
-  re-attached section, etc).
+  The stub does not call any LLM. Tests seed a module-level queue with
+  `(text, session_id)` tuples via `seed(...)`; each call to `run(...)`
+  pops the next tuple and returns it. The optional `prompt_observer`
+  callback receives every prompt the backend sends, letting tests
+  assert on prompt shape (manifest presence, re-attached section,
+  etc).
   """
   from __future__ import annotations
 
@@ -45,16 +45,16 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
 
   MODE = "bulk"
 
-  _state = threading.local()
-
-
-  def _ensure_state() -> None:
-      if not hasattr(_state, "queue"):
-          _state.queue = deque()
-      if not hasattr(_state, "prompts"):
-          _state.prompts = []
-      if not hasattr(_state, "observer"):
-          _state.observer = None
+  # Module-level state — shared across threads so ThreadPoolExecutor
+  # workers spawned by `_review_plan.run` see the same seeded queue
+  # as the test thread. `deque.popleft()` is atomic under the GIL, so
+  # the hot path needs no lock; mutations from `seed()` and
+  # `captured_prompts()` are guarded by `_lock` to avoid races during
+  # test setup/teardown.
+  _queue: deque[tuple[str, str]] = deque()
+  _prompts: list[tuple[str, dict]] = []
+  _observer: Callable[[str, dict], None] | None = None
+  _lock = threading.Lock()
 
 
   def seed(responses: list[tuple[str, str]]) -> None:
@@ -63,23 +63,25 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
       Each response is `(verdict_text, session_id)`. The stub returns
       them in order. Subsequent `run` calls past the queue length raise
       RuntimeError so a test mistake (under-seeded queue) is loud.
+      Also clears the captured-prompts log so each test starts fresh.
       """
-      _ensure_state()
-      _state.queue.clear()
-      _state.queue.extend(responses)
-      _state.prompts.clear()
+      with _lock:
+          _queue.clear()
+          _queue.extend(responses)
+          _prompts.clear()
 
 
   def set_prompt_observer(cb: Callable[[str, dict], None] | None) -> None:
       """Attach a callback fired with `(prompt_text, kwargs)` per run call."""
-      _ensure_state()
-      _state.observer = cb
+      global _observer
+      with _lock:
+          _observer = cb
 
 
   def captured_prompts() -> list[tuple[str, dict]]:
       """Return all `(prompt_text, kwargs)` tuples captured this run."""
-      _ensure_state()
-      return list(_state.prompts)
+      with _lock:
+          return list(_prompts)
 
 
   def run(
@@ -88,20 +90,23 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
       session_id: str | None = None,
       resume: bool = False,
   ) -> tuple[str, str]:
-      _ensure_state()
       kwargs = {"session_id": session_id, "resume": resume}
-      _state.prompts.append((prompt_text, kwargs))
-      if _state.observer is not None:
-          _state.observer(prompt_text, kwargs)
-      if not _state.queue:
+      with _lock:
+          _prompts.append((prompt_text, kwargs))
+          observer = _observer
+      if observer is not None:
+          observer(prompt_text, kwargs)
+      try:
+          return _queue.popleft()  # GIL-atomic
+      except IndexError:
           raise RuntimeError(
               "_reviewer_test_stub queue empty — test did not seed enough responses"
           )
-      return _state.queue.popleft()
   ```
 
   Notes:
-  - Thread-local state lets `_review_plan`'s parallel batches each see the same queue (the test seeds before invoking, then asserts on the captured prompts after; concurrent reads/writes are safe because each thread pops from the shared deque under the GIL — `deque.popleft()` is atomic).
+  - Module-level state (NOT `threading.local()`) is required so `ThreadPoolExecutor` workers spawned by `_review_plan.run` see the same queue the test seeded from the main thread. `threading.local()` gives each worker thread its own isolated namespace, which would defeat the harness.
+  - `deque.popleft()` is atomic under Python's GIL, so the hot path doesn't need the lock. The lock guards the test-setup paths (seeding, observer registration, captured-prompts snapshot) where the test thread and worker threads can race.
   - The stub deliberately matches the live `_reviewer_<>.run` signature exactly so config-driven dispatch (`load_reviewer("test_stub")`) Just Works.
   - File name: `_reviewer_test_stub.py` (snake_case to match the loader's `_reviewer_<name>` lookup pattern; `name="test_stub"`).
 - **Commit:** `feat(reviewer-test-stub): in-process stub reviewer for flow tests`
@@ -130,8 +135,9 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
       ```python
       cfg = {
           "paths": {
-              "plan_dir": "active/<SLUG>/plan/",
-              "reviews_dir": "active/<SLUG>/reviews/",
+              "discussion_file": "active/<SLUG>/discussion.md",
+              "plan_dir":        "active/<SLUG>/plan/",
+              "reviews_dir":     "active/<SLUG>/reviews/",
           },
           "review": {
               "code": {"rounds": 3, "reviewer": "test_stub", "self_fix_rounds": 0, "holistic": True},
@@ -197,7 +203,20 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
   - `plugins/mill/unit_tests/test-review-plan-flow.py`
 - **Requirements:** New file `plugins/mill/unit_tests/test-review-plan-flow.py`. Mirror `test-review-code-flow.py`'s structure but exercise `_review_plan.run` (one call, parallel per-batch + optional holistic).
 
-  Use `cfg["review"]["plan"]["batch"] = "test_stub"` and `cfg["review"]["plan"]["holistic"] = "test_stub"`.
+  Use:
+  ```python
+  cfg = {
+      "paths": {
+          "discussion_file": "active/<SLUG>/discussion.md",
+          "plan_dir":        "active/<SLUG>/plan/",
+          "reviews_dir":     "active/<SLUG>/reviews/",
+      },
+      "review": {
+          "plan": {"rounds": 3, "batch": "test_stub", "holistic": "test_stub"},
+      },
+  }
+  ```
+  `rounds: 3` accommodates the multi-round re-invocation tests below (any value ≥ 2 works).
 
   Tests:
 
@@ -218,24 +237,19 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
 
   Test 4 — hard-fail surfaces as ERROR per-batch entry, NOT as full-run failure:
   - Build fixture where beta `Reads:` has `\`nonexistent/path.py\`` (not on disk, not in any creates_union).
-  - Seed 3 approves (alpha, gamma, holistic — beta will fail before its reviewer runs).
+  - **Important:** the holistic block calls `resolve_ref_paths` over the union of every batch's refs (including beta's bad path). To keep this test focused on the per-batch error-conversion path, use a fixture variant that ONLY has one batch (beta) with the bad ref and disable holistic for this test (`cfg["review"]["plan"]["holistic"] = None`). That way the per-batch ERROR conversion is exercised in isolation; the holistic hard-fail path is covered separately in Test 5.
+  - Seed 0 approves (beta will hard-fail before its reviewer runs; no other batches).
   - Call `_review_plan.run`.
   - Assert: aggregate verdict REQUEST_CHANGES (since beta entry has verdict ERROR).
   - Assert: beta's reviews entry has `verdict: "ERROR"` and `error` contains `"referenced path not found"`.
-  - Assert: alpha and gamma APPROVED; holistic APPROVED.
 
   Test 5 — hard-fail in holistic block surfaces as ReviewError:
-  - Build fixture where ALL batches' Reads/Modifies are clean BUT the holistic computation crosses a path that's not in creates_union and not on disk. (Achieved by writing a synthetic batch file that has a clean Reads but the union of all-batches computation in the holistic block produces a missing path. Easier: put a stray `Reads:` path in the overview's "All Files Touched" — except the holistic block iterates batch_files via `parse_batch_refs`, not the overview. So this test requires: at least one batch with a Reads: path that is missing AND the per-batch parallel section caught and converted to ERROR; the holistic block attempts to bulk the same path and the resolver hard-fails.
-
-    BUT: in the current design, hard-fails in `_review_one_batch` are CAUGHT and converted to ERROR entries (per Card 8 of batch 02 / Card 22 of batch 05). The holistic block uses the SAME `resolve_ref_paths` call — which means the holistic block ALSO hard-fails on the same path. Card 8 said: "Wrap each in `try/except ReviewError as exc:` only ... for `_review_one_batch` (so one bad batch doesn't kill the parallel section) but NOT for the holistic block (a hard-fail there should bubble up)." So the holistic block's `ReviewError` propagates to `_review_plan.run` → to the CLI.)
-
-  - Seed 3 approves (alpha, beta, gamma will succeed in per-batch with creates_union suppression where applicable).
-  - Build fixture where beta has a Reads: path NOT in creates_union and NOT on disk.
+  - Build fixture where beta has a Reads: path NOT in creates_union and NOT on disk; alpha and gamma are clean. Holistic enabled (`cfg["review"]["plan"]["holistic"] = "test_stub"`).
+  - **Expected execution:** beta's `_review_one_batch` catches `ReviewError` and converts to an ERROR entry without consuming a stub response; alpha and gamma consume one approve each (2 of the seeded responses). The holistic block then iterates the same union of refs (including beta's bad path) and the holistic resolver call hard-fails — which is NOT wrapped in try/except per batch 02 Card 8 step 7, so the `ReviewError` propagates to `_review_plan.run` and out to the CLI.
+  - Seed 3 approves (alpha + gamma + a never-consumed slot for holistic). Yes, only 2 are actually consumed; the third never executes because the holistic resolver fails before its reviewer call.
   - Call `_review_plan.run`.
-  - Two valid behaviours depending on Card-8 scope-narrowing:
-    - (a) The per-batch loop converts beta to ERROR; the holistic block also tries to bulk the same path → hard-fails → ReviewError raised by `run()`. Test asserts `ReviewError` raised with `"referenced path not found"`.
-    - (b) The per-batch loop converts beta to ERROR but the holistic block's `creates_union` is computed once and shared, so the beta-only path that wasn't in creates_union also makes the holistic hard-fail.
-  - Assert (a) outcome: `ReviewError` raised; message names the missing path.
+  - Assert: `ReviewError` raised. Message contains `"referenced path not found"` AND the missing path (`"nonexistent/path.py"`).
+  - Assert: stub's `captured_prompts()` length is 2 (alpha + gamma; holistic reviewer never invoked).
 
   Test 6 — NEED_CONTEXT resume fallback in per-batch:
   - Single-batch fixture (only alpha). Seed `[NEED_CONTEXT response with one missing-path bullet pointing at an existing file, then APPROVE]` for alpha + 1 APPROVE for holistic.
@@ -266,7 +280,20 @@ The new tests run under `python plugins/mill/unit_tests/run-all.py` so verify is
 
   - Build a minimal fixture: `tmp_path/wiki/active/test-slug/discussion.md` with arbitrary content; `tmp_path/project/.millhouse/active.slug.md` written via `_active.write`.
   - Seed one APPROVE.
-  - Call `_review_discussion.run(cfg, "test-slug", mill_dir, wiki_root, project_root)` with `cfg["review"]["discussion"]["holistic"] = "test_stub"` and `cfg["review"]["discussion"]["rounds"] = 2`.
+  - Build cfg:
+    ```python
+    cfg = {
+        "paths": {
+            "discussion_file": "active/<SLUG>/discussion.md",
+            "plan_dir":        "active/<SLUG>/plan/",
+            "reviews_dir":     "active/<SLUG>/reviews/",
+        },
+        "review": {
+            "discussion": {"rounds": 2, "holistic": "test_stub"},
+        },
+    }
+    ```
+  - Call `_review_discussion.run(cfg, "test-slug", mill_dir, wiki_root, project_root)`.
   - Assert: verdict APPROVE, round 1, file matches `*-discussion-review-r1.md`. Reviews[0] has scope `"holistic"` and `session_id` equal to whatever was seeded.
   - Re-seed and re-invoke. Assert round 2 (per-scope counter increments).
   - Confirm `discover_round` is called with `scope="holistic"` (indirect: round numbers behave correctly).
