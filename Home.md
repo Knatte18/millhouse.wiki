@@ -19,7 +19,7 @@ Tasks numbered 1..15 in suggested execution order. Per-task `par-X` tag = parall
 ## Bugs
 
 ## 1 — par-A — YAML-quoting i alle writers
-[[yaml-colon-quoting]](proposal-yaml-colon-quoting.md) [active]
+[[yaml-colon-quoting]](proposal-yaml-colon-quoting.md) [done]
 
 Strenger med kolon (`task: mill v2 housekeeping: ...`) skrives ukvalifisert til YAML og krasjer `yaml.safe_load`. Treffer `active.slug.md` (mill-spawn), `status.md` (statusskriver), `00-overview.md` (plan-frontmatter). Fix: alle YAML-writers må quote strenger som kan inneholde kolon. Folded: #40 (`_status.update_field` rejects new keys; mill-plan SKILL.md instruction krasjer på første plan-write) — pre-seed `plan: null` i `templates/status-discussing.md`, samme `_status.py`-område.
 
