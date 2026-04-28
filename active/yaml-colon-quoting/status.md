@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: approved-mill-plan-skill-prequote
+phase: done
 slug: yaml-colon-quoting
 branch: hanf/yaml-colon-quoting
 parent: main
@@ -29,6 +29,7 @@ implementing  2026-04-28T10:09:00Z
 approved-adopt-helper-in-writers  2026-04-28T10:14:55Z
 reviewing-mill-plan-skill-prequote-r1  2026-04-28T10:17:46Z
 approved-mill-plan-skill-prequote  2026-04-28T10:19:01Z
+done  2026-04-28T10:24:30Z
 ```
 
 ## Batches
