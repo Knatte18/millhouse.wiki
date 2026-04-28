@@ -5,7 +5,6 @@
 ### Tasks
 
 - [1 — par-A — YAML-quoting i alle writers](proposal-yaml-colon-quoting)
-- [2 — par-A — Audit & extend worktree-context fix to all _sibling.resolve_path callers](proposal-worktree-sibling-audit)
 - [6 — par-B — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel](proposal-mill-go-fixes)
 - [7 — par-B — Bug-rydding i review-subsystem](proposal-review-bugs)
 - [12 — par-C — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)](proposal-dispatch-cli-and-resume)
