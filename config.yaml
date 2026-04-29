@@ -2,9 +2,6 @@
 #
 # Layer 01 keys (task management) and Layer 02 keys (review API) live here.
 # Local non-secret overrides go in .millhouse/config.local.yaml (gitignored).
-#
-# Path placeholders use <SLUG> (uppercase). Substituted via str.replace in
-# _review_common.resolve_path() — NOT via _render.render().
 
 # ---------------------------------------------------------------------------
 # Repo identity
