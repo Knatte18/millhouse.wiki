@@ -95,7 +95,7 @@ This task delivers a coherent container layout where every worktree is treated s
 
 - **Decision:** New helper `_gitignore.upsert_split(repo_root_gitignore, hub_gitignore, glob_entries, anchored_entries)`. When the two paths are equal, it writes a single combined marker block. When different, it writes two marker blocks (one per file).
   - **`GLOB_ENTRIES`** (always at repo root): `**/.millhouse/`, `**/.scratch/`, `**/wts/`, `**/portals/`.
-  - **`ANCHORED_ENTRIES`** (at hub): `/.active` plus every entry from `wiki/config.yaml` `hardlinks:` (e.g. `/tasks.md`).
+  - **`ANCHORED_ENTRIES`** (at hub): `/.active`, `/.others`, plus every entry from `wiki/config.yaml` `hardlinks:` (e.g. `/tasks.md`).
 - **Rationale:** Anchored entries only ignore files at the same level as the gitignore. When hub is a subfolder, root-anchored entries in the toplevel gitignore silently do nothing (folded #54). Split puts each entry where it can take effect.
 - **Rejected:** Single-call `upsert(path, all_entries)` (the original bug); per-call `upsert(path, ...)` with target-dir parameter (no protection against double-writing the same file when hub == repo root).
 
@@ -117,7 +117,7 @@ This task delivers a coherent container layout where every worktree is treated s
     plan_dir:        plan/
     reviews_dir:     reviews/
   ```
-  No `<SLUG>` substitution in templates. New helper `_paths.resolve_active_worktree(container_path: Path, slug: str) -> Path` scans `<container>/wts/<slug>/` (verifies `.millhouse/active.slug.md` matches the slug). `_review_common.resolve_path(slug, key)` returns `<active_worktree>/<template>`.
+  No `<SLUG>` substitution in templates. New helper `_paths.resolve_active_worktree(container_path: Path, slug: str) -> Path` scans `<container>/wts/<slug>/` (verifies `.millhouse/active.slug.md` matches the slug). `_review_common.resolve_path(slug, key)` returns `<active_worktree>/<template>`. The function derives `container_path` internally via `_paths.resolve_main_worktree_root(Path.cwd()).parent` — same entry point shape that the three review CLI scripts (`millpy-review-discussion.py`, `millpy-review-plan.py`, `millpy-review-code.py`) already use today (`project_root = Path.cwd()` at `millpy-review-discussion.py:27`). Callers pass slug + key only; no new explicit parameters at the CLI boundary.
 - **Rationale:** Slug picks the worktree, not a path within it. Removes redundant `<SLUG>` token from the templates.
 - **Rejected:** Keep `<SLUG>` in templates (redundant); pass worktree root as explicit parameter to every review-script invocation (verbose; doesn't compose with SKILL.md prose).
 
@@ -148,6 +148,7 @@ This task delivers a coherent container layout where every worktree is treated s
   Migration script supports `--dry-run` (prints planned operations without executing).
 - **Rationale:** One-shot, easy to read, easy to verify. mill-setup auto-migration is too much surface area for an idempotent setup tool.
 - **Rejected:** mill-setup auto-detect-and-migrate (bloats setup with one-shot logic); halt+manual instructions only (too easy to corrupt git refs).
+- **Operator constraint:** `mill-setup` MUST NOT be run standalone between deploying the new mill code and completing `millpy-migrate-layout.py`. The new `_gitignore.py` writes `**/wts/` (replacing `**/worktrees/`); a setup run on the still-existing old layout therefore leaves `worktrees/` un-gitignored. Step 6 of the migration is the correct place for the post-migration mill-setup invocation. Migration-script entry banner reminds the operator of this constraint.
 
 ### in-flight-tasks-during-migration
 
@@ -280,7 +281,7 @@ paths:
 - **Q:** What happens to the task branch after squash? **A:** Archive tag at tip, worktree removed, branch deleted, portal removed (Q5.A); user noted that branch deletion ≠ worktree removal — both must happen.
 - **Q:** Where does `.active` point after the change? **A:** `<CONTAINER_PATH>/portals/<SLUG>/` (Q6.A).
 - **Q:** gitignore split helper shape? **A:** `_gitignore.upsert_split(repo_root_gitignore, hub_gitignore, glob_entries, anchored_entries)` — single function, internally handles same/different paths (Q7.B).
-- **Q:** gitignore entry split? **A:** `GLOB_ENTRIES = ["**/.millhouse/", "**/.scratch/", "**/wts/", "**/portals/"]`, `ANCHORED_ENTRIES = ["/.active", *hardlink_names]` (Q8).
+- **Q:** gitignore entry split? **A:** `GLOB_ENTRIES = ["**/.millhouse/", "**/.scratch/", "**/wts/", "**/portals/"]`, `ANCHORED_ENTRIES = ["/.active", "/.others", *hardlink_names]` (Q8). `.others` is a per-worktree junction created in every worktree, hence anchored at the hub root, not glob-form.
 - **Q:** Codeguide `_sibling.py` twin updated in same task? **A:** Yes (Q9).
 - **Q:** Codeguide clone moves under `wts/`? **A:** No, stays at `<container>/codeguide/` (Q10).
 - **Q:** Migration script approach? **A:** Standalone `millpy-migrate-layout.py`, manual one-shot, `--dry-run` flag (Q11.A).
