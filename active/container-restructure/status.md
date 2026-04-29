@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-foundation-r1
+phase: approved-foundation
 slug: container-restructure
 branch: hanf/container-restructure
 plan: active/container-restructure/plan
@@ -26,6 +26,7 @@ plan-fix-r3  2026-04-29T11:24:43Z
 planned  2026-04-29T11:29:21Z
 implementing  2026-04-29T11:35:24Z
 reviewing-foundation-r1  2026-04-29T11:53:50Z
+approved-foundation  2026-04-29T11:57:42Z
 ```
 
 ## Batches
@@ -33,11 +34,12 @@ reviewing-foundation-r1  2026-04-29T11:53:50Z
 ```yaml
 batches:
   - name: foundation
-    state: reviewing
+    state: approved
     implementer_session: 9beb6f6f-f293-4172-9352-64dd0ee376a9
     start_sha: dac61f3f4402895ce79e4dd6ebf68ec17e3ffa3f
     commit_sha: 8b60e9fad4ea89959c2c85a2b6e15f3663437e6b
     review_round: 1
+    review_file: C:\Code\millhouse\wiki\active\container-restructure\reviews\20260429-115729-code-review-foundation-r1.md
   - name: create-hub-links
     state: pending
   - name: state-on-worktree
