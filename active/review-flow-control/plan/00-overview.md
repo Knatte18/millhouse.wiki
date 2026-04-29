@@ -3,7 +3,7 @@
 ```yaml
 task: 9 — par-C — Round-cap CLI + konvergensregel + pre-validator (conflicts with 10)
 slug: review-flow-control
-approved: false
+approved: true
 started: 20260429-092106
 parent: main
 root: ""
