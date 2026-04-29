@@ -80,13 +80,13 @@ spawn:
   branch_prefix: ""
 
 # ---------------------------------------------------------------------------
-# Layer 02: file-path templates (relative to wiki root, <SLUG> substituted)
+# Layer 02: file-path templates (relative to active worktree root)
 # ---------------------------------------------------------------------------
 
 paths:
-  discussion_file: active/<SLUG>/discussion.md
-  plan_dir:        active/<SLUG>/plan/
-  reviews_dir:     active/<SLUG>/reviews/
+  discussion_file: discussion.md
+  plan_dir:        plan/
+  reviews_dir:     reviews/
 
 # ---------------------------------------------------------------------------
 # LLM-provider timeouts (seconds)
