@@ -52,7 +52,9 @@ batches:
     review_round: 2
     review_file: C:\Code\millhouse\wiki\active\container-restructure\reviews\20260429-123153-code-review-create-hub-links-r2.md
   - name: state-on-worktree
-    state: pending
+    state: running
+    implementer_session: 9ff2c2dd-fccc-4041-8511-e42225790948
+    start_sha: d3c8be9084421fe141d122ed0593159fdd24cfa5
   - name: consumers-and-skills
     state: pending
   - name: migration-and-docs
