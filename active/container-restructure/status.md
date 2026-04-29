@@ -32,7 +32,9 @@ implementing  2026-04-29T11:35:24Z
 ```yaml
 batches:
   - name: foundation
-    state: pending
+    state: running
+    implementer_session: 9beb6f6f-f293-4172-9352-64dd0ee376a9
+    start_sha: dac61f3f4402895ce79e4dd6ebf68ec17e3ffa3f
   - name: create-hub-links
     state: pending
   - name: state-on-worktree
