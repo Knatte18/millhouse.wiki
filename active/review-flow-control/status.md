@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 slug: review-flow-control
 branch: hanf/review-flow-control
 plan: active/review-flow-control/plan
@@ -23,4 +23,15 @@ plan-review-r2  2026-04-29T10:21:52Z
 plan-fix-r2  2026-04-29T10:21:52Z
 plan-review-r3  2026-04-29T10:27:53Z
 planned  2026-04-29T10:27:53Z
+implementing  2026-04-29T10:36:13Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: review-flow-cli-and-convergence
+    state: pending
+  - name: plan-pre-validator
+    state: pending
 ```
