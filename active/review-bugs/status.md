@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-resolve-ref-paths-refactor-r2
+phase: implementing-reviewer-interface-session-id
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -31,6 +31,8 @@ implementing-resolve-ref-paths-refactor  2026-04-29T05:10:13Z
 reviewing-resolve-ref-paths-refactor-r1  2026-04-29T05:17:40Z
 fixing-resolve-ref-paths-refactor-r1  2026-04-29T05:24:22Z
 reviewing-resolve-ref-paths-refactor-r2  2026-04-29T05:26:13Z
+approved-resolve-ref-paths-refactor  2026-04-29T05:31:06Z
+implementing-reviewer-interface-session-id  2026-04-29T05:31:06Z
 ```
 
 ## Batches
@@ -45,13 +47,16 @@ batches:
     review_round: '1'
     review_file: C:\Code\millhouse\wiki\active\review-bugs\reviews\20260429-050929-code-review-discover-round-per-scope-r1.md
   - name: resolve-ref-paths-refactor
-    state: reviewing
+    state: approved
     implementer_session: 3a399955-6123-4395-a78b-87b43eec95f4
     start_sha: e68810d3b029faa2d9ea017445a10e31ae2888a8
     commit_sha: 2229b3833a3dea88cc46a8ceab87627251fbc8cf
     review_round: '2'
+    review_file: C:\Code\millhouse\wiki\active\review-bugs\reviews\20260429-053052-code-review-resolve-ref-paths-refactor-r2.md
   - name: reviewer-interface-session-id
-    state: pending
+    state: running
+    implementer_session: b4f4a98d-e178-49e0-9513-1fe676c1ed77
+    start_sha: 2229b3833a3dea88cc46a8ceab87627251fbc8cf
   - name: manifest-and-bulk-expansion
     state: pending
   - name: need-context-resume-fallback
