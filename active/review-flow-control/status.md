@@ -40,5 +40,8 @@ batches:
     review_round: 1
     review_file: active/review-flow-control/reviews/20260429-110612-code-review-review-flow-cli-and-convergence-r1.md
   - name: plan-pre-validator
-    state: pending
+    state: running
+    implementer_session: 7a3b15c9-c9cd-47b8-8768-2729fa1da991
+    start_sha: 1771914440a7fd4f1b2042ff827dc67e4e4006a7
+    review_round: 1
 ```
