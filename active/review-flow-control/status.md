@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-plan-pre-validator-r1
+phase: approved-plan-pre-validator
 slug: review-flow-control
 branch: hanf/review-flow-control
 plan: active/review-flow-control/plan
@@ -27,6 +27,7 @@ implementing  2026-04-29T10:36:13Z
 reviewing-review-flow-cli-and-convergence-r1  2026-04-29T10:59:49Z
 approved-review-flow-cli-and-convergence  2026-04-29T11:06:24Z
 reviewing-plan-pre-validator-r1  2026-04-29T11:34:44Z
+approved-plan-pre-validator  2026-04-29T11:40:28Z
 ```
 
 ## Batches
@@ -41,9 +42,10 @@ batches:
     review_round: 1
     review_file: active/review-flow-control/reviews/20260429-110612-code-review-review-flow-cli-and-convergence-r1.md
   - name: plan-pre-validator
-    state: reviewing
+    state: approved
     implementer_session: cc001a4f-e398-447d-8b5d-986eadb28876
     start_sha: 1771914440a7fd4f1b2042ff827dc67e4e4006a7
     commit_sha: 028ccb8e3bb1bedf40bafe6d722b45af84fe4df4
     review_round: 1
+    review_file: active/review-flow-control/reviews/20260429-114023-code-review-plan-pre-validator-r1.md
 ```
