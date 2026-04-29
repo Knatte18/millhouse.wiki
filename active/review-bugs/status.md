@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: holistic-review-r1
+phase: done
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -45,6 +45,7 @@ implementing-stub-reviewer-and-flow-tests  2026-04-29T06:01:15Z
 reviewing-stub-reviewer-and-flow-tests-r1  2026-04-29T06:19:57Z
 approved-stub-reviewer-and-flow-tests  2026-04-29T06:26:43Z
 holistic-review-r1  2026-04-29T06:26:43Z
+done  2026-04-29T07:41:58Z
 ```
 
 ## Batches
