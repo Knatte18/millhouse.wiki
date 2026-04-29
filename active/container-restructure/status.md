@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 slug: container-restructure
 branch: hanf/container-restructure
 plan: active/container-restructure/plan
@@ -24,4 +24,21 @@ plan-fix-r2  2026-04-29T10:52:44Z
 plan-review-r3  2026-04-29T11:20:55Z
 plan-fix-r3  2026-04-29T11:24:43Z
 planned  2026-04-29T11:29:21Z
+implementing  2026-04-29T11:35:24Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: foundation
+    state: pending
+  - name: create-hub-links
+    state: pending
+  - name: state-on-worktree
+    state: pending
+  - name: consumers-and-skills
+    state: pending
+  - name: migration-and-docs
+    state: pending
 ```
