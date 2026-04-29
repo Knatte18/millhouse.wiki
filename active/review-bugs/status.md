@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: implementing-stub-reviewer-and-flow-tests
+phase: reviewing-stub-reviewer-and-flow-tests-r1
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -42,6 +42,7 @@ implementing-need-context-resume-fallback  2026-04-29T05:49:38Z
 reviewing-need-context-resume-fallback-r1  2026-04-29T05:55:29Z
 approved-need-context-resume-fallback  2026-04-29T06:01:15Z
 implementing-stub-reviewer-and-flow-tests  2026-04-29T06:01:15Z
+reviewing-stub-reviewer-and-flow-tests-r1  2026-04-29T06:19:57Z
 ```
 
 ## Batches
@@ -84,7 +85,9 @@ batches:
     review_round: '1'
     review_file: C:\Code\millhouse\wiki\active\review-bugs\reviews\20260429-060055-code-review-need-context-resume-fallback-r1.md
   - name: stub-reviewer-and-flow-tests
-    state: running
+    state: reviewing
     implementer_session: 0111db10-6f07-4551-8f5c-ebd52097d08f
     start_sha: 18b5c6726579c5c033b3a7ba9f5ce6b006a4f126
+    commit_sha: bb848bb216e0f829aeff9fc2cbb0478dd866cadb
+    review_round: '1'
 ```
