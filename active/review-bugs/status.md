@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: reviewing-manifest-and-bulk-expansion-r1
+phase: implementing-need-context-resume-fallback
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -37,6 +37,8 @@ reviewing-reviewer-interface-session-id-r1  2026-04-29T05:34:51Z
 approved-reviewer-interface-session-id  2026-04-29T05:38:14Z
 implementing-manifest-and-bulk-expansion  2026-04-29T05:38:14Z
 reviewing-manifest-and-bulk-expansion-r1  2026-04-29T05:45:22Z
+approved-manifest-and-bulk-expansion  2026-04-29T05:49:38Z
+implementing-need-context-resume-fallback  2026-04-29T05:49:38Z
 ```
 
 ## Batches
@@ -65,13 +67,16 @@ batches:
     review_round: '1'
     review_file: C:\Code\millhouse\wiki\active\review-bugs\reviews\20260429-053755-code-review-reviewer-interface-session-id-r1.md
   - name: manifest-and-bulk-expansion
-    state: reviewing
+    state: approved
     implementer_session: e6a17d93-b55c-4593-8650-f349505f1293
     start_sha: 9ebefcabdcf4664cf33222539a279f2a217bad1f
     commit_sha: 8a62387b4449f7b54683d7a65a5db93931e53864
     review_round: '1'
+    review_file: C:\Code\millhouse\wiki\active\review-bugs\reviews\20260429-054923-code-review-manifest-and-bulk-expansion-r1.md
   - name: need-context-resume-fallback
-    state: pending
+    state: running
+    implementer_session: c2fc8098-3ac5-4ed2-9121-5b35fd542e1d
+    start_sha: 8a62387b4449f7b54683d7a65a5db93931e53864
   - name: stub-reviewer-and-flow-tests
     state: pending
 ```
