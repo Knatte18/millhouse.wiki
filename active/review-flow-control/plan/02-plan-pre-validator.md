@@ -10,7 +10,7 @@ depends-on: [review-flow-cli-and-convergence]
 
 ## Batch Scope
 
-This batch delivers the static pre-review validator for plan files. A new helper module `_plan_validate.py` exposes `run(plan_dir, project_root, *, root=None, wiki_root=None) -> list[dict]` that returns a sorted list of error dicts, one per finding, for checks 1–6 + 8 from issue #10. A new CLI script `millpy-validate-plan.py` is the standalone entry point. `millpy-review-plan.py` (which batch 1 already touched for `--max-rounds`/`--holistic-only`/`--no-holistic`) gets the validator integration: a `--skip-validate` flag and an auto-run gate that imports `_plan_validate.run` directly, prints the JSON envelope on stdout, and exits 1 on findings BEFORE the LLM is invoked. `mill-plan/SKILL.md` gets the new step 1.5 with the auto-fix mapping table and the two-pass cap.
+This batch delivers the static pre-review validator for plan files. A new helper module `_plan_validate.py` exposes `run(plan_dir, project_root, *, root=None, wiki_root=None) -> list[dict]` that returns a sorted list of error dicts, one per finding, for the seven checks (1–6 + 8) from issue #10. A new CLI script `millpy-validate-plan.py` is the standalone entry point. `millpy-review-plan.py` (which batch 1 already touched for `--max-rounds`/`--holistic-only`/`--no-holistic`) gets the validator integration: a `--skip-validate` flag and an auto-run gate that imports `_plan_validate.run` directly, prints the JSON envelope on stdout, and exits 1 on findings BEFORE the LLM is invoked. `mill-plan/SKILL.md` gets the new step 1.5 with the auto-fix mapping table and the two-pass cap.
 
 This batch depends on batch 1 because: (a) `_load_root_from_overview` lives in `_review_common.py` (relocated by batch 1, card 1); (b) `millpy-review-plan.py`'s argparse structure is the one batch 1 left after card 7, and the `--skip-validate` flag is a fourth flag added to that same parser. Splitting batch 1 and batch 2 across separate worktrees would race on `millpy-review-plan.py`.
 
@@ -38,7 +38,7 @@ Card numbering continues from batch 1: cards 11–14 belong to this batch.
 
   Implementation order: **write `test-plan-validate.py` FIRST with one test function per check (clean + dirty fixture), confirm tests fail (no module to import), THEN implement `_plan_validate.py` until every test passes**. The TDD signal is: every check has a "clean plan returns []" assertion and a "dirty plan returns 1 error dict with the right shape" assertion.
 
-  1. **Module API.** `_plan_validate.run(plan_dir: Path, project_root: Path, *, root: str | None = None, wiki_root: Path | None = None) -> list[dict]`. The module's docstring lists the six checks (1–6 + 8) by `check` key:
+  1. **Module API.** `_plan_validate.run(plan_dir: Path, project_root: Path, *, root: str | None = None, wiki_root: Path | None = None) -> list[dict]`. The module's docstring lists the seven checks (1, 2, 3, 4, 5, 6, 8) by `check` key:
      - `check="non-existent-path"` (issue #10 check 1)
      - `check="card-missing-field"` (#10 check 2)
      - `check="card-numbering"` (#10 check 3)
@@ -70,17 +70,19 @@ Card numbering continues from batch 1: cards 11–14 belong to this batch.
      - Compute `known_names = {entry["name"] for entry in batches}`.
      - For each entry, for each name in `entry["depends-on"]`: if `name not in known_names`, emit `{check: "depends-on-unknown", batch: <entry-name>, card: None, path: None, message: f"depends-on references unknown batch '{name}'"}`.
   7. **Check 5 — `parallel-modifies-overlap`.**
-     - Use the batch-index DAG from check 4 to compute the transitive-ancestor closure for each batch. Two batches A and B are "parallel-eligible" iff B is NOT in transitive-ancestors(A) AND A is NOT in transitive-ancestors(B). Build this via repeated relaxation (small DAG, O(n²) is fine).
+     - Call `extract_batch_index(overview_text)` independently inside this check (do not rely on the call inside check 4 — these are separate functions for testability). Wrap the call in `try/except PlanDAGError` and return `[]` on exception: check 4 has already recorded the parse error via the `batch-index-parse` finding; emitting a duplicate from check 5 would double-report.
+     - Use the parsed batch-index DAG to compute the transitive-ancestor closure for each batch. Two batches A and B are "parallel-eligible" iff B is NOT in transitive-ancestors(A) AND A is NOT in transitive-ancestors(B). Build this via repeated relaxation (small DAG, O(n²) is fine).
      - For each batch, parse `Modifies:` paths via `parse_batch_refs(batch_file)` filtered to entries that explicitly came from `Modifies:` blocks. **Caveat:** `parse_batch_refs` returns the union of Reads + Modifies + Creates without distinguishing field. Add a private helper `_parse_modifies_only(batch_path: Path) -> set[str]` to `_plan_validate.py` that walks the same single-line / multi-line bullet logic as `parse_batch_refs` but ONLY keeps tokens under a `- **Modifies:**` label. Filter `none` (case-insensitive) per the existing convention.
      - For each pair (A, B) of parallel-eligible batches, intersect their `Modifies:` sets. For each path in the intersection, emit `{check: "parallel-modifies-overlap", batch: <A's stem>, card: None, path: <p>, message: f"path '{p}' in Modifies: of parallel-eligible batches '{A_name}' and '{B_name}'"}`. Emit ONE finding per (path, sorted-pair) — do not double-emit (A,B) and (B,A); use `if A_name < B_name: emit`.
   8. **Check 6 — `reads-not-backtick-path` (A14 invariant).**
-     - For each batch file, walk every `- **Reads:**` / `- **Modifies:**` / `- **Creates:**` block. The single-line form must contain ONLY `` `path` `` tokens separated by `, `. The multi-line form must have each sub-bullet match `r"^\s+-\s+\`[^`]+\`\s*$"` (one backticked path per sub-bullet, no trailing prose).
-     - Anomalies to catch:
+     - For each batch file, walk every `- **Reads:**` / `- **Modifies:**` / `- **Creates:**` block. The single-line form must contain ONLY `` `path` `` tokens separated by `, ` — UNLESS the inline content (post-strip) equals `none` case-insensitively, which is the canonical empty-field sentinel from `plan-batch.md` and must be exempted. The multi-line form must have each sub-bullet match `r"^\s+-\s+\`[^`]+\`\s*$"` (one backticked path per sub-bullet, no trailing prose).
+     - Anomalies to catch (after the `none` exemption):
        - Inline prose alongside a backtick path (e.g. `` `path/a` (used by foo)``).
        - Path with a line-range suffix in backticks (e.g. `` `path/a:55-65` ``).
        - Sub-bullet without backticks (e.g. `  - path/a`).
        - Sub-bullet with multiple backticked paths.
      - For each anomaly emit `{check: "reads-not-backtick-path", batch: <stem>, card: <N or None>, path: <offending text excerpt>, message: <one-line description>}`. Card number is the enclosing `### Card N:` if the bullet sits inside one; None if it sits outside (which is itself a structural error caught by check 2).
+     - Tests must include a clean-fixture case for the `none` exemption: a card with `- **Reads:** none` returns `[]` for check 6.
   9. **Check 8 — `all-files-touched-mismatch`.**
      - Look for an `## All Files Touched` heading in the overview. If absent, return no findings for this check (silent skip — the section is optional per the template).
      - If present: parse the bullet list under the heading. Each bullet must be `- \`<path>\``. Build `overview_set: set[str]`.
@@ -111,16 +113,26 @@ Card numbering continues from batch 1: cards 11–14 belong to this batch.
   - `plugins/mill/scripts/_paths.py`
   - `plugins/mill/scripts/_active.py`
   - `plugins/mill/scripts/millpy-review-plan.py`
+  - `CLAUDE.md`
 - **Modifies:** none
 - **Creates:**
   - `plugins/mill/scripts/millpy-validate-plan.py`
 - **Requirements:**
   1. **Layout.** Match the existing `millpy-review-*.py` shape: module docstring, `from __future__ import annotations`, imports at top of `main`, argparse setup, path resolution, call to backend, JSON output, return code.
   2. **Argparse.** No flags. The CLI auto-discovers slug + plan_dir + project_root from the active task.
-  3. **Path resolution.** Same as `millpy-review-plan.py`: `project_root = Path.cwd()`, `mill_dir = project_root / ".millhouse"`, `wiki_root = (mill_dir / "wiki").resolve()`. Load config via `load_config(wiki_root, mill_dir)` from `_review_common`. Find slug via `find_active_slug(mill_dir)` (`_review_common`). Compute `plan_dir = resolve_path(cfg["paths"]["plan_dir"], slug, wiki_root)` (`_review_common`).
+  3. **Path resolution.** Resolve the wiki path via `_paths.resolve_wiki_path(_paths.resolve_git_root())` — NOT via the `.millhouse/wiki` junction. CLAUDE.md path invariants are unambiguous: "Scripts MUST resolve to the real wiki repo via `_paths.resolve_wiki_path(git_toplevel)`, never by treating `.millhouse/wiki` (or any junction) as a path." The pre-existing review CLIs (`millpy-review-discussion.py`, `millpy-review-plan.py`, `millpy-review-code.py`) use the junction — that is a pre-existing violation NOT in scope for this task; do not propagate it to a new file. Concretely:
+
+     ```python
+     from _paths import resolve_git_root, resolve_wiki_path
+     project_root = Path.cwd()
+     mill_dir = project_root / ".millhouse"
+     wiki_root = resolve_wiki_path(resolve_git_root())
+     ```
+
+     Load config via `load_config(wiki_root, mill_dir)` from `_review_common`. Find slug via `find_active_slug(mill_dir)` (`_review_common`). Compute `plan_dir = resolve_path(cfg["paths"]["plan_dir"], slug, wiki_root)` (`_review_common`).
   4. **Invoke backend.** `errors = _plan_validate.run(plan_dir, project_root, wiki_root=wiki_root)`. (No `root` kwarg — let the backend extract it from the overview.)
   5. **JSON envelope on stdout.** Build `summary`: if `errors == []`, summary is `"no findings"`. Else, count unique `batch` values: `n = len(errors); m = len({e["batch"] for e in errors if e["batch"]}); summary = f"{n} finding(s) across {m} batch(es)"` (handle the edge case where every error has `batch is None` — then `m=0` and summary uses that count). Print `json.dumps({"errors": errors, "summary": summary})` on a single line. Return `0` if `errors == []`, else `1`.
-  6. **ReviewError handling.** Wrap the backend call in `try/except ReviewError` (from `_review_common`); on exception, print the message to stderr and return 1.
+  6. **ReviewError handling.** `load_config`, `find_active_slug`, and `_plan_validate.run` all may raise `ReviewError` (from `_review_common`). Wrap ALL THREE in a single `try/except ReviewError` block: on exception, print the message to stderr and return 1. Path resolution (`resolve_git_root`, `resolve_wiki_path`) is allowed to raise its own exception types and should propagate untrapped — those are programmer errors, not user-facing failures the CLI should mask.
   7. **`if __name__ == "__main__":`** block at the bottom invokes `sys.exit(main())`. Mirror the existing review CLIs.
   8. **Verify** by running the CLI from the worktree shell against the current plan dir (`python plugins/mill/scripts/millpy-validate-plan.py`). Expect exit 0 with `{"errors": [], "summary": "no findings"}` (the plan we are running against IS the plan-pre-validator plan; if any genuine finding surfaces it will be a real bug to fix). Then artificially break the plan (e.g., add a bogus path to one card's Reads:) and re-run; expect exit 1 with one error dict; revert the test edit. (No automated unit test for the CLI itself; backend coverage in card 11 is sufficient.)
 - **Commit:** `feat(millpy-validate-plan): standalone CLI for the plan pre-validator`

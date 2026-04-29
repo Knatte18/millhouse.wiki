@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planning
+phase: plan-fix-r1
 slug: review-flow-control
 branch: hanf/review-flow-control
 plan: active/review-flow-control/plan
@@ -17,4 +17,6 @@ task_description: |
 discussing  '2026-04-29T08:27:13Z'
 discussed  2026-04-29T09:18:18Z
 planning  2026-04-29T09:27:53Z
+plan-review-r1  2026-04-29T10:00:17Z
+plan-fix-r1  2026-04-29T10:00:17Z
 ```
