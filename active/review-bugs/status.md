@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: implementing-discover-round-per-scope
+phase: approved-discover-round-per-scope
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -25,6 +25,8 @@ plan-review-r3  2026-04-28T13:24:24Z
 planned  2026-04-28T13:24:24Z
 implementing  2026-04-29T04:56:16Z
 implementing-discover-round-per-scope  2026-04-29T04:57:13Z
+reviewing-discover-round-per-scope-r1  2026-04-29T05:05:02Z
+approved-discover-round-per-scope  2026-04-29T05:09:49Z
 ```
 
 ## Batches
@@ -32,9 +34,12 @@ implementing-discover-round-per-scope  2026-04-29T04:57:13Z
 ```yaml
 batches:
   - name: discover-round-per-scope
-    state: running
+    state: approved
     implementer_session: 25a50818-b771-4f05-a114-bf168ec25549
     start_sha: 7d58464fafe02b0cb1cda01714dc9f28a5613f77
+    commit_sha: e68810d3b029faa2d9ea017445a10e31ae2888a8
+    review_round: '1'
+    review_file: C:\Code\millhouse\wiki\active\review-bugs\reviews\20260429-050929-code-review-discover-round-per-scope-r1.md
   - name: resolve-ref-paths-refactor
     state: pending
   - name: reviewer-interface-session-id
