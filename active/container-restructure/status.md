@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: implementing
+phase: reviewing-foundation-r1
 slug: container-restructure
 branch: hanf/container-restructure
 plan: active/container-restructure/plan
@@ -25,6 +25,7 @@ plan-review-r3  2026-04-29T11:20:55Z
 plan-fix-r3  2026-04-29T11:24:43Z
 planned  2026-04-29T11:29:21Z
 implementing  2026-04-29T11:35:24Z
+reviewing-foundation-r1  2026-04-29T11:53:50Z
 ```
 
 ## Batches
@@ -32,9 +33,11 @@ implementing  2026-04-29T11:35:24Z
 ```yaml
 batches:
   - name: foundation
-    state: running
+    state: reviewing
     implementer_session: 9beb6f6f-f293-4172-9352-64dd0ee376a9
     start_sha: dac61f3f4402895ce79e4dd6ebf68ec17e3ffa3f
+    commit_sha: 8b60e9fad4ea89959c2c85a2b6e15f3663437e6b
+    review_round: 1
   - name: create-hub-links
     state: pending
   - name: state-on-worktree
