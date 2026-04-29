@@ -41,7 +41,9 @@ batches:
     review_round: 1
     review_file: C:\Code\millhouse\wiki\active\container-restructure\reviews\20260429-115729-code-review-foundation-r1.md
   - name: create-hub-links
-    state: pending
+    state: running
+    implementer_session: be39f894-3799-4fec-8be9-86f6434552b8
+    start_sha: 8b60e9fad4ea89959c2c85a2b6e15f3663437e6b
   - name: state-on-worktree
     state: pending
   - name: consumers-and-skills
