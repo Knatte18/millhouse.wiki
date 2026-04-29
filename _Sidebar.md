@@ -5,10 +5,8 @@
 ### Tasks
 
 - [6 — par-B — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel](proposal-mill-go-fixes)
-- [7 — par-B — Bug-rydding i review-subsystem](proposal-review-bugs)
 - [19 — par-C — Surface deleted/renamed refs to reviewer prompt](proposal-review-deleted-refs)
 - [12 — par-C — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)](proposal-dispatch-cli-and-resume)
-- [3 — par-A — _gh_issues.fetch() inkluderer kommentarer](proposal-gh-issues-comments)
 - [4 — par-A — Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [5 — par-A — mill-bg.py: project-lokal backgrounding](proposal-mill-bg-helper)
 - [8 — par-C — Wiki-enhance: small wiki cleanups (conflicts with 12)](proposal-wiki-enhance)
@@ -19,5 +17,4 @@
 - [14 — par-D — Holistic-fix agent for cross-batch funn (conflicts with 15)](proposal-holistic-fix-agent)
 - [15 — par-D — Implementer self-spawner reviewer i varm session (conflicts with 14)](proposal-implementer-self-review)
 - [16 — par-E — Autonomous bug-fix pipeline (mill-autofix)](proposal-mill-autofix-bugs)
-- [17 — par-E — Per-script skill wrappers (and/or rename to millpy-*)](proposal-rename-scripts-to-millpy)
 - [18 — par-E — Migrate Python invocation to `uv run`](proposal-migrate-to-uv)
