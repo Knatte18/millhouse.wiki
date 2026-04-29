@@ -3,7 +3,7 @@
 ```yaml
 task: 11 — par-C — Container layout overhaul + cwd-as-hub everywhere + gitignore-split
 slug: container-restructure
-approved: false
+approved: true
 started: 20260429-094807
 parent: main
 root: ""

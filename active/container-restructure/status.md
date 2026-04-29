@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: plan-fix-r3
+phase: planned
 slug: container-restructure
 branch: hanf/container-restructure
 plan: active/container-restructure/plan
@@ -23,4 +23,5 @@ plan-review-r2  2026-04-29T10:44:29Z
 plan-fix-r2  2026-04-29T10:52:44Z
 plan-review-r3  2026-04-29T11:20:55Z
 plan-fix-r3  2026-04-29T11:24:43Z
+planned  2026-04-29T11:29:21Z
 ```
