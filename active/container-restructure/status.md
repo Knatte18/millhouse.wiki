@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: discussing
+phase: discussed
 slug: container-restructure
 branch: hanf/container-restructure
 plan: null
@@ -15,4 +15,5 @@ task_description: |
 
 ```text
 discussing  '2026-04-29T08:26:22Z'
+discussed  2026-04-29T09:45:28Z
 ```
