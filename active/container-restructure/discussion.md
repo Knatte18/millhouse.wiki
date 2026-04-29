@@ -53,9 +53,26 @@ This task delivers a coherent container layout where every worktree is treated s
 
 ### hub-form-detection
 
-- **Decision:** `_sibling.resolve_path(role, repo_root)` checks `repo_root.parent.name == "wts"` to decide bare-name vs prefixed-name siblings. Pure function, no git subprocess.
-- **Rationale:** New layout puts every worktree (main + task) under `<container>/wts/`. The parent directory becomes the structural invariant; the worktree name itself is now variable (`millhouse/`, `bug-X/`).
-- **Rejected:** `repo_root.name == remote_repo_name` (requires git subprocess; breaks for repos without a remote); explicit `layout: container` config key (yet another setup decision; opt-in surprises).
+- **Decision:** `_sibling.resolve_path(role, repo_root)` checks `repo_root.parent.name == "wts"` to decide container-form vs prefix-form. Container-form returns `parent.parent / role` because the main worktree now sits one level deeper than in the old hub-form. Full body:
+
+  ```python
+  def resolve_path(role: str, repo_root: Path) -> Path:
+      parent = repo_root.parent
+      if parent.name == "wts":
+          # Container-form: main worktree is <container>/wts/<repo-name>;
+          # siblings live next to wts/, not next to <repo-name>.
+          return parent.parent / role
+      # Prefix-form: <container>/<repo-name>; siblings carry repo-name prefix.
+      return parent / f"{repo_root.name}.{role}"
+  ```
+
+  Verification:
+  - `resolve_path("wiki", <container>/wts/millhouse)` → `<container>/wiki/` ✓
+  - `resolve_path("wts",  <container>/wts/millhouse)` → `<container>/wts/`  ✓ (`parent.parent / "wts"` = `<container>/wts/`)
+  - `resolve_path("codeguide", <container>/wts/millhouse)` → `<container>/codeguide/` ✓
+- **Rationale:** New layout puts every worktree (main + task) under `<container>/wts/`. The parent directory becomes the structural invariant; the worktree name itself is now variable (`millhouse/`, `bug-X/`). Pure function, no git subprocess.
+- **Old hub-form (`<container>/hub/`) is intentionally no longer recognised.** A repo with `hub/` falls through to prefix-form (`hub.wiki/`, `hub.worktrees/` etc.). The migration script renames `hub/` → `wts/<repo>/`, so old hub-form ceases to exist after migration. Repos that have not migrated lose hub-form recognition — by design, since they are now in an unsupported intermediate state and the migration script is mandatory.
+- **Rejected:** `repo_root.name == remote_repo_name` (requires git subprocess; breaks for repos without a remote); explicit `layout: container` config key (yet another setup decision; opt-in surprises); preserving old hub-form alongside container-form (forks the function and creates an ambiguous `<container>/hub/wts/<x>` case).
 
 ### state-files-location
 
@@ -88,8 +105,9 @@ This task delivers a coherent container layout where every worktree is treated s
 ### junctions-block-semantic
 
 - **Decision:** All entries in `wiki/config.yaml` `junctions:` are created in every worktree (main + tasks). `<SLUG>` parameterizes the target, not the scope. mill-spawn iterates the full block; mill-setup does the same for the main worktree. Implementation: a shared helper `_setup.create_hub_links(target_root, wiki_path, tokens)` used by both mill-setup phase 4.5 and mill-spawn.
+- **Token-scope contract:** `create_hub_links` silently SKIPS any entry whose target template references a token not present in the supplied `tokens` dict. mill-setup passes a token map WITHOUT `<SLUG>` → entries containing `<SLUG>` (`.active`) are skipped for the main worktree. mill-spawn passes a slug-bearing token map → all entries are created. This treats `<SLUG>` as a scope filter: entries needing a slug only exist in worktrees that have one. The main worktree never holds an active task, so `.active` there would be meaningless. Implementation note: `create_hub_links` scans the target template for `<TOKEN>` references with a regex, intersects with the supplied dict, and skips an entry if any required token is absent. `_junction.resolve_target`'s strict `ValueError` behaviour stays unchanged — the filtering happens BEFORE the call. Same scope-filter rule applies symmetrically to hardlinks.
 - **Rationale:** Unifies main-vs-worktree junction handling. Today's split — mill-setup handles non-`<SLUG>` and mill-spawn handles `<SLUG>`-only — is the bug behind ".others would only exist in worktrees" and "mill-spawn skips hardlinks". One creator, all junctions, all hardlinks, every worktree.
-- **Rejected:** Separate `worktree_junctions:` block (config bloat, dual source of truth).
+- **Rejected:** Separate `worktree_junctions:` block (config bloat, dual source of truth); sentinel placeholder slug for main worktree (would create a junction at `<container>/portals/__main__/` which doesn't exist).
 
 ### gitignore-split
 
@@ -123,8 +141,9 @@ This task delivers a coherent container layout where every worktree is treated s
 
 ### worktrees-dir-default-role
 
-- **Decision:** `_paths.resolve_worktrees_dir` falls back to `_sibling.resolve_path("wts", main_root)` instead of `"worktrees"`. Existing users with `spawn.worktrees_dir:` config overrides keep their override unchanged.
-- **Rationale:** New default matches the new layout. Migration script handles the rename of the existing directory.
+- **Decision:** `_paths.resolve_worktrees_dir` fallback expression becomes `main_root.parent` (direct), replacing the previous `_sibling.resolve_path("worktrees", main_root)`. Both the role-string and the helper-call go away — in container-form `wts/` IS the parent directory, not a sibling reachable through `_sibling`. Existing users with `spawn.worktrees_dir:` config overrides keep their override unchanged.
+- **Rationale:** Direct expression matches the structural invariant ("main worktree's parent is the worktrees container") that the new hub-form rule relies on. `_sibling.resolve_path("wts", main_root)` would technically return the right path under the corrected `_sibling` body (`parent.parent / "wts"` = `main_root.parent`), but the indirection obscures intent — `wts/` is not conceptually a peer of `<repo>/`, it's the container.
+- **Rejected:** `_sibling.resolve_path("wts", main_root)` (works arithmetically but reads as if `wts/` were a sibling, which it isn't).
 
 ### codeguide-sibling-twin
 
@@ -173,8 +192,9 @@ This task delivers a coherent container layout where every worktree is treated s
 | `plugins/mill/scripts/_junction.py` | Unchanged (`<CONTAINER_PATH>` and `<SLUG>` token resolution already there). |
 | `plugins/mill/scripts/_wiki.py` | Unchanged (`read_junctions` and `read_hardlinks` already exist; mill-spawn callsite changes). |
 | `plugins/mill/scripts/_setup.py` (new) | Shared `create_hub_links(target_root, wiki_path, tokens)` used by mill-setup phase 4.5 and mill-spawn. Iterates both `read_junctions` and `read_hardlinks`. |
-| `plugins/mill/scripts/_spawn_core.py` | `write_initial_status` writes to worktree root, not wiki. |
+| `plugins/mill/scripts/_spawn_core.py` | `write_initial_status` writes to worktree root, not wiki. `recreate_active_junction(slug, mill_dir, container_path)` retargets `.active` from `wiki_path/active/slug` to `<container_path>/portals/<slug>/`; signature drops the `wiki_path` parameter. Uses the same template-substitution path as mill-spawn so both code paths stay symmetric. |
 | `plugins/mill/scripts/millpy-spawn.py` | Junction loop unified (every entry created, `<SLUG>` parameterizes target). Hardlinks created. Status path → worktree root. Portal entry created. `.others` junction created. cwd-as-hub. |
+| `plugins/mill/scripts/millpy-claim.py` | Idempotent portal entry creation `<container>/portals/<slug>` → current worktree (mirrors mill-spawn step). Skip if junction is already correct, recreate if it points elsewhere. Update `recreate_active_junction` callsite for the new signature. cwd-as-hub for `.millhouse/` placement. |
 | `plugins/mill/scripts/millpy-cleanup.py` | Remove portal entry. cwd-as-hub for `.millhouse/` placement. Read state from worktree, not wiki. |
 | `plugins/mill/scripts/millpy-status.py`, `millpy-list.py`, `millpy-terminal.py`, `millpy-vscode.py`, `millpy-inspect.py` | Discover via `<container>/wts/*/.millhouse/active.slug.md`. Read state from `wts/<slug>/status.md`. cwd-as-hub for opening VS Code / shell at the cwd-equivalent path. |
 | `plugins/mill/scripts/_review_common.py` | Base path resolution: `<active_worktree>/<template>` instead of `<wiki>/<template>`. |
@@ -291,5 +311,6 @@ paths:
 - **Q:** New `<PORTALS_PATH>` token? **A:** No; use `<CONTAINER_PATH>/portals/` (Q15).
 - **Q:** How do scripts know "which subdir is the hub"? **A:** `hub_relative_path` written into `.millhouse/config.local.yaml` at mill-setup time; `_paths.resolve_hub_relative_path` reads it (Q16.A).
 - **Q:** Which modules get TDD vs integration testing? **A:** TDD pure functions in `_sibling.py`, `_gitignore.py`, `_paths.py`; integration-test mill-spawn / mill-merge / cross-worktree consumers (Q17).
-- **Q:** How does `.others` get created in every worktree, including the main one? **A:** All `junctions:` entries created in every worktree. `<SLUG>` parameterizes target, not scope. Shared helper `_setup.create_hub_links` used by both mill-setup and mill-spawn (Q18.A).
+- **Q:** How does `.others` get created in every worktree, including the main one? **A:** All `junctions:` entries created in every worktree. `<SLUG>` parameterizes target, not scope. Shared helper `_setup.create_hub_links` used by both mill-setup and mill-spawn. Token-scope filter: entries referencing tokens absent from the supplied dict are silently skipped (Q18.A).
+- **Q:** Does the Home.md task entry need re-titling during this task? **A:** No — entry stays as the current title; it gets flipped to `[done]` post-merge (Q19).
 - **Q:** Anything missing? **A:** No additional concerns surfaced (Q20).
