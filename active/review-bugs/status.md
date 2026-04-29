@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: planned
+phase: implementing
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -23,4 +23,23 @@ plan-review-r2  2026-04-28T12:42:41Z
 plan-fix-r2  2026-04-28T12:42:41Z
 plan-review-r3  2026-04-28T13:24:24Z
 planned  2026-04-28T13:24:24Z
+implementing  2026-04-29T04:56:16Z
+```
+
+## Batches
+
+```yaml
+batches:
+  - name: discover-round-per-scope
+    state: pending
+  - name: resolve-ref-paths-refactor
+    state: pending
+  - name: reviewer-interface-session-id
+    state: pending
+  - name: manifest-and-bulk-expansion
+    state: pending
+  - name: need-context-resume-fallback
+    state: pending
+  - name: stub-reviewer-and-flow-tests
+    state: pending
 ```
