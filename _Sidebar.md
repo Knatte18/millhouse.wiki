@@ -6,6 +6,7 @@
 
 - [6 — par-B — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel](proposal-mill-go-fixes)
 - [7 — par-B — Bug-rydding i review-subsystem](proposal-review-bugs)
+- [19 — par-C — Surface deleted/renamed refs to reviewer prompt](proposal-review-deleted-refs)
 - [12 — par-C — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)](proposal-dispatch-cli-and-resume)
 - [3 — par-A — _gh_issues.fetch() inkluderer kommentarer](proposal-gh-issues-comments)
 - [4 — par-A — Codeguide seed for the hub repo](proposal-codeguide-seed)

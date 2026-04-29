@@ -640,3 +640,22 @@ Phase: Plan Review says: "`_status.update_field(overview_path_rel_to_wiki, "appr
 #### Feedback
 
 mill-go invokes `python plugins/mill/scripts/mill-review-code.py` relative to the worktree. When a task renames those scripts (as `rename-scripts-to-millpy` did), the builder can no longer invoke the reviewer — self-referential failure. Violates CLAUDE.md "Plugin scripts reference `${CLAUDE_PLUGIN_ROOT}`". Fix: update mill-go SKILL.md to resolve review-script paths via the installed plugin cache, not the worktree source tree.
+
+---
+
+### Issue #76 — mill-go skill: set_phase pseudocode calls it with Path, real API takes str (fifth sighting)
+
+**Labels:** bug
+**Filed:** 2026-04-29T07:19:25Z (fifth sighting; cf. #28, #49, #51, #61)
+
+#### Feedback
+
+The mill-go skill's Handoff section uses pseudocode `_tasks_md.set_phase(home_path, slug, "done")` (passing a `Path`), but the actual function signature is `set_phase(text: str, slug: str, phase: str | None) -> str`. This caused a `TypeError: expected string or bytes-like object, got 'WindowsPath'` during handoff in a NORCE-DrillingAndWells/Models run.
+
+New angle from this sighting: the fix could alternatively make `set_phase` accept a `Path` and handle I/O internally — rather than requiring every caller to do the read+write dance. Either approach works; the current gap between SKILL.md pseudocode and real API is the root cause.
+
+#### Context
+
+- **Source repo:** https://github.com/NORCE-DrillingAndWells/Models.git
+- **Branch:** collapse-rediscretization-trio
+- **Timestamp:** 2026-04-29T07:19:00Z
