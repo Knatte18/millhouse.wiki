@@ -46,3 +46,13 @@ Anbefalt timing: SISTE i Phase E, etter bug 17 og bug 11. Da er rename-flyten og
 - Bug 17 (rename-scripts-to-millpy) — naturlig å sekvensere etter
 - Bug 11 (container-restructure) — touches mill-setup invocation flow
 - Issue #35 (mill-setup SKILL.md PowerShell-vs-Bash PYTHONPATH-friction) — uv eliminerer hele PYTHONPATH-trikset, sekundær gevinst
+
+## Folded scope
+
+### Issue #70 — SKILL.md helper API call-shapes ut av sync med ekte signaturer
+
+Fire TypeErrors i én mill-go-run for slug `gh-issues-comments`: `_config.load(mill_dir)` (real: `load_config(mill_dir, git_root)`), `_wiki.write_commit_push(wiki_path, msg)` (real: tre-arg signatur `wiki_path, paths, msg`), pluss to til i samme sesjon. Foldet fra task 6 — audite alle SKILL.md call-eksempler mot ekte helper-signaturer er naturlig å gjøre i same sweep som uv-migreringen berører alle invocation-linjer og SKILL.md-prosa.
+
+### SCRIPTS.md referansedok
+
+Ny `plugins/mill/SCRIPTS.md` som lister alle `millpy-*.py` CLI-er med argparse-tabeller og argument-signaturer. Genereres fra `--help`-output og vedlikeholdes i sync med scripts som del av uv-sweep-en. Gir CC et kanonisk oppslagssted — eliminerer behovet for å lese .py-kildekode for å forstå hva et script aksepterer.

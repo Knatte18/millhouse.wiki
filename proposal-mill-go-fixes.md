@@ -585,22 +585,6 @@ This fires at every successful task handoff. Workaround: read Home.md, pass text
 
 ---
 
-### Issue #70 — mill-go skill: helper API call shapes are out of sync with real signatures
-
-**Labels:** bug
-**Filed:** 2026-04-28
-
-#### Feedback
-
-Four TypeErrors in a single mill-go run for slug `gh-issues-comments`:
-1. `_config.load(mill_dir)` → real: `_config.load_config(mill_dir, git_root)`
-2. `_wiki.write_commit_push(wiki_path, msg)` → real: three-arg signature (`wiki_path, paths, msg`)
-3–4. Two more mismatches from the same session.
-
-Fix: audit all SKILL.md call examples against real helper signatures; add a helper call-shape table or keep SKILL.md examples validated against the code.
-
----
-
 ### Issue #71 — mill-go: implementer JSON session_id is implementer-chosen string, not builder UUID
 
 **Labels:** bug
