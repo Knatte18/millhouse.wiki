@@ -100,9 +100,11 @@ batches:
 - `plugins/mill/scripts/millpy-terminal.py`
 - `plugins/mill/scripts/millpy-vscode.py`
 - `plugins/mill/skills/mill-merge/SKILL.md`
+- `plugins/mill/skills/mill-plan/SKILL.md`
 - `plugins/mill/skills/mill-resume/SKILL.md`
 - `plugins/mill/skills/mill-self-report/SKILL.md`
 - `plugins/mill/skills/mill-setup/SKILL.md`
+- `plugins/mill/skills/mill-start/SKILL.md`
 - `plugins/mill/templates/config.local.yaml`
 - `plugins/mill/unit_tests/test-cleanup.py`
 - `plugins/mill/unit_tests/test-gitignore-phase.py`
