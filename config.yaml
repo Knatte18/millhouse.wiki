@@ -22,17 +22,20 @@ repo:
 #                     <CWD_PATH>; typically under .millhouse/ or at cwd-root).
 #   target-template — where the junction points, with tokens substituted.
 #
-# Scope is INFERRED from token presence:
-#   * Target contains <SLUG>   → per-worktree, created by mill-spawn.
-#   * Target has no <SLUG>     → hub + worktrees, created by mill-setup
-#                                (and propagated by mill-spawn).
+# Token-scope filter: `_setup.create_hub_links` creates ALL entries in every
+# worktree (hub, mill-setup, mill-spawn, mill-claim). Entries whose target
+# template references a token absent from the caller's token map are silently
+# skipped — <SLUG> entries are skipped by mill-setup (no slug available) and
+# created by mill-spawn / mill-claim (slug present). <SLUG> parameterizes the
+# target; it does not restrict which tool creates the entry.
 #
 # Tokens (substituted verbatim as strings; trailing "_PATH" marks paths):
 #   Paths (absolute, always resolvable):
 #     <HUB_PATH>        — the primary clone (repo root). Resolved via git
 #                         even when the caller runs from a subfolder.
 #     <CWD_PATH>        — cwd at resolution time.
-#     <CONTAINER_PATH>  — parent of <HUB_PATH> (holds hub/, wiki/, worktrees/).
+#     <CONTAINER_PATH>  — grandparent of hub/ (holds hub/, wiki/, portals/,
+#                         worktrees/). Resolved via _paths.resolve_container_path.
 #     <WIKI_PATH>       — the wiki clone. Default:
 #                         _sibling.resolve_path('wiki', repo_root) —
 #                         hub-form yields <CONTAINER_PATH>/wiki/,
@@ -40,7 +43,7 @@ repo:
 #                         Override via .millhouse/config.local.yaml → wiki_path:.
 #   Names (strings):
 #     <REPO>  — short repo name from origin URL (e.g. "millhouse").
-#     <SLUG>  — task slug. Valid only in mill-spawn-created junctions.
+#     <SLUG>  — task slug. Filtered out (entry skipped) when not supplied.
 #
 # Junctions are IDE/terminal convenience — scripts always resolve to the
 # real wiki path and never treat the junction as authoritative.
