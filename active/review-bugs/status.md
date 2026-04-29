@@ -1,7 +1,7 @@
 # Status
 
 ```yaml
-phase: implementing
+phase: implementing-discover-round-per-scope
 slug: review-bugs
 branch: hanf/review-bugs
 parent: main
@@ -24,6 +24,7 @@ plan-fix-r2  2026-04-28T12:42:41Z
 plan-review-r3  2026-04-28T13:24:24Z
 planned  2026-04-28T13:24:24Z
 implementing  2026-04-29T04:56:16Z
+implementing-discover-round-per-scope  2026-04-29T04:57:13Z
 ```
 
 ## Batches
@@ -31,7 +32,9 @@ implementing  2026-04-29T04:56:16Z
 ```yaml
 batches:
   - name: discover-round-per-scope
-    state: pending
+    state: running
+    implementer_session: 25a50818-b771-4f05-a114-bf168ec25549
+    start_sha: 7d58464fafe02b0cb1cda01714dc9f28a5613f77
   - name: resolve-ref-paths-refactor
     state: pending
   - name: reviewer-interface-session-id
