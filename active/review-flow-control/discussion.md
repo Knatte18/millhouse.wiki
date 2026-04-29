@@ -52,9 +52,9 @@ The mill-start SKILL.md prescribes `--slug <slug>` and `--round <N>` flags on `m
 
 ### Skip-approved batches: filesystem scan, no state file
 
-- Decision: In `_review_plan.run()`, before launching per-batch reviews, scan `reviews_dir` for files matching `RE_BATCH` with `m.group("type") == "plan"`. For each batch stem, find the file with the highest round number, read it, and call `parse_verdict()`. If the verdict is `APPROVE`, skip the per-batch review for that stem this round.
-- Rationale: Existing review files are already the source of truth — a separate `.review-state.json` would duplicate state and require commit/push hygiene. Holistic always re-runs (it's by definition cross-batch and one APPROVE doesn't cap the view), so the safety net for cross-batch ripple effects is preserved without a content-checksum mechanism.
-- Rejected: `plan_dir/.review-state.json` with `{stem: {round, verdict, checksum}}` — adds a new artefact that has to be written, committed, and reasoned about. Rejected: scrape git history for changes — outside `_review_plan.run`'s remit.
+- Decision: In `_review_plan.run()`, before launching per-batch reviews, scan `reviews_dir` for files matching `RE_BATCH` with `m.group("type") == "plan"`. For each batch stem, find the file with the highest round number, read it, and call `parse_verdict()`. If the verdict is `APPROVE`, skip the per-batch review for that stem this round. The prior APPROVE entry is synthesized into the new round's `reviews[]` using fields derived from the highest-round review file: `{"scope": <batch-stem>, "round": <prior-round-int>, "verdict": "APPROVE", "file": str(<prior-path>), "session_id": None}`. This preserves the invariant that `reviews[]` lists every batch stem the plan owns, so the aggregate verdict and the skill's reporting see the full picture even when most batches were skipped this round.
+- Rationale: Existing review files are already the source of truth — a separate `.review-state.json` would duplicate state and require commit/push hygiene. Holistic always re-runs (it's by definition cross-batch and one APPROVE doesn't cap the view), so the safety net for cross-batch ripple effects is preserved without a content-checksum mechanism. Synthesizing the carryforward entry keeps the JSON contract stable for the calling skill — it doesn't have to deduce "this batch was approved earlier" from the absence of an entry.
+- Rejected: `plan_dir/.review-state.json` with `{stem: {round, verdict, checksum}}` — adds a new artefact that has to be written, committed, and reasoned about. Rejected: scrape git history for changes — outside `_review_plan.run`'s remit. Rejected: omit the carryforward entry from `reviews[]` — would force the skill to do filesystem scanning to know the full batch set, duplicating backend logic.
 - Known limitation: a fix in batch B that incidentally touches batch A's surface is NOT caught by per-batch re-review (A is already APPROVE'd). Mitigation: holistic runs every round and is precisely the cross-batch reviewer.
 
 ### `parse_blocking_count` and `ReviewResult.blocking_count`
@@ -74,6 +74,16 @@ The mill-start SKILL.md prescribes `--slug <slug>` and `--round <N>` flags on `m
 - Decision: `millpy-review-plan.py` auto-runs `_plan_validate` before invoking the LLM. If the validator finds anything, the CLI exits with code 1 and prints the JSON report on stdout (no review file written, no LLM cost). A standalone `millpy-validate-plan.py` CLI also exists for manual invocations. A `--skip-validate` flag bypasses the validator for the single invocation.
 - Rationale: The whole point of the validator is to avoid LLM tokens on mechanical NITs. Auto-running it on every plan-review round catches issues introduced by fix passes too. The standalone CLI is for skill authors / debugging. The bypass flag is the escape hatch for false positives.
 - Rejected: validator output included in the LLM prompt as supplementary context — defeats the cost-saving. Rejected: standalone-only — every operator who skips the manual call gets no protection. Rejected: validator runs only on round 1 — fix passes can introduce new mechanical issues.
+
+**mill-plan behaviour on validator-failure exit (step 1.5):** mill-plan is autonomous (Opus); it cannot pause to ask the user mid-round. The skill's contract on validator exit-code 1 is:
+
+1. Read the JSON from stdout.
+2. Apply mechanical fixes to the plan files for every error entry. Each `check` value maps to a known fix shape (e.g., `check=card-missing-field` → add the missing field skeleton; `check=non-existent-path` → if the path was a typo, correct it; if the path is genuinely undefined, this is the planner's bug, not a mechanical fix — surface it). The mapping table lives in mill-plan SKILL.md beside step 1.5.
+3. Re-run `millpy-review-plan.py` (no review round consumed; the validator gate is pre-LLM, the round counter only advances when an LLM review file is written).
+4. **If the validator fails again on the second pass:** halt the autonomous loop, set status timeline to `BLOCKED: plan-validate non-progress`, and report the unresolved validator errors to the user. Do NOT auto-retry indefinitely (avoids infinite loops on validator findings the skill cannot mechanically resolve).
+5. **If the validator passes on the second pass:** continue into the LLM review for the round.
+
+The two-pass cap matches the existing self-fix-rounds cap pattern in `review.code.self_fix_rounds`. Step 1.5 in mill-plan SKILL.md spells out the auto-fix mapping explicitly so the autonomous behaviour is deterministic.
 
 ### Pre-validator check scope
 
@@ -109,14 +119,14 @@ The mill-start SKILL.md prescribes `--slug <slug>` and `--round <N>` flags on `m
 
 **Files in scope (Batch 1):**
 
-- `plugins/mill/scripts/_review_common.py` — add `parse_blocking_count(raw, *, severity)`; add `blocking_count: int = 0` to `ReviewResult`; teach `to_dict()` to include the field. The existing `parse_verdict` is the model for the new helper.
+- `plugins/mill/scripts/_review_common.py` — add `parse_blocking_count(raw, *, severity)`; add `blocking_count: int = 0` to `ReviewResult`; teach `to_dict()` to include the field; receive the relocated `_load_root_from_overview` (moved from `_review_plan.py`). The existing `parse_verdict` is the model for the new helper.
 - `plugins/mill/scripts/_review_discussion.py` — accept `max_rounds: int | None = None` kwarg; populate `ReviewResult.blocking_count` via `parse_blocking_count(raw, severity="GAP")`.
-- `plugins/mill/scripts/_review_plan.py` — accept `max_rounds`, `holistic_only: bool = False`, `no_holistic: bool = False` kwargs (mutually exclusive — caller error if both true); skip-approved scan before launching per-batch ThreadPoolExecutor; aggregate `blocking_count` across `reviews[]`. `_load_root_from_overview` and `_review_one_batch` stay as-is structurally.
-- `plugins/mill/scripts/_review_code.py` — accept `max_rounds` kwarg; populate `blocking_count`. No skip-approved logic (out of scope per Decisions).
+- `plugins/mill/scripts/_review_plan.py` — accept `max_rounds`, `holistic_only: bool = False`, `no_holistic: bool = False` kwargs (mutually exclusive — caller error if both true); skip-approved scan before launching per-batch ThreadPoolExecutor; synthesize carryforward `reviews[]` entries for skipped batches; aggregate `blocking_count` across `reviews[]`. `_load_root_from_overview` is removed from this file (moved to `_review_common.py`) and re-imported. `_review_one_batch` stays as-is structurally.
+- `plugins/mill/scripts/_review_code.py` — accept `max_rounds` kwarg; populate `blocking_count`; update import line for `_load_root_from_overview` to point at `_review_common`. No skip-approved logic (out of scope per Decisions).
 - `plugins/mill/scripts/millpy-review-discussion.py` — argparse: `--max-rounds INT`. Pass to `run()`.
 - `plugins/mill/scripts/millpy-review-plan.py` — argparse: `--max-rounds INT`, `--holistic-only` / `--no-holistic` (mutually exclusive group), `--skip-validate`. Auto-run validator before LLM unless `--skip-validate`. On validator findings: print JSON, exit 1.
 - `plugins/mill/scripts/millpy-review-code.py` — argparse: `--max-rounds INT`. Pass to `run()`.
-- `plugins/mill/skills/mill-plan/SKILL.md` — Phase: Plan Review block: insert step 1.5 (validator); insert convergence rule before step 7's max-rounds escape; fix step 6's non-progress check.
+- `plugins/mill/skills/mill-plan/SKILL.md` — Phase: Plan Review block: insert step 1.5 (validator) including the auto-fix mapping table and the two-pass cap (per "Pre-validator integration" Decision); insert convergence rule before step 7's max-rounds escape; fix step 6's non-progress check (skip when latest Pushed Back is empty).
 - `plugins/mill/skills/mill-receiving-review/SKILL.md` — Forbidden Dismissals: add NITs-not-optional entry.
 - `plugins/mill/skills/mill-start/SKILL.md` — Phase: Discussion Review: drop `--slug`/`--round` lines.
 
@@ -132,7 +142,7 @@ The mill-start SKILL.md prescribes `--slug <slug>` and `--round <N>` flags on `m
 - `_review_common.parse_batch_refs`, `compute_creates_union` — for validator checks #1, #5, #8.
 - `_review_common.resolve_existing_paths` — for validator check #1's "exists on disk" half.
 - `_plan_dag.extract_batch_index` — for validator checks #3, #4, #5.
-- `_review_plan._load_root_from_overview` — for validator's path resolution. Move to `_review_common.py` if this duplicates use cleanly.
+- `_review_common._load_root_from_overview` — **decision: the function moves from `_review_plan.py` to `_review_common.py` as part of Batch 1.** `_review_plan.py` re-imports it from `_review_common.py` (a one-line `from _review_common import _load_root_from_overview`). `_plan_validate.py` (Batch 2) imports it from `_review_common.py` directly. Rationale: `_plan_validate.py` is a peer of `_review_plan.py`, not a child — peers do not import from each other; common helpers belong in `_review_common.py`. The move is a pure relocation (no signature change) and `_review_code.py`'s existing import is updated to point at the new home in the same Batch 1 commit.
 
 **Gotchas discovered:**
 
@@ -208,3 +218,6 @@ The mill-start SKILL.md prescribes `--slug <slug>` and `--round <N>` flags on `m
 - **Q:** Holistic when all per-batches approved? **A:** Holistic still runs. Per-batch ThreadPoolExecutor block is skipped entirely.
 - **Q:** Testing approach? **A:** TDD `parse_blocking_count`, `_plan_validate` per check, skip-approved scan, all CLI flags. Convergence-rule semantics tested by inspection (skill-level prose).
 - **Q:** SKILL.md edits to confirm? **A:** Yes — mill-start drop flags; mill-plan add convergence rule + non-progress fix + validator step; mill-receiving-review add NIT-not-optional entry.
+- **Q (review r1):** What does mill-plan do on validator-failure exit? **A:** Auto-fix mechanically and re-run (no round consumed). Two-pass cap: on second-pass failure, halt with `BLOCKED: plan-validate non-progress` and report unresolved errors to user.
+- **Q (review r1):** Skip-approved `reviews[]` carryforward shape? **A:** Synthesize a `{scope, round=<prior>, verdict=APPROVE, file=<prior path>, session_id=None}` entry for each skipped stem so the JSON contract stays stable.
+- **Q (review r1):** `_load_root_from_overview` location? **A:** Move to `_review_common.py` as part of Batch 1; `_review_plan.py` and `_review_code.py` re-import; `_plan_validate.py` (Batch 2) imports from `_review_common.py` directly.
