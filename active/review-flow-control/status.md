@@ -31,7 +31,10 @@ implementing  2026-04-29T10:36:13Z
 ```yaml
 batches:
   - name: review-flow-cli-and-convergence
-    state: pending
+    state: running
+    implementer_session: c4f0d2e7-5cf4-47a3-a864-2e4d4d9b4d02
+    start_sha: dac61f3f4402895ce79e4dd6ebf68ec17e3ffa3f
+    review_round: 1
   - name: plan-pre-validator
     state: pending
 ```
