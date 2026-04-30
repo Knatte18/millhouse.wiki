@@ -110,3 +110,8 @@ Plan reviewer approved a container-restructure plan that retargeted wiki/config.
 [[mill-fold-issues]](proposal-mill-fold-issues)
 
 Recurring operation: fetch all open GitHub issues, classify each as (a) fold into existing task, (b) create new task, or (c) close as fixed-in-done-task. Currently done manually in each session from scratch. A dedicated skill (SKILL.md + optional Python helper) would encode the judgment rules, the mechanics of appending fold notes to Home.md and proposal files, running mill-add for new tasks, and closing GH issues with comments. Must skip any task currently marked [active].
+
+## Restructure hub junction layout
+[[rename-hub-junctions]](proposal-rename-hub-junctions)
+
+Rename .others to .worktrees (or .portals), move .millhouse/wiki to .wiki at cwd root, and move .active to cwd root. Cleaner names and direct IDE/terminal access without going through .millhouse/. mill-spawn and mill-claim already own .active creation — those scripts just need to target the new location.
