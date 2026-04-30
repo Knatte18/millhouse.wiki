@@ -20,3 +20,4 @@
 - [21 — par-C — Review-code: configurable holistic effort + diff-scoping via start_sha](proposal-review-code-enhancements)
 - [22 — par-A — mill-merge: auto-switch to PR path on branch-protection rejection](proposal-mill-merge-pr-fallback)
 - [23 — par-C — Plan reviewer: detect self-applying layout changes that strand in-flight state](proposal-plan-reviewer-self-apply)
+- [24 — par-A — mill-fold-issues: skill for triaging + folding GitHub issues into wiki tasks](proposal-mill-fold-issues)

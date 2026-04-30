@@ -99,3 +99,8 @@ When mill-merge's direct-path git push is rejected by branch protection, it halt
 [[plan-reviewer-self-apply]](proposal-plan-reviewer-self-apply)
 
 Plan reviewer approved a container-restructure plan that retargeted wiki/config.yaml paths in batch 03 and gated migration on no-in-flight tasks in batch 05 — the task was itself in-flight and immediately stranded its own state. mill-go had to manually bootstrap the transition. Fix: add reviewer rule to scan for wiki/config.yaml paths: mutations cross-checked against halt-on-in-flight migration logic; flag if both present without an explicit bootstrap card. Folded: #94.
+
+## 24 — par-A — mill-fold-issues: skill for triaging + folding GitHub issues into wiki tasks
+[[mill-fold-issues]](proposal-mill-fold-issues)
+
+Recurring operation: fetch all open GitHub issues, classify each as (a) fold into existing task, (b) create new task, or (c) close as fixed-in-done-task. Currently done manually in each session from scratch. A dedicated skill (SKILL.md + optional Python helper) would encode the judgment rules, the mechanics of appending fold notes to Home.md and proposal files, running mill-add for new tasks, and closing GH issues with comments. Must skip any task currently marked [active].
