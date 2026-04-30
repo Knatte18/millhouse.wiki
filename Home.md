@@ -89,3 +89,8 @@ Six issues around review subprocess execution quality. Separate holistic timeout
 [[review-code-enhancements]](proposal-review-code-enhancements)
 
 Two review-code improvements. (1) Holistic reviewer hardcodes --effort max — on token-rich tasks this is the single most expensive call and first to trip rate-limit; add review.code.holistic_effort config key (default max) with optional auto-fallback on LLMRateLimitError. (2) Per-batch reviewer bundles full files instead of git diff hunks, making per-batch prompts nearly as large as holistic; use git diff start_sha..HEAD for files where change is <25% of file size (review.code.diff_scope_threshold). Folded: #95 (holistic effort hardcoded), #96 (per-batch not scoped via start_sha).
+
+## 22 — par-A — mill-merge: auto-switch to PR path on branch-protection rejection
+[[mill-merge-pr-fallback]](proposal-mill-merge-pr-fallback)
+
+When mill-merge's direct-path git push is rejected by branch protection, it halts with a fatal error and leaves an orphaned local squash commit. Fix: detect rejection language in push output, soft-reset the local squash, and switch to the existing PR path (push child branch, gh pr create, set pr-pending phase). Also add a commented git: stanza to the default wiki/config.yaml template so operators know require-pr-to-base exists. Folded: #90.
