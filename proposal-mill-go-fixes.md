@@ -659,3 +659,80 @@ New angle from this sighting: the fix could alternatively make `set_phase` accep
 - **Source repo:** https://github.com/NORCE-DrillingAndWells/Models.git
 - **Branch:** collapse-rediscretization-trio
 - **Timestamp:** 2026-04-29T07:19:00Z
+
+---
+
+### Issue #81 — mill-go SKILL.md: Builder reads helper modules — signatures missing in skill
+
+**Labels:** enhancement
+**Filed:** 2026-04-29T07:59:24Z
+
+#### Feedback
+
+Builder reads `_implementer_sonnet.py` to verify call signature — info already in SKILL.md. Fix: add explicit signature line and note "do not inspect helper modules — all interfaces are fully documented here."
+
+---
+
+### Issue #82 — _wiki.py acquire_lock: stale lock on uncaught exception in set_phase caller
+
+**Labels:** bug
+**Filed:** 2026-04-29T07:59:24Z
+
+#### Feedback
+
+`acquire_lock` followed by `set_phase(home_path, ...)` throwing `TypeError` left the lock file behind; next `acquire_lock` failed with `LockBusy`. Fix: expose `wiki_lock(wiki_path, slug)` context-manager so lock is always released on exception.
+
+---
+
+### Issue #88 — mill-go: CLI subprocess crash has no codified transient-retry path
+
+**Labels:** bug
+**Filed:** 2026-04-29T11:34:32Z
+
+#### Feedback
+
+When `_llm_claude._invoke` raises `LLMError` (subprocess crashed before JSON report), mill-go's Stuck tree has no path for it — halts batch. Fix: either catch `LLMError` in implement step and map to `stuck_type: transient`, or add a "subprocess crash" row to the Stuck escalation table in SKILL.md.
+
+---
+
+### Issue #89 — implementer-brief: session_id hallucinated (nth sighting)
+
+**Labels:** enhancement
+**Filed:** 2026-04-29T11:34:32Z (4th sighting; cf. #44, #51, #71)
+
+#### Feedback
+
+Implementer returned `"session_id":"regression-fixtures-and-docs-batch2-round1"` instead of the UUID passed via `--session-id`. Builder ignores JSON's session_id (uses python-side UUID), so harmless today, but footgun. Fix: drop field from report shape, or tighten brief to require literal echo.
+
+---
+
+### Issue #91 — mill-go: Builder doesn't strip HTML comment from implementer-brief.md
+
+**Labels:** bug
+**Filed:** 2026-04-29T13:06:19Z
+
+#### Feedback
+
+`implementer-brief.md` header (lines 1–22) says "Strip this HTML comment before sending." Builder feeds `_render.render()` output directly to `_implementer_sonnet.run`; comment goes verbatim (~600 tokens wasted per call). Fix: strip `<!--…-->` in `_render.render()` (option A) or in mill-go's render call (option B). Option A preferred.
+
+---
+
+### Issue #92 — implementer-brief: report-shape and git-commit-skill protocol not enforced
+
+**Labels:** bug
+**Filed:** 2026-04-30T06:01:18Z
+
+#### Feedback
+
+Two Builder-side gaps: (1) implementer returned wrong JSON shape (missing `status`/`commit_sha` keys) — mill-go would have treated success as stuck. (2) `git-commit` skill bypassed on 4 of 5 cards (raw `git commit` instead). Fix: (1) looser shape-check in mill-go: require `status` + `commit_sha`, ignore extras. (2) Stronger system-prompt prelude; or Builder observes tool-use stream for bare `git commit` calls.
+
+---
+
+### Issue #97 — mill-go: implementer commit path broken — git-commit skill unreachable, codeguide-update never runs
+
+**Labels:** bug
+**Filed:** 2026-04-30T07:55:00Z
+
+#### Feedback
+
+`_llm_claude.run_implementer` spawns session with `allowed_tools="Read,Edit,Write,Bash,Grep,Glob"` — no `Skill` tool. Implementer cannot invoke `@git-commit` regardless of brief instructions; falls back to raw `git commit`, skipping lint + `codeguide-update`. Codeguide drifts on every mill-go batch. Three fixes: (A) add `Skill` to `run_implementer`'s allowedTools, (B) create `millpy-git-commit.py` CLI wrapper the implementer calls via Bash, (C) move `codeguide-update` to mill-go post-batch. Recommendation: option B.

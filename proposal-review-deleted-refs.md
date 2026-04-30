@@ -47,3 +47,20 @@ Expected behavior: missing referenced files should be included in the reviewer p
 - **Source repo:** https://github.com/NORCE-DrillingAndWells/Models.git
 - **Branch:** collapse-rediscretization-trio
 - **Timestamp:** 2026-04-29T07:19:00Z
+
+---
+
+### Issue #78 — millpy-review-code.py: hard-fail on batch-plan-refs with renamed CLI-scripts
+
+**Labels:** bug
+**Filed:** 2026-04-29T07:59:24Z
+
+#### Feedback
+
+When a batch-plan references CLI scripts by old name (e.g. `mill-review-plan.py`) after renaming to `millpy-review-plan.py`, `resolve_ref_paths` hard-fails with a cryptic `ReviewError: referenced path not found` and no hint about the rename. Expected: auto-detect the `millpy-` variant, or mention `creates_union` in the error message. Same mechanism as #77 but for CLI scripts specifically.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** hanf/review-bugs
+- **Timestamp:** 2026-04-29T07:59:24Z
