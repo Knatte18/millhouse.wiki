@@ -79,7 +79,7 @@ I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent 
 Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. Depends on task 8 (wiki-enhance Batch 2); mill-start needs a new --autonomous flag.
 
 ## 18 — par-E — Migrate Python invocation to `uv run`
-[[migrate-to-uv]](proposal-migrate-to-uv.md) [active]
+[[migrate-to-uv]](proposal-migrate-to-uv.md) [done]
 
 Switch from `python millpy-*.py` (~200ms startup on Windows) to `uv run millpy-*.py` (~10ms), adding `pyproject.toml` for dependency management and updating all SKILL.md call-shapes and shortcut wrappers. Also generates SCRIPTS.md reference doc listing all CLI signatures from --help output.
 Folded: #70.
