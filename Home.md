@@ -97,7 +97,7 @@ Two review-code improvements: (1) make holistic reviewer effort configurable (cu
 Folded: #95, #96.
 
 ## 22 — par-A — mill-merge: auto-switch to PR path on branch-protection rejection
-[[mill-merge-pr-fallback]](proposal-mill-merge-pr-fallback) [active]
+[[mill-merge-pr-fallback]](proposal-mill-merge-pr-fallback) [done]
 
 When mill-merge's direct-path git push is rejected by branch protection, it halts with a fatal error and leaves an orphaned local squash commit. Fix: detect rejection language in push output, soft-reset the local squash, and switch to the existing PR path (push child branch, gh pr create, set pr-pending phase). Also add a commented git: stanza to the default wiki/config.yaml template so operators know require-pr-to-base exists. Folded: #90.
 
