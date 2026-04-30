@@ -78,12 +78,6 @@ I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent 
 
 Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. Depends on task 8 (wiki-enhance Batch 2); mill-start needs a new --autonomous flag.
 
-## 18 — par-E — Migrate Python invocation to `uv run`
-[[migrate-to-uv]](proposal-migrate-to-uv.md) [done]
-
-Switch from `python millpy-*.py` (~200ms startup on Windows) to `uv run millpy-*.py` (~10ms), adding `pyproject.toml` for dependency management and updating all SKILL.md call-shapes and shortcut wrappers. Also generates SCRIPTS.md reference doc listing all CLI signatures from --help output.
-Folded: #70.
-
 ## 20 — par-C — Review subprocess: holistic timeout, ERROR-only retry, mid-round resume
 [[review-execution-infra]](proposal-review-execution-infra)
 
@@ -95,11 +89,6 @@ Folded: #80, #83, #84, #86, #87, #93.
 
 Two review-code improvements: (1) make holistic reviewer effort configurable (currently hardcodes `--effort max`, first to trip rate-limit on large tasks); (2) scope per-batch prompts to git diff hunks instead of full files where change is small.
 Folded: #95, #96.
-
-## 22 — par-A — mill-merge: auto-switch to PR path on branch-protection rejection
-[[mill-merge-pr-fallback]](proposal-mill-merge-pr-fallback) [done]
-
-When mill-merge's direct-path git push is rejected by branch protection, it halts with a fatal error and leaves an orphaned local squash commit. Fix: detect rejection language in push output, soft-reset the local squash, and switch to the existing PR path (push child branch, gh pr create, set pr-pending phase). Also add a commented git: stanza to the default wiki/config.yaml template so operators know require-pr-to-base exists. Folded: #90.
 
 ## 23 — par-C — Plan reviewer: detect self-applying layout changes that strand in-flight state
 [[plan-reviewer-self-apply]](proposal-plan-reviewer-self-apply)
