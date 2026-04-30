@@ -17,3 +17,4 @@
 - [16 — par-E — Autonomous bug-fix pipeline (mill-autofix)](proposal-mill-autofix-bugs)
 - [18 — par-E — Migrate Python invocation to `uv run`](proposal-migrate-to-uv)
 - [20 — par-C — Review subprocess: holistic timeout, ERROR-only retry, mid-round resume](proposal-review-execution-infra)
+- [21 — par-C — Review-code: configurable holistic effort + diff-scoping via start_sha](proposal-review-code-enhancements)

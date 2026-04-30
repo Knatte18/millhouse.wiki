@@ -84,3 +84,8 @@ Bytt fra `python plugins/mill/scripts/mill-X.py` (~100–200ms oppstart på Wind
 [[review-execution-infra]](proposal-review-execution-infra)
 
 Six issues around review subprocess execution quality. Separate holistic timeout config (holistic prompts are 2-3× larger than per-batch); fix SIGTERM not reliably killing claude.CMD on Windows (~200s overshoot); add mid-round resume (skip already-completed per-batch reviews on restart); add ERROR-only-aggregate retry path to mill-plan SKILL.md; surface rate-limit info from CLI failures instead of empty stderr. Folded: #80 (holistic_timeout config), #83 (bulk_timeout 600s too tight default), #84 (no guidance for ERROR-only aggregate verdict), #86 (subprocess timeout overshoots on Windows), #87 (no mid-round resume path), #93 (CLI failures surface as empty stderr).
+
+## 21 — par-C — Review-code: configurable holistic effort + diff-scoping via start_sha
+[[review-code-enhancements]](proposal-review-code-enhancements)
+
+Two review-code improvements. (1) Holistic reviewer hardcodes --effort max — on token-rich tasks this is the single most expensive call and first to trip rate-limit; add review.code.holistic_effort config key (default max) with optional auto-fallback on LLMRateLimitError. (2) Per-batch reviewer bundles full files instead of git diff hunks, making per-batch prompts nearly as large as holistic; use git diff start_sha..HEAD for files where change is <25% of file size (review.code.diff_scope_threshold). Folded: #95 (holistic effort hardcoded), #96 (per-batch not scoped via start_sha).
