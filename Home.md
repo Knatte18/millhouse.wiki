@@ -94,3 +94,8 @@ Two review-code improvements. (1) Holistic reviewer hardcodes --effort max — o
 [[mill-merge-pr-fallback]](proposal-mill-merge-pr-fallback)
 
 When mill-merge's direct-path git push is rejected by branch protection, it halts with a fatal error and leaves an orphaned local squash commit. Fix: detect rejection language in push output, soft-reset the local squash, and switch to the existing PR path (push child branch, gh pr create, set pr-pending phase). Also add a commented git: stanza to the default wiki/config.yaml template so operators know require-pr-to-base exists. Folded: #90.
+
+## 23 — par-C — Plan reviewer: detect self-applying layout changes that strand in-flight state
+[[plan-reviewer-self-apply]](proposal-plan-reviewer-self-apply)
+
+Plan reviewer approved a container-restructure plan that retargeted wiki/config.yaml paths in batch 03 and gated migration on no-in-flight tasks in batch 05 — the task was itself in-flight and immediately stranded its own state. mill-go had to manually bootstrap the transition. Fix: add reviewer rule to scan for wiki/config.yaml paths: mutations cross-checked against halt-on-in-flight migration logic; flag if both present without an explicit bootstrap card. Folded: #94.
