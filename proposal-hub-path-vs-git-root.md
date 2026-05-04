@@ -1,8 +1,8 @@
-# Fix .millhouse/ path: cwd not git-toplevel — background
+# Fix .millhouse/ and .wiki at cwd, not git-toplevel — background
 
 ## Why
 
-`git rev-parse --show-toplevel` returnerer repo-roten, ikke cwd (hubben). Når mill brukes som plugin i en undermappe av et større repo, konstruerer 5 scripts `.millhouse/`-stier fra feil root — og `.millhouse/` havner på repo-roten i stedet for i cwd.
+`git rev-parse --show-toplevel` returnerer repo-roten, ikke cwd (hubben). Når mill brukes som plugin i en undermappe av et større repo, konstruerer 5 scripts `.millhouse/`-stier fra feil root — `.millhouse/` havner på repo-roten i stedet for cwd. Samme bug gjelder `.wiki`-junctionstien (ny layout fra rename-hub-junctions): den skal opprettes som `cwd / ".wiki"`, ikke `git_root / ".wiki"` eller `git_root / ".millhouse/wiki"`.
 
 ## Berørte scripts
 

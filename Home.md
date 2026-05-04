@@ -4,8 +4,8 @@
 
 Bug-fixes first. Same-row tasks safe in parallel (no significant file overlap).
 
-**Phase 1 — Critical bugs (alle 3 safe i parallell):**
-6 (mill-go SKILL.md + lock-API), 19 (review deleted refs), 20 (review execution infra)
+**Phase 1 — Critical bugs (alle 4 safe i parallell):**
+6 (mill-go SKILL.md + lock-API), 19 (review deleted refs), 20 (review execution infra), hub-path-vs-git-root (cwd/repo-root confusion)
 
 **Phase 2 — Små uavhengige fixes (safe i parallell, kan også kjøres samtidig med fase 1):**
 uv-wrapper-enforce, codeguide-generate-sibling, mill-setup-wiki-url, codeguide-setup-branch, 5 (mill-bg), 23 (plan-reviewer-self-apply), 24 (mill-fold-issues)
@@ -35,6 +35,11 @@ Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #8
 
 `resolve_ref_paths` silently skips files deleted or renamed by a prior batch; the reviewer gets no context and cannot flag stale plan references. Fix: when a path is missing and not in Creates-union, include an explicit note in the reviewer prompt. Also: hard-fail when a file in `Reads:` was deleted within the same card — track a `deletes_union` so the resolver can distinguish intentional deletion from stale refs.
 Folded: #77, #78, #103.
+
+## hub-path-vs-git-root — Fix .millhouse/ and .wiki at cwd, not git rev-parse --show-toplevel
+[[hub-path-vs-git-root]](proposal-hub-path-vs-git-root)
+
+Five scripts build `.millhouse/` paths from `git_root` (repo root) instead of `Path.cwd()` (the hub). When mill is a plugin in a subdirectory, `.millhouse/` and `.wiki` end up at the repo root instead of cwd. Fix: replace `git_root / ".millhouse"` with `Path.cwd() / ".millhouse"` in millpy-claim.py, millpy-color.py, millpy-spawn.py, millpy-worktree.py, and `_config.py`. Also ensure `.wiki` junction is created at `cwd / ".wiki"`, not at git_root.
 
 ## 12 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
@@ -133,7 +138,3 @@ mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --f
 
 codeguide-setup --sibling --from-url only clones default branch. Add --branch <name> flag so a shared repo with one branch per project can be used. Mirrors mill-setup-wiki-url's --branch addition. When branch is missing on remote, init as orphan branch.
 
-## Fix .millhouse/ path: cwd not git rev-parse --show-toplevel
-[[hub-path-vs-git-root]](proposal-hub-path-vs-git-root)
-
-Five scripts build .millhouse/ paths from git_root (repo root) instead of Path.cwd() (the hub). When mill is a plugin in a subdirectory, .millhouse/ ends up at the wrong location. Fix: replace git_root / '.millhouse' with Path.cwd() / '.millhouse' in millpy-claim.py, millpy-color.py, millpy-spawn.py, millpy-worktree.py, and _config.py. millpy-terminal and millpy-vscode already do it correctly.
