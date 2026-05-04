@@ -23,3 +23,4 @@
 - [mill-setup: --from-url for separate wiki repo](proposal-mill-setup-wiki-url)
 - [codeguide-setup: --branch flag for one-repo-many-branches](proposal-codeguide-setup-branch)
 - [codeguide-generate: specify doc placement in sibling mode](proposal-codeguide-generate-sibling)
+- [Enforce uv run in .millhouse shortcut wrappers](proposal-uv-wrapper-enforce)
