@@ -114,3 +114,8 @@ mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --f
 [[codeguide-setup-branch]](proposal-codeguide-setup-branch)
 
 codeguide-setup --sibling --from-url only clones default branch. Add --branch <name> flag so a shared repo with one branch per project can be used. Mirrors mill-setup-wiki-url's --branch addition. When branch is missing on remote, init as orphan branch.
+
+## codeguide-generate: specify doc placement in sibling mode
+[[codeguide-generate-sibling]](proposal-codeguide-generate-sibling)
+
+codeguide-generate SKILL.md does not tell agents where to place _codeguide/ dirs in sibling mode. Design intent: sibling and inline produce identical structures, each source project gets its own _codeguide/ at the mirrored path under the sibling anchor. Agents defaulted to placing all docs under a single repo-level _codeguide/modules/ instead. Fix: add an explicit placement rule with a worked multi-project example.
