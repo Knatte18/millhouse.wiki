@@ -104,3 +104,8 @@ Recurring operation: fetch all open GitHub issues, classify each as (a) fold int
 [[rename-hub-junctions]](proposal-rename-hub-junctions)
 
 Rename .others to .worktrees (or .portals), move .millhouse/wiki to .wiki at cwd root, and move .active to cwd root. Cleaner names and direct IDE/terminal access without going through .millhouse/. mill-spawn and mill-claim already own .active creation — those scripts just need to target the new location.
+
+## mill-setup: --from-url for separate wiki repo
+[[mill-setup-wiki-url]](proposal-mill-setup-wiki-url)
+
+mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --from-url <url> CLI flag (and/or wiki_repo_url: config key) so a dedicated separate repo can be used as wiki. Mirrors codeguide-setup's --from-url pattern. Phase 2-8 unchanged.
