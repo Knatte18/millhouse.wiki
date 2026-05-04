@@ -24,3 +24,4 @@
 - [4 — Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [mill-setup-wiki-url — mill-setup: --from-url for separate wiki repo](proposal-mill-setup-wiki-url)
 - [codeguide-setup-branch — codeguide-setup: --branch flag for one-repo-many-branches](proposal-codeguide-setup-branch)
+- [Fix .millhouse/ path: cwd not git rev-parse --show-toplevel](proposal-hub-path-vs-git-root)

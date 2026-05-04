@@ -132,3 +132,8 @@ mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --f
 [[codeguide-setup-branch]](proposal-codeguide-setup-branch)
 
 codeguide-setup --sibling --from-url only clones default branch. Add --branch <name> flag so a shared repo with one branch per project can be used. Mirrors mill-setup-wiki-url's --branch addition. When branch is missing on remote, init as orphan branch.
+
+## Fix .millhouse/ path: cwd not git rev-parse --show-toplevel
+[[hub-path-vs-git-root]](proposal-hub-path-vs-git-root)
+
+Five scripts build .millhouse/ paths from git_root (repo root) instead of Path.cwd() (the hub). When mill is a plugin in a subdirectory, .millhouse/ ends up at the wrong location. Fix: replace git_root / '.millhouse' with Path.cwd() / '.millhouse' in millpy-claim.py, millpy-color.py, millpy-spawn.py, millpy-worktree.py, and _config.py. millpy-terminal and millpy-vscode already do it correctly.
