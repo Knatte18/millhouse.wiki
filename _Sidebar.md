@@ -21,3 +21,4 @@
 - [24 — par-A — mill-fold-issues: skill for triaging + folding GitHub issues into wiki tasks](proposal-mill-fold-issues)
 - [Restructure hub junction layout](proposal-rename-hub-junctions)
 - [mill-setup: --from-url for separate wiki repo](proposal-mill-setup-wiki-url)
+- [codeguide-setup: --branch flag for one-repo-many-branches](proposal-codeguide-setup-branch)

@@ -108,4 +108,9 @@ Rename .others to .worktrees (or .portals), move .millhouse/wiki to .wiki at cwd
 ## mill-setup: --from-url for separate wiki repo
 [[mill-setup-wiki-url]](proposal-mill-setup-wiki-url)
 
-mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --from-url <url> CLI flag (and/or wiki_repo_url: config key) so a dedicated separate repo can be used as wiki. Mirrors codeguide-setup's --from-url pattern. Phase 2-8 unchanged.
+mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --from-url <url> + --branch <name> CLI flags (and/or config keys) so a dedicated separate repo can be used as wiki, with one-repo-many-branches pattern (one branch per project's wiki). Phase 2 also handles orphan-branch creation when branch doesn't exist on remote. Phase 3-8 unchanged.
+
+## codeguide-setup: --branch flag for one-repo-many-branches
+[[codeguide-setup-branch]](proposal-codeguide-setup-branch)
+
+codeguide-setup --sibling --from-url only clones default branch. Add --branch <name> flag so a shared repo with one branch per project can be used. Mirrors mill-setup-wiki-url's --branch addition. When branch is missing on remote, init as orphan branch.
