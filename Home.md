@@ -103,7 +103,7 @@ Recurring operation: fetch all open GitHub issues, classify each as (a) fold int
 ## Restructure hub junction layout
 [[rename-hub-junctions]](proposal-rename-hub-junctions)
 
-Rename .others to .worktrees (or .portals), move .millhouse/wiki to .wiki at cwd root, and move .active to cwd root. Cleaner names and direct IDE/terminal access without going through .millhouse/. mill-spawn and mill-claim already own .active creation — those scripts just need to target the new location.
+Rename `.others` → `.portals` (confirmed name), move `.millhouse/wiki` → `.wiki` at cwd root, make `.active` hub-only. Change `.portals` target: instead of pointing to container `portals/` (worktree junctions), point to `wiki/active/<slug>/` for the current task. Simplify `.gitignore` managed block to three glob-only entries (`**/.millhouse/`, `**/.scratch/`, `**/.portals/`). Also consolidate working-data into one task folder.
 
 ## mill-setup: --from-url for separate wiki repo
 [[mill-setup-wiki-url]](proposal-mill-setup-wiki-url)
