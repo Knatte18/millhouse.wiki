@@ -736,3 +736,58 @@ Two Builder-side gaps: (1) implementer returned wrong JSON shape (missing `statu
 #### Feedback
 
 `_llm_claude.run_implementer` spawns session with `allowed_tools="Read,Edit,Write,Bash,Grep,Glob"` — no `Skill` tool. Implementer cannot invoke `@git-commit` regardless of brief instructions; falls back to raw `git commit`, skipping lint + `codeguide-update`. Codeguide drifts on every mill-go batch. Three fixes: (A) add `Skill` to `run_implementer`'s allowedTools, (B) create `millpy-git-commit.py` CLI wrapper the implementer calls via Bash, (C) move `codeguide-update` to mill-go post-batch. Recommendation: option B.
+
+---
+
+### Issue #98 — mill-go SKILL.md: _tasks_md.set_phase called with Path, but helper takes text (sixth sighting)
+
+**Labels:** bug
+**Filed:** 2026-04-30T17:59:45Z (sixth sighting; cf. #28, #49, #51, #61, #76)
+
+#### Feedback
+
+mill-go SKILL.md Handoff section uses `_tasks_md.set_phase(home_path, slug, "done")` (passing a Path), but the actual signature is `set_phase(text: str, slug: str, phase: str | None) -> str`. Raises `TypeError: expected string or bytes-like object, got 'WindowsPath'` at every successful handoff. Fix: add `set_phase_at(path, slug, phase)` path-taking wrapper, OR update SKILL.md to show the read/transform/write pattern explicitly.
+
+---
+
+### Issue #99 — mill-go SKILL.md: status.md commit path conflicts with CLAUDE.md path invariants
+
+**Labels:** bug
+**Filed:** 2026-04-30T17:59:45Z
+
+#### Feedback
+
+mill-go SKILL.md "Board discipline" and all Prepare/Execute/Handoff sections instruct `_wiki.write_commit_push(...)` for `status.md` mutations. But CLAUDE.md "Path invariants" and `_spawn_core.write_initial_status` make clear that `status.md`, `discussion.md`, `plan/`, and `reviews/` live at the worktree root on the task branch — not in the wiki. Following the skill verbatim either commits to the wrong repo or no-ops. Fix: update all status.md mutation steps to use `git -C <worktree> add status.md && git commit` on the task branch (no push). Reserve `_wiki.write_commit_push` for the Handoff Home.md flip only.
+
+---
+
+### Issue #101 — millpy-validate-plan: TypeError on standalone CLI invocation
+
+**Labels:** bug
+**Filed:** 2026-04-30T18:50:38Z
+
+#### Feedback
+
+Running `python plugins/mill/scripts/millpy-validate-plan.py` directly crashes at line 32 with `TypeError: resolve_path() takes 2 positional arguments but 3 were given`. The call is `resolve_path(cfg["paths"]["plan_dir"], slug, wiki_root)` but the function accepts 2 args. The validator works internally when triggered by the review-plan CLI (different code path), but the standalone CLI is broken.
+
+---
+
+### Issue #102 — mill-plan SKILL.md references obsolete wiki/active/<slug>/plan/ path
+
+**Labels:** enhancement
+**Filed:** 2026-04-30T18:50:38Z
+
+#### Feedback
+
+mill-plan SKILL.md line ~93 instructs the validator-fix commit via `_wiki.write_commit_push(wiki_path, [f"active/{slug}/plan/"], ...)`. But plans live on the task branch at `<worktree>/plan/`, not in the wiki. CLAUDE.md "Path invariants" states working state never goes to the wiki. Fix: replace with `git -C <worktree> add plan/ && git commit`. Same legacy-path pattern may exist elsewhere in mill-plan/mill-go SKILL.md — worth a sweep alongside the existing API-audit work.
+
+---
+
+### Issue #105 — implementer-brief: session_id field in JSON report is unreliable (nth sighting)
+
+**Labels:** bug
+**Filed:** 2026-04-30T19:53:15Z (cf. #44, #51, #71, #89)
+
+#### Feedback
+
+Across all 5 batches in `migrate-to-uv`, the Sonnet implementer returned synthetic strings in the JSON `session_id` field instead of echoing the UUID passed via `--session-id`. mill-go ignores the field today (uses the UUID it generated), so harmless — but the contract is broken every run. Suggested fix: drop `session_id` from the implementer-report JSON shape and from the brief template since mill-go is the source of truth, OR clarify the brief that the field is optional/informational only.

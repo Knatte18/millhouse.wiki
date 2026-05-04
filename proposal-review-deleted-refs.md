@@ -64,3 +64,22 @@ When a batch-plan references CLI scripts by old name (e.g. `mill-review-plan.py`
 - **Source repo:** https://github.com/Knatte18/millhouse.git
 - **Branch:** hanf/review-bugs
 - **Timestamp:** 2026-04-29T07:59:24Z
+
+---
+
+### Issue #103 — millpy-review-code: hard-fails on Reads: paths deleted within the same card
+
+**Labels:** bug
+**Filed:** 2026-04-30T19:51:40Z
+
+#### Feedback
+
+A plan card that lists file X in `Reads:` and deletes it via `git rm` in the same commit makes the post-implementation code review unrunnable. `_review_common.resolve_ref_paths` raises `ReviewError` because X isn't on disk and isn't in `creates_union`. Hit during migrate-to-uv batch `foundation` card 2 (`plugins/mill/templates/shortcut-wrapper.py`); blocked the pipeline until the plan file was manually edited to remove the dangling `Reads:` ref.
+
+Fix idea: track a `deletes_union` (or extend `creates_union` semantics) so the resolver knows the file was legitimately deleted within the batch. Files in `deletes_union` should be surfaced to the reviewer as "intentionally deleted — cannot include content" rather than raising `ReviewError`.
+
+#### Context
+
+- **Source repo:** https://github.com/Knatte18/millhouse.git
+- **Branch:** migrate-to-uv
+- **Timestamp:** 2026-04-30T19:51:40Z

@@ -30,9 +30,17 @@ When the holistic subprocess hangs mid-round after per-batch reviews completed, 
 
 Rate-limit rejections and other CLI-side failures exit 1 with empty stderr — caller cannot distinguish "rate-limited", "auth missing", "subprocess crashed". Fix: parse stdout for `rate_limit_event` and `result.is_error` on non-zero exit. Add `LLMRateLimitError(LLMError)` subclass with reset timestamp.
 
+### #104 — millpy-review-code: ReviewError prints only a [bracket]-prefix line, no clear ERROR signal
+
+**Labels:** bug
+**Filed:** 2026-04-30T19:52:30Z
+
+When `_review_common.resolve_ref_paths` raises `ReviewError` because a referenced path is missing, the CLI exits with code 1 but the only stderr output is a line like `[resolve_ref_paths] referenced path not found: '...'`. No `Error:` prefix, no traceback, no "review failed" summary — reads as a warning. Fix: catch `ReviewError` at the CLI top level (`millpy-review-code.py`) and print `ERROR: <message>` + a hint pointing at the originating plan file.
+
 ## Fix locations
 
 - `plugins/mill/scripts/_llm_claude.py` — timeout knobs, error parsing, SIGKILL
+- `plugins/mill/scripts/millpy-review-code.py` — catch ReviewError, print clear ERROR: prefix (#104)
 - `wiki/config.yaml` — raise `llm.bulk_timeout` default, add `llm.holistic_timeout`
 - `plugins/mill/skills/mill-plan/SKILL.md` — ERROR-only-aggregate retry step
 - `plugins/mill/scripts/_review_plan.py` — mid-round resume via disk state check

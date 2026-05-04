@@ -21,14 +21,14 @@ Tasks numbered 1..15 in suggested execution order. Per-task `par-X` tag = parall
 ## 6 — par-B — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel
 [[mill-go-fixes]](proposal-mill-go-fixes.md)
 
-Prose fixes and lock-API bugs in mill-go SKILL.md: pseudo-call notation, Builder reading source files, asymmetric `_wiki.acquire_lock`/`release_lock` signatures causing lock cascades in handoff, and Builder writing unnecessary files. Also covers mill-start/mill-plan path-invariant violations and `set_phase` TypeError (five independent confirmations across repos).
-Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #82, #88, #89, #91, #92, #97.
+Prose fixes and lock-API bugs in mill-go SKILL.md: pseudo-call notation, Builder reading source files, asymmetric `_wiki.acquire_lock`/`release_lock` signatures causing lock cascades in handoff, and Builder writing unnecessary files. Also covers mill-start/mill-plan path-invariant violations (status.md committed to wiki instead of task branch, obsolete `wiki/active/<slug>/plan/` refs), `set_phase` TypeError (six confirmations across repos), millpy-validate-plan standalone CLI TypeError, and session_id hallucination in implementer-brief.
+Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #82, #88, #89, #91, #92, #97, #98, #99, #101, #102, #105.
 
 ## 19 — par-C — Surface deleted/renamed refs to reviewer prompt
 [[review-deleted-refs]](proposal-review-deleted-refs.md)
 
-`resolve_ref_paths` silently skips files deleted or renamed by a prior batch; the reviewer gets no context and cannot flag stale plan references. Fix: when a path is missing and not in Creates-union, include an explicit note in the reviewer prompt.
-Folded: #77, #78.
+`resolve_ref_paths` silently skips files deleted or renamed by a prior batch; the reviewer gets no context and cannot flag stale plan references. Fix: when a path is missing and not in Creates-union, include an explicit note in the reviewer prompt. Also: hard-fail when a file in `Reads:` was deleted within the same card — track a `deletes_union` so the resolver can distinguish intentional deletion from stale refs.
+Folded: #77, #78, #103.
 
 ## 12 — par-C — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
@@ -81,8 +81,8 @@ Single entrypoint in a fresh thread that drains the GitHub bug queue autonomousl
 ## 20 — par-C — Review subprocess: holistic timeout, ERROR-only retry, mid-round resume
 [[review-execution-infra]](proposal-review-execution-infra)
 
-Six issues around review subprocess execution quality: separate holistic timeout config, fix SIGTERM not reliably killing claude.CMD on Windows (~200s overshoot), add mid-round resume (skip completed per-batch reviews on restart), add ERROR-only retry path, and surface rate-limit info from CLI failures.
-Folded: #80, #83, #84, #86, #87, #93.
+Six issues around review subprocess execution quality: separate holistic timeout config, fix SIGTERM not reliably killing claude.CMD on Windows (~200s overshoot), add mid-round resume (skip completed per-batch reviews on restart), add ERROR-only retry path, surface rate-limit info from CLI failures, and improve ReviewError reporting (no clear ERROR: prefix when resolve_ref_paths raises).
+Folded: #80, #83, #84, #86, #87, #93, #104.
 
 ## 21 — par-C — Review-code: configurable holistic effort + diff-scoping via start_sha
 [[review-code-enhancements]](proposal-review-code-enhancements)
