@@ -4,8 +4,8 @@
 
 Bug-fixes first. Same-row tasks safe in parallel (no significant file overlap).
 
-**Phase 1 — Critical bugs (alle 4 safe i parallell):**
-6 (mill-go SKILL.md + lock-API), 19 (review deleted refs), 20 (review execution infra), hub-path-vs-git-root (cwd/repo-root confusion)
+**Phase 1 — Critical bugs (alle 5 safe i parallell):**
+6 (mill-go SKILL.md + lock-API), 19 (review deleted refs), 20 (review execution infra), hub-path-vs-git-root (cwd/repo-root confusion), no-source-repo-invocations (use plugin cache, not source)
 
 **Phase 2 — Små uavhengige fixes (safe i parallell, kan også kjøres samtidig med fase 1):**
 uv-wrapper-enforce, codeguide-generate-sibling, mill-setup-wiki-url, codeguide-setup-branch, 5 (mill-bg), 23 (plan-reviewer-self-apply), 24 (mill-fold-issues)
@@ -40,6 +40,11 @@ Folded: #77, #78, #103.
 [[hub-path-vs-git-root]](proposal-hub-path-vs-git-root)
 
 Five scripts build `.millhouse/` paths from `git_root` (repo root) instead of `Path.cwd()` (the hub). When mill is a plugin in a subdirectory, `.millhouse/` and `.wiki` end up at the repo root instead of cwd. Fix: replace `git_root / ".millhouse"` with `Path.cwd() / ".millhouse"` in millpy-claim.py, millpy-color.py, millpy-spawn.py, millpy-worktree.py, and `_config.py`. Also ensure `.wiki` junction is created at `cwd / ".wiki"`, not at git_root.
+
+## no-source-repo-invocations — Block source-repo invocations of mill scripts (use plugin cache only)
+[[no-source-repo-invocations]](proposal-no-source-repo-invocations)
+
+CC behandler millhouse-repoet som om det er et plugin og kjører `python plugins/mill/scripts/...` direkte. Repoet er kildekoden, ikke pluginet — pluginet ligger i `~/.claude/plugins/cache/millhouse/<plugin>/<version>/`. Symptomer: `uv.lock` lekker inn i source-treet, cache-versjon-bugs oppdages ikke, source-paths havner i operasjonelle kommandoer. Fix: skjerp CLAUDE.md og SKILL.md, sørg for at `.millhouse/`-wrappers alltid forwarder til cache, gitignore `plugins/*/uv.lock`, vurder pre-tool-hook som blokkerer source-paths utenfor tester.
 
 ## 12 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
@@ -139,7 +144,3 @@ mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --f
 codeguide-setup --sibling --from-url only clones default branch. Add --branch <name> flag so a shared repo with one branch per project can be used. Mirrors mill-setup-wiki-url's --branch addition. When branch is missing on remote, init as orphan branch.
 
 
-## Block source-repo invocations of mill scripts (use plugin cache only)
-[[no-source-repo-invocations]](proposal-no-source-repo-invocations)
-
-CC keeps invoking mill scripts from source paths (plugins/mill/scripts/...) instead of the installed plugin cache (~/.claude/plugins/cache/millhouse/...). The repo is the source code for plugins, not a plugin itself. Symptoms: uv.lock files get generated in source tree, cache-version bugs go undetected, source paths leak into operational commands. Fix: sharpen CLAUDE.md and SKILL.md rules with explicit wrong/right examples, ensure .millhouse wrappers always forward to cache via uv, gitignore plugins/*/uv.lock, optionally add a pre-tool-hook that blocks plugins/mill/scripts/ paths outside test contexts.

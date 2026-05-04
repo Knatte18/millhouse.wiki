@@ -7,6 +7,7 @@
 - [6 — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel](proposal-mill-go-fixes)
 - [19 — Surface deleted/renamed refs to reviewer prompt](proposal-review-deleted-refs)
 - [hub-path-vs-git-root — Fix .millhouse/ and .wiki at cwd, not git rev-parse --show-toplevel](proposal-hub-path-vs-git-root)
+- [no-source-repo-invocations — Block source-repo invocations of mill scripts (use plugin cache only)](proposal-no-source-repo-invocations)
 - [12 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)](proposal-dispatch-cli-and-resume)
 - [20 — Review subprocess: holistic timeout, ERROR-only retry, mid-round resume](proposal-review-execution-infra)
 - [uv-wrapper-enforce — Enforce uv run in .millhouse shortcut wrappers](proposal-uv-wrapper-enforce)
@@ -25,4 +26,3 @@
 - [4 — Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [mill-setup-wiki-url — mill-setup: --from-url for separate wiki repo](proposal-mill-setup-wiki-url)
 - [codeguide-setup-branch — codeguide-setup: --branch flag for one-repo-many-branches](proposal-codeguide-setup-branch)
-- [Block source-repo invocations of mill scripts (use plugin cache only)](proposal-no-source-repo-invocations)
