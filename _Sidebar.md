@@ -5,11 +5,9 @@
 ### Tasks
 
 - [6 — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel](proposal-mill-go-fixes)
-- [19 — Surface deleted/renamed refs to reviewer prompt](proposal-review-deleted-refs)
-- [hub-path-vs-git-root — Fix .millhouse/ and .wiki at cwd, not git rev-parse --show-toplevel](proposal-hub-path-vs-git-root)
-- [no-source-repo-invocations — Block source-repo invocations of mill scripts (use plugin cache only)](proposal-no-source-repo-invocations)
+- [review-subsystem-fixes — Review subsystem: deleted-refs + execution infrastructure](proposal-review-subsystem-fixes)
+- [script-invocation-hygiene — Scripts: cwd not git-root, plugin cache not source repo](proposal-script-invocation-hygiene)
 - [12 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)](proposal-dispatch-cli-and-resume)
-- [20 — Review subprocess: holistic timeout, ERROR-only retry, mid-round resume](proposal-review-execution-infra)
 - [uv-wrapper-enforce — Enforce uv run in .millhouse shortcut wrappers](proposal-uv-wrapper-enforce)
 - [codeguide-generate-sibling — codeguide-generate: specify doc placement in sibling mode](proposal-codeguide-generate-sibling)
 - [rename-hub-junctions — Restructure hub junction layout](proposal-rename-hub-junctions)

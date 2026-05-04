@@ -4,14 +4,14 @@
 
 Bug-fixes first. Same-row tasks safe in parallel (no significant file overlap).
 
-**Phase 1 — Critical bugs (alle 5 safe i parallell):**
-6 (mill-go SKILL.md + lock-API), 19 (review deleted refs), 20 (review execution infra), hub-path-vs-git-root (cwd/repo-root confusion), no-source-repo-invocations (use plugin cache, not source)
+**Phase 1 — Critical bugs (alle 3 safe i parallell):**
+6 (mill-go SKILL.md + lock-API), review-subsystem-fixes (deleted-refs + execution-infra), script-invocation-hygiene (cwd vs git-root + source vs cache)
 
 **Phase 2 — Små uavhengige fixes (safe i parallell, kan også kjøres samtidig med fase 1):**
 uv-wrapper-enforce, codeguide-generate-sibling, mill-setup-wiki-url, codeguide-setup-branch, 5 (mill-bg), 23 (plan-reviewer-self-apply), 24 (mill-fold-issues)
 
 **Phase 3 — Mill-go SKILL.md extensions (etter task 6; 8 ↔ 12 konflikt på mill-go SKILL.md):**
-Safe par: {8, 10} eller {12, 10}. Task 21 safe med alt (etter task 20).
+Safe par: {8, 10} eller {12, 10}. Task 21 safe med alt (etter review-subsystem-fixes).
 
 **Phase 4 — Infrastruktur (stor endring, best etter fase 1):**
 rename-hub-junctions (berører mill-setup + wiki config + alle scripts + alle worktrees)
@@ -30,21 +30,16 @@ rename-hub-junctions (berører mill-setup + wiki config + alle scripts + alle wo
 Prose fixes and lock-API bugs in mill-go SKILL.md: pseudo-call notation, Builder reading source files, asymmetric `_wiki.acquire_lock`/`release_lock` signatures causing lock cascades in handoff, and Builder writing unnecessary files. Also covers mill-start/mill-plan path-invariant violations (status.md committed to wiki instead of task branch, obsolete `wiki/active/<slug>/plan/` refs), `set_phase` TypeError (six confirmations across repos), millpy-validate-plan standalone CLI TypeError, and session_id hallucination in implementer-brief.
 Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #82, #88, #89, #91, #92, #97, #98, #99, #101, #102, #105.
 
-## 19 — Surface deleted/renamed refs to reviewer prompt
-[[review-deleted-refs]](proposal-review-deleted-refs.md)
+## review-subsystem-fixes — Review subsystem: deleted-refs + execution infrastructure
+[[review-subsystem-fixes]](proposal-review-subsystem-fixes.md)
 
-`resolve_ref_paths` silently skips files deleted or renamed by a prior batch; the reviewer gets no context and cannot flag stale plan references. Fix: when a path is missing and not in Creates-union, include an explicit note in the reviewer prompt. Also: hard-fail when a file in `Reads:` was deleted within the same card — track a `deletes_union` so the resolver can distinguish intentional deletion from stale refs.
-Folded: #77, #78, #103.
+Konsoliderte review-fixes (sammenslått fra tidligere task 19 og 20). To underdomener: (A) content bugs — `resolve_ref_paths` skipper slettede/omdøpte filer silent og hard-feiler på `Reads:` som er slettet i samme card; trenger `deletes_union` og surface-to-prompt for missing files. (B) infra bugs — separate holistic timeout, SIGKILL etter SIGTERM-grace (Windows ~200s overshoot), mid-round resume, ERROR-only retry, rate-limit-info fra CLI, klart `ERROR:`-prefix på `ReviewError`. Felles fix-locations: `_review_common.py`, `_llm_claude.py`, `millpy-review-code.py`, `_review_plan.py`, `wiki/config.yaml`, mill-plan SKILL.md.
+Folded: #77, #78, #80, #83, #84, #86, #87, #93, #103, #104.
 
-## hub-path-vs-git-root — Fix .millhouse/ and .wiki at cwd, not git rev-parse --show-toplevel
-[[hub-path-vs-git-root]](proposal-hub-path-vs-git-root)
+## script-invocation-hygiene — Scripts: cwd not git-root, plugin cache not source repo
+[[script-invocation-hygiene]](proposal-script-invocation-hygiene.md)
 
-Five scripts build `.millhouse/` paths from `git_root` (repo root) instead of `Path.cwd()` (the hub). When mill is a plugin in a subdirectory, `.millhouse/` and `.wiki` end up at the repo root instead of cwd. Fix: replace `git_root / ".millhouse"` with `Path.cwd() / ".millhouse"` in millpy-claim.py, millpy-color.py, millpy-spawn.py, millpy-worktree.py, and `_config.py`. Also ensure `.wiki` junction is created at `cwd / ".wiki"`, not at git_root.
-
-## no-source-repo-invocations — Block source-repo invocations of mill scripts (use plugin cache only)
-[[no-source-repo-invocations]](proposal-no-source-repo-invocations)
-
-CC behandler millhouse-repoet som om det er et plugin og kjører `python plugins/mill/scripts/...` direkte. Repoet er kildekoden, ikke pluginet — pluginet ligger i `~/.claude/plugins/cache/millhouse/<plugin>/<version>/`. Symptomer: `uv.lock` lekker inn i source-treet, cache-versjon-bugs oppdages ikke, source-paths havner i operasjonelle kommandoer. Fix: skjerp CLAUDE.md og SKILL.md, sørg for at `.millhouse/`-wrappers alltid forwarder til cache, gitignore `plugins/*/uv.lock`, vurder pre-tool-hook som blokkerer source-paths utenfor tester.
+Konsoliderte invocation-fixes (sammenslått fra hub-path-vs-git-root og no-source-repo-invocations). Begge handler om feil root: (A) lokalt — 5 scripts bygger `.millhouse/`-paths fra `git_root` istedet for `Path.cwd()`, så `.millhouse/` og `.wiki` havner på repo-roten når mill er plugin i undermappe. Fix i `millpy-claim.py`, `millpy-color.py`, `millpy-spawn.py`, `millpy-worktree.py`, `_config.py`. (B) globalt — CC kjører scripts fra source-tre istedet for plugin-cache. Lekker `uv.lock` inn i source, hider cache-versjon-bugs. Fix: skjerp CLAUDE.md/SKILL.md med wrong/right-eksempler, `.millhouse/`-wrappers må forwarde til cache, gitignore `**/plugins/*/uv.lock`, vurder pre-tool-hook.
 
 ## 12 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
@@ -54,12 +49,6 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 ---
 
 ## Enhancements
-
-## 20 — Review subprocess: holistic timeout, ERROR-only retry, mid-round resume
-[[review-execution-infra]](proposal-review-execution-infra)
-
-Six issues around review subprocess execution quality: separate holistic timeout config, fix SIGTERM not reliably killing claude.CMD on Windows (~200s overshoot), add mid-round resume (skip completed per-batch reviews on restart), add ERROR-only retry path, surface rate-limit info from CLI failures, and improve ReviewError reporting (no clear ERROR: prefix when resolve_ref_paths raises).
-Folded: #80, #83, #84, #86, #87, #93, #104.
 
 ## uv-wrapper-enforce — Enforce uv run in .millhouse shortcut wrappers
 [[uv-wrapper-enforce]](proposal-uv-wrapper-enforce)
