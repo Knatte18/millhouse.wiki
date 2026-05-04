@@ -138,3 +138,8 @@ mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --f
 
 codeguide-setup --sibling --from-url only clones default branch. Add --branch <name> flag so a shared repo with one branch per project can be used. Mirrors mill-setup-wiki-url's --branch addition. When branch is missing on remote, init as orphan branch.
 
+
+## Block source-repo invocations of mill scripts (use plugin cache only)
+[[no-source-repo-invocations]](proposal-no-source-repo-invocations)
+
+CC keeps invoking mill scripts from source paths (plugins/mill/scripts/...) instead of the installed plugin cache (~/.claude/plugins/cache/millhouse/...). The repo is the source code for plugins, not a plugin itself. Symptoms: uv.lock files get generated in source tree, cache-version bugs go undetected, source paths leak into operational commands. Fix: sharpen CLAUDE.md and SKILL.md rules with explicit wrong/right examples, ensure .millhouse wrappers always forward to cache via uv, gitignore plugins/*/uv.lock, optionally add a pre-tool-hook that blocks plugins/mill/scripts/ paths outside test contexts.

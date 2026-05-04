@@ -25,3 +25,4 @@
 - [4 — Codeguide seed for the hub repo](proposal-codeguide-seed)
 - [mill-setup-wiki-url — mill-setup: --from-url for separate wiki repo](proposal-mill-setup-wiki-url)
 - [codeguide-setup-branch — codeguide-setup: --branch flag for one-repo-many-branches](proposal-codeguide-setup-branch)
+- [Block source-repo invocations of mill scripts (use plugin cache only)](proposal-no-source-repo-invocations)
