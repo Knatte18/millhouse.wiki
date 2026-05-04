@@ -31,7 +31,7 @@ Prose fixes and lock-API bugs in mill-go SKILL.md: pseudo-call notation, Builder
 Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #82, #88, #89, #91, #92, #97, #98, #99, #101, #102, #105.
 
 ## review-subsystem-fixes — Review subsystem: deleted-refs + execution infrastructure
-[[review-subsystem-fixes]](proposal-review-subsystem-fixes.md)
+[[review-subsystem-fixes]](proposal-review-subsystem-fixes.md) [active]
 
 Konsoliderte review-fixes (sammenslått fra tidligere task 19 og 20). To underdomener: (A) content bugs — `resolve_ref_paths` skipper slettede/omdøpte filer silent og hard-feiler på `Reads:` som er slettet i samme card; trenger `deletes_union` og surface-to-prompt for missing files. (B) infra bugs — separate holistic timeout, SIGKILL etter SIGTERM-grace (Windows ~200s overshoot), mid-round resume, ERROR-only retry, rate-limit-info fra CLI, klart `ERROR:`-prefix på `ReviewError`. Felles fix-locations: `_review_common.py`, `_llm_claude.py`, `millpy-review-code.py`, `_review_plan.py`, `wiki/config.yaml`, mill-plan SKILL.md.
 Folded: #77, #78, #80, #83, #84, #86, #87, #93, #103, #104.
