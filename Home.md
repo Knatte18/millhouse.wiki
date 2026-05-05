@@ -115,3 +115,8 @@ Single entrypoint in a fresh thread that drains the GitHub bug queue autonomousl
 [plain-foo]
 
 summary for plain foo
+
+## Linked bar
+[[linked-bar]](proposal-linked-bar)
+
+summary for linked bar
