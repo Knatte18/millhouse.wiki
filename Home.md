@@ -25,7 +25,7 @@ rename-hub-junctions (berører mill-setup + wiki config + alle scripts + alle wo
 ## Bugs
 
 ## 6 — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel
-[[mill-go-fixes]](proposal-mill-go-fixes.md) [active]
+[[mill-go-fixes]](proposal-mill-go-fixes.md) [done]
 
 Prose fixes and lock-API bugs in mill-go SKILL.md: pseudo-call notation, Builder reading source files, asymmetric `_wiki.acquire_lock`/`release_lock` signatures causing lock cascades in handoff, and Builder writing unnecessary files. Also covers mill-start/mill-plan path-invariant violations (status.md committed to wiki instead of task branch, obsolete `wiki/active/<slug>/plan/` refs), `set_phase` TypeError (six confirmations across repos), millpy-validate-plan standalone CLI TypeError, and session_id hallucination in implementer-brief.
 Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #82, #88, #89, #91, #92, #97, #98, #99, #101, #102, #105.
