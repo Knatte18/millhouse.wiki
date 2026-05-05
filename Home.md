@@ -7,10 +7,10 @@ Same-layer tasks safe in parallel (no significant file overlap).
 **✓ done:** mill-go-fixes, review-subsystem-fixes, script-invocation-hygiene
 
 **Layer A — Uavhengige fixes (safe i parallell, kjør nå):**
-2 (uv-wrapper-enforce), 3 (codeguide-generate-sibling), 4 (mill-setup-wiki-url), 5 (codeguide-setup-branch), 6 (mill-bg), 7 (plan-reviewer-self-apply), 8 (mill-fold-issues)
+1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-generate-sibling), 4 (mill-setup-wiki-url), 5 (codeguide-setup-branch), 6 (mill-bg), 7 (plan-reviewer-self-apply), 8 (mill-fold-issues)
 
-**Layer B — mill-go extensions + agent infra (1 ↔ 9 konflikt på SKILL.md):**
-Safe par: {9, 10, 11} eller {1, 10, 11}. Etter done.
+**Layer B — mill-go extensions (1 ↔ 9 konflikt på SKILL.md):**
+Safe par: {9, 10, 11} eller {10, 11} (hvis 1 allerede done). Etter done.
 
 **Layer C — Infrastruktur (stor endring, etter done):**
 12 (rename-hub-junctions)
