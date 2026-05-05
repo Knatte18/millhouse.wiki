@@ -99,9 +99,11 @@ paths:
 # Model selection and effort live inside the named reviewer/implementer
 # modules (e.g. _reviewer_sonnetmax.py, _implementer_sonnet.py). This
 # section controls only timeout budgets; mill-go reads implementer_timeout
-# when invoking run_implementer.
+# when invoking run_implementer. _review_plan.run and _review_code.run read
+# bulk_timeout (per-batch calls) and holistic_timeout (holistic reviews).
 llm:
-  bulk_timeout: 600          # run_bulk — reviews with no tool access
+  bulk_timeout: 900          # run_bulk — per-batch reviews; covers effort max with cold cache (#83)
+  holistic_timeout: 1800          # holistic plan/code review (5–10× per-batch prompt size, #80)
   tool_use_timeout: 900      # run_tool_use — reviews with Read/Grep/Glob
   implementer_timeout: 3600  # run_implementer — mill-go per-batch worker
 
