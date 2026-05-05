@@ -19,3 +19,4 @@
 - [13 (D) — Holistic-fix agent for cross-batch funn (conflicts with 14)](proposal-holistic-fix-agent)
 - [14 (D) — Implementer self-spawner reviewer i varm session (conflicts with 13)](proposal-implementer-self-review)
 - [15 (D) — Autonomous bug-fix pipeline (mill-autofix)](proposal-mill-autofix-bugs)
+- Plain foo

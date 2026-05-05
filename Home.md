@@ -110,3 +110,8 @@ I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent 
 [[mill-autofix-bugs]](proposal-mill-autofix-bugs.md)
 
 Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. Depends on task 8 (wiki-enhance); mill-start needs a new --autonomous flag.
+
+## Plain foo
+[plain-foo]
+
+summary for plain foo
