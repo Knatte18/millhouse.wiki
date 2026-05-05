@@ -23,7 +23,7 @@ Safe par: {8, 9, 10} eller {9, 10} (hvis 1 allerede done). Etter done.
 ## Bugs
 
 ## 1 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
-[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
+[[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md) [active]
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
 
