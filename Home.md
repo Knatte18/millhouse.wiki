@@ -37,7 +37,7 @@ Konsoliderte review-fixes (sammenslått fra tidligere task 19 og 20). To underdo
 Folded: #77, #78, #80, #83, #84, #86, #87, #93, #103, #104.
 
 ## script-invocation-hygiene — Scripts: cwd not git-root, plugin cache not source repo
-[[script-invocation-hygiene]](proposal-script-invocation-hygiene.md) [active]
+[[script-invocation-hygiene]](proposal-script-invocation-hygiene.md) [done]
 
 Konsoliderte invocation-fixes (sammenslått fra hub-path-vs-git-root og no-source-repo-invocations). Begge handler om feil root: (A) lokalt — 5 scripts bygger `.millhouse/`-paths fra `git_root` istedet for `Path.cwd()`, så `.millhouse/` og `.wiki` havner på repo-roten når mill er plugin i undermappe. Fix i `millpy-claim.py`, `millpy-color.py`, `millpy-spawn.py`, `millpy-worktree.py`, `_config.py`. (B) globalt — CC kjører scripts fra source-tre istedet for plugin-cache. Lekker `uv.lock` inn i source, hider cache-versjon-bugs. Fix: skjerp CLAUDE.md/SKILL.md med wrong/right-eksempler, `.millhouse/`-wrappers må forwarde til cache, gitignore `**/plugins/*/uv.lock`, vurder pre-tool-hook.
 
