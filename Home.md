@@ -4,10 +4,9 @@
 
 Bug-fixes first. Same-row tasks safe in parallel (no significant file overlap).
 
-**Phase 1 — Critical bugs (alle 3 safe i parallell):**
-6 (mill-go SKILL.md + lock-API), review-subsystem-fixes (deleted-refs + execution-infra), script-invocation-hygiene (cwd vs git-root + source vs cache)
+**Phase 1 — Critical bugs:** ✓ done (task 6, review-subsystem-fixes, script-invocation-hygiene)
 
-**Phase 2 — Små uavhengige fixes (safe i parallell, kan også kjøres samtidig med fase 1):**
+**Phase 2 — Små uavhengige fixes (safe i parallell):**
 uv-wrapper-enforce, codeguide-generate-sibling, mill-setup-wiki-url, codeguide-setup-branch, 5 (mill-bg), 23 (plan-reviewer-self-apply), 24 (mill-fold-issues)
 
 **Phase 3 — Mill-go SKILL.md extensions (etter task 6; 8 ↔ 12 konflikt på mill-go SKILL.md):**
@@ -23,23 +22,6 @@ rename-hub-junctions (berører mill-setup + wiki config + alle scripts + alle wo
 ---
 
 ## Bugs
-
-## 6 — mill-go SKILL.md prose + lock-API + lock-coverage + Builder-oppførsel
-[[mill-go-fixes]](proposal-mill-go-fixes.md) [done]
-
-Prose fixes and lock-API bugs in mill-go SKILL.md: pseudo-call notation, Builder reading source files, asymmetric `_wiki.acquire_lock`/`release_lock` signatures causing lock cascades in handoff, and Builder writing unnecessary files. Also covers mill-start/mill-plan path-invariant violations (status.md committed to wiki instead of task branch, obsolete `wiki/active/<slug>/plan/` refs), `set_phase` TypeError (six confirmations across repos), millpy-validate-plan standalone CLI TypeError, and session_id hallucination in implementer-brief.
-Folded: #38, #44, #49, #51, #55, #61, #65, #67, #69, #71, #72, #74, #76, #81, #82, #88, #89, #91, #92, #97, #98, #99, #101, #102, #105.
-
-## review-subsystem-fixes — Review subsystem: deleted-refs + execution infrastructure
-[[review-subsystem-fixes]](proposal-review-subsystem-fixes.md) [done]
-
-Konsoliderte review-fixes (sammenslått fra tidligere task 19 og 20). To underdomener: (A) content bugs — `resolve_ref_paths` skipper slettede/omdøpte filer silent og hard-feiler på `Reads:` som er slettet i samme card; trenger `deletes_union` og surface-to-prompt for missing files. (B) infra bugs — separate holistic timeout, SIGKILL etter SIGTERM-grace (Windows ~200s overshoot), mid-round resume, ERROR-only retry, rate-limit-info fra CLI, klart `ERROR:`-prefix på `ReviewError`. Felles fix-locations: `_review_common.py`, `_llm_claude.py`, `millpy-review-code.py`, `_review_plan.py`, `wiki/config.yaml`, mill-plan SKILL.md.
-Folded: #77, #78, #80, #83, #84, #86, #87, #93, #103, #104.
-
-## script-invocation-hygiene — Scripts: cwd not git-root, plugin cache not source repo
-[[script-invocation-hygiene]](proposal-script-invocation-hygiene.md) [done]
-
-Konsoliderte invocation-fixes (sammenslått fra hub-path-vs-git-root og no-source-repo-invocations). Begge handler om feil root: (A) lokalt — 5 scripts bygger `.millhouse/`-paths fra `git_root` istedet for `Path.cwd()`, så `.millhouse/` og `.wiki` havner på repo-roten når mill er plugin i undermappe. Fix i `millpy-claim.py`, `millpy-color.py`, `millpy-spawn.py`, `millpy-worktree.py`, `_config.py`. (B) globalt — CC kjører scripts fra source-tre istedet for plugin-cache. Lekker `uv.lock` inn i source, hider cache-versjon-bugs. Fix: skjerp CLAUDE.md/SKILL.md med wrong/right-eksempler, `.millhouse/`-wrappers må forwarde til cache, gitignore `**/plugins/*/uv.lock`, vurder pre-tool-hook.
 
 ## 12 — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md)
