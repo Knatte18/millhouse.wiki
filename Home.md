@@ -68,7 +68,7 @@ Plan reviewer approved a container-restructure plan that retargeted wiki/config.
 Recurring operation: fetch all open GitHub issues, classify each as (a) fold into existing task, (b) create new task, or (c) close as fixed-in-done-task. Currently done manually in each session from scratch. A dedicated skill (SKILL.md + optional Python helper) would encode the judgment rules, the mechanics of appending fold notes to Home.md and proposal files, running mill-add for new tasks, and closing GH issues with comments. Must skip any task currently marked [active].
 
 ## 8 (A) — Disable per-batch reviews (config-driven)
-[[disable-per-batch-reviews]](proposal-disable-per-batch-reviews.md)
+[[disable-per-batch-reviews]](proposal-disable-per-batch-reviews.md) [active]
 
 Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) null-håndtering av `review.plan.batch` i `_review_plan.py`, (B) ny `review.code.per_batch: bool`-key og conditional i mill-go SKILL.md step 6, og (C) doc-kommentarer i `wiki/config.yaml` + template. Default beholdes (per-batch på) for back-compat med andre repoer.
 
