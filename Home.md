@@ -7,7 +7,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 **✓ done:** mill-go-fixes, review-subsystem-fixes, script-invocation-hygiene
 
 **Layer A — Uavhengige fixes (safe i parallell, kjør nå):**
-1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-improvements), 4 (mill-setup-wiki-url), 5 (mill-bg), 6 (plan-reviewer-self-apply), 7 (mill-fold-issues), 8 (disable-per-batch-reviews)
+1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-improvements), 4 (mill-setup-wiki-url), 5 (mill-bg), 6 (plan-reviewer-self-apply), 7 (mill-fold-issues), 8 (disable-per-batch-reviews), 17 (skill-api-audit), 18 (implementer-brief-fixes), 19 (mill-go-infra-fixes)
 
 **Layer B — mill-go extensions (1 ↔ 9 konflikt på SKILL.md):**
 Safe par: {9, 10, 11} eller {10, 11} (hvis 1 allerede done). Etter done.
@@ -67,6 +67,21 @@ Recurring operation: fetch all open GitHub issues, classify each as (a) fold int
 [[disable-per-batch-reviews]](proposal-disable-per-batch-reviews.md)
 
 Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) null-håndtering av `review.plan.batch` i `_review_plan.py`, (B) ny `review.code.per_batch: bool`-key og conditional i mill-go SKILL.md step 6, og (C) doc-kommentarer i `wiki/config.yaml` + template. Default beholdes (per-batch på) for back-compat med andre repoer.
+
+## 17 (A) — SKILL.md API accuracy audit (mill-go, mill-start, mill-plan)
+[skill-api-audit]
+
+Mill-go, mill-start og mill-plan SKILL.md dokumenterer feil API-signaturer: feil posisjonsargumenter, ikke-eksisterende kwargs, manglende context managers, udokumenterte returverdier. Samlet gjør dette at enhver Builder treffer TypeError/AttributeError ved første invokasjon. Foldede issues: #111, #115, #117, #129, #132, #133, #136, #140, #141, #142, #143, #144, #145, #146, #147, #149, #151.
+
+## 18 (A) — implementer-brief: session_id unreliable + HTML comment + encoding
+[implementer-brief-fixes]
+
+Tre defekter i implementer-brief: (A) session_id er alltid en placeholder fordi spawnet Claude ikke har tilgang til egen session UUID — kontrakten bør droppes eller endres; (B) ledende HTML-kommentar med `<TOKEN>`-navn substitueres men strippes ikke, og forurenser prompten; (C) `Path.write_text()` uten `encoding='utf-8'` feiler på Windows for non-ASCII template-innhold. Foldede issues: #114, #116, #120, #130, #131, #134, #137, #148, #150.
+
+## 19 (A) — mill-go + scripts infra fixes
+[mill-go-infra-fixes]
+
+Samling av runtime og infrastruktur-fixes: (A) ingen ren pause-vei i mill-go — builder lock lekker ved interrupt; (B) implementer wrapper suksess-JSON i fenced block, brekker last-line parser; (C) ingen git-status cleanliness gate etter batch; (D) ingen millpy-builder-lock CLI; (E) PYTHONPATH og CLAUDE_PLUGIN_ROOT arves ikke av Bash tool på Windows; (F) scripts resolver hub som git-root i stedet for git-root/hub_relative_path; (G) mill-cleanup fjerner worktrees med status=done før mill-merge har kjørt. Foldede issues: #108, #110, #121, #125, #127, #128, #139, #152.
 
 ### Layer B
 
