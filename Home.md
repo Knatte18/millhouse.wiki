@@ -7,22 +7,22 @@ Same-layer tasks safe in parallel (no significant file overlap).
 **✓ done:** mill-go-fixes, review-subsystem-fixes, script-invocation-hygiene
 
 **Layer A — Uavhengige fixes (safe i parallell, kjør nå):**
-1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-improvements), 4 (mill-setup-wiki-url), 5 (mill-bg), 6 (plan-reviewer-self-apply), 7 (mill-fold-issues)
+1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-improvements), 4 (mill-setup-wiki-url), 5 (mill-bg), 6 (plan-reviewer-self-apply), 7 (mill-fold-issues), 8 (disable-per-batch-reviews)
 
-**Layer B — mill-go extensions (1 ↔ 8 konflikt på SKILL.md):**
-Safe par: {8, 9, 10} eller {9, 10} (hvis 1 allerede done). Etter done.
+**Layer B — mill-go extensions (1 ↔ 9 konflikt på SKILL.md):**
+Safe par: {9, 10, 11} eller {10, 11} (hvis 1 allerede done). Etter done.
 
 **Layer C — Infrastruktur (stor endring, etter done):**
-11 (rename-hub-junctions)
+12 (rename-hub-junctions)
 
 **Layer D — Arkitektur (etter Layer B):**
-12 (cluster-reviewer, additiv), 13 eller 14 (velg én; konflikt med hverandre). 15 (mill-autofix) etter 8.
+13 (cluster-reviewer, additiv), 14 eller 15 (velg én; konflikt med hverandre). 16 (mill-autofix) etter 9.
 
 ---
 
 ## Bugs
 
-## 1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 8)
+## 1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md) [active]
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
@@ -63,20 +63,25 @@ Plan reviewer approved a container-restructure plan that retargeted wiki/config.
 
 Recurring operation: fetch all open GitHub issues, classify each as (a) fold into existing task, (b) create new task, or (c) close as fixed-in-done-task. Currently done manually in each session from scratch. A dedicated skill (SKILL.md + optional Python helper) would encode the judgment rules, the mechanics of appending fold notes to Home.md and proposal files, running mill-add for new tasks, and closing GH issues with comments. Must skip any task currently marked [active].
 
+## 8 (A) — Disable per-batch reviews (config-driven)
+[[disable-per-batch-reviews]](proposal-disable-per-batch-reviews.md)
+
+Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) null-håndtering av `review.plan.batch` i `_review_plan.py`, (B) ny `review.code.per_batch: bool`-key og conditional i mill-go SKILL.md step 6, og (C) doc-kommentarer i `wiki/config.yaml` + template. Default beholdes (per-batch på) for back-compat med andre repoer.
+
 ### Layer B
 
-## 8 (B) — Wiki-enhance: small wiki cleanups (conflicts with 1)
+## 9 (B) — Wiki-enhance: small wiki cleanups (conflicts with 1)
 [[wiki-enhance]](proposal-wiki-enhance.md)
 
 Three narrow wiki improvements: config.yaml dead-key cleanup + redundant key consolidation + .md suffix on proposal-links; make bugs/enhancements section split a permanent contract (unblocks mill-autofix); push wiki only at batch-completion to cut 40+ commits per task to ~one.
 Folded: #46.
 
-## 9 (B) — Plan-template format-forbedringer
+## 10 (B) — Plan-template format-forbedringer
 [[plan-template-quality]](proposal-plan-template-quality.md)
 
 Tre forbedringer i plan-template og mill-plan: batch-nummer i `depends-on` og overview (#17), skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33), og krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
 
-## 10 (B) — Review-code: configurable holistic effort + diff-scoping via start_sha
+## 11 (B) — Review-code: configurable holistic effort + diff-scoping via start_sha
 [[review-code-enhancements]](proposal-review-code-enhancements.md)
 
 Two review-code improvements: (1) make holistic reviewer effort configurable (currently hardcodes `--effort max`, first to trip rate-limit on large tasks); (2) scope per-batch prompts to git diff hunks instead of full files where change is small.
@@ -84,32 +89,32 @@ Folded: #95, #96.
 
 ### Layer C
 
-## 11 (C) — Restructure hub junction layout
+## 12 (C) — Restructure hub junction layout
 [[rename-hub-junctions]](proposal-rename-hub-junctions.md)
 
 Rename `.others` → `.portals` (confirmed name), move `.millhouse/wiki` → `.wiki` at cwd root, make `.active` hub-only. Change `.portals` target: instead of pointing to container `portals/` (worktree junctions), point to `wiki/active/<slug>/` for the current task. Simplify `.gitignore` managed block to three glob-only entries (`**/.millhouse/`, `**/.scratch/`, `**/.portals/`). Also consolidate working-data into one task folder.
 
 ### Layer D
 
-## 12 (D) — Handler/cluster reviewer
+## 13 (D) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
 Add Gemini-backed cluster reviewer: N parallel workers share a cached-content upload, a Claude handler aggregates their outputs into one verdict. Purely additive — same reviewer interface, no changes to existing backends.
 
-## 13 (D) — Holistic-fix agent for cross-batch funn (conflicts with 14)
+## 14 (D) — Holistic-fix agent for cross-batch funn (conflicts with 15)
 [[holistic-fix-agent]](proposal-holistic-fix-agent.md)
 
 Holistic review-funn er per definisjon cross-batch — ingen enkelt batch-implementer eier dem (e.g. "tre filer i tre batches dupliserer samme helper"). I dag: mill-go surface-er funn til bruker manuelt på REQUEST_CHANGES — nullifiserer automasjonsgevinsten. Forslag: ny holistic-fix-agent som kan fikse på tvers. Runtime-analysen i #26 viser at fix-sykler er 35% av total kjøretid og er dominerende kostnad.
 
-## 14 (D) — Implementer self-spawner reviewer i varm session (conflicts with 13)
+## 15 (D) — Implementer self-spawner reviewer i varm session (conflicts with 14)
 [[implementer-self-review]](proposal-implementer-self-review.md)
 
 I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent starter kaldt (uten kontekst fra implementeringen). Forslag: implementer kaller selv reviewer i samme varme session, og kjører fix-syklus uten Builder-roundtrip. Gir varm kontekst, billigere fix-cycles, krasj-resume mulig. Stor arkitekturell endring i mill-go-modellen.
 
-## 15 (D) — Autonomous bug-fix pipeline (mill-autofix)
+## 16 (D) — Autonomous bug-fix pipeline (mill-autofix)
 [[mill-autofix-bugs]](proposal-mill-autofix-bugs.md)
 
-Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. Depends on task 8 (wiki-enhance); mill-start needs a new --autonomous flag.
+Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. Depends on task 9 (wiki-enhance); mill-start needs a new --autonomous flag.
 
 ## Plain foo
 [plain-foo]
