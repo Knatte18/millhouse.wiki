@@ -30,17 +30,17 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 ## 17 (A) — SKILL.md API accuracy audit (mill-go, mill-start, mill-plan)
 [skill-api-audit]
 
-Mill-go, mill-start og mill-plan SKILL.md dokumenterer feil API-signaturer: feil posisjonsargumenter, ikke-eksisterende kwargs, manglende context managers, udokumenterte returverdier. Samlet gjør dette at enhver Builder treffer TypeError/AttributeError ved første invokasjon. Foldede issues: #111, #115, #117, #129, #132, #133, #136, #140, #141, #142, #143, #144, #145, #146, #147, #149, #151.
+Tre gjenværende feil etter 6aac541/5e36e1a: (A) `resolve_git_root(Path.cwd())` i mill-go, mill-plan og mill-start SKILL.md — funksjonen tar 0 args; (B) mill-plan max-rounds escape (option B) dokumenterer ikke `--max-rounds`-flagget som trengs for å overstyre taket i CLI; (C) `_status.read_full` returnerer `{"yaml": dict, "timeline": list}` — `phase` er på `status['yaml']['phase']`, ikke `status['phase']`, men SKILL.md sier bare `-> dict`. Opprinnelige issues: #111, #115, #117, #129, #132, #133, #136, #140, #141, #142, #143, #144, #145, #146, #147, #149, #151.
 
-## 18 (A) — implementer-brief: session_id unreliable + HTML comment + encoding
+## 18 (A) — implementer-brief: session_id unreliable
 [implementer-brief-fixes]
 
-Tre defekter i implementer-brief: (A) session_id er alltid en placeholder fordi spawnet Claude ikke har tilgang til egen session UUID — kontrakten bør droppes eller endres; (B) ledende HTML-kommentar med `<TOKEN>`-navn substitueres men strippes ikke, og forurenser prompten; (C) `Path.write_text()` uten `encoding='utf-8'` feiler på Windows for non-ASCII template-innhold. Foldede issues: #114, #116, #120, #130, #131, #134, #137, #148, #150.
+Én gjenværende defekt: `session_id` i implementerens JSON-rapport er upålitelig — kontrakten sier "les fra `--session-id`-flagget", men spawnet Claude-sesjon eksponerer ikke alltid eget UUID via args. HTML-comment-stripping (fikset i _render.py, 6aac541) og UTF-8-encoding (brief rendres nå i minne i millpy-implement.py, 5e36e1a) er løst. Opprinnelige issues: #114, #116, #120, #130, #131, #134, #137, #148, #150.
 
 ## 19 (A) — mill-go + scripts infra fixes
 [mill-go-infra-fixes]
 
-Samling av runtime og infrastruktur-fixes: (A) ingen ren pause-vei i mill-go — builder lock lekker ved interrupt; (B) implementer wrapper suksess-JSON i fenced block, brekker last-line parser; (C) ingen git-status cleanliness gate etter batch; (D) ingen millpy-builder-lock CLI; (E) PYTHONPATH og CLAUDE_PLUGIN_ROOT arves ikke av Bash tool på Windows; (F) scripts resolver hub som git-root i stedet for git-root/hub_relative_path; (G) mill-cleanup fjerner worktrees med status=done før mill-merge har kjørt. Foldede issues: #108, #110, #121, #125, #127, #128, #139, #152.
+Fem gjenværende: (A) ingen ren pause-vei i mill-go — builder lock lekker ved interrupt; (B) implementer wrapper suksess-JSON i fenced block, brekker last-line parser; (C) ingen git-status cleanliness gate etter batch; (D) mill-cleanup fjerner worktrees med status=done før mill-merge har kjørt; (E) PYTHONPATH arves ikke av Bash tool subshell på Windows (CLAUDE.md-påstand er upresis). Løst i 5e36e1a/83fc76e: millpy-implement.py dispatch CLI og hub_relative_path-resolving. Opprinnelige issues: #108, #110, #121, #125, #127, #128, #139, #152.
 
 ## 2 (A) — Enforce uv run in .millhouse shortcut wrappers
 [[uv-wrapper-enforce]](proposal-uv-wrapper-enforce.md) [done]
