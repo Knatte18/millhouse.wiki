@@ -7,7 +7,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 **✓ done:** mill-go-fixes, review-subsystem-fixes, script-invocation-hygiene
 
 **Layer A — Uavhengige fixes (safe i parallell, kjør nå):**
-1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-improvements), 4 (mill-setup-wiki-url), 5 (mill-bg), 6 (plan-reviewer-self-apply), 7 (mill-fold-issues), 8 (disable-per-batch-reviews), 17 (skill-api-audit), 18 (implementer-brief-fixes), 19 (mill-go-infra-fixes)
+1 (dispatch-cli), 2 (uv-wrapper-enforce), 3 (codeguide-improvements), 4 (mill-setup-wiki-url), 5 (mill-bg), 6 (plan-reviewer-self-apply), 7 (mill-fold-issues), 8 (disable-per-batch-reviews), 17 (skill-api-audit), 19 (mill-go-infra-fixes)
 
 **Layer B — mill-go extensions (1 ↔ 9 konflikt på SKILL.md):**
 Safe par: {9, 10, 11} eller {10, 11} (hvis 1 allerede done). Etter done.
@@ -27,15 +27,10 @@ Safe par: {9, 10, 11} eller {10, 11} (hvis 1 allerede done). Etter done.
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
 
-## 17 (A) — SKILL.md API accuracy audit (mill-go, mill-start, mill-plan)
+## 17 (A) — SKILL.md API accuracy audit + implementer-brief contract fixes
 [skill-api-audit]
 
-Tre gjenværende feil etter 6aac541/5e36e1a: (A) `resolve_git_root(Path.cwd())` i mill-go, mill-plan og mill-start SKILL.md — funksjonen tar 0 args; (B) mill-plan max-rounds escape (option B) dokumenterer ikke `--max-rounds`-flagget som trengs for å overstyre taket i CLI; (C) `_status.read_full` returnerer `{"yaml": dict, "timeline": list}` — `phase` er på `status['yaml']['phase']`, ikke `status['phase']`, men SKILL.md sier bare `-> dict`. Opprinnelige issues: #111, #115, #117, #129, #132, #133, #136, #140, #141, #142, #143, #144, #145, #146, #147, #149, #151.
-
-## 18 (A) — implementer-brief: session_id unreliable
-[implementer-brief-fixes]
-
-Én gjenværende defekt: `session_id` i implementerens JSON-rapport er upålitelig — kontrakten sier "les fra `--session-id`-flagget", men spawnet Claude-sesjon eksponerer ikke alltid eget UUID via args. HTML-comment-stripping (fikset i _render.py, 6aac541) og UTF-8-encoding (brief rendres nå i minne i millpy-implement.py, 5e36e1a) er løst. Opprinnelige issues: #114, #116, #120, #130, #131, #134, #137, #148, #150.
+Fire gjenværende feil etter 6aac541/5e36e1a: (A) `resolve_git_root(Path.cwd())` i mill-go, mill-plan og mill-start SKILL.md — funksjonen tar 0 args; (B) mill-plan max-rounds escape (option B) dokumenterer ikke `--max-rounds`-flagget som trengs for å overstyre taket i CLI; (C) `_status.read_full` returnerer `{"yaml": dict, "timeline": list}` — `phase` er på `status['yaml']['phase']`, ikke `status['phase']`, men SKILL.md sier bare `-> dict`; (D) `session_id` i implementerens JSON-rapport er upålitelig — kontrakten sier "les fra `--session-id`-flagget", men spawnet Claude-sesjon eksponerer ikke alltid eget UUID via args. Opprinnelige issues: #111, #114, #115, #116, #117, #120, #129, #130, #131, #132, #133, #134, #136, #137, #140, #141, #142, #143, #144, #145, #146, #147, #148, #149, #150, #151.
 
 ## 19 (A) — mill-go + scripts infra fixes
 [mill-go-infra-fixes]
@@ -68,7 +63,7 @@ Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\T
 Plan reviewer approved a container-restructure plan that retargeted wiki/config.yaml paths in batch 03 and gated migration on no-in-flight tasks in batch 05 — the task was itself in-flight and immediately stranded its own state. mill-go had to manually bootstrap the transition. Fix: add reviewer rule to scan for wiki/config.yaml paths: mutations cross-checked against halt-on-in-flight migration logic; flag if both present without an explicit bootstrap card. Folded: #94.
 
 ## 7 (A) — mill-fold-issues: skill for triaging + folding GitHub issues into wiki tasks
-[[mill-fold-issues]](proposal-mill-fold-issues.md)
+[[mill-fold-issues]](proposal-mill-fold-issues.md) [done]
 
 Recurring operation: fetch all open GitHub issues, classify each as (a) fold into existing task, (b) create new task, or (c) close as fixed-in-done-task. Currently done manually in each session from scratch. A dedicated skill (SKILL.md + optional Python helper) would encode the judgment rules, the mechanics of appending fold notes to Home.md and proposal files, running mill-add for new tasks, and closing GH issues with comments. Must skip any task currently marked [active].
 
