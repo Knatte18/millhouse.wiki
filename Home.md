@@ -18,7 +18,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 ### Layer A
 
 ## 24 (A) — mill-misc-fixes
-[mill-misc-fixes]
+[mill-misc-fixes] [active]
 
 Fire småfeil samlet: (A) `plan-batch.md` template bruker fortsatt `Reads:`/`Modifies:` men validator forventer `Context:`/`Edits:`/`Creates:` — alle `mill-plan`-kjøringer feiler med 18 valideringsfeil (#179); (B) `$CLAUDE_PLUGIN_ROOT` ekspanderes ikke i Bash-subshell på Windows — SKILL.md bruker `${CLAUDE_PLUGIN_ROOT}`-formen som feiler med "a value is required for '--project'" (#177); (C) rate-limit-feil fra Claude CLI logger tom feilmelding — `ERROR: claude rate-limited (exit 1): ` uten innhold; stderr ikke fanget (#175); (D) Monitor-tool i mill-go kjører bash, ikke PowerShell — PS-syntaks gir exit 127 uten varsel (#180).
 Folded: #179, #177, #175, #180.
