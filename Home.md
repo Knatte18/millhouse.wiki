@@ -22,13 +22,13 @@ Safe par: {9, 10, 11} eller {10, 11} (hvis 1 allerede done). Etter done.
 
 ### Layer A
 
-## 1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)
+## [s] 1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)
 [[dispatch-cli-and-resume]](proposal-dispatch-cli-and-resume.md) [done]
 
 Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-dispatch så Builder slipper ad-hoc Python (#18). Og fix for at Agent-tool-dispatch ikke støtter `resume=True` — fix-syklus krasjer i dag (#23).
 
 ## 17 (A) — SKILL.md API accuracy audit + implementer-brief contract fixes
-[skill-api-audit]
+[skill-api-audit] [active]
 
 Fire gjenværende feil etter 6aac541/5e36e1a: (A) `resolve_git_root(Path.cwd())` i mill-go, mill-plan og mill-start SKILL.md — funksjonen tar 0 args; (B) mill-plan max-rounds escape (option B) dokumenterer ikke `--max-rounds`-flagget som trengs for å overstyre taket i CLI; (C) `_status.read_full` returnerer `{"yaml": dict, "timeline": list}` — `phase` er på `status['yaml']['phase']`, ikke `status['phase']`, men SKILL.md sier bare `-> dict`; (D) `session_id` i implementerens JSON-rapport er upålitelig — kontrakten sier "les fra `--session-id`-flagget", men spawnet Claude-sesjon eksponerer ikke alltid eget UUID via args. Opprinnelige issues: #111, #114, #115, #116, #117, #120, #129, #130, #131, #132, #133, #134, #136, #137, #140, #141, #142, #143, #144, #145, #146, #147, #148, #149, #150, #151.
 

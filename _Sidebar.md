@@ -4,7 +4,9 @@
 
 ### Tasks
 
-- [1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)](proposal-dispatch-cli-and-resume)
+- [[s] 1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)](proposal-dispatch-cli-and-resume)
+- 17 (A) — SKILL.md API accuracy audit + implementer-brief contract fixes
+- 19 (A) — mill-go + scripts infra fixes
 - [2 (A) — Enforce uv run in .millhouse shortcut wrappers](proposal-uv-wrapper-enforce)
 - [3 (A) — codeguide improvements: sibling placement + --branch flag](proposal-codeguide-improvements)
 - [4 (A) — mill-setup: --from-url for separate wiki repo](proposal-mill-setup-wiki-url)
