@@ -4,8 +4,7 @@
 
 ### Tasks
 
-- 24 (A) — mill-skill-template-fixes
-- 25 (A) — mill-bg-and-monitor-fixes
+- 24 (A) — mill-misc-fixes
 - 26 (A) — auto-report-auto-submit
 - [12 (C) — Restructure hub junction layout](proposal-rename-hub-junctions.md)
 - [13 (D) — Handler/cluster reviewer](proposal-cluster-reviewer.md)

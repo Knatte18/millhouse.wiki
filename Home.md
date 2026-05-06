@@ -5,7 +5,7 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A — nye:**
-24 (mill-skill-template-fixes), 25 (mill-bg-and-monitor-fixes), 26 (auto-report-auto-submit)
+24 (mill-misc-fixes), 26 (auto-report-auto-submit)
 
 **Layer C:**
 12 (rename-hub-junctions) [active]
@@ -17,17 +17,11 @@ Same-layer tasks safe in parallel (no significant file overlap).
 
 ### Layer A
 
-## 24 (A) — mill-skill-template-fixes
-[mill-skill-template-fixes]
+## 24 (A) — mill-misc-fixes
+[mill-misc-fixes]
 
-To templatefeil som kræsjer første kjøring: (A) `plan-batch.md` template bruker fortsatt `Reads:`/`Modifies:` men validator forventer `Context:`/`Edits:`/`Creates:` — alle `mill-plan`-kjøringer feiler med 18 valideringsfeil (#179); (B) `$CLAUDE_PLUGIN_ROOT` ekspanderes ikke i Bash-subshell på Windows — SKILL.md-instruksjoner bruker `${CLAUDE_PLUGIN_ROOT}`-formen som feiler med "a value is required for '--project'" — SKILL.md må enten alltid bruke hardkodet path eller eksportere variabelen eksplisitt (#177).
-Folded: #179, #177.
-
-## 25 (A) — mill-bg-and-monitor-fixes
-[mill-bg-and-monitor-fixes]
-
-To runtime-feil: (A) rate-limit-feil fra Claude CLI logger tom feilmelding — `ERROR: claude rate-limited (exit 1): ` uten innhold; stderr fra subprocess fanges ikke, operatør kan ikke skille rate-limit fra auth-feil (#175); (B) Monitor-tool i mill-go kjører bash, ikke PowerShell — SKILL.md og CLAUDE.md sier PS er primærshell, men Monitor-syntaks med PS-kommandoer gir exit 127 uten varsel (#180).
-Folded: #175, #180.
+Fire småfeil samlet: (A) `plan-batch.md` template bruker fortsatt `Reads:`/`Modifies:` men validator forventer `Context:`/`Edits:`/`Creates:` — alle `mill-plan`-kjøringer feiler med 18 valideringsfeil (#179); (B) `$CLAUDE_PLUGIN_ROOT` ekspanderes ikke i Bash-subshell på Windows — SKILL.md bruker `${CLAUDE_PLUGIN_ROOT}`-formen som feiler med "a value is required for '--project'" (#177); (C) rate-limit-feil fra Claude CLI logger tom feilmelding — `ERROR: claude rate-limited (exit 1): ` uten innhold; stderr ikke fanget (#175); (D) Monitor-tool i mill-go kjører bash, ikke PowerShell — PS-syntaks gir exit 127 uten varsel (#180).
+Folded: #179, #177, #175, #180.
 
 ## 26 (A) — auto-report-auto-submit
 [auto-report-auto-submit]
