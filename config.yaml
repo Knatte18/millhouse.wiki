@@ -108,21 +108,8 @@ llm:
   implementer_timeout: 3600  # run_implementer — mill-go per-batch worker
 
 # ---------------------------------------------------------------------------
-# Implementers
-# ---------------------------------------------------------------------------
-# Each entry names an _implementer_<name>.py module in plugins/mill/scripts/.
-# The module encapsulates model, effort, and allowed tools.
-#   code — the per-batch worker used by mill-go.
-implementers:
-  code: sonnet
-
-# ---------------------------------------------------------------------------
 # Layer 03: mill-go pipeline
 # ---------------------------------------------------------------------------
-# builder — module name that orchestrates batches. Legit values today:
-#   sonnet | opus — picked by the builder role in mill-go SKILL.md.
-# implementer — overrides implementers.code for the per-batch worker if
-#   set; leave null to inherit from the implementers: block.
 # auto_merge — if true, mill-go invokes /mill-merge automatically after
 #   every batch approves and self-report completes. Set false to keep
 #   merges explicit.
@@ -131,8 +118,6 @@ implementers:
 #   regardless.
 
 pipeline:
-  builder: sonnet
-  implementer: null
   auto_merge: false
   auto_report: true
 
