@@ -6,8 +6,8 @@ Same-layer tasks safe in parallel (no significant file overlap).
 
 **✓ done:** mill-go-fixes, review-subsystem-fixes, script-invocation-hygiene, dispatch-cli (1), uv-wrapper-enforce (2), codeguide-improvements (3), mill-setup-wiki-url (4), mill-bg (5), plan-reviewer-self-apply (6), mill-fold-issues (7), skill-api-audit (17), mill-go-infra-fixes (19)
 
-**Layer A — aktive:**
-8 (disable-per-batch-reviews) [active]
+**Layer A — aktive/ny:**
+8 (disable-per-batch-reviews) [active], 20 (mill-merge-teardown-fix)
 
 **Layer B — safe i parallell (kjør nå):**
 9 (wiki-enhance), 10 (plan-template-quality), 11 (review-code-enhancements) [active]
@@ -44,6 +44,11 @@ Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) 
 ## 17 (A) — SKILL.md API accuracy audit + implementer-brief contract fixes [done]
 
 ## 19 (A) — mill-go + scripts infra fixes [done]
+
+## 20 (A) — mill-merge: worktree removal fails when session is inside the worktree
+[mill-merge-teardown-fix]
+
+Etter squash-merge + push feiler worktree-removal med "Permission denied" fordi CC-sesjonen kjører fra inne i worktree-katalogen (Windows NTFS låser katalogen). Skjer konsekvent. Fix: wrap rm-kallet i try/except, skip removal på PermissionError, og print én klar kommando brukeren kan kjøre fra en annen shell: `git worktree remove --force <path>`. Issue: #161.
 
 ### Layer B
 
