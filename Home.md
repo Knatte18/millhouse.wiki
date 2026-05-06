@@ -49,7 +49,7 @@ To forbedringer i codeguide-pluginen: (A) codeguide-generate SKILL.md mangler pl
 mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --from-url <url> + --branch <name> CLI flags (and/or config keys) so a dedicated separate repo can be used as wiki, with one-repo-many-branches pattern (one branch per project's wiki). Phase 2 also handles orphan-branch creation when branch doesn't exist on remote. Phase 3-8 unchanged.
 
 ## 5 (A) — mill-bg.py: project-lokal backgrounding
-[[mill-bg-helper]](proposal-mill-bg-helper.md)
+[[mill-bg-helper]](proposal-mill-bg-helper.md) [active]
 
 Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\Temp\claude\<session>\tasks\<id>.output` — bryter mill:conversation-regelen om at ephemerals hører til `.scratch/`. Ny `mill-bg.py` som wrapper en prosess og skriver output til `.scratch/<slug>.output`.
 
