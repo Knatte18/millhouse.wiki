@@ -45,10 +45,10 @@ Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) 
 
 ## 19 (A) — mill-go + scripts infra fixes [done]
 
-## 20 (A) — mill-merge: worktree removal fails when session is inside the worktree
+## 20 (A) — mill UX-fixes: teardown + spawn-integration
 [mill-merge-teardown-fix]
 
-Etter squash-merge + push feiler worktree-removal med "Permission denied" fordi CC-sesjonen kjører fra inne i worktree-katalogen (Windows NTFS låser katalogen). Skjer konsekvent. Fix: wrap rm-kallet i try/except, skip removal på PermissionError, og print én klar kommando brukeren kan kjøre fra en annen shell: `git worktree remove --force <path>`. Issue: #161.
+To fixes: (A) mill-merge feiler worktree-removal med "Permission denied" fordi CC-sesjonen kjører fra inne i worktree-katalogen (Windows NTFS-lås) — fix: try/except rundt rm, skip på PermissionError, print `git worktree remove --force <path>` for manuell kjøring (#161); (B) `mill-vscode` og `mill-terminal` skal kalle `mill-spawn` automatisk som første steg — spawn kjøres aldri alene, alltid etterfulgt av én av disse (#162).
 
 ### Layer B
 
