@@ -8,15 +8,13 @@ Same-layer tasks safe in parallel (no significant file overlap).
 21 (mill-cleanliness-gate-fixes), 22 (skill-md-fixes-2), 23 (mill-infra-bugfix-batch)
 
 **Layer B:**
-10 (plan-template-quality) [active], 11 (review-code-enhancements) [pending mill-merge]
+10 (plan-template-quality) [active]
 
 **Layer C — etter Layer B:**
 12 (rename-hub-junctions)
 
 **Layer D — etter Layer B:**
 13 (cluster-reviewer, additiv), 14 eller 15 (velg én; konflikt med hverandre). 16 (mill-autofix).
-
-Note: Task 23 (`_yaml_writer.quote_scalar` fix) overlapper med endringer i task 11's branch — kjør mill-merge for 11 først, eller ta 23 etter 11.
 
 ---
 
@@ -46,13 +44,6 @@ Folded: #159, #160, #168, #156, #167.
 [[plan-template-quality]](proposal-plan-template-quality.md) [active]
 
 Tre forbedringer i plan-template og mill-plan: (A) alle batches nummereres; i `depends-on` brukes nummeret, ikke navn; i oversikten står nummeret først, deretter tittel (#17); (B) skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33); (C) krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
-
-## 11 (B) — Review-code: configurable holistic effort + diff-scoping via start_sha
-[[review-code-enhancements]](proposal-review-code-enhancements.md) [pending mill-merge]
-
-Three review-code improvements: (1) make holistic reviewer effort configurable (currently hardcodes `--effort max`, first to trip rate-limit on large tasks); (2) scope per-batch prompts to git diff hunks instead of full files where change is small; (3) `_reviewer_sonnetmax_tool.py` spawns a visible console window on Windows — fix: `creationflags=subprocess.CREATE_NO_WINDOW`.
-Implementation done on branch `review-code-enhancements`; worktree alive; needs `/mill-merge` to land on main.
-Folded: #95, #96, #154.
 
 ### Layer C
 
