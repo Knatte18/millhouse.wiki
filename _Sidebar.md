@@ -4,7 +4,7 @@
 
 ### Tasks
 
-- [[s] 1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)](proposal-dispatch-cli-and-resume)
+- [1 (A) — Implementer dispatch-CLI + Agent-resume fix (conflicts with 9)](proposal-dispatch-cli-and-resume)
 - 17 (A) — SKILL.md API accuracy audit + implementer-brief contract fixes
 - 19 (A) — mill-go + scripts infra fixes
 - [2 (A) — Enforce uv run in .millhouse shortcut wrappers](proposal-uv-wrapper-enforce)
