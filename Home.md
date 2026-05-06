@@ -61,7 +61,7 @@ Folded: #46.
 ## 10 (B) — Plan-template format-forbedringer
 [[plan-template-quality]](proposal-plan-template-quality.md)
 
-Tre forbedringer i plan-template og mill-plan: batch-nummer i `depends-on` og overview (#17), skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33), og krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
+Tre forbedringer i plan-template og mill-plan: (A) alle batches nummereres; i `depends-on` brukes nummeret, ikke navn; i oversikten står nummeret først, deretter tittel (#17); (B) skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33); (C) krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
 
 ## 11 (B) — Review-code: configurable holistic effort + diff-scoping via start_sha
 [[review-code-enhancements]](proposal-review-code-enhancements.md) [active]
