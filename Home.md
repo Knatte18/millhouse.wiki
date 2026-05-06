@@ -33,7 +33,7 @@ Ny `mill-run-batch.py` (eller tilsvarende) som kapsler 10-stegs implementer-disp
 Fire gjenværende feil etter 6aac541/5e36e1a: (A) `resolve_git_root(Path.cwd())` i mill-go, mill-plan og mill-start SKILL.md — funksjonen tar 0 args; (B) mill-plan max-rounds escape (option B) dokumenterer ikke `--max-rounds`-flagget som trengs for å overstyre taket i CLI; (C) `_status.read_full` returnerer `{"yaml": dict, "timeline": list}` — `phase` er på `status['yaml']['phase']`, ikke `status['phase']`, men SKILL.md sier bare `-> dict`; (D) `session_id` i implementerens JSON-rapport er upålitelig — kontrakten sier "les fra `--session-id`-flagget", men spawnet Claude-sesjon eksponerer ikke alltid eget UUID via args. Opprinnelige issues: #111, #114, #115, #116, #117, #120, #129, #130, #131, #132, #133, #134, #136, #137, #140, #141, #142, #143, #144, #145, #146, #147, #148, #149, #150, #151.
 
 ## 19 (A) — mill-go + scripts infra fixes
-[mill-go-infra-fixes]
+[mill-go-infra-fixes] [active]
 
 Fem gjenværende: (A) ingen ren pause-vei i mill-go — builder lock lekker ved interrupt; (B) implementer wrapper suksess-JSON i fenced block, brekker last-line parser; (C) ingen git-status cleanliness gate etter batch; (D) mill-cleanup fjerner worktrees med status=done før mill-merge har kjørt; (E) PYTHONPATH arves ikke av Bash tool subshell på Windows (CLAUDE.md-påstand er upresis). Løst i 5e36e1a/83fc76e: millpy-implement.py dispatch CLI og hub_relative_path-resolving. Opprinnelige issues: #108, #110, #121, #125, #127, #128, #139, #152.
 
