@@ -37,7 +37,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 ## 7 (A) — mill-fold-issues: skill for triaging + folding GitHub issues [done]
 
 ## 8 (A) — Disable per-batch reviews (config-driven)
-[[disable-per-batch-reviews]](proposal-disable-per-batch-reviews.md) [active]
+[[disable-per-batch-reviews]](proposal-disable-per-batch-reviews.md) [done]
 
 Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) null-håndtering av `review.plan.batch` i `_review_plan.py`, (B) ny `review.code.per_batch: bool`-key og conditional i mill-go SKILL.md step 6, og (C) doc-kommentarer i `wiki/config.yaml` + template. Default beholdes (per-batch på) for back-compat med andre repoer.
 
