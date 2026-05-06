@@ -5,54 +5,35 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A — nye:**
-21 (mill-cleanliness-gate-fixes), 22 (skill-md-fixes-2), 23 (mill-infra-bugfix-batch)
+24 (mill-skill-template-fixes), 25 (mill-bg-and-monitor-fixes), 26 (auto-report-auto-submit)
 
-**Layer B:**
-10 (plan-template-quality) [active], 11 (review-code-enhancements) [pending mill-merge]
+**Layer C:**
+12 (rename-hub-junctions) [active]
 
-**Layer C — etter Layer B:**
-12 (rename-hub-junctions)
-
-**Layer D — etter Layer B:**
+**Layer D — etter Layer C:**
 13 (cluster-reviewer, additiv), 14 eller 15 (velg én; konflikt med hverandre). 16 (mill-autofix).
-
-Note: Task 23 (`_yaml_writer.quote_scalar` fix) overlapper med endringer i task 11's branch — kjør mill-merge for 11 først, eller ta 23 etter 11.
 
 ---
 
 ### Layer A
 
-## 21 (A) — mill-go cleanliness gate fixes
-[mill-cleanliness-gate-fixes] [done]
+## 24 (A) — mill-skill-template-fixes
+[mill-skill-template-fixes]
 
-mill-go cleanliness gate har 3 relaterte defekter: (A) `git status --porcelain` flagger untracked-dirs som dirty (#166); (B) APPROVE-path lar nye `reviews/*.md` stå untracked → false-positive på neste batch (#165); (C) mill-plan committer aldri sine egne review-outputs → worktree skitten ved mill-go entry (#170). Fix: gate bruker `--untracked-files=no` eller filtrerer `??`-linjer og ekskluderer `reviews/`; APPROVE committer review-fila ved siden av `status.md`; mill-plan committer `reviews/` før handoff.
-Folded: #170, #166, #165.
+To templatefeil som kræsjer første kjøring: (A) `plan-batch.md` template bruker fortsatt `Reads:`/`Modifies:` men validator forventer `Context:`/`Edits:`/`Creates:` — alle `mill-plan`-kjøringer feiler med 18 valideringsfeil (#179); (B) `$CLAUDE_PLUGIN_ROOT` ekspanderes ikke i Bash-subshell på Windows — SKILL.md-instruksjoner bruker `${CLAUDE_PLUGIN_ROOT}`-formen som feiler med "a value is required for '--project'" — SKILL.md må enten alltid bruke hardkodet path eller eksportere variabelen eksplisitt (#177).
+Folded: #179, #177.
 
-## 22 (A) — SKILL.md round-2 fixes
-[skill-md-fixes-2] [done]
+## 25 (A) — mill-bg-and-monitor-fixes
+[mill-bg-and-monitor-fixes]
 
-Round 2 etter task 17. (A) mill-plan SKILL.md step-1.5 fix-table mangler `wiki-config-mutation`-rad — pek på `--skip-validate` for provably-unused-key removals med påkrevd justification i fixer-rapport (#164); (B) "never passes --skip-validate"-linja motsier validator-meldingen — løs i favør av kontekstuell bruk (#169); (C) mill-start SKILL.md dokumenterer `_paths.resolve_git_root(Path.cwd())` (zero positional args) og `_wiki.sync_pull(wiki_path, slug=...)` (no slug kwarg) — begge raiser TypeError ved første kjøring (#163).
-Folded: #169, #164, #163.
+To runtime-feil: (A) rate-limit-feil fra Claude CLI logger tom feilmelding — `ERROR: claude rate-limited (exit 1): ` uten innhold; stderr fra subprocess fanges ikke, operatør kan ikke skille rate-limit fra auth-feil (#175); (B) Monitor-tool i mill-go kjører bash, ikke PowerShell — SKILL.md og CLAUDE.md sier PS er primærshell, men Monitor-syntaks med PS-kommandoer gir exit 127 uten varsel (#180).
+Folded: #175, #180.
 
-## 23 (A) — mill infra bugfix-batch
-[mill-infra-bugfix-batch] [done]
+## 26 (A) — auto-report-auto-submit
+[auto-report-auto-submit]
 
-Fire urelaterte småbugger samlet: (A) `_yaml_writer.quote_scalar` line-wrapper lange Windows-paths via `yaml.safe_dump` default 80-char width → korrupt Batches YAML — fix: `width=float("inf")` (#159); (B) millpy-implement sin doble `set_batch_field` lar status.md stå halvskrevet på fail — fix: én read-modify-write (#160); (C) `commit_sha`-format inkonsistent (40-char vs 7-char) i JSON-rapport — fix via eksplisitt `git rev-parse HEAD` (#168); (D) millpy-bg.py bruker deprecated `datetime.utcnow()` — fix: `datetime.now(datetime.UTC)` (#156). #167 lukket som dup av #156.
-Folded: #159, #160, #168, #156, #167.
-
-### Layer B
-
-## 10 (B) — Plan-template format-forbedringer
-[[plan-template-quality]](proposal-plan-template-quality.md) [done]
-
-Tre forbedringer i plan-template og mill-plan: (A) alle batches nummereres; i `depends-on` brukes nummeret, ikke navn; i oversikten står nummeret først, deretter tittel (#17); (B) skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33); (C) krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
-
-## 11 (B) — Review-code: configurable holistic effort + diff-scoping via start_sha
-[[review-code-enhancements]](proposal-review-code-enhancements.md) [pending mill-merge]
-
-Three review-code improvements: (1) make holistic reviewer effort configurable (currently hardcodes `--effort max`, first to trip rate-limit on large tasks); (2) scope per-batch prompts to git diff hunks instead of full files where change is small; (3) `_reviewer_sonnetmax_tool.py` spawns a visible console window on Windows — fix: `creationflags=subprocess.CREATE_NO_WINDOW`.
-Implementation done on branch `review-code-enhancements`; worktree alive; needs `/mill-merge` to land on main.
-Folded: #95, #96, #154.
+Når `auto_report: true` skal sesjonen rapportere alle funn automatisk uten å vente på brukerbekreftelse. I dag: sesjonen reflekterer og foreslår issues → manuell godkjenning per funn. Ønsket: oppdager issue → oppretter GitHub issue direkte (#176).
+Folded: #176.
 
 ### Layer C
 
