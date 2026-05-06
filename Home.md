@@ -43,7 +43,7 @@ Folded: #159, #160, #168, #156, #167.
 ### Layer B
 
 ## 10 (B) — Plan-template format-forbedringer
-[[plan-template-quality]](proposal-plan-template-quality.md) [active]
+[[plan-template-quality]](proposal-plan-template-quality.md) [done]
 
 Tre forbedringer i plan-template og mill-plan: (A) alle batches nummereres; i `depends-on` brukes nummeret, ikke navn; i oversikten står nummeret først, deretter tittel (#17); (B) skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33); (C) krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
 
