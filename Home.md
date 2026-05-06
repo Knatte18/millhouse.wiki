@@ -23,7 +23,7 @@ Note: Task 23 (`_yaml_writer.quote_scalar` fix) overlapper med endringer i task 
 ### Layer A
 
 ## 21 (A) — mill-go cleanliness gate fixes
-[mill-cleanliness-gate-fixes] [active]
+[mill-cleanliness-gate-fixes] [done]
 
 mill-go cleanliness gate har 3 relaterte defekter: (A) `git status --porcelain` flagger untracked-dirs som dirty (#166); (B) APPROVE-path lar nye `reviews/*.md` stå untracked → false-positive på neste batch (#165); (C) mill-plan committer aldri sine egne review-outputs → worktree skitten ved mill-go entry (#170). Fix: gate bruker `--untracked-files=no` eller filtrerer `??`-linjer og ekskluderer `reviews/`; APPROVE committer review-fila ved siden av `status.md`; mill-plan committer `reviews/` før handoff.
 Folded: #170, #166, #165.
