@@ -58,7 +58,7 @@ mill-setup Phase 1 hardcodes <origin>.wiki.git (GitHub wiki convention). Add --f
 Bash-tool's `run_in_background: true` skriver stdout/stderr til `AppData\Local\Temp\claude\<session>\tasks\<id>.output` — bryter mill:conversation-regelen om at ephemerals hører til `.scratch/`. Ny `mill-bg.py` som wrapper en prosess og skriver output til `.scratch/<slug>.output`.
 
 ## 6 (A) — Plan reviewer: detect self-applying layout changes that strand in-flight state
-[[plan-reviewer-self-apply]](proposal-plan-reviewer-self-apply.md)
+[[plan-reviewer-self-apply]](proposal-plan-reviewer-self-apply.md) [active]
 
 Plan reviewer approved a container-restructure plan that retargeted wiki/config.yaml paths in batch 03 and gated migration on no-in-flight tasks in batch 05 — the task was itself in-flight and immediately stranded its own state. mill-go had to manually bootstrap the transition. Fix: add reviewer rule to scan for wiki/config.yaml paths: mutations cross-checked against halt-on-in-flight migration logic; flag if both present without an explicit bootstrap card. Folded: #94.
 
