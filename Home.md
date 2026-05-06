@@ -46,7 +46,7 @@ Permanent off-knapp for per-batch reviews — bare holistic kjører. Krever (A) 
 ## 19 (A) — mill-go + scripts infra fixes [done]
 
 ## 20 (A) — mill UX-fixes: teardown + spawn-integration
-[mill-merge-teardown-fix]
+[mill-merge-teardown-fix] [active]
 
 To fixes: (A) mill-merge feiler worktree-removal med "Permission denied" fordi CC-sesjonen kjører fra inne i worktree-katalogen (Windows NTFS-lås) — fix: try/except rundt rm, skip på PermissionError, print `git worktree remove --force <path>` for manuell kjøring (#161); (B) `mill-vscode` og `mill-terminal` skal kalle `mill-spawn` automatisk som første steg — spawn kjøres aldri alene, alltid etterfulgt av én av disse (#162).
 
