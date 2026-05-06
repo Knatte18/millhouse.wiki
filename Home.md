@@ -64,7 +64,7 @@ Folded: #46.
 Tre forbedringer i plan-template og mill-plan: (A) alle batches nummereres; i `depends-on` brukes nummeret, ikke navn; i oversikten står nummeret først, deretter tittel (#17); (B) skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33); (C) krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
 
 ## 11 (B) — Review-code: configurable holistic effort + diff-scoping via start_sha
-[[review-code-enhancements]](proposal-review-code-enhancements.md) [active]
+[[review-code-enhancements]](proposal-review-code-enhancements.md) [done]
 
 Three review-code improvements: (1) make holistic reviewer effort configurable (currently hardcodes `--effort max`, first to trip rate-limit on large tasks); (2) scope per-batch prompts to git diff hunks instead of full files where change is small; (3) `_reviewer_sonnetmax_tool.py` spawns a visible console window on Windows — fix: `creationflags=subprocess.CREATE_NO_WINDOW`.
 Folded: #95, #96, #154.
