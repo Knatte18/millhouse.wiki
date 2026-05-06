@@ -1,3 +1,0 @@
-# Linked bar
-
-Background paragraph.
