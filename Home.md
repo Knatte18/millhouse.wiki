@@ -59,7 +59,7 @@ Three narrow wiki improvements: config.yaml dead-key cleanup + redundant key con
 Folded: #46.
 
 ## 10 (B) — Plan-template format-forbedringer
-[[plan-template-quality]](proposal-plan-template-quality.md)
+[[plan-template-quality]](proposal-plan-template-quality.md) [active]
 
 Tre forbedringer i plan-template og mill-plan: (A) alle batches nummereres; i `depends-on` brukes nummeret, ikke navn; i oversikten står nummeret først, deretter tittel (#17); (B) skille `Reads:`/`Modifies:` overlapp ved å rename til `Context:`/`Edits:`/`Creates:` (#33); (C) krev stabile identifikatorer (funksjonnavn) i Requirements i stedet for vag prosa (#32).
 
