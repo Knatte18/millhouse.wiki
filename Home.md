@@ -29,7 +29,7 @@ mill-go cleanliness gate har 3 relaterte defekter: (A) `git status --porcelain` 
 Folded: #170, #166, #165.
 
 ## 22 (A) — SKILL.md round-2 fixes
-[skill-md-fixes-2]
+[skill-md-fixes-2] [active]
 
 Round 2 etter task 17. (A) mill-plan SKILL.md step-1.5 fix-table mangler `wiki-config-mutation`-rad — pek på `--skip-validate` for provably-unused-key removals med påkrevd justification i fixer-rapport (#164); (B) "never passes --skip-validate"-linja motsier validator-meldingen — løs i favør av kontekstuell bruk (#169); (C) mill-start SKILL.md dokumenterer `_paths.resolve_git_root(Path.cwd())` (zero positional args) og `_wiki.sync_pull(wiki_path, slug=...)` (no slug kwarg) — begge raiser TypeError ved første kjøring (#163).
 Folded: #169, #164, #163.
