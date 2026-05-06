@@ -35,7 +35,7 @@ Round 2 etter task 17. (A) mill-plan SKILL.md step-1.5 fix-table mangler `wiki-c
 Folded: #169, #164, #163.
 
 ## 23 (A) — mill infra bugfix-batch
-[mill-infra-bugfix-batch]
+[mill-infra-bugfix-batch] [active]
 
 Fire urelaterte småbugger samlet: (A) `_yaml_writer.quote_scalar` line-wrapper lange Windows-paths via `yaml.safe_dump` default 80-char width → korrupt Batches YAML — fix: `width=float("inf")` (#159); (B) millpy-implement sin doble `set_batch_field` lar status.md stå halvskrevet på fail — fix: én read-modify-write (#160); (C) `commit_sha`-format inkonsistent (40-char vs 7-char) i JSON-rapport — fix via eksplisitt `git rev-parse HEAD` (#168); (D) millpy-bg.py bruker deprecated `datetime.utcnow()` — fix: `datetime.now(datetime.UTC)` (#156). #167 lukket som dup av #156.
 Folded: #159, #160, #168, #156, #167.
