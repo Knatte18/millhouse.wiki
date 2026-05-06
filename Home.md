@@ -53,7 +53,7 @@ To fixes: (A) mill-merge feiler worktree-removal med "Permission denied" fordi C
 ### Layer B
 
 ## 9 (B) — Wiki-enhance: small wiki cleanups
-[[wiki-enhance]](proposal-wiki-enhance.md)
+[[wiki-enhance]](proposal-wiki-enhance.md) [active]
 
 Three narrow wiki improvements: config.yaml dead-key cleanup + redundant key consolidation + .md suffix on proposal-links; make bugs/enhancements section split a permanent contract (unblocks mill-autofix); push wiki only at batch-completion to cut 40+ commits per task to ~one.
 Folded: #46.
