@@ -143,7 +143,7 @@ pipeline:
 review:
   discussion:
     rounds: 2
-    holistic: sonnetmax_tool    # reviewer module suffix; MODE must be "tool-use"
+    holistic: sonnetmax         # reviewer module suffix; MODE must be "bulk"
 
   plan:
     rounds: 3
