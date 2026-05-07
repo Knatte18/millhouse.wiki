@@ -45,18 +45,17 @@ repo:
 # Current layout:
 #   .wiki     — maps to <WIKI_PATH>; created in every worktree (hub + task).
 #               IDE/terminal shortcut to the wiki from any worktree.
-#   .portals  — maps to <WIKI_PATH>/active/<SLUG>/; created in task worktrees
+#   .active   — maps to <WIKI_PATH>/active/<SLUG>/; created in task worktrees
 #               only (requires <SLUG>). Points to the wiki state dir for the
-#               current task. The hub's .active junction is created explicitly
-#               by mill-spawn/mill-claim via recreate_active_junction, not from
-#               this config.
+#               current task. The hub's .active junction is recreated by
+#               mill-spawn/mill-claim to point to the newly active task.
 #
 # Junctions are IDE/terminal convenience — scripts always resolve to the
 # real wiki path and never treat the junction as authoritative.
 
 junctions:
   .wiki: <WIKI_PATH>
-  .portals: <WIKI_PATH>/active/<SLUG>/
+  .active: <WIKI_PATH>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
 # Hardlinks
