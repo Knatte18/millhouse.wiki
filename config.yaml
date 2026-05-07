@@ -147,7 +147,7 @@ review:
     rounds: 3
     reviewer: sonnetmax         # reviewer module suffix; MODE must be "bulk"
     holistic: true              # run one end-of-task holistic code review after all batches approve
-    per_batch: true             # false = skip per-batch code review; holistic gate is independent
+    per_batch: false            # false = skip per-batch code review; holistic gate is independent
     self_fix_rounds: 2          # how many times the implementer self-fixes a failing `verify:` before reporting stuck
     holistic_rounds: 1          # max holistic fix rounds before blocking
     holistic_effort: max        # effort passed to holistic review call; set to medium/low to reduce rate-limit risk on large tasks
