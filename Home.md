@@ -5,7 +5,7 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A — nye:**
-24 (mill-misc-fixes), 26 (auto-report-auto-submit)
+24 (mill-misc-fixes), 26 (auto-report-auto-submit), 27 (prune-millhouse)
 
 **Layer C:**
 12 (rename-hub-junctions) [active]
@@ -28,6 +28,11 @@ Folded: #179, #177, #175, #180.
 
 Når `auto_report: true` skal sesjonen rapportere alle funn automatisk uten å vente på brukerbekreftelse. I dag: sesjonen reflekterer og foreslår issues → manuell godkjenning per funn. Ønsket: oppdager issue → oppretter GitHub issue direkte (#176).
 Folded: #176.
+
+## 27 (A) — Prune unused skills and scripts
+[prune-millhouse]
+
+Audit og fjern ubrukte skills og tilhørende scripts fra `plugins/mill/`. Kandidater: `mill-list` (dekket av `mill-status`), `mill-fetch-issues` (tynn wrapper; erstattet av `mill-ghissues-to-tasks`), `git-clone` (bare-clone-strategi abandonert), `mill-claim` (dekket av `mill-spawn`), `mill-worktree` (generisk worktree-mgmt uten wiki-integrasjon). Per kandidat: verifiser ingen kryssreferanser, slett SKILL.md-folder og tilhørende scripts, oppdater `SKILLS.md`. Kjør unit-testene til slutt.
 
 ### Layer C
 
