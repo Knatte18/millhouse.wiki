@@ -82,7 +82,7 @@ hardlinks:
 #   <CONTAINER_PATH>/<REPO>.worktrees/. mill-spawn creates missing parents.
 
 spawn:
-  branch_prefix: ""
+  branch_prefix: "hanf"
 
 # ---------------------------------------------------------------------------
 # Git integration
