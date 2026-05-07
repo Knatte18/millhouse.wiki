@@ -44,7 +44,7 @@ Rename `.others` → `.portals` (confirmed name), move `.millhouse/wiki` → `.w
 Add Gemini-backed cluster reviewer: N parallel workers share a cached-content upload, a Claude handler aggregates their outputs into one verdict. Purely additive — same reviewer interface, no changes to existing backends.
 
 ## 14 (D) — Holistic-fix agent for cross-batch funn (conflicts with 15)
-[[holistic-fix-agent]](proposal-holistic-fix-agent.md) [active]
+[[holistic-fix-agent]](proposal-holistic-fix-agent.md) [done]
 
 Holistic review-funn er per definisjon cross-batch — ingen enkelt batch-implementer eier dem (e.g. "tre filer i tre batches dupliserer samme helper"). I dag: mill-go surface-er funn til bruker manuelt på REQUEST_CHANGES — nullifiserer automasjonsgevinsten. Forslag: ny holistic-fix-agent som kan fikse på tvers. Runtime-analysen i #26 viser at fix-sykler er 35% av total kjøretid og er dominerende kostnad.
 
