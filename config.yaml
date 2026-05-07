@@ -98,9 +98,9 @@ spawn:
 # ---------------------------------------------------------------------------
 
 paths:
-  discussion_file: discussion.md
-  plan_dir:        plan/
-  reviews_dir:     reviews/
+  discussion_file: task/discussion.md
+  plan_dir:        task/plan/
+  reviews_dir:     task/reviews/
 
 # ---------------------------------------------------------------------------
 # LLM-provider timeouts (seconds)
