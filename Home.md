@@ -40,6 +40,6 @@ Add Gemini-backed cluster reviewer: N parallel workers share a cached-content up
 I dag: Builder dispatcher code-review etter implementer er ferdig → fix-agent starter kaldt (uten kontekst fra implementeringen). Forslag: implementer kaller selv reviewer i samme varme session, og kjører fix-syklus uten Builder-roundtrip. Gir varm kontekst, billigere fix-cycles, krasj-resume mulig. Stor arkitekturell endring i mill-go-modellen.
 
 ## 16 (A) — Autonomous bug-fix pipeline (mill-autofix)
-[[mill-autofix-bugs]](proposal-mill-autofix-bugs.md)
+[[mill-autofix-bugs]](proposal-mill-autofix-bugs.md) [active]
 
 Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. mill-start needs a new --autonomous flag.
