@@ -72,9 +72,10 @@ hardlinks:
 # ---------------------------------------------------------------------------
 # mill-spawn
 # ---------------------------------------------------------------------------
-# branch_prefix — prepended to the slug when creating the task branch,
-#   joined with "/". Empty string → branch == slug. Typical value per
-#   developer is their initials or short nick.
+# branch_prefix — prepended directly to the slug (no separator added).
+#   Include any separator in the prefix itself, e.g. "hanf/" → "hanf/<slug>".
+#   Empty string → branch == slug. Typical value per developer is their
+#   initials or short nick followed by "/", e.g. "hanf/".
 # worktrees_dir (optional) — absolute path, or a <CONTAINER_PATH>/<REPO>.worktrees
 #   token template to override the default. Omit to use the default from
 #   _sibling.resolve_path('worktrees', repo_root) — hub-form yields
@@ -82,7 +83,7 @@ hardlinks:
 #   <CONTAINER_PATH>/<REPO>.worktrees/. mill-spawn creates missing parents.
 
 spawn:
-  branch_prefix: "hanf"
+  branch_prefix: "hanf/"
 
 # ---------------------------------------------------------------------------
 # Git integration
