@@ -18,7 +18,7 @@ Audit og fjern ubrukte skills og tilhørende scripts fra `plugins/mill/`. Kandid
 Folded: #183.
 
 ## 28 (A) — review-plan robustness
-[review-plan-robustness] [active]
+[review-plan-robustness] [done]
 
 Fem relaterte bugs i `millpy-review-plan.py` og mill-plan skill: (A) Plan Review CLI invokes `millpy-review-plan.py` direkte uten `millpy-bg`-wrapper — output mistes hvis CC auto-backgrounder (#185); (B) holistic verdict-parse feiler på prose output i stedet for yaml-fence — script exit 1 (#184); (C) resumption etter holistic-error inkluderer stale per-batch findings i JSON-aggregat og teller dem som live blockings (#187); (D) single-scope holistic ERROR teller som full review-runde istedenfor retry (#186); (E) `--skip-validate` er alt-eller-ingenting — mangler per-check skip-flag (#188).
 Folded: #185, #184, #187, #186, #188.
