@@ -44,7 +44,7 @@ Folded: #190.
 ### Layer C
 
 ## 12 (C) — Restructure hub junction layout
-[[rename-hub-junctions]](proposal-rename-hub-junctions.md) [active]
+[[rename-hub-junctions]](proposal-rename-hub-junctions.md) [done]
 
 Rename `.others` → `.portals` (confirmed name), move `.millhouse/wiki` → `.wiki` at cwd root, make `.active` hub-only. Change `.portals` target: instead of pointing to container `portals/` (worktree junctions), point to `wiki/active/<slug>/` for the current task. Simplify `.gitignore` managed block to three glob-only entries (`**/.millhouse/`, `**/.scratch/`, `**/.portals/`). Also consolidate working-data into one task folder.
 
