@@ -12,7 +12,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 ### Layer A
 
 ## 27 (A) — Prune unused skills and scripts
-[prune-millhouse] [active]
+[prune-millhouse] [done]
 
 Audit og fjern ubrukte skills og tilhørende scripts fra `plugins/mill/`. Kandidater: `mill-list` (dekket av `mill-status`), `mill-fetch-issues` (tynn wrapper; erstattet av `mill-ghissues-to-tasks`), `mill-worktree` (generisk worktree-mgmt uten wiki-integrasjon). Inkluderer skill-disiplin: `mill:workflow` lastes ikke konsistent ved start, og language-skills (f.eks. `csharp-testing`) auto-invokes ikke ved filredigering — audit hvilke skills holder seg «stikk» i lange sesjoner og hvilke degraderer, og foreslå strukturelle fikser (#183). Per kandidat: verifiser ingen kryssreferanser, slett SKILL.md-folder og tilhørende scripts, oppdater `SKILLS.md`. Kjør unit-testene til slutt.
 Folded: #183.
