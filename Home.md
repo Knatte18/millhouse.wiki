@@ -18,7 +18,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 ### Layer A
 
 ## 26 (A) — auto-report-auto-submit
-[auto-report-auto-submit] [active]
+[auto-report-auto-submit] [done]
 
 Når `auto_report: true` skal sesjonen rapportere alle funn automatisk uten å vente på brukerbekreftelse. I dag: sesjonen reflekterer og foreslår issues → manuell godkjenning per funn. Ønsket: oppdager issue → oppretter GitHub issue direkte (#176).
 Folded: #176.
