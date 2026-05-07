@@ -12,7 +12,7 @@ Same-layer tasks safe in parallel (no significant file overlap).
 ### Layer A
 
 ## 16 (A) — Autonomous bug-fix pipeline (mill-autofix)
-[[mill-autofix-bugs]](proposal-mill-autofix-bugs.md) [active]
+[[mill-autofix-bugs]](proposal-mill-autofix-bugs.md) [done]
 
 Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. mill-start needs a new --autonomous flag.
 
