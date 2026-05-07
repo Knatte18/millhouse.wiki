@@ -5,10 +5,7 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A:**
-30 (mill-orchestrator), 16 (mill-autofix)
-
-**Layer Z — lav pri / parkert:**
-13 (cluster-reviewer)
+30 (mill-orchestrator), 16 (mill-autofix), 13 (cluster-reviewer)
 
 ---
 
@@ -24,9 +21,7 @@ Single entrypoint in a fresh thread that drains the GitHub bug queue autonomousl
 
 Redesign post-discussion pipeline: Thread A (Opus) handles user discussion only, producing a richer `discussion.md` with explicit file scope (affected/unaffected), constraints, and ambiguities. Thread B (Sonnet) is a pure orchestrator — never reads source files, only spawns subagents and reads short JSON verdicts. Phases: (1) discussion review loop, (2) Planner subagent (Opus, no questions), (3) plan review loop, (4) implementation as today. Blocked → `task/blocked.md` + notification + resumable restart via `task/status.md`. Evaluate impact on task 16 (mill-autofix) after this ships.
 
-### Layer Z
-
-## 13 (Z) — Handler/cluster reviewer
+## 13 (A) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
 Add Gemini-backed cluster reviewer: N parallel workers share a cached-content upload, a Claude handler aggregates their outputs into one verdict. Purely additive — same reviewer interface, no changes to existing backends. Note: Gemini API is blocked on employer network — home use only.
