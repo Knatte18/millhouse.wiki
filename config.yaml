@@ -15,8 +15,8 @@ repo:
 # Junctions
 # ---------------------------------------------------------------------------
 # Each entry is `<junction-path>: <target-template>`.
-#   junction-path   — where the junction is created (relative to <HUB_PATH> or
-#                     <CWD_PATH>; typically under .millhouse/ or at cwd-root).
+#   junction-path   — where the junction is created (relative to the worktree
+#                     root).
 #   target-template — where the junction points, with tokens substituted.
 #
 # Token-scope filter: `_setup.create_hub_links` creates ALL entries in every
@@ -42,13 +42,21 @@ repo:
 #     <REPO>  — short repo name from origin URL (e.g. "millhouse").
 #     <SLUG>  — task slug. Filtered out (entry skipped) when not supplied.
 #
+# Current layout:
+#   .wiki     — maps to <WIKI_PATH>; created in every worktree (hub + task).
+#               IDE/terminal shortcut to the wiki from any worktree.
+#   .portals  — maps to <WIKI_PATH>/active/<SLUG>/; created in task worktrees
+#               only (requires <SLUG>). Points to the wiki state dir for the
+#               current task. The hub's .active junction is created explicitly
+#               by mill-spawn/mill-claim via recreate_active_junction, not from
+#               this config.
+#
 # Junctions are IDE/terminal convenience — scripts always resolve to the
 # real wiki path and never treat the junction as authoritative.
 
 junctions:
-  .millhouse/wiki: <WIKI_PATH>
-  .others: <CONTAINER_PATH>/portals/
-  .active: <CONTAINER_PATH>/portals/<SLUG>/
+  .wiki: <WIKI_PATH>
+  .portals: <WIKI_PATH>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
 # Hardlinks
