@@ -24,7 +24,7 @@ Fem relaterte bugs i `millpy-review-plan.py` og mill-plan skill: (A) Plan Review
 Folded: #185, #184, #187, #186, #188.
 
 ## 29 (A) — mill-merge-in: delegate konflikter og verify-feil til sub-agent
-[mill-merge-subagent] [active]
+[mill-merge-subagent] [done]
 
 mill-merge-in forventer i dag at Builder leser filer, diagnostiserer og fikser kode-konflikter og verify-feil inline — brenner Builder-kontekst og bryter «lean Builder»-prinsippet. Redesign: spawn dedikert Sonnet implementer sub-agent for konfliktløsning og verify-fix (returnerer kun JSON-verdict til Builder), speil av hvordan mill-go delegerer per-batch implementering (#190).
 Folded: #190.
