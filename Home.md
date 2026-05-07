@@ -24,7 +24,7 @@ Fire småfeil samlet: (A) `plan-batch.md` template bruker fortsatt `Reads:`/`Mod
 Folded: #179, #177, #175, #180.
 
 ## 26 (A) — auto-report-auto-submit
-[auto-report-auto-submit]
+[auto-report-auto-submit] [active]
 
 Når `auto_report: true` skal sesjonen rapportere alle funn automatisk uten å vente på brukerbekreftelse. I dag: sesjonen reflekterer og foreslår issues → manuell godkjenning per funn. Ønsket: oppdager issue → oppretter GitHub issue direkte (#176).
 Folded: #176.
