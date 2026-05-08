@@ -35,7 +35,8 @@ Single entrypoint in a fresh thread that drains the GitHub bug queue autonomousl
 
 Redesign post-discussion pipeline: Thread A (Opus) handles user discussion only, producing a richer `discussion.md` with explicit file scope (affected/unaffected), constraints, and ambiguities. Thread B (Sonnet) is a pure orchestrator — never reads source files, only spawns subagents and reads short JSON verdicts. Phases: (1) discussion review loop, (2) Planner subagent (Opus, no questions), (3) plan review loop, (4) implementation as today. Blocked → `task/blocked.md` + notification + resumable restart via `task/status.md`. Evaluate impact on task 16 (mill-autofix) after this ships.
 
-## 32 (A) — Bug-fix batch 2 [mill-misc-fixes-2]
+## 32 (A) — Bug-fix batch 2
+[mill-misc-fixes-2]
 
 Small independent fixes from GitHub issue triage 2026-05-08:
 - **#200** — `millpy-implement-holistic.py`: prefix `task/` on `status_path` (line 77), `overview_path` (line 91), and `git add` (line 123). Holistic dispatch currently always crashes with `status file not found`.
@@ -50,8 +51,8 @@ Small independent fixes from GitHub issue triage 2026-05-08:
 
 ### Layer B
 
-## 35 (B) — Centralize path resolution across all three modes [mill-path-resolution-audit]
-[[mill-claim-no-worktree-breaks-review]](proposal-mill-claim-no-worktree-breaks-review.md)
+## 35 (B) — Centralize path resolution across all three modes
+[[mill-path-resolution-audit]](proposal-mill-claim-no-worktree-breaks-review.md)
 
 External user reproduced the symptom: `mill-claim` puts hub on task branch + writes `active.slug.md`, but no worktree at `<container>/<slug>/`. Review scripts hardcode that path → `ActiveWorktreeNotFound` on Phase: Discussion Review. mill-merge already handles in-place via `_inplace.is_inplace`; reviewers and implementers don't.
 
@@ -95,7 +96,8 @@ Reproduced by external user on NORCE-DrillingAndWells repo with `mill@2.0.0`. Af
 
 ### Layer C
 
-## 33 (C) — Working-dir rename + portals redesign + junction cleanup [mill-paths-cleanup]
+## 33 (C) — Working-dir rename + portals redesign + junction cleanup
+[mill-paths-cleanup]
 
 Coupled cleanup of working-state location, portals semantics, and hub junctions. Six related strands consolidated into one task because they all touch the same surface (mill-spawn/merge/cleanup, wiki/config.yaml, CLAUDE.md, every SKILL.md):
 
@@ -132,7 +134,8 @@ Restructure `wiki/config.yaml` and reviewer modules into clean two-layer archite
 
 ### Layer E
 
-## 31 (E) — Simple Gemini Flash reviewer [gemini-reviewer]
+## 31 (E) — Simple Gemini Flash reviewer
+[gemini-reviewer]
 
 Add `_llm_gemini.py` (thin API wrapper exposing `run_bulk` + `run_tool_use`, mirroring `_llm_claude.py`) plus reviewer-registry entries (`g25flash`, `g25flash_lo`, `g25flash_tool`, etc.) in `wiki/reviewers.yaml`. No new reviewer-strategy modules needed — `_reviewer_single.py` from task 34 handles all single Gemini reviewers. Goal: offload review work from Sonnet weekly quota. Verify non-cached Gemini endpoints reach from NORCE network before deciding "home only" scope.
 
