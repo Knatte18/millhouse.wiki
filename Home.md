@@ -5,7 +5,7 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A:**
-30 (mill-orchestrator), 13 (cluster-reviewer), 31 (gemini-reviewer), 32 (mill-misc-fixes-2)
+34 (config-schema-refactor) → unblocks 31 (gemini-reviewer); 30 (mill-orchestrator), 32 (mill-misc-fixes-2), 13 (cluster-reviewer)
 
 **Layer Z — lav pri / parkert:**
 33 (task-dir-rename)
@@ -29,9 +29,14 @@ Redesign post-discussion pipeline: Thread A (Opus) handles user discussion only,
 
 Add Gemini-backed cluster reviewer: N parallel workers share a cached-content upload, a Claude handler aggregates their outputs into one verdict. Purely additive — same reviewer interface, no changes to existing backends. Note: Gemini API is blocked on employer network — home use only.
 
-## 31 (A) — Simple Gemini Flash reviewer (single-thread) [gemini-reviewer]
+## 31 (A) — Simple Gemini Flash reviewer [gemini-reviewer] [blocked by 34]
 
-Add a single-call Gemini 2.5 Flash reviewer as a forerunner to task 13 (cluster). New `_llm_gemini.py` (thin API wrapper, `run_bulk`) and `_reviewer_gemini.py` (MODE="bulk", same `run(prompt_text, *, session_id, resume) -> (text, sid)` contract as `_reviewer_simple`). Selectable via `review.{plan,code}.batch: gemini` in wiki/config.yaml. Goal: offload review work from Sonnet quota. No context caching, no cluster — those land in task 13. Verify non-cached Gemini endpoints reach from NORCE network before deciding "home only" scope.
+After task 34 lands, this reduces to: add `_llm_gemini.py` (thin API wrapper exposing `run_bulk` + `run_tool_use`, mirroring `_llm_claude.py`) plus reviewer-registry entries (`g25flash`, `g25flash_lo`, `g25flash_tool`, etc.) in `wiki/reviewers.yaml`. No new reviewer-strategy modules needed — `_reviewer_single.py` from task 34 handles all single Gemini reviewers. Goal: offload review work from Sonnet weekly quota. Verify non-cached Gemini endpoints reach from NORCE network before deciding "home only" scope.
+
+## 34 (A) — Config schema cleanup + reviewer registry
+[[config-schema-refactor]](proposal-config-schema-refactor.md)
+
+Restructure `wiki/config.yaml` and reviewer modules into clean two-layer architecture: LLM-providers (one file per provider, multi-model — `_llm_claude.py`, `_llm_gemini.py`) and reviewer strategies (only `_reviewer_single.py` and `_reviewer_cluster.py` long-term). Reviewer specs live in a new named registry `wiki/reviewers.yaml`; `wiki/config.yaml` references reviewers by name under a new `roles:` umbrella (replacing `review:`) with symmetric `batch:`/`holistic:` subsections. `tooluse:` becomes a config flag, `self_fix_rounds` moves to `roles.implementer`. Blocks task 31 (gemini-reviewer) and unblocks task 13 (cluster-reviewer). See proposal for full design.
 
 ## 32 (A) — Bug-fix batch 2 [mill-misc-fixes-2]
 
