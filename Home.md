@@ -69,3 +69,8 @@ Coupled cleanup of working-state location, portals semantics, and hub junctions.
 7. **CLAUDE.md update.** Path-invariants block: new junction inventory diagram, `_mill/` instead of `task/`, no tasks.md, no wiki/active.
 
 Slug renamed from `task-dir-rename` to `mill-paths-cleanup` to reflect broader scope. Promoted from Layer Z because it's now coupled with active design work (config-schema-refactor in 34, gemini-reviewer in 31).
+
+## mill-claim leaves hub-in-place; review scripts fail on missing worktree path
+[[mill-claim-no-worktree-breaks-review]](proposal-mill-claim-no-worktree-breaks-review.md)
+
+After mill-claim on a hub clone, the hub is checked out to the task branch and active.slug.md is written, but no sibling worktree at <container>/<slug>/ is created. mill-start succeeds through the discussion phase, then Phase: Discussion Review fails because millpy-review-discussion.py calls _paths.resolve_active_worktree which expects the directory to exist. Repro: NORCE-DrillingAndWells, slug backward-temp-energy-conservation, mill@2.0.0. Either mill-claim should create the worktree (parallel to mill-spawn), path resolution should fall back to hub-on-branch detection, or mill-claim should hard-error when no worktree is present.
