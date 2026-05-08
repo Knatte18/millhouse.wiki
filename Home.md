@@ -5,10 +5,7 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A:**
-34 (config-schema-refactor) → unblocks 31 (gemini-reviewer); 30 (mill-orchestrator), 32 (mill-misc-fixes-2), 13 (cluster-reviewer)
-
-**Layer Z — lav pri / parkert:**
-33 (task-dir-rename)
+34 (config-schema-refactor) → unblocks 31 (gemini-reviewer); 33 (mill-paths-cleanup); 30 (mill-orchestrator), 32 (mill-misc-fixes-2), 13 (cluster-reviewer)
 
 ---
 
@@ -49,10 +46,26 @@ Small independent fixes from GitHub issue triage 2026-05-08:
 - **#191** — `mill-spawn`: push the initial `spawn: init status for <slug>` commit and set upstream tracking (`git push --set-upstream origin <branch>`) so the first downstream `git push` from mill-plan/mill-go does not fail.
 - **#202** — `_gh_issues.detect_repo`: cwd-sensitive — when caller is in the wiki dir, `gh repo view` returns the wiki's `nameWithOwner` and every `gh issue close --repo …wiki` fails. Fix: resolve repo from `_paths.resolve_git_root()` of the hub, not cwd.
 
----
+## 33 (A) — Working-dir rename + portals redesign + junction cleanup [mill-paths-cleanup]
 
-### Layer Z
+Coupled cleanup of working-state location, portals semantics, and hub junctions. Six related strands consolidated into one task because they all touch the same surface (mill-spawn/merge/cleanup, wiki/config.yaml, CLAUDE.md, every SKILL.md):
 
-## 33 (Z) — Rename task/ → .task/ (hidden working-state dir) [task-dir-rename]
+1. **Rename `task/` → `_mill/`** (originally GitHub #201). Underscore prefix signals "system file" — git-tracked, but mill-managed and removed by mill-merge before squash. The name `task/` was vague; `_mill/` makes ownership explicit. Mechanical string-replace across skills, scripts, templates, tests, CLAUDE.md.
 
-[#201] Rename the per-task working-state directory from `task/` to `.task/` to follow the same hidden-dir convention as `.millhouse/`. Touches every skill, script, and CLAUDE.md path reference. Big surface, low urgency — parked.
+2. **Portals redesign back to original intent.** `portals/<slug>` points directly at `wts/<slug>/_mill/` (the worktree's working-state dir). Drop the wiki/active mechanism entirely: stop writing `wiki/active/<slug>/task.md` from mill-spawn; remove existing `wiki/active/` content; remove the directory from wiki/config.yaml's resolution path. Wiki has zero involvement in portals.
+
+3. **Hub junction inventory cleanup.**
+   - Drop `.others` (legacy name; not in wiki/config.yaml junctions list).
+   - Drop hub-self-portal `portals/<repo> → wts/<repo>` (mill-setup Phase 3.7); `portals/X` always means `wiki/active/X/` semantically — except per (2) above, the new semantic is `wts/X/_mill/`. Hub doesn't have its own portal entry unless it has an in-place active task.
+   - Keep hub's `.active` (singleton pointing to last-spawned task), but mill-merge must clear it when merging the task it points to.
+   - Add `.portals` junction at hub root (and task-worktree root) — points to `<container>/portals/`. Lets any worktree browse all active tasks via `cd .portals/<slug>`.
+
+4. **Drop `tasks.md` hardlink.** The hub's hardlink to `wiki/Home.md` looks fine, but the markdown links inside (`(proposal-X.md)`) resolve relative to hub-root, where the sibling files don't exist — every link is dead. With `.wiki/` junction at hub root (created by mill-setup), operator opens `.wiki/Home.md` directly and all links work because the file's neighbours are present in the wiki repo. Remove the `hardlinks: { tasks.md: ... }` block from wiki/config.yaml + templates/wiki-config.yaml; remove `/tasks.md` from .gitignore mill-managed block; update mill-setup Phase 4.5b/Phase 8.
+
+5. **mill-cleanup extension.** Orphan-scan must rydde stale `portals/<slug>` when `wts/<slug>/` is gone (currently leaks portal entries when a worktree is removed without going through mill-merge).
+
+6. **mill-merge teardown.** When a task merges, defensively clear hub's `.active` if it points to that task. Prevents the "stale `.active` pointing at [done] task" we just observed.
+
+7. **CLAUDE.md update.** Path-invariants block: new junction inventory diagram, `_mill/` instead of `task/`, no tasks.md, no wiki/active.
+
+Slug renamed from `task-dir-rename` to `mill-paths-cleanup` to reflect broader scope. Promoted from Layer Z because it's now coupled with active design work (config-schema-refactor in 34, gemini-reviewer in 31).
