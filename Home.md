@@ -31,7 +31,7 @@ Layers are sequential dependencies (B starts after all of A is merged, etc.). Wi
 Single entrypoint in a fresh thread that drains the GitHub bug queue autonomously: fetches open bugs, turns each into a wiki task, then chains mill-spawn / mill-start / mill-plan / mill-go / mill-merge per task. Stuck tasks left [active] for manual continuation. mill-start needs a new --autonomous flag.
 
 ## 30 (A) — Autonomous orchestrator pipeline
-[[mill-orchestrator]](proposal-mill-orchestrator.md)
+[[mill-orchestrator]](proposal-mill-orchestrator.md) [active]
 
 Redesign post-discussion pipeline: Thread A (Opus) handles user discussion only, producing a richer `discussion.md` with explicit file scope (affected/unaffected), constraints, and ambiguities. Thread B (Sonnet) is a pure orchestrator — never reads source files, only spawns subagents and reads short JSON verdicts. Phases: (1) discussion review loop, (2) Planner subagent (Opus, no questions), (3) plan review loop, (4) implementation as today. Blocked → `task/blocked.md` + notification + resumable restart via `task/status.md`. Evaluate impact on task 16 (mill-autofix) after this ships.
 
