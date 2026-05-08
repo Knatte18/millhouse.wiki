@@ -5,7 +5,7 @@
 Same-layer tasks safe in parallel (no significant file overlap).
 
 **Layer A:**
-34 (config-schema-refactor) → unblocks 31 (gemini-reviewer); 33 (mill-paths-cleanup); 30 (mill-orchestrator), 32 (mill-misc-fixes-2), 13 (cluster-reviewer)
+35 (mill-path-resolution-audit), 34 (config-schema-refactor) → unblocks 31 (gemini-reviewer); 33 (mill-paths-cleanup); 30 (mill-orchestrator), 32 (mill-misc-fixes-2), 13 (cluster-reviewer)
 
 ---
 
@@ -70,7 +70,43 @@ Coupled cleanup of working-state location, portals semantics, and hub junctions.
 
 Slug renamed from `task-dir-rename` to `mill-paths-cleanup` to reflect broader scope. Promoted from Layer Z because it's now coupled with active design work (config-schema-refactor in 34, gemini-reviewer in 31).
 
-## mill-claim leaves hub-in-place; review scripts fail on missing worktree path
+## 35 (A) — Centralize path resolution across all three modes [mill-path-resolution-audit]
 [[mill-claim-no-worktree-breaks-review]](proposal-mill-claim-no-worktree-breaks-review.md)
 
-After mill-claim on a hub clone, the hub is checked out to the task branch and active.slug.md is written, but no sibling worktree at <container>/<slug>/ is created. mill-start succeeds through the discussion phase, then Phase: Discussion Review fails because millpy-review-discussion.py calls _paths.resolve_active_worktree which expects the directory to exist. Repro: NORCE-DrillingAndWells, slug backward-temp-energy-conservation, mill@2.0.0. Either mill-claim should create the worktree (parallel to mill-spawn), path resolution should fall back to hub-on-branch detection, or mill-claim should hard-error when no worktree is present.
+External user reproduced the symptom: `mill-claim` puts hub on task branch + writes `active.slug.md`, but no worktree at `<container>/<slug>/`. Review scripts hardcode that path → `ActiveWorktreeNotFound` on Phase: Discussion Review. mill-merge already handles in-place via `_inplace.is_inplace`; reviewers and implementers don't.
+
+**Underlying problem:** mill supports three orthogonal modes today, but path resolution is scattered:
+
+| Mode | Worktree root | Hub dir |
+|---|---|---|
+| 1. Worktree (default) | `<container>/wts/<slug>/` | same |
+| 1 + sub-dir hub | `<container>/wts/<slug>/` | `<wt>/<hub_relative_path>/` |
+| 2. In-place | `<git_root>/` | same |
+| 2 + sub-dir hub | `<git_root>/` | `<root>/<hub_relative_path>/` |
+
+Hardcoded `container / "wts" / slug` only handles row 1. The other three break silently when triggered.
+
+**Fix: two centralized helpers, one audit:**
+
+```python
+def resolve_active_worktree(container, slug, *, cfg) -> Path:
+    """Top-level git checkout (for git-ops, branch ops)."""
+    if _inplace.is_inplace(...): return git_root
+    return container / "wts" / slug
+
+def resolve_active_hub(container, slug, *, cfg) -> Path:
+    """Where .millhouse/ lives (for reading task/_mill state)."""
+    wt = resolve_active_worktree(container, slug, cfg=cfg)
+    return resolve_hub_relative_path(wt, cfg.get("hub_relative_path", "."))
+```
+
+Callers that do git-ops use `resolve_active_worktree`. Callers that read state files use `resolve_active_hub`. No caller needs to know which mode it's in.
+
+**Scope:**
+- Implement both helpers in `_paths.py`. `resolve_active_worktree` already exists; refactor to use `_inplace.is_inplace`. `resolve_active_hub` is new.
+- Audit every script for hardcoded `container / "wts" / slug` or `container / slug` and replace with helper calls. At minimum: all `millpy-review-*.py`, `millpy-implement*.py`, `millpy-merge*.py`, `millpy-cleanup.py`, `millpy-spawn.py`, `millpy-claim.py`. `_review_common.resolve_path` (`_review_common.py:182`) is one of the broken sites in the reported repro.
+- Add unit tests covering all four scenarios per helper (mode 1, 1+sub-dir, 2, 2+sub-dir).
+- Update CLAUDE.md path-invariants to mandate both helpers; ban hardcoded path constructions.
+- Document the three modes explicitly in `mill-claim/SKILL.md` (currently confused with mill-spawn).
+
+Reproduced by external user on NORCE-DrillingAndWells repo with `mill@2.0.0`. Affects every consumer who runs mill-claim or has a sub-dir hub. See proposal for stack trace and Options A/B/C discussion (Option B = this entry's recommendation).
