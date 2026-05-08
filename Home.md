@@ -119,6 +119,8 @@ Coupled cleanup of working-state location, portals semantics, and hub junctions.
 
 7. **CLAUDE.md update.** Path-invariants block: new junction inventory diagram, `_mill/` instead of `task/`, no tasks.md, no wiki/active.
 
+8. **Unicode-in-output cleanup + rule.** `millpy-cleanup.py:215` prints `→` (right-arrow) which crashes on Windows default cp1252 stdout (`UnicodeEncodeError: 'charmap' codec can't encode`). `millpy-migrate-layout.py` has the same issue at lines 118, 120, 471, 483, 523, 541. Sweep every `print(...)` and `_log(...)` call across `plugins/mill/scripts/` for non-ASCII characters (arrows, check-marks, etc.) and replace with ASCII. Docstrings and comments may keep them; only output-path strings are at risk. **Add to CLAUDE.md:** rule banning Unicode in stdout/stderr/log output — Windows default cp1252 encoding crashes on it. ASCII-only for any string that may end up printed.
+
 Slug renamed from `task-dir-rename` to `mill-paths-cleanup` to reflect broader scope.
 
 ---
