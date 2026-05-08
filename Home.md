@@ -36,7 +36,7 @@ Single entrypoint in a fresh thread that drains the GitHub bug queue autonomousl
 Redesign post-discussion pipeline: Thread A (Opus) handles user discussion only, producing a richer `discussion.md` with explicit file scope (affected/unaffected), constraints, and ambiguities. Thread B (Sonnet) is a pure orchestrator — never reads source files, only spawns subagents and reads short JSON verdicts. Phases: (1) discussion review loop, (2) Planner subagent (Opus, no questions), (3) plan review loop, (4) implementation as today. Blocked → `task/blocked.md` + notification + resumable restart via `task/status.md`. Evaluate impact on task 16 (mill-autofix) after this ships.
 
 ## 32 (A) — Bug-fix batch 2
-[mill-misc-fixes-2] [active]
+[mill-misc-fixes-2] [done]
 
 Small independent fixes from GitHub issue triage 2026-05-08:
 - **#200** — `millpy-implement-holistic.py`: prefix `task/` on `status_path` (line 77), `overview_path` (line 91), and `git add` (line 123). Holistic dispatch currently always crashes with `status file not found`.
