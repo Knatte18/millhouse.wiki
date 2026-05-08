@@ -42,6 +42,7 @@ Small independent fixes from GitHub issue triage 2026-05-08:
 - **#193** — `_plan_validate`: `all-files-touched-mismatch` must also count paths covered by a card's `Deletes:` field (or document that deleted files belong elsewhere).
 - **#192** — `millpy-builder-lock.py` acquire: emit `[builder-lock] acquired by <slug>` on stdout to match the `_wiki._acquire` log pattern.
 - **#191** — `mill-spawn`: push the initial `spawn: init status for <slug>` commit and set upstream tracking (`git push --set-upstream origin <branch>`) so the first downstream `git push` from mill-plan/mill-go does not fail.
+- **#202** — `_gh_issues.detect_repo`: cwd-sensitive — when caller is in the wiki dir, `gh repo view` returns the wiki's `nameWithOwner` and every `gh issue close --repo …wiki` fails. Fix: resolve repo from `_paths.resolve_git_root()` of the hub, not cwd.
 
 ---
 
