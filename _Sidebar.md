@@ -6,7 +6,7 @@
 
 - 41 (A) — mill-start --auto flag
 - [38 (A) — Drop active.slug.md marker](proposal-drop-active-marker.md)
-- [34 (A) — Config schema cleanup + reviewer registry](proposal-config-schema-refactor.md)
+- [34 — Config schema cleanup + reviewer registry (isolated, schema-coupled)](proposal-config-schema-refactor.md)
 - 42 (A) — millpy-vscode rework: hybrid spawn/pick + filter active editors
 - 43 (A) — Discussion-review gaps in batches + NOTE-finding handling
 - 44 (A) — Bug-fix batch 4

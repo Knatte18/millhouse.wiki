@@ -1,5 +1,16 @@
 # Tasks
 
+## ⚠ Wiki/config.yaml er delt resource
+
+Wiki er et separat repo som oppdateres fortløpende — pushes til wiki er øyeblikkelig live på alle maskiner. Plugin-kode, derimot, deploys per-maskin via `update-plugins.ps1`. Tasks som endrer schemaen på `wiki/config.yaml` (rename keys, restrukturere blokker, fjerne keys andre kode leser) MÅ enten:
+
+- **Kjøres alene (egen layer)** — ingen parallelle tasks som leser samme config
+- **OG bruke backwards-compat-rollout:** Implementer kode som leser BÅDE gammel og ny schema (med ny som kanonisk hvis tilstede). Squash til main + deploy på alle maskiner FØRST. Først DA flip wiki til ny schema. Cleanup-commit som fjerner gammel-schema-fallback kommer senere.
+
+Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09 og blokkerte alle parallelle worktrees med `KeyError: 'review'`.
+
+---
+
 ### Layer A (parallel)
 
 ## 41 (A) — mill-start --auto flag
@@ -11,11 +22,6 @@ Add `--auto` flag to mill-start. With it set, the discussion phase still does th
 [[drop-active-marker]](proposal-drop-active-marker.md) [active]
 
 Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md lookup as the authoritative "this is a mill-managed worktree" signal. Removes a maintenance burden (the file we hit when spawn failed before write_active_marker was called). Touches `_inplace.is_inplace`, `_spawn_core.discover_active_worktrees`, mill-spawn / mill-claim / mill-merge / mill-cleanup. Builds on task 35's helpers.
-
-## 34 (A) — Config schema cleanup + reviewer registry
-[[config-schema-refactor]](proposal-config-schema-refactor.md) [active]
-
-Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13.
 
 ## 42 (A) — millpy-vscode rework: hybrid spawn/pick + filter active editors
 [mill-vscode-rework] [active]
@@ -49,12 +55,21 @@ Add a third deep-merge layer between wiki/config.yaml and `.millhouse/config.loc
 
 ---
 
+### Layer A2 (isolated — schema-coupled, run alone)
+
+## 34 — Config schema cleanup + reviewer registry
+[[config-schema-refactor]](proposal-config-schema-refactor.md) [active]
+
+Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13. ⚠ **Major schema rewrite — kjør alene, ingen parallelle tasks. Backwards-compat-rollout-strategi obligatorisk** (les begge schemas, deploy alle maskiner, deretter flip wiki). Se top-level wiki-rule.
+
+---
+
 ### Layer B (parallel)
 
 ## 40 (B) — mill-finalize: lift PR decision out of mill-merge
 [[mill-finalize]](proposal-mill-finalize.md)
 
-`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash + teardown. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. Venter på 38 + 34 (mill-merge / config-konflikter).
+`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash + teardown. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. Venter på 38 + 34 (mill-merge / config-konflikter). ⚠ **Inneholder en config-key-rename-strand (`git.require-pr-to-base` → `git.require_pr_to_base`) — bruk backwards-compat-rollout** (les begge stavemåter under transition). Se top-level wiki-rule.
 
 ## 31 (B) — Simple Gemini Flash reviewer
 [gemini-reviewer]
@@ -68,7 +83,7 @@ Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries f
 ## 33 (C) — Working-dir rename + portals redesign + junction cleanup
 [[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
 
-Coupled cleanup spanning 10 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix mill-merge teardown, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Venter på 40 (mill-merge edits landet).
+Coupled cleanup spanning 10 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix mill-merge teardown, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Venter på 40 (mill-merge edits landet). ⚠ **Fjerner `hardlinks: { tasks.md: ... }` fra wiki/config.yaml — sjekk at all kode bruker `cfg.get("hardlinks", {})` (forgivable read) før wiki-flippen, ellers kjør backwards-compat-rollout.**
 
 ## 13 (C) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
