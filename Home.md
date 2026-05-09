@@ -12,56 +12,44 @@ Add `--auto` flag to mill-start. With it set, the discussion phase still does th
 
 Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md lookup as the authoritative "this is a mill-managed worktree" signal. Removes a maintenance burden (the file we hit when spawn failed before write_active_marker was called). Touches `_inplace.is_inplace`, `_spawn_core.discover_active_worktrees`, mill-spawn / mill-claim / mill-merge / mill-cleanup. Builds on task 35's helpers.
 
----
-
-### Layer B
-
-## 40 (B) — mill-finalize: lift PR decision out of mill-merge
-[[mill-finalize]](proposal-mill-finalize.md)
-
-`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash + teardown. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`.
-
----
-
-### Layer C
-
-## 33 (C) — Working-dir rename + portals redesign + junction cleanup
-[[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
-
-Coupled cleanup spanning 10 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix mill-merge teardown, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var.
-
----
-
-### Layer D
-
-## 34 (D) — Config schema cleanup + reviewer registry
+## 34 (A) — Config schema cleanup + reviewer registry
 [[config-schema-refactor]](proposal-config-schema-refactor.md)
 
 Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13.
 
 ---
 
-### Layer E
+### Layer B (parallel)
 
-## 31 (E) — Simple Gemini Flash reviewer
+## 40 (B) — mill-finalize: lift PR decision out of mill-merge
+[[mill-finalize]](proposal-mill-finalize.md)
+
+`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash + teardown. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. Venter på 38 + 34 (mill-merge / config-konflikter).
+
+## 31 (B) — Simple Gemini Flash reviewer
 [gemini-reviewer]
 
-Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota.
+Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota. Venter på 34 (registry).
 
 ---
 
-### Layer F
+### Layer C (parallel)
 
-## 13 (F) — Handler/cluster reviewer
+## 33 (C) — Working-dir rename + portals redesign + junction cleanup
+[[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
+
+Coupled cleanup spanning 10 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix mill-merge teardown, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Venter på 40 (mill-merge edits landet).
+
+## 13 (C) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
-Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker.
+Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Venter på 31.
 
 ---
 
-### Layer G (isolated — run alone)
+### Layer D (isolated — run alone)
 
-## 30 (G) — Autonomous orchestrator pipeline
+## 30 (D) — Autonomous orchestrator pipeline
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
 
-Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-D).
+Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-C).
