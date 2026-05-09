@@ -17,6 +17,11 @@ Two small mill-side fixes from the 2026-05-09 issue triage: mill-go cleanliness 
 
 Two codeguide fixes from the 2026-05-09 issue triage: codeguide root resolver must be discoverable from skills (#203), and `/codeguide-update` no-arg default must cover the full task-branch on a non-base branch (#210).
 
+## 39 (A) — mill-start question-format UX
+[mill-start-question-ux]
+
+Two improvements to mill-start's discussion phase: (1) when presenting 1-3 alternatives, the recommended option must always be number 1 — currently inconsistent, forcing the user to read all options before picking the obvious choice. (2) Cap question batches at 5; conversations have a 5-min TTL and batches of 10-12 questions stall the flow. Extra questions roll over to the next batch.
+
 ---
 
 ### Layer B
