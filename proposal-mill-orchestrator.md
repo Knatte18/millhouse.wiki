@@ -104,7 +104,7 @@ As current mill-go: batched implementers, holistic code review, self-fix rounds.
 
 ### Self-reporting in this architecture
 
-mill-self-report is auto-fired from `mill-plan` (after plan approval) and `mill-merge` (after teardown). The orchestrator does not invoke it directly — both trigger points are unchanged.
+mill-self-report is auto-fired from `mill-plan` (after plan approval) and the orchestrator (Thread B, at end of Phase 4 / Handoff). mill-merge does not self-report — only the orchestrator does. Cross-thread merges are not auto-reflected.
 
 What self-report reads (all on disk, all written by sub-agents):
 
