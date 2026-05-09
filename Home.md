@@ -34,12 +34,13 @@ Touches `plugins/mill/skills/mill-start/SKILL.md`, Phase Discussion Review step 
 ## 44 (A) — Bug-fix batch 4
 [mill-misc-fixes-4]
 
-Five small fixes from the 2026-05-09 issue triage:
+Six small fixes from the 2026-05-09 issue triage:
 - **#214** mill-go SKILL.md: replace bare `status.md` with `task/status.md` in two git-add commands
 - **#216** mill-go: cleanliness gate references nonexistent `_cleanliness` module
 - **#217** mill-go: `.claude/scheduled_tasks.lock` shows as untracked despite `.gitignore` entry — extend gitignore or move the lockfile location
 - **#221** mill-start/mill-plan SKILL.md: name the config-loading helper inline (callers shouldn't need to `inspect`)
 - **#153** (older) `_llm_claude`: `cmd /c claude` exits 1 immediately after session interrupt — investigate root cause, document, or wrap
+- mill-go TodoWrite items must include batch numbers, not just names — e.g. "Implement batch 1 (foundations)" instead of "Implement batch foundations". Makes it trivial to correlate progress with plan files (01-foundations.md, 02-…). SKILL.md tweak in mill-go's Execute loop where todos are emitted.
 
 ## 45 (A) — Machine-level config layer
 [machine-level-config]
