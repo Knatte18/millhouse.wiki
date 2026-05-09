@@ -13,7 +13,7 @@ External user hit `ActiveWorktreeNotFound` on Phase: Discussion Review when runn
 Two small mill-side fixes from the 2026-05-09 issue triage: mill-go cleanliness gate must snapshot pre-batch (#206), and `/git-pr` must enforce the task-files contract (#212).
 
 ## 37 (A) — Codeguide bug-fix batch 1
-[[codeguide-fixes-1]](proposal-codeguide-fixes-1.md) [active]
+[[codeguide-fixes-1]](proposal-codeguide-fixes-1.md) [done]
 
 Two codeguide fixes from the 2026-05-09 issue triage: codeguide root resolver must be discoverable from skills (#203), and `/codeguide-update` no-arg default must cover the full task-branch on a non-base branch (#210).
 
