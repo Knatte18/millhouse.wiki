@@ -13,7 +13,7 @@ Add `--auto` flag to mill-start. With it set, the discussion phase still does th
 Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md lookup as the authoritative "this is a mill-managed worktree" signal. Removes a maintenance burden (the file we hit when spawn failed before write_active_marker was called). Touches `_inplace.is_inplace`, `_spawn_core.discover_active_worktrees`, mill-spawn / mill-claim / mill-merge / mill-cleanup. Builds on task 35's helpers.
 
 ## 34 (A) — Config schema cleanup + reviewer registry
-[[config-schema-refactor]](proposal-config-schema-refactor.md)
+[[config-schema-refactor]](proposal-config-schema-refactor.md) [active]
 
 Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13.
 
