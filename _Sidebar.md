@@ -4,6 +4,7 @@
 
 ### Tasks
 
+- 41 (A) — mill-start --auto flag
 - [38 (B) — Drop active.slug.md marker](proposal-drop-active-marker.md)
 - [40 (B) — mill-finalize: lift PR decision out of mill-merge](proposal-mill-finalize.md)
 - [33 (C) — Working-dir rename + portals redesign + junction cleanup](proposal-mill-paths-cleanup.md)
