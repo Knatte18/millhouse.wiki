@@ -8,7 +8,7 @@
 External user hit `ActiveWorktreeNotFound` on Phase: Discussion Review when running mill-claim on a hub clone. Underlying problem: mill supports three orthogonal modes (worktree / in-place / sub-dir hub) but path resolution is scattered. Fix: two centralized helpers (`resolve_active_worktree`, `resolve_active_hub`) plus a full audit of hardcoded `container / "wts" / slug` constructions.
 
 ## 36 (A) — Bug-fix batch 3
-[[mill-misc-fixes-3]](proposal-mill-misc-fixes-3.md)
+[[mill-misc-fixes-3]](proposal-mill-misc-fixes-3.md) [active]
 
 Two small mill-side fixes from the 2026-05-09 issue triage: mill-go cleanliness gate must snapshot pre-batch (#206), and `/git-pr` must enforce the task-files contract (#212).
 
