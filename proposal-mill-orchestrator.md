@@ -102,6 +102,23 @@ As current mill-go: batched implementers, holistic code review, self-fix rounds.
 
 ---
 
+### Self-reporting in this architecture
+
+mill-self-report is auto-fired from `mill-plan` (after plan approval) and `mill-merge` (after teardown). The orchestrator does not invoke it directly — both trigger points are unchanged.
+
+What self-report reads (all on disk, all written by sub-agents):
+
+- `task/discussion.md` — Thread A's output.
+- `task/plan/` — Planner output, including `task/plan/assumptions.md` (where Planner logs guesses for ambiguities).
+- `task/reviews/*.md` — Reviewer and Fixer output for every round.
+- `task/status.md` — phase timeline + batch states.
+
+**Free-form observation channel.** Sub-agents that notice something report-worthy but lack a natural artifact (e.g. Implementer says "the brief was unclear about X", Fixer says "review finding 3 contradicted finding 5") append a one-liner to `task/notes.md`. Self-report reads `notes.md` alongside the structured artifacts. Empty/missing notes.md is fine.
+
+The orchestrator (Thread B) does NOT read notes.md — it remains lean. The file is purely a write-only channel from sub-agents to the eventual self-report invocation.
+
+---
+
 ### Blocked handling
 
 When any phase exhausts its retry budget without APPROVE:
