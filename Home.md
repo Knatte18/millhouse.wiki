@@ -17,6 +17,11 @@ Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md l
 
 Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13.
 
+## 42 (A) — millpy-vscode rework: hybrid spawn/pick + filter active editors
+[mill-vscode-rework]
+
+Default flow when invoked without args: list active worktrees that do NOT already have a VS Code window open in them, then prompt — `<Enter>` to spawn new task and open it, number to open one of the listed existing, `q` to quit. Filtering out worktrees with an active editor removes the noise (currently lists worktrees you already have open). Detection via OS-specific process query: Windows `Get-CimInstance Win32_Process -Filter "Name='Code.exe'"` cmdline-match against worktree path; POSIX via `/proc/<pid>/cmdline` or `ps -eo args`. Existing flags preserved: `--slug X` (open specific, skip prompt), `--list` (list only, no open), `--new` (spawn + open without showing the existing list). Designated cwd already honoured via `hub_relative_path` — no change there. Touches `millpy-vscode.py` only.
+
 ---
 
 ### Layer B (parallel)
