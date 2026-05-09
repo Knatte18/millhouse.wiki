@@ -37,23 +37,27 @@ Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-provider
 
 ---
 
-### Layer D (sequential — 31 first, then 13)
+### Layer D
 
 ## 31 (D) — Simple Gemini Flash reviewer
 [gemini-reviewer]
 
 Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota.
 
-## 13 (D, after 31) — Handler/cluster reviewer
+---
+
+### Layer E
+
+## 13 (E) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker.
 
 ---
 
-### Layer E (isolated — run alone)
+### Layer F (isolated — run alone)
 
-## 30 (E) — Autonomous orchestrator pipeline
+## 30 (F) — Autonomous orchestrator pipeline
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
 
 Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-D).
