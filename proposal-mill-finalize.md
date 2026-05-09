@@ -32,14 +32,31 @@ Punkt 3, 5, 6 og deler av 8 hører ikke under et skill som heter `mill-merge`. N
 | **/git-pr** | Uendret. Brukes av `mill-finalize` i PR-mode. |
 | **mill-go** | Step 5 i Handoff bytter `/mill-merge` til `/mill-finalize`. Ingen modus-decision i mill-go. |
 
+## To ortogonale flagg, ikke ett
+
+`pipeline.auto_merge` og `git.require-pr-to-base` styrer to forskjellige spørsmål:
+
+- `pipeline.auto_merge` — **NÅR** fyrer finalize? (auto fra mill-go ved Handoff, eller kun når operatør kjører `/mill-finalize`)
+- `git.require-pr-to-base` — **HVORDAN** finalize? (PR-vei eller direkte squash)
+
+Begge fire kombinasjoner er gyldige og meningsfulle:
+
+| auto_merge | require-pr-to-base | Resultat |
+|---|---|---|
+| true  | false | mill-go fyrer `/mill-finalize` → direkte squash |
+| true  | true  | mill-go fyrer `/mill-finalize` → PR opprettes |
+| false | false | operatør kjører `/mill-finalize` manuelt → direkte squash |
+| false | true  | operatør kjører `/mill-finalize` manuelt → PR opprettes |
+
+Begge flag forblir separate config-keys. Slå dem ikke sammen til ett `finalize_action`-felt — det ville miste uttrykksevne (man kan ønske manuell trigger og samtidig kreve PR).
+
 ## PR-trigger: når går vi PR-veien?
 
-PR-modus aktiveres når `mill-finalize` evaluerer ETT AV følgende til true:
+PR-modus aktiveres når `mill-finalize` evaluerer dette til true:
 
-1. `git.require-pr-to-base: true` i deep-merged config OG `parent_branch == base_branch` (i dag's logikk i mill-merge — flyttes til mill-finalize)
-2. Mid-flight override satt av operatøren — TBD-mekanisme (egnet kandidat: en `via_pr: true`-flag i `task/status.md`, satt enten manuelt eller via en liten `/mill-set-pr` skill). Out-of-scope for *implementasjonen* av denne tasken — ta som tomt stikk for fremtiden, men fang i designet at trigger-kilden skal være pluggable, ikke hardkodet til config-key-en.
+`git.require-pr-to-base: true` i deep-merged config (wiki/config.yaml + .millhouse/config.local.yaml) **OG** `parent_branch == base_branch`. Logikken er identisk med dagens mill-merge Step 5 — flyttes uendret til mill-finalize.
 
-Begge trigger-kilder evalueres på TIDSPUNKTET `mill-finalize` kjører. Ingenting "låses inn" tidligere — operatøren kan ombestemme seg helt fram til Handoff.
+Ingen mid-flight override. Hvis operatøren vil bytte mellom modi for én spesifikk task, gjøres det via en config-edit + wikipush før `mill-finalize` kjøres. Wikipush er rask nok til at det ikke er friksjon.
 
 ## Steg-rekkefølge i PR-flowen
 
@@ -73,7 +90,7 @@ Begge trigger-kilder evalueres på TIDSPUNKTET `mill-finalize` kjører. Ingentin
 - Endring av `/git-pr` internals.
 - Endring av `mill-merge-in` (kalles fortsatt fra mill-finalize OG mill-merge — `Safe to call standalone or as mill-merge's first step` per skillens egen header dekker også mill-finalize).
 - Endring av `pipeline.auto_merge` config-key — auto_merge betyr fortsatt "kjør finalization automatisk", uavhengig av om finalization ender i PR eller direkte squash.
-- Selve mid-flight-override-mekanismen (`/mill-set-pr` skill, status.md-flag, etc.) — denne tasken bare designer trigger-kilden som pluggable.
+- Mid-flight override av PR-mode er bevisst utelatt. Bytte modus for én task = config-edit + wikipush før `/mill-finalize` kjøres.
 - Mid-task `mill-merge-in`-kall fra mill-go — eksplisitt fravalgt (tasker er kortlevet og målrettet; mid-task-sync skaper bare støy).
 
 ## Future capabilities (ikke i denne tasken)
