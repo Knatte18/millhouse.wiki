@@ -84,6 +84,26 @@ Ingen mid-flight override. Hvis operatøren vil bytte mellom modi for én spesif
 - `proposal-mill-orchestrator.md` (reference-update)
 - Unit/integration tests: eksisterende mill-merge tests trenger justering når PR-grenen forsvinner; nye mill-finalize-tests for dispatch-logikken.
 
+## Strand: config-key-normalisering
+
+Fold inn i denne tasken — vi rører de samme filene uansett. Rename:
+
+- `git.require-pr-to-base` → `git.require_pr_to_base`
+- `git.base-branch` → `git.base_branch`
+
+Begrunnelse: resten av configen bruker snake_case (`auto_merge`, `branch_prefix`, `discussion_file`, alle `*_timeout`-keys). Bare `git:`-blokken stikker seg ut med kebab-case. Underscore vinner på konsistens (10+ vs 2) og gir renere Python-tilgang.
+
+Berørte filer (utover de over):
+- `plugins/codeguide/skills/codeguide-update/SKILL.md`
+- `plugins/codeguide/scripts/resolve_scope.py`
+- `plugins/codeguide/unit_tests/test-resolve-scope.py`
+- `plugins/mill/skills/git-pr/SKILL.md`
+- `plugins/mill/templates/wiki-config.yaml`
+- `specs/component/done-06-mill-merge-skills.md` (legacy-spec — oppdater for konsistens)
+- Hver `wiki/config.yaml` på operatørs maskiner — bytt nøkler ved første finalize-kjøring etter renamen, eller kjør et lite migrasjons-script.
+
+Ingen alias-shim — kebab-versjonen forsvinner samtidig som rename lander. Brekker bevisst eldre installasjoner; mill-setup oppdaterer template, og operatøren bytter sine egne `wiki/config.yaml`-keys ved første kjøring.
+
 ## Out of scope
 
 - Endring av `mill-merge`-navnet (beholdes; vi bare smalner scopen).
