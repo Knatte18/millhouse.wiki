@@ -6,7 +6,8 @@ Layers are sequential dependencies (B starts after all of A is merged, etc.). Wi
 
 **Layer A** (parallel):
 - 30 (mill-orchestrator) — scoped to mill-go skill redesign
-- 32 (mill-misc-fixes-2) — small isolated bug-fixes
+- 36 (mill-misc-fixes-3) — small isolated mill-side bug-fixes
+- 37 (codeguide-fixes-1) — codeguide-domain bug-fixes
 
 **Layer B** (after A):
 - 35 (mill-path-resolution-audit) — establishes `resolve_active_worktree` + `resolve_active_hub` helpers; would conflict with 32's path-fix in millpy-implement-holistic.py if parallel
@@ -46,6 +47,20 @@ Small independent fixes from GitHub issue triage 2026-05-08:
 - **#192** — `millpy-builder-lock.py` acquire: emit `[builder-lock] acquired by <slug>` on stdout to match the `_wiki._acquire` log pattern.
 - **#191** — `mill-spawn`: push the initial `spawn: init status for <slug>` commit and set upstream tracking (`git push --set-upstream origin <branch>`) so the first downstream `git push` from mill-plan/mill-go does not fail.
 - **#202** — `_gh_issues.detect_repo`: cwd-sensitive — when caller is in the wiki dir, `gh repo view` returns the wiki's `nameWithOwner` and every `gh issue close --repo …wiki` fails. Fix: resolve repo from `_paths.resolve_git_root()` of the hub, not cwd.
+
+## 36 (A) — Bug-fix batch 3
+[mill-misc-fixes-3]
+
+Small independent fixes from GitHub issue triage 2026-05-09:
+- **#206** — mill-go cleanliness gate flags pre-existing dirt as implementer-caused. Fix: snapshot `git status --porcelain` BEFORE invoking the implementer, only flag NEW or NEWLY-MODIFIED entries that appeared after the run. Pre-existing tracked-file modifications no longer trip the gate.
+- **#212** — `/git-pr` doesn't enforce the task-files contract — PRs created via `/git-pr` on a task branch include all of `task/` in the diff (PR #108 on NORCE-DrillingAndWells). Fix: when `task/` (or the renamed `_mill/` post-task-33) is detected on the branch, either auto-strip via cleanup commit before push, or refuse and redirect to `/mill-merge`. Recommendation: refuse + redirect — keeps PR-creation paths from diverging.
+
+## 37 (A) — Codeguide bug-fix batch 1
+[codeguide-fixes-1]
+
+Codeguide-domain fixes from GitHub issue triage 2026-05-09:
+- **#203** — Codeguide skills give the agent no obvious way to find the codeguide root in sibling-mode setups. Fix: every `codeguide-*` SKILL.md should pre-resolve the root via `${CLAUDE_PLUGIN_ROOT}/scripts/resolve.py` and inject it into the prompt context, OR the SKILL body explicitly tells the agent to run the resolver first.
+- **#210** — `/codeguide-update` no-arg invocation defaults to current git diff (staged + unstaged), which is empty after per-card commits land. End-of-task workflow runs codeguide-update before PR; default scope returns nothing. Fix: when on a non-base branch, default scope = `<parent-branch>..HEAD ∪ current-diff`. Read parent from `task/status.md` or `git merge-base origin/main HEAD`. On `main`/`master`, fall back to current-diff-only (today's behavior).
 
 ---
 
@@ -92,6 +107,10 @@ Callers that do git-ops use `resolve_active_worktree`. Callers that read state f
 
 Reproduced by external user on NORCE-DrillingAndWells repo with `mill@2.0.0`. Affects every consumer who runs mill-claim or has a sub-dir hub. See proposal for stack trace and Options A/B/C discussion (Option B = this entry's recommendation).
 
+**GitHub issues consolidated:**
+- **#205** — `millpy-review-code.py` crashes on hub_relative_path setups (canonical reproduction of the underlying bug).
+- **#207** — `millpy-abandon.py` hardcodes `wiki/active/<slug>/status.md` (line 53). After the audit lands, the helper resolves to `task/status.md` (or `_mill/status.md` post-task-33) on the active worktree across all three modes.
+
 ---
 
 ### Layer C
@@ -121,7 +140,16 @@ Coupled cleanup of working-state location, portals semantics, and hub junctions.
 
 8. **Unicode-in-output cleanup + rule.** `millpy-cleanup.py:215` prints `→` (right-arrow) which crashes on Windows default cp1252 stdout (`UnicodeEncodeError: 'charmap' codec can't encode`). `millpy-migrate-layout.py` has the same issue at lines 118, 120, 471, 483, 523, 541. Sweep every `print(...)` and `_log(...)` call across `plugins/mill/scripts/` for non-ASCII characters (arrows, check-marks, etc.) and replace with ASCII. Docstrings and comments may keep them; only output-path strings are at risk. **Add to CLAUDE.md:** rule banning Unicode in stdout/stderr/log output — Windows default cp1252 encoding crashes on it. ASCII-only for any string that may end up printed.
 
+9. **Document the task-files contract** (#213). Write `plugins/mill/doc/task-files-contract.md` formalising the invariant: per-task working state is git-tracked on the task branch, never merged to main, never written to the wiki. Pin from `mill:workflow` and `mill:mill-merge` SKILL.md. Document the recovery path (archive tag, `git fsck --lost-found`).
+
+10. **`$CLAUDE_PLUGIN_ROOT` empty in Bash subshell** (#209). Beyond #196's doc-fix in task 32, address the underlying issue: mill-setup Phase 4.7 must also set `CLAUDE_PLUGIN_ROOT` as a Windows user env var (same mechanism it already uses for `PYTHONPATH`). Update SKILL.md examples to derive plugin root from `PYTHONPATH` as fallback when `$CLAUDE_PLUGIN_ROOT` is empty.
+
 Slug renamed from `task-dir-rename` to `mill-paths-cleanup` to reflect broader scope.
+
+**GitHub issues consolidated:**
+- **#204, #208, #211** — wiki/active mechanism leaks (covered by item 2: drop wiki/active entirely).
+- **#213** — task-files contract documentation (item 9).
+- **#209** — CLAUDE_PLUGIN_ROOT subshell (item 10, deeper than #196's doc-only).
 
 ---
 
