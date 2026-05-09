@@ -31,6 +31,11 @@ Two improvements to mill-start's discussion phase: (1) when presenting 1-3 alter
 
 Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md lookup as the authoritative "this is a mill-managed worktree" signal. Removes a maintenance burden (the file we hit when spawn failed before write_active_marker was called). Touches `_inplace.is_inplace`, `_spawn_core.discover_active_worktrees`, mill-spawn / mill-claim / mill-merge / mill-cleanup. Builds on task 35's helpers.
 
+## 40 (B) — mill-finalize: lift PR decision out of mill-merge
+[[mill-finalize]](proposal-mill-finalize.md)
+
+`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash + teardown. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`.
+
 ---
 
 ### Layer C
