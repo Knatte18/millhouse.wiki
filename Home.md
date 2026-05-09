@@ -3,7 +3,7 @@
 ### Layer A (parallel)
 
 ## 41 (A) — mill-start --auto flag
-[mill-start-auto] [active]
+[mill-start-auto] [done]
 
 Add `--auto` flag to mill-start. With it set, the discussion phase still does the same thorough exploration (file scoping, ambiguity hunting, alternatives generation), but instead of presenting numbered questions to the operator and waiting, mill-start auto-picks option 1 (the recommended option, per task 39's "recommended is always #1" rule). Each auto-pick + rationale is logged to `task/discussion.md` so the operator can audit afterwards. Useful for routine tasks where the recommended choice is reliably right; combined with `pipeline.auto_merge: true` this enables full task-pipeline autonomy from claim to merge. Builds on task 39's question-format work (already done).
 
