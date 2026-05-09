@@ -126,7 +126,7 @@ llm:
 #   regardless.
 
 pipeline:
-  auto_merge: false
+  auto_merge: true
   auto_report: true
   autonomous_mode: false  # set to true by mill-autofix during autonomous runs; restored on cleanup
 
