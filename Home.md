@@ -1,29 +1,5 @@
 # Tasks
 
-### Layer A (parallel)
-
-## 35 (A) — Centralize path resolution across all three modes
-[[mill-path-resolution-audit]](proposal-mill-path-resolution-audit.md) [done]
-
-External user hit `ActiveWorktreeNotFound` on Phase: Discussion Review when running mill-claim on a hub clone. Underlying problem: mill supports three orthogonal modes (worktree / in-place / sub-dir hub) but path resolution is scattered. Fix: two centralized helpers (`resolve_active_worktree`, `resolve_active_hub`) plus a full audit of hardcoded `container / "wts" / slug` constructions.
-
-## 36 (A) — Bug-fix batch 3
-[[mill-misc-fixes-3]](proposal-mill-misc-fixes-3.md) [done]
-
-Two small mill-side fixes from the 2026-05-09 issue triage: mill-go cleanliness gate must snapshot pre-batch (#206), and `/git-pr` must enforce the task-files contract (#212).
-
-## 37 (A) — Codeguide bug-fix batch 1
-[[codeguide-fixes-1]](proposal-codeguide-fixes-1.md) [done]
-
-Two codeguide fixes from the 2026-05-09 issue triage: codeguide root resolver must be discoverable from skills (#203), and `/codeguide-update` no-arg default must cover the full task-branch on a non-base branch (#210).
-
-## 39 (A) — mill-start question-format UX
-[mill-start-question-ux] [done]
-
-Two improvements to mill-start's discussion phase: (1) when presenting 1-3 alternatives, the recommended option must always be number 1 — currently inconsistent, forcing the user to read all options before picking the obvious choice. (2) Cap question batches at 5; conversations have a 5-min TTL and batches of 10-12 questions stall the flow. Extra questions roll over to the next batch.
-
----
-
 ### Layer B
 
 ## 38 (B) — Drop active.slug.md marker
