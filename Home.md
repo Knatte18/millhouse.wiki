@@ -3,7 +3,7 @@
 ### Layer A (parallel)
 
 ## 35 (A) — Centralize path resolution across all three modes
-[[mill-path-resolution-audit]](proposal-mill-path-resolution-audit.md) [active]
+[[mill-path-resolution-audit]](proposal-mill-path-resolution-audit.md) [done]
 
 External user hit `ActiveWorktreeNotFound` on Phase: Discussion Review when running mill-claim on a hub clone. Underlying problem: mill supports three orthogonal modes (worktree / in-place / sub-dir hub) but path resolution is scattered. Fix: two centralized helpers (`resolve_active_worktree`, `resolve_active_hub`) plus a full audit of hardcoded `container / "wts" / slug` constructions.
 
