@@ -41,6 +41,11 @@ Five small fixes from the 2026-05-09 issue triage:
 - **#221** mill-start/mill-plan SKILL.md: name the config-loading helper inline (callers shouldn't need to `inspect`)
 - **#153** (older) `_llm_claude`: `cmd /c claude` exits 1 immediately after session interrupt — investigate root cause, document, or wrap
 
+## 45 (A) — Machine-level config layer
+[machine-level-config]
+
+Add a third deep-merge layer between wiki/config.yaml and `.millhouse/config.local.yaml` (per-worktree). The new layer at `~/.millhouse/config.yaml` is true per-machine config — write once on Gaming-PC vs NORCE-PC, and all current and future worktrees pick it up. Removes the friction of editing every worktree's local config when you want to switch reviewer modes (e.g. cluster-gemini on Gaming-PC, sonnet on NORCE-PC). Touches `_config.load_config` (one extra read + merge) and mill-setup (optional prompt to seed the file on first machine run). No migration — missing file = layer falls away, existing setups keep working.
+
 ---
 
 ### Layer B (parallel)
