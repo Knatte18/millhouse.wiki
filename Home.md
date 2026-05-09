@@ -22,10 +22,24 @@ Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-provider
 
 Default flow when invoked without args: list active worktrees that do NOT already have a VS Code window open in them, then prompt — `<Enter>` to spawn new task and open it, number to open one of the listed existing, `q` to quit. Filtering out worktrees with an active editor removes the noise (currently lists worktrees you already have open). Detection via OS-specific process query: Windows `Get-CimInstance Win32_Process -Filter "Name='Code.exe'"` cmdline-match against worktree path; POSIX via `/proc/<pid>/cmdline` or `ps -eo args`. Existing flags preserved: `--slug X` (open specific, skip prompt), `--list` (list only, no open), `--new` (spawn + open without showing the existing list). Designated cwd already honoured via `hub_relative_path` — no change there. Touches `millpy-vscode.py` only.
 
-## 43 (A) — Discussion-review gaps in batches
+## 43 (A) — Discussion-review gaps in batches + NOTE-finding handling
 [discussion-review-gap-batching]
 
-mill-start's Phase: Discussion Review currently presents each `GAPS_FOUND` finding one at a time and waits for user response between each. Should batch instead — present up to 5 gaps at once, wait for user to answer all five, then update discussion.md and continue to the next batch (any remaining gaps roll over). Matches task 39's question-batching rule (max 5 per batch, recommended option always #1). Touches `plugins/mill/skills/mill-start/SKILL.md`, Phase Discussion Review step 5. Builds on task 39's UX work.
+Two related fixes to mill-start's Phase: Discussion Review:
+- Currently presents each `GAPS_FOUND` finding one at a time. Should batch instead — present up to 5 gaps at once, wait for user to answer all five, then update discussion.md and continue (remaining gaps roll over). Matches task 39's question-batching rule (max 5 per batch, recommended option always #1).
+- #222: undefined behavior for NOTE-findings on APPROVE verdict. SKILL.md spec what to do with NOTEs (likely: write to discussion.md as informational, do not block APPROVE).
+
+Touches `plugins/mill/skills/mill-start/SKILL.md`, Phase Discussion Review step 5 + APPROVE branch. Builds on task 39's UX work.
+
+## 44 (A) — Bug-fix batch 4
+[mill-misc-fixes-4]
+
+Five small fixes from the 2026-05-09 issue triage:
+- **#214** mill-go SKILL.md: replace bare `status.md` with `task/status.md` in two git-add commands
+- **#216** mill-go: cleanliness gate references nonexistent `_cleanliness` module
+- **#217** mill-go: `.claude/scheduled_tasks.lock` shows as untracked despite `.gitignore` entry — extend gitignore or move the lockfile location
+- **#221** mill-start/mill-plan SKILL.md: name the config-loading helper inline (callers shouldn't need to `inspect`)
+- **#153** (older) `_llm_claude`: `cmd /c claude` exits 1 immediately after session interrupt — investigate root cause, document, or wrap
 
 ---
 
