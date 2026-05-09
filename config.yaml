@@ -131,28 +131,36 @@ pipeline:
   autonomous_mode: false  # set to true by mill-autofix during autonomous runs; restored on cleanup
 
 # ---------------------------------------------------------------------------
-# Layer 02: review settings
+# Layer 02: reviewer roles
 # ---------------------------------------------------------------------------
+# Reviewer names reference wiki/reviewers.yaml entries. Skip semantics:
+# rounds: 0 OR reviewer: null → skip the scope.
 
-review:
-  discussion:
-    rounds: 2
-    holistic: sonnetmax_tool    # reviewer module suffix; MODE must be "tool-use" — relevant files are unknowable in advance
+roles:
+  discussion-review:
+    holistic:
+      rounds: 2
+      reviewer: sonnetmax_tool
 
-  plan:
-    rounds: 3
-    batch: null                 # per-batch reviewer; MODE must be "bulk". null = skip per-batch (holistic must be set)
-    holistic: sonnetmax         # holistic reviewer; MODE must be "bulk"
+  plan-review:
+    batch:
+      rounds: 3
+      reviewer: null
+    holistic:
+      rounds: 3
+      reviewer: sonnetmax
 
-  code:
-    rounds: 3
-    reviewer: sonnetmax         # reviewer module suffix; MODE must be "bulk"
-    holistic: true              # run one end-of-task holistic code review after all batches approve
-    per_batch: false            # false = skip per-batch code review; holistic gate is independent
-    self_fix_rounds: 2          # how many times the implementer self-fixes a failing `verify:` before reporting stuck
-    holistic_rounds: 1          # max holistic fix rounds before blocking
-    holistic_effort: max        # effort passed to holistic review call; set to medium/low to reduce rate-limit risk on large tasks
-    diff_scope_threshold: 0.25  # per-batch diff/file char ratio below which git diff is used instead of full file content
+  code-review:
+    batch:
+      rounds: 3
+      reviewer: sonnetmax
+    holistic:
+      rounds: 1
+      reviewer: sonnetmax
+    diff_scope_threshold: 0.25
+
+  implementer:
+    self_fix_rounds: 2
 
 # ---------------------------------------------------------------------------
 # Notifications
