@@ -21,43 +21,52 @@ Two codeguide fixes from the 2026-05-09 issue triage: codeguide root resolver mu
 
 ### Layer B
 
-## 33 (B) — Working-dir rename + portals redesign + junction cleanup
+## 38 (B) — Drop active.slug.md marker
+[[drop-active-marker]](proposal-drop-active-marker.md)
+
+Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md lookup as the authoritative "this is a mill-managed worktree" signal. Removes a maintenance burden (the file we hit when spawn failed before write_active_marker was called). Touches `_inplace.is_inplace`, `_spawn_core.discover_active_worktrees`, mill-spawn / mill-claim / mill-merge / mill-cleanup. Builds on task 35's helpers.
+
+---
+
+### Layer C
+
+## 33 (C) — Working-dir rename + portals redesign + junction cleanup
 [[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
 
 Coupled cleanup spanning 10 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix mill-merge teardown, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var.
 
 ---
 
-### Layer C
+### Layer D
 
-## 34 (C) — Config schema cleanup + reviewer registry
+## 34 (D) — Config schema cleanup + reviewer registry
 [[config-schema-refactor]](proposal-config-schema-refactor.md)
 
 Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13.
 
 ---
 
-### Layer D
+### Layer E
 
-## 31 (D) — Simple Gemini Flash reviewer
+## 31 (E) — Simple Gemini Flash reviewer
 [gemini-reviewer]
 
 Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota.
 
 ---
 
-### Layer E
+### Layer F
 
-## 13 (E) — Handler/cluster reviewer
+## 13 (F) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker.
 
 ---
 
-### Layer F (isolated — run alone)
+### Layer G (isolated — run alone)
 
-## 30 (F) — Autonomous orchestrator pipeline
+## 30 (G) — Autonomous orchestrator pipeline
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
 
 Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-D).
