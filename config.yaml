@@ -113,7 +113,7 @@ llm:
   bulk_timeout: 900          # run_bulk — per-batch reviews; covers effort max with cold cache (#83)
   holistic_timeout: 1800          # holistic plan/code review (5–10× per-batch prompt size, #80)
   tool_use_timeout: 900      # run_tool_use — reviews with Read/Grep/Glob
-  implementer_timeout: 3600  # run_implementer — mill-go per-batch worker
+  implementer_timeout: 1800  # run_implementer — mill-go per-batch worker. 30 min is a reasonable stuck-signal; batches that genuinely need more should be split via re-plan, not given longer leashes.
 
 # ---------------------------------------------------------------------------
 # Layer 03: mill-go pipeline
