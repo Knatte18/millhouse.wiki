@@ -28,6 +28,18 @@ sonnetmedium:
   model: claude-sonnet-4-6
   effort: medium
 
+opusmax:
+  type: single
+  provider: claude
+  model: claude-opus-4-7
+  effort: max
+
+opusmedium:
+  type: single
+  provider: claude
+  model: claude-opus-4-7
+  effort: medium
+
 g25flash:
   type: single
   provider: gemini
