@@ -42,7 +42,7 @@ Fixes accumulated from the 2026-05-09 og 2026-05-11 issue triages:
 - **#235** `plugins/mill/templates/wiki-config.yaml` ute av synk med produksjon. Fjern `hardlinks:`-block (broken internal links, vi bruker `.wiki/Home.md` direkte), sync `junctions:` til `.wiki:` (kort path), fjern `Layer 02/03/04` subheading-relikvier i kommentarer. Sjekk at `_setup.create_hub_links` håndterer fravær gracefully via `cfg.get("hardlinks", {})`. Dokumenter template-mirror-rulen i CLAUDE.md eller mill-setup SKILL.md.
 
 ## 45 (A) — Machine-level config layer
-[machine-level-config]
+[machine-level-config] [active]
 
 Add a third deep-merge layer between wiki/config.yaml and `.millhouse/config.local.yaml` (per-worktree). The new layer at `~/.millhouse/config.yaml` is true per-machine config — write once on Gaming-PC vs NORCE-PC, and all current and future worktrees pick it up. Removes the friction of editing every worktree's local config when you want to switch reviewer modes (e.g. cluster-gemini on Gaming-PC, sonnet on NORCE-PC). Touches `_config.load_config` (one extra read + merge) and mill-setup (optional prompt to seed the file on first machine run). No migration — missing file = layer falls away, existing setups keep working.
 
