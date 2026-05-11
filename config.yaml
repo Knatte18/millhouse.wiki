@@ -1,12 +1,15 @@
 # wiki/config.yaml — shared configuration for the millhouse hub.
 #
-# Layer 01 keys (task management) and Layer 02 keys (review API) live here.
+# Owned by the wiki repo. Applies to every clone of this hub.
 # Local non-secret overrides go in .millhouse/config.local.yaml (gitignored).
+# Secrets belong in .env at the repo root, not here.
+#
+# Review roles live under `roles:`. Reviewer names reference wiki/reviewers.yaml.
+# Skip semantics: rounds: 0 OR reviewer: null → skip the scope.
 
 # ---------------------------------------------------------------------------
 # Repo identity
 # ---------------------------------------------------------------------------
-# See template wiki-config.yaml for documentation.
 
 repo:
   short_name: MH
@@ -14,72 +17,23 @@ repo:
 # ---------------------------------------------------------------------------
 # Junctions
 # ---------------------------------------------------------------------------
-# Each entry is `<junction-path>: <target-template>`.
-#   junction-path   — where the junction is created (relative to the worktree
-#                     root).
-#   target-template — where the junction points, with tokens substituted.
-#
-# Token-scope filter: `_setup.create_hub_links` creates ALL entries in every
-# worktree (hub, mill-setup, mill-spawn, mill-claim). Entries whose target
-# template references a token absent from the caller's token map are silently
-# skipped — <SLUG> entries are skipped by mill-setup (no slug available) and
-# created by mill-spawn / mill-claim (slug present). <SLUG> parameterizes the
-# target; it does not restrict which tool creates the entry.
-#
-# Tokens (substituted verbatim as strings; trailing "_PATH" marks paths):
-#   Paths (absolute, always resolvable):
-#     <HUB_PATH>        — the primary clone (repo root). Resolved via git
-#                         even when the caller runs from a subfolder.
-#     <CWD_PATH>        — cwd at resolution time.
-#     <CONTAINER_PATH>  — grandparent of hub/ (holds hub/, wiki/, portals/,
-#                         worktrees/). Resolved via _paths.resolve_container_path.
-#     <WIKI_PATH>       — the wiki clone. Default:
-#                         _sibling.resolve_path('wiki', repo_root) —
-#                         hub-form yields <CONTAINER_PATH>/wiki/,
-#                         prefix-form yields <CONTAINER_PATH>/<REPO>.wiki/.
-#                         Override via .millhouse/config.local.yaml → wiki_path:.
-#   Names (strings):
-#     <REPO>  — short repo name from origin URL (e.g. "millhouse").
-#     <SLUG>  — task slug. Filtered out (entry skipped) when not supplied.
-#
-# Current layout:
-#   .wiki     — maps to <WIKI_PATH>; created in every worktree (hub + task).
-#               IDE/terminal shortcut to the wiki from any worktree.
-#   .active   — maps to <WIKI_PATH>/active/<SLUG>/; created in task worktrees
-#               only (requires <SLUG>). Points to the wiki state dir for the
-#               current task. The hub's .active junction is recreated by
-#               mill-spawn/mill-claim to point to the newly active task.
-#
-# Junctions are IDE/terminal convenience — scripts always resolve to the
-# real wiki path and never treat the junction as authoritative.
+# Each entry: `<junction-path>: <target-template>`.
+# Scope inferred from token presence:
+#   * Target contains <SLUG>   → per-worktree; created by mill-spawn.
+#   * Target has no <SLUG>     → hub-scope; created by mill-setup.
+# Tokens: <WIKI_PATH>, <CONTAINER_PATH>, <HUB_PATH>, <REPO>, <SLUG>.
+# Junctions are IDE/terminal convenience — scripts always resolve paths
+# via _paths.py, never via the link paths themselves.
 
 junctions:
   .wiki: <WIKI_PATH>
   .active: <WIKI_PATH>/active/<SLUG>/
 
 # ---------------------------------------------------------------------------
-# Hardlinks
-# ---------------------------------------------------------------------------
-# Each entry: `<link-path>: <target-template>`.
-# Created by mill-setup at hub root. Same token substitution as junctions.
-# Entries are automatically added to .gitignore so they are never committed.
-# Windows hardlinks require source and target on the same volume.
-
-hardlinks:
-  tasks.md: <WIKI_PATH>/Home.md
-
-# ---------------------------------------------------------------------------
 # mill-spawn
 # ---------------------------------------------------------------------------
 # branch_prefix — prepended directly to the slug (no separator added).
 #   Include any separator in the prefix itself, e.g. "hanf/" → "hanf/<slug>".
-#   Empty string → branch == slug. Typical value per developer is their
-#   initials or short nick followed by "/", e.g. "hanf/".
-# worktrees_dir (optional) — absolute path, or a <CONTAINER_PATH>/<REPO>.worktrees
-#   token template to override the default. Omit to use the default from
-#   _sibling.resolve_path('worktrees', repo_root) — hub-form yields
-#   <CONTAINER_PATH>/worktrees/, prefix-form yields
-#   <CONTAINER_PATH>/<REPO>.worktrees/. mill-spawn creates missing parents.
 
 spawn:
   branch_prefix: "hanf/"
@@ -93,7 +47,7 @@ spawn:
 #   base-branch: main          # branch to target; defaults to main if absent
 
 # ---------------------------------------------------------------------------
-# Layer 02: file-path templates (relative to active worktree root)
+# File-path templates (relative to active worktree root)
 # ---------------------------------------------------------------------------
 
 paths:
@@ -104,26 +58,23 @@ paths:
 # ---------------------------------------------------------------------------
 # LLM-provider timeouts (seconds)
 # ---------------------------------------------------------------------------
-# Model selection and effort live inside the named reviewer/implementer
-# modules (e.g. _reviewer_sonnetmax.py, _implementer_sonnet.py). This
-# section controls only timeout budgets; mill-go reads implementer_timeout
-# when invoking run_implementer. _review_plan.run and _review_code.run read
-# bulk_timeout (per-batch calls) and holistic_timeout (holistic reviews).
+# Model selection and effort live inside the named reviewer modules (e.g.
+# sonnetmax, sonnetmedium) declared in wiki/reviewers.yaml. This section
+# controls only timeout budgets.
+
 llm:
-  bulk_timeout: 900          # run_bulk — per-batch reviews; covers effort max with cold cache (#83)
-  holistic_timeout: 1800          # holistic plan/code review (5–10× per-batch prompt size, #80)
-  tool_use_timeout: 900      # run_tool_use — reviews with Read/Grep/Glob
-  implementer_timeout: 1800  # run_implementer — mill-go per-batch worker. 30 min is a reasonable stuck-signal; batches that genuinely need more should be split via re-plan, not given longer leashes.
+  bulk_timeout: 900          # per-batch reviews; covers effort max with cold cache (#83)
+  holistic_timeout: 1800     # holistic plan/code review (5–10× per-batch prompt size, #80)
+  tool_use_timeout: 900      # reviews with Read/Grep/Glob
+  implementer_timeout: 1800  # mill-go per-batch worker
 
 # ---------------------------------------------------------------------------
-# Layer 03: mill-go pipeline
+# mill-go pipeline
 # ---------------------------------------------------------------------------
 # auto_merge — if true, mill-go invokes /mill-merge automatically after
-#   every batch approves and self-report completes. Set false to keep
-#   merges explicit.
+#   every batch approves and self-report completes.
 # auto_report — if true, mill-plan + mill-go auto-fire /mill-self-report
-#   at end-of-work. The skill's manual invocation path always works
-#   regardless.
+#   at end-of-work. The skill's manual invocation path always works.
 
 pipeline:
   auto_merge: true
@@ -131,35 +82,40 @@ pipeline:
   autonomous_mode: false  # set to true by mill-autofix during autonomous runs; restored on cleanup
 
 # ---------------------------------------------------------------------------
-# Layer 02: review settings
+# Reviewer roles
 # ---------------------------------------------------------------------------
+# Reviewer names reference wiki/reviewers.yaml entries.
+# Skip semantics: rounds: 0 OR reviewer: null → skip that scope.
 
-review:
-  discussion:
-    rounds: 2
-    holistic: sonnetmax_tool    # reviewer module suffix; MODE must be "tool-use" — relevant files are unknowable in advance
+roles:
+  discussion-review:
+    holistic:
+      rounds: 2
+      reviewer: sonnetmax_tool
 
-  plan:
-    rounds: 3
-    batch: null                 # per-batch reviewer; MODE must be "bulk". null = skip per-batch (holistic must be set)
-    holistic: sonnetmax         # holistic reviewer; MODE must be "bulk"
+  plan-review:
+    batch:
+      rounds: 0
+      reviewer: null
+    holistic:
+      rounds: 3
+      reviewer: sonnetmax
 
-  code:
-    rounds: 3
-    reviewer: sonnetmax         # reviewer module suffix; MODE must be "bulk"
-    holistic: true              # run one end-of-task holistic code review after all batches approve
-    per_batch: false            # false = skip per-batch code review; holistic gate is independent
-    self_fix_rounds: 2          # how many times the implementer self-fixes a failing `verify:` before reporting stuck
-    holistic_rounds: 1          # max holistic fix rounds before blocking
-    holistic_effort: max        # effort passed to holistic review call; set to medium/low to reduce rate-limit risk on large tasks
-    diff_scope_threshold: 0.25  # per-batch diff/file char ratio below which git diff is used instead of full file content
+  code-review:
+    batch:
+      rounds: 0
+      reviewer: null
+    holistic:
+      rounds: 1
+      reviewer: sonnetmax
+    diff_scope_threshold: 0.25
+
+  implementer:
+    self_fix_rounds: 2
 
 # ---------------------------------------------------------------------------
 # Notifications
 # ---------------------------------------------------------------------------
-# backend — module name (`_notify_<backend>.py`) to route notify() calls
-#   through. `stdout` writes one line per event to stderr; future
-#   backends (toast, slack, email) are additive.
 
 notify:
   backend: stdout
@@ -167,9 +123,6 @@ notify:
 # ---------------------------------------------------------------------------
 # mill-groom: backlog cleanup thresholds
 # ---------------------------------------------------------------------------
-# brevity-threshold-lines — entries with body line count above this are
-#   flagged as long and presented as shorten/extract candidates.
-# brevity-threshold-chars — same check by character count.
 
 groom:
   brevity-threshold-lines: 5
