@@ -60,7 +60,7 @@ Add a third deep-merge layer between wiki/config.yaml and `.millhouse/config.loc
 ### Layer A2 (isolated — schema-coupled, run alone)
 
 ## 34 — Config schema cleanup + reviewer registry
-[[config-schema-refactor]](proposal-config-schema-refactor.md) [done]
+[[config-schema-refactor]](proposal-config-schema-refactor.md) [active]
 
 Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13. ⚠ **Major schema rewrite — kjør alene, ingen parallelle tasks. Backwards-compat-rollout-strategi obligatorisk** (les begge schemas, deploy alle maskiner, deretter flip wiki). Se top-level wiki-rule.
 
