@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 ### Layer A (parallel)
 
 ## 43 (A) — Discussion-review gaps in batches + NOTE-finding handling
-[discussion-review-gap-batching] [done]
+[discussion-review-gap-batching] [active]
 
 Two related fixes to mill-start's Phase: Discussion Review:
 - Currently presents each `GAPS_FOUND` finding one at a time. Should batch instead — present up to 5 gaps at once, wait for user to answer all five, then update discussion.md and continue (remaining gaps roll over). Matches task 39's question-batching rule (max 5 per batch, recommended option always #1).
