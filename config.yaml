@@ -99,7 +99,7 @@ roles:
       reviewer: null
     holistic:
       rounds: 3
-      reviewer: sonnetmedium
+      reviewer: sonnetmax
 
   code-review:
     batch:
