@@ -100,3 +100,8 @@ Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-review
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
 
 Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-C).
+
+## Home.md state machine + split mill-merge teardown into mill-cleanup
+[[home-md-states-teardown-split]](proposal-home-md-states-teardown-split.md)
+
+Utvid Home.md state-maskinen fra [active]/[done] til [active]/[ready-to-merge]/[pr-pending]/[done]/[abandoned] slik at mill-go's premature [done]-flip elimineres. Samtidig flytt mill-merge sitt teardown-ansvar (steg 8-10: worktree, branch, portal, active-dir) over til mill-cleanup, som kjøres fra parent og kan trygt fjerne child-worktrees. mill-cleanup absorberer også PR-reap: poll gh pr view for [pr-pending] tasks og finalize teardown når PR er merged. Fjerner self-deleting-worktree-design-smellen og lar mill-go's self-report se kildefiler. Blokker task 40 (mill-finalize).

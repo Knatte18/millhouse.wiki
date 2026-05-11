@@ -16,3 +16,4 @@
 - [33 (C) — Working-dir rename + portals redesign + junction cleanup](proposal-mill-paths-cleanup.md)
 - [13 (C) — Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
+- [Home.md state machine + split mill-merge teardown into mill-cleanup](proposal-home-md-states-teardown-split.md)
