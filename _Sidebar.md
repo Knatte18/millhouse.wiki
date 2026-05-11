@@ -8,6 +8,7 @@
 - 44 (A) — Bug-fix batch 4
 - 45 (A) — Machine-level config layer
 - [46 (A) — Home.md state machine + split mill-merge teardown into mill-cleanup](proposal-home-md-states-teardown-split.md)
+- 47 (A) — mill-merge-in: allowlist for known-broken pre-existing test failures
 - 31 (A) — Simple Gemini Flash reviewer
 - [40 (B) — mill-finalize: lift PR decision out of mill-merge](proposal-mill-finalize.md)
 - [33 (C) — Working-dir rename + portals redesign + junction cleanup](proposal-mill-paths-cleanup.md)
