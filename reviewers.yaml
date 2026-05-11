@@ -28,12 +28,12 @@ sonnetmedium:
   model: claude-sonnet-4-6
   effort: medium
 
-gemini_flash:
+g25flash:
   type: single
   provider: gemini
   model: gemini-2.5-flash
 
-gemini_flash_tool:
+g25flash_tool:
   type: single
   provider: gemini
   model: gemini-2.5-flash
