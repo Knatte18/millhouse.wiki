@@ -177,6 +177,17 @@ B's only decisions: which subagent to spawn next, and whether to advance or retr
 
 ---
 
+## Context-budget evidence (real-world observation, 2026-05-11)
+
+Builder hit ~75/200k tokens in a single mill-go/mill-merge run. Confirms the "B must never read source files" principle and identifies concrete fix-targets that should land alongside this redesign:
+
+1. **`millpy-implement.py` dumps subprocess output to stdout.** Every `[subprocess] spawn argv=…` line lands in Builder context. Three implementers × ~50 noise lines each = significant token burn. Builder only needs the final JSON report line. **Fix:** mirror `millpy-bg.py` — write all subprocess + intermediate output to a log file under `task/.logs/` (or similar), emit only the JSON sentinel line to stdout. Builder reads stdout's last non-empty line; the log file is for human / self-report consumption.
+2. **`millpy-bg.py` polling tail-output.** The current poll-and-tail pattern also produces noise. Either replace polling with a single blocking wait for the `[mill-bg] EXIT` sentinel and then read only the JSON summary line, or accept polling but ensure poll-output is filtered to the summary line only.
+3. **Skill-loading bloat.** One mill-go session loaded 8 skills (mill-go, mill-workflow, mill-conversation, mill-receiving-review, mill-merge, mill-merge-in, mill-self-report, millhouse-issue) — each hundreds of tokens. The Thread B redesign reduces this: B loads only the orchestrator skill + whatever skills its subagents need (not B itself). Each subagent loads only the one skill it executes.
+4. **Debug-round amplification.** Failed merge-lock writes, Home.md-revert detours (covered by task 46), and ad-hoc Python invocations to debug `sync_pull` slug-argument cost full additional turns each. Cleaner gate-failures (task 46's status.md-as-fasit principle) reduce the need for these ad-hoc debug rounds in the steady state.
+
+These four together — log-not-stdout for `millpy-implement.py`, summary-only for `millpy-bg.py`, skill loading scoped to the executing subagent, and the task-46 cleanup — are what make Sonnet a realistic Thread B over a full task lifecycle. Without them, Thread B's context budget evaporates even though B "never reads source files" on paper.
+
 ## Open questions
 
 - Does mill-start need a schema change for the new discussion.md fields, or is it additive (old hubs work, new fields optional)?
