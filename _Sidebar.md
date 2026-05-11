@@ -16,3 +16,4 @@
 - [13 (C) — Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
+- [Bug-fix batch 5 (post-44 triage)](proposal-mill-misc-fixes-5.md)
