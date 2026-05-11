@@ -66,6 +66,11 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 
 2026-05-11: LLM-tråd improviserte `cd .wiki && git pull --ff-only` istedenfor å bruke `_wiki.sync_pull(wiki_path)`. Det utløste en kjede der `git rev-parse` returnerte wiki-rot, `millpy-bg` skrev bg-log til `wiki/.scratch/`, `_sibling.resolve_path('wiki', wiki)` returnerte `wiki.wiki`, og bg-loggen ble pushet til wiki origin. Production-kode bryter ikke regelen — tråd-instruksjonene er ikke streng nok. Fix-scope (ingen `.gitignore`-plaster — symptomet skal forsvinne, ikke skjules): (a) one-time `git rm` av den allerede pushede log-filen, (b) `_paths.resolve_git_root` halter når cwd er inni wiki — load-bearing fix som gjør resten umulig, (c) `_sibling.resolve_path` defensiv check (belt-and-suspenders), (d) CLAUDE.md eksplisitt invariant, (e) LLM-tråd anti-pattern dokumentasjon med tabell `cd .wiki/` → `_wiki.sync_pull` / `git -C <wiki_path>` i CLAUDE.md + headers i hver wiki-touching SKILL.md, (f) regression-test som auditerer prod-kode for `cd .wiki` / `os.chdir`-into-wiki.
 
+## 50 (A) — Bug-fix batch 5 (post-44 triage)
+[[mill-misc-fixes-5]](proposal-mill-misc-fixes-5.md)
+
+Bugs identifisert etter at 44 ble spawnet og scope-låst. Tre strands: **#237** mill-start/plan max_review_rounds leser stale `review.*`-skjema istedenfor `roles.*` (port-bug fra task 34); **#238** `_status.update_field` strict-key kollisjon med auto-mode `blocked_reason`-flow (template mangler key eller helper trenger `add_if_missing`-flag); **#239** mill-start SKILL.md doc-bug (sier reviews i `<worktree_root>/reviews/` men er `task/reviews/`). Pluss observasjon: 14 stale worktrees i wts/ etter mill-merge-failures — rydd via mill-cleanup, langsiktig dekket av 46.
+
 ## 31 (A) — Simple Gemini Flash reviewer
 [gemini-reviewer]
 
@@ -109,7 +114,3 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
 
 
-## Bug-fix batch 5 (post-44 triage)
-[[mill-misc-fixes-5]](proposal-mill-misc-fixes-5.md)
-
-Bugs identifisert etter at 44 ble spawnet og scope-lost. Tre strands: #237 mill-start/plan max_review_rounds leser stale review.*-skjema istedenfor roles.* (port-bug fra task 34), #238 _status.update_field strict-key kollisjon med auto-mode blocked_reason-flow (template mangler key eller helper trenger add_if_missing-flag), #239 mill-start SKILL.md doc-bug: sier reviews i worktree_root/reviews/ men er task/reviews/. Pluss observasjon: 14 stale worktrees i wts/ etter mill-merge-failures - rydd via mill-cleanup, langsiktig dekket av 46.
