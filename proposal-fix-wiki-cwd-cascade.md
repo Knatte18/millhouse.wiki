@@ -12,7 +12,9 @@
 6. `load_config` feiler → `ReviewError: Missing config at C:\Code\millhouse\wiki.wiki\config.yaml`
 7. Bg-loggen ble pushet til wiki origin ved neste `mill-wiki-push` fordi `wiki/.gitignore` mangler `.scratch/`-entry
 
-Audit av kodebasen (2026-05-11): **ingen produksjonskode setter cwd til wiki** — verken via `cd`, `os.chdir`, eller `cwd=<wiki>` i subprocess-kall. Alle wiki-mutasjoner går via `git -C <wiki_path>` patternet i `_wiki.write_commit_push`. Kjedereaksjonen må derfor ha kommet fra **operator-state** (shell-`cd .wiki/`, eller CC-sessjon startet med cwd inni wiki) — koden er ren, men håndhever ikke invariantet.
+Audit av kodebasen (2026-05-11): **ingen produksjonskode setter cwd til wiki** — verken via `cd`, `os.chdir`, eller `cwd=<wiki>` i subprocess-kall. Alle wiki-mutasjoner går via `git -C <wiki_path>` patternet i `_wiki.write_commit_push`.
+
+**Faktisk kilde (operator-rapportert 2026-05-11):** En LLM-tråd improviserte `cd .wiki && git pull --ff-only` istedenfor å bruke `_wiki.sync_pull(wiki_path)`. Tråden valgte den mest "kjente" shell-konvensjonen (cd + git) i stedet for å lese helper-API-et. Koden er ren — tråd-instruksjonene er ikke streng nok.
 
 ## Prinsipp
 
@@ -33,7 +35,19 @@ Når kalt med `repo_root` som ALLEREDE er wiki-en, returnerer den `wiki.wiki` (p
 Eksplisitt rule under "Path invariants":
 > **cwd er alltid cwd, og scripts skal aldri rewrite den.** Wiki-mutasjoner går via `git -C <wiki_path>` (eller `_wiki.write_commit_push`) — aldri ved å sette cwd til wiki. Hvis et script oppdager at cwd er inni wiki, er det en operator-feil og scriptet skal halte med klar feilmelding.
 
-### e. Test
+### e. LLM-tråd anti-pattern dokumentasjon
+Legg til en eksplisitt **"Wiki interaksjoner"**-seksjon i CLAUDE.md som lister anti-patterns og deres riktige erstatninger:
+
+| Anti-pattern | Riktig erstatning |
+|---|---|
+| `cd .wiki/ && git pull --ff-only` | `_wiki.sync_pull(wiki_path)` |
+| `cd .wiki/ && git <anything>` | `git -C <wiki_path> <anything>` |
+| `cd .wiki/ && cat <file>` | `read_text(wiki_path / "<file>")` |
+| `cwd=<wiki_path>` i subprocess | `cwd=<task_worktree>` + `git -C <wiki_path>` |
+
+I tillegg: hver SKILL.md som dokumenterer wiki-interaksjon (mill-start, mill-plan, mill-go, mill-merge, mill-wiki-push, mill-setup, mill-claim, mill-spawn) får en kort note "Wiki access: never `cd .wiki/`. Use the documented helpers." Plassert i toppen av SKILL.md sammen med andre invariants.
+
+### f. Test
 Unit-test som walker `plugins/mill/scripts/` og `plugins/mill/skills/` for `cd .wiki` / `cd <wiki>` / `os.chdir(.*wiki)` / `cwd=.*wiki` — feiler om noen havner inn senere. Lett å skrive med Grep-tool.
 
 ## Open questions
