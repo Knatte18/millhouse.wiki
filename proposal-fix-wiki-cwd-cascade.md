@@ -22,14 +22,16 @@ Audit av kodebasen (2026-05-11): **ingen produksjonskode setter cwd til wiki** �
 
 ## Fix-scope
 
-### a. wiki/.gitignore += .scratch/ (defensiv)
-2 linjer i wiki/.gitignore + `git rm --cached` på `wiki/.scratch/bg-20260511-103712-review-discussion-r1.log` som allerede er pushet til origin. Fanger bg-logger uansett hvor de kommer fra.
+### a. One-time cleanup
+`git rm` på `wiki/.scratch/bg-20260511-103712-review-discussion-r1.log` som allerede er pushet til origin. **Ikke** legg `.scratch/` til `wiki/.gitignore` — det ville skjult symptomet. Når (b) og (c) fungerer kan bg-loggen aldri ende i wiki igjen.
 
-### b. `_sibling.resolve_path` bug (root-cause-fix)
-Når kalt med `repo_root` som ALLEREDE er wiki-en, returnerer den `wiki.wiki` (prefix-form). Fiks: detect `repo_root.name == "wiki"` eller `repo_root` matcher faktisk wiki-remote-URL → raise `ValueError("resolve_path called from wiki repo — wiki cannot resolve its own wiki path")` istedet for å produsere et tull-path. Samme fix i `_paths.resolve_wiki_path`.
+### b. `_paths.resolve_git_root` halter inni wiki (load-bearing fix)
+Detekter at returverdien fra `git rev-parse --show-toplevel` matcher wiki-pathen og raise `RuntimeError("cwd is inside wiki — scripts must run from a task worktree or main repo, not wiki")`. Wiki-detection: `_paths.resolve_git_root()` resolveres til en path, og hvis den matcher `_paths.resolve_wiki_path(container)` eller `repo_root.name == "wiki"`, halt. Plassert i `_paths.py` så ALLE callers får guard-en gratis. Kalles ved entry til millpy-bg, millpy-review-*, millpy-implement-*, mill-go orchestrator, mill-spawn, mill-claim, etc.
 
-### c. Defensiv guard i scripts
-`_paths.resolve_git_root()` (eller en ny `_paths.assert_in_task_worktree()`) sjekker at returverdien er IKKE wiki-pathen. Hvis wiki: raise `RuntimeError("cwd is inside wiki — this script must run from a task worktree, not wiki")`. Kalles fra millpy-bg, millpy-review-*, millpy-implement-*, mill-go orchestrator, etc.
+Når denne fungerer kan bg-logger ALDRI havne i wiki/.scratch/, fordi millpy-bg halter før den lager scratch-dir.
+
+### c. `_sibling.resolve_path` defensiv check
+Når kalt med `repo_root` som ALLEREDE er wiki-en, returnerer den `wiki.wiki` (prefix-form bug). Selv om (b) fanger det først, fix dette også: detect `repo_root.name == "wiki"` → raise `ValueError("resolve_path called from wiki repo — wiki cannot resolve its own wiki path")` istedet for å produsere et tull-path. Samme fix i `_paths.resolve_wiki_path`. Belt-and-suspenders, så ingen kodepath kan trigge `wiki.wiki`.
 
 ### d. CLAUDE.md invariant
 Eksplisitt rule under "Path invariants":
@@ -57,5 +59,6 @@ Unit-test som walker `plugins/mill/scripts/` og `plugins/mill/skills/` for `cd .
 
 ## Not-goals
 
-- Ikke endring av `millpy-bg`'s contract. Den skal **fortsatt stole på cwd** (per operator-direktiv) — guard (c) ligger på *bruker*-siden, ikke i bg-launcher.
+- Ikke endring av `millpy-bg`'s contract. Den skal **fortsatt stole på cwd** (per operator-direktiv) — guard (b) ligger i `_paths.resolve_git_root`, som millpy-bg kaller, ikke i bg-launcher selv.
 - Ikke et forsøk på å hindre operator-shell-`cd .wiki/` i seg selv. Det er deres prerogativ å navigere. Vi fanger bare konsekvensen når scriptene blir invokert fra feil cwd.
+- **IKKE legg `.scratch/` i `wiki/.gitignore`.** Det ville være å skjule symptomet. Når (b) fungerer kan bg-loggen aldri skrives til wiki — så det er ingenting å ignorere.
