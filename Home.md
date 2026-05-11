@@ -23,7 +23,7 @@ Two related fixes to mill-start's Phase: Discussion Review:
 Touches `plugins/mill/skills/mill-start/SKILL.md`, Phase Discussion Review step 5 + APPROVE branch. Builds on task 39's UX work.
 
 ## 44 (A) — Bug-fix batch 4
-[mill-misc-fixes-4]
+[mill-misc-fixes-4] [active]
 
 Fixes accumulated from the 2026-05-09 og 2026-05-11 issue triages:
 - **#214** mill-go SKILL.md: replace bare `status.md` with `task/status.md` in two git-add commands
