@@ -61,6 +61,11 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 
 `mill-merge-in` step 4 (verify) replayer alle batch-verifies fra plan. Hvis main har pre-eksisterende ureleterte test-failures, halter hver aktive task sin merge på samme vegg selv om feilene ikke er regressions. Add config-key `verify.skip_known_broken: [<test-file>, ...]` som `mill-merge-in` konsulterer før verify-gate kalles. Allowlist sittes i `.millhouse/config.local.yaml` (per-machine opt-in), og hver bypass logges som `[verify] skipped <file> (allowlisted as known-broken)` slik at den er synlig i kjørelog. Sources: #227.
 
+## 49 (A) — Defensive guards mot cwd-inni-wiki kjedereaksjoner
+[[fix-wiki-cwd-cascade]](proposal-fix-wiki-cwd-cascade.md)
+
+2026-05-11: `discussion-review-gap-batching`-tråden invokerte `millpy-bg` med cwd inni wiki-repo (sannsynligvis fra tidligere shell-`cd .wiki/`). Det utløste en kjede der `git rev-parse` returnerte wiki-rot, bg-log endte i `wiki/.scratch/`, og `_sibling.resolve_path('wiki', wiki)` returnerte `wiki.wiki`. Bg-loggen ble pushet til wiki origin. Production-kode bryter ikke regelen om "aldri cd .wiki/" — kjeden kom fra operator-state. Fix-scope: (a) `wiki/.gitignore += .scratch/` + `git rm --cached` eksisterende log, (b) `_sibling.resolve_path` raiser når `repo_root` ER wiki istedenfor å produsere `wiki.wiki`, (c) defensiv guard i `_paths` som halter scripts hvis cwd er inni wiki, (d) CLAUDE.md eksplisitt invariant ("cwd er alltid cwd, scripts skal aldri rewrite den"), (e) unit-test som auditerer prod-kode for `cd .wiki` / `os.chdir`-into-wiki regressions.
+
 ## 31 (A) — Simple Gemini Flash reviewer
 [gemini-reviewer]
 
@@ -103,7 +108,3 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
 
-## Defensive guards mot cwd-inni-wiki kjedereaksjoner
-[[fix-wiki-cwd-cascade]](proposal-fix-wiki-cwd-cascade.md)
-
-2026-05-11: discussion-review-gap-batching-traden invokerte millpy-bg med cwd inni wiki-repo (sannsynligvis fra tidligere shell-cd .wiki). Det utlosste en kjede der git rev-parse returnerte wiki-rot, bg-log endte i wiki/.scratch/, og _sibling.resolve_path('wiki', wiki) returnerte 'wiki.wiki'. Bg-loggen ble pushet til wiki origin. Production-kode bryter ikke regelen om 'aldri cd .wiki/' - kjeden kom fra operator-state. Fix-scope: (a) wiki/.gitignore += .scratch/ + git rm --cached eksisterende log, (b) _sibling.resolve_path raiser nar repo_root ER wiki istedenfor a produsere wiki.wiki, (c) defensiv guard i _paths som halter scripts hvis cwd er inni wiki, (d) CLAUDE.md eksplisitt invariant, (e) unit-test som auditerer prod-kode for cd .wiki / os.chdir-into-wiki regressions. Layer A, parallel-trygg, ingen schema-coupling.
