@@ -69,6 +69,21 @@ Cleanup forblir dry-run by default; teardown og PR-reap kun under `--apply`.
 - `test-cleanup.py` får nye fixtures for `[ready-to-merge]` og `[pr-pending]` markers.
 - `test-spawn.py` forventer at Home.md flippes til `[active]` etter claim — uendret.
 
+### Princip: Home.md er IKKE fasit for task-status
+
+Et load-bearing invariant som må falle ut av denne refaktoreringen:
+
+**`task/status.md` på task-branchen er the source of truth for lifecycle-phase.** `Home.md` er kun en wiki-nivå koordineringsmarker ("hvem eier denne sluggen") og må aldri brukes som gate for fase-avhengig logikk.
+
+Konsekvenser:
+
+- `_marker.slug_from_branch` skal kun resolve slug fra branch-navn — ikke validere phase mot Home.md. Phase-checks flyttes til status.md i hver skill som trenger dem.
+- mill-merge sitt entry-gate (steg 1 + 6) gater på `task/status.md`'s `phase:`, ikke på Home.md-marker.
+- `millpy-merge-in-subagent.py` sin gate (#230) gater på status.md, ikke Home.md.
+- mill-cleanup leser fortsatt Home.md-marker for å vite hvilken state-bucket en task er i (det er Home.md sin legitime jobb: index over claim-state), men gater teardown-handlinger på status.md / git-state (squash present på parent, archive-tag).
+
+Faren ved å bruke Home.md som phase-fasit er nettopp den vi rydder opp i nå: en eager flip på ett sted lager dominoeffekter i alle skills som leser markeren som sannhet om lifecycle-state.
+
 ## Trade-offs
 
 - Worktreet ligger igjen til operatør kjører `/mill-cleanup`. Det er greit — `[done]`-marker signaliserer at det er trygt å fjerne. Operatør kjører cleanup uansett før spawning av ny task.
