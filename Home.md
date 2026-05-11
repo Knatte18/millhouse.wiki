@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 ### Layer A (parallel)
 
 ## 44 (A) — Bug-fix batch 4
-[mill-misc-fixes-4] [done]
+[mill-misc-fixes-4] [active]
 
 Fixes accumulated from the 2026-05-09 og 2026-05-11 issue triages:
 - **#214** mill-go SKILL.md: replace bare `status.md` with `task/status.md` in two git-add commands
