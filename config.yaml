@@ -106,7 +106,7 @@ roles:
       rounds: 0
       reviewer: null
     holistic:
-      rounds: 1
+      rounds: 3
       reviewer: sonnetmedium
     diff_scope_threshold: 0.25
 
