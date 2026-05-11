@@ -7,6 +7,8 @@ Two coupled design smells in the current finalize flow:
 1. **mill-go flipper Home.md `[done]` før mill-merge har kjørt.** Hvis mill-merge halter eller mill-merge-in's conflict sub-agent avviser, må Home.md flippes manuelt tilbake til `[active]`. Det er semantisk feil — tasken er ikke "done" før squash har landet på parent.
 2. **mill-merge sletter sin egen worktree.** Step 8 kaller `_worktree.remove_safe` på child-worktreet mens mill-merge selv kjører der. Sub-effekten er at mill-go sin Handoff step 6 (`/mill-self-report`) kan miste tilgang til kildefilene — observert i feltet. `WorktreeLockedError`-grenseverket finnes, men er skjørt.
 
+   **Worse: partial teardown.** Observert 2026-05-11 etter at task 43 merget: `remove_safe` kastet `WorktreeError` (Invalid argument fra Windows under recursive unlink — fanget av #241/232), og fallback-pathen (`cmd /c rmdir /s /q` eller `shutil.rmtree`) ryddet `.millhouse/` og andre dirs men lot mesteparten av filene stå igjen. Resultat: en halv-fjernet worktree på disk, ingen entry i `git worktree list`, og operatør må manuelt slette resten. mill-cleanup fra parent ville gjort dette trygt, men kjeden brøt i mill-merge før cleanup ble en mulighet.
+
 Begge punktene henger sammen: Home.md har kun to states (`[active]`, `[done]`), så mill-merge må fullføre alt (merge + teardown) i ett strekk for at state-overgangen skal være korrekt. Splitter vi state-maskinen, kan vi splitte ansvaret også.
 
 ## What needs to happen
