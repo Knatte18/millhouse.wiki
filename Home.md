@@ -13,21 +13,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ### Layer A (parallel)
 
-## 41 (A) — mill-start --auto flag
-[mill-start-auto] [done]
-
-Add `--auto` flag to mill-start. With it set, the discussion phase still does the same thorough exploration (file scoping, ambiguity hunting, alternatives generation), but instead of presenting numbered questions to the operator and waiting, mill-start auto-picks option 1 (the recommended option, per task 39's "recommended is always #1" rule). Each auto-pick + rationale is logged to `task/discussion.md` so the operator can audit afterwards. Useful for routine tasks where the recommended choice is reliably right; combined with `pipeline.auto_merge: true` this enables full task-pipeline autonomy from claim to merge. Builds on task 39's question-format work (already done).
-
-## 38 (A) — Drop active.slug.md marker
-[[drop-active-marker]](proposal-drop-active-marker.md) [done]
-
-Replace the `.millhouse/active.slug.md` file marker with branch-name + Home.md lookup as the authoritative "this is a mill-managed worktree" signal. Removes a maintenance burden (the file we hit when spawn failed before write_active_marker was called). Touches `_inplace.is_inplace`, `_spawn_core.discover_active_worktrees`, mill-spawn / mill-claim / mill-merge / mill-cleanup. Builds on task 35's helpers.
-
-## 42 (A) — millpy-vscode rework: hybrid spawn/pick + filter active editors
-[mill-vscode-rework] [done]
-
-Default flow when invoked without args: list active worktrees that do NOT already have a VS Code window open in them, then prompt — `<Enter>` to spawn new task and open it, number to open one of the listed existing, `q` to quit. Filtering out worktrees with an active editor removes the noise (currently lists worktrees you already have open). Detection via OS-specific process query: Windows `Get-CimInstance Win32_Process -Filter "Name='Code.exe'"` cmdline-match against worktree path; POSIX via `/proc/<pid>/cmdline` or `ps -eo args`. Existing flags preserved: `--slug X` (open specific, skip prompt), `--list` (list only, no open), `--new` (spawn + open without showing the existing list). Designated cwd already honoured via `hub_relative_path` — no change there. Touches `millpy-vscode.py` only.
-
 ## 43 (A) — Discussion-review gaps in batches + NOTE-finding handling
 [discussion-review-gap-batching]
 
@@ -55,14 +40,15 @@ Six small fixes from the 2026-05-09 issue triage:
 
 Add a third deep-merge layer between wiki/config.yaml and `.millhouse/config.local.yaml` (per-worktree). The new layer at `~/.millhouse/config.yaml` is true per-machine config — write once on Gaming-PC vs NORCE-PC, and all current and future worktrees pick it up. Removes the friction of editing every worktree's local config when you want to switch reviewer modes (e.g. cluster-gemini on Gaming-PC, sonnet on NORCE-PC). Touches `_config.load_config` (one extra read + merge) and mill-setup (optional prompt to seed the file on first machine run). No migration — missing file = layer falls away, existing setups keep working.
 
----
+## 46 (A) — Home.md state machine + split mill-merge teardown into mill-cleanup
+[[home-md-states-teardown-split]](proposal-home-md-states-teardown-split.md)
 
-### Layer A2 (isolated — schema-coupled, run alone)
+Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge]/[pr-pending]/[done]/[abandoned]` slik at mill-go's premature `[done]`-flip elimineres. Samtidig flytt mill-merge sitt teardown-ansvar (steg 8–10: worktree, branch, portal, active-dir) over til mill-cleanup, som kjøres fra parent og kan trygt fjerne child-worktrees. mill-cleanup absorberer også PR-reap: poll `gh pr view` for `[pr-pending]` tasks og finalize teardown når PR er merged. Fjerner self-deleting-worktree-design-smellen og lar mill-go's self-report se kildefiler. Blokker task 40 (mill-finalize).
 
-## 34 — Config schema cleanup + reviewer registry
-[[config-schema-refactor]](proposal-config-schema-refactor.md) [done]
+## 31 (A) — Simple Gemini Flash reviewer
+[gemini-reviewer]
 
-Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-providers vs reviewer strategies). Add named reviewer registry `wiki/reviewers.yaml`. Replace the `review:` umbrella with `roles:` (symmetric `batch:` / `holistic:` subsections). Move `self_fix_rounds` to `roles.implementer`. Blocks task 31; unblocks task 13. ⚠ **Major schema rewrite — kjør alene, ingen parallelle tasks. Backwards-compat-rollout-strategi obligatorisk** (les begge schemas, deploy alle maskiner, deretter flip wiki). Se top-level wiki-rule.
+Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota.
 
 ---
 
@@ -71,12 +57,7 @@ Restructure `wiki/config.yaml` into a clean two-layer architecture (LLM-provider
 ## 40 (B) — mill-finalize: lift PR decision out of mill-merge
 [[mill-finalize]](proposal-mill-finalize.md)
 
-`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash + teardown. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. Venter på 38 + 34 (mill-merge / config-konflikter). ⚠ **Inneholder en config-key-rename-strand (`git.require-pr-to-base` → `git.require_pr_to_base`) — bruk backwards-compat-rollout** (les begge stavemåter under transition). Se top-level wiki-rule.
-
-## 31 (B) — Simple Gemini Flash reviewer
-[gemini-reviewer]
-
-Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota. Venter på 34 (registry).
+`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. Venter på 46 (home-md-states-teardown-split — ansvarsfordelingen mellom mill-merge og mill-cleanup endres der). ⚠ **Inneholder en config-key-rename-strand (`git.require-pr-to-base` → `git.require_pr_to_base`) — bruk backwards-compat-rollout** (les begge stavemåter under transition). Se top-level wiki-rule.
 
 ---
 
@@ -85,7 +66,7 @@ Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries f
 ## 33 (C) — Working-dir rename + portals redesign + junction cleanup
 [[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
 
-Coupled cleanup spanning 10 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix mill-merge teardown, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Venter på 40 (mill-merge edits landet). ⚠ **Fjerner `hardlinks: { tasks.md: ... }` fra wiki/config.yaml — sjekk at all kode bruker `cfg.get("hardlinks", {})` (forgivable read) før wiki-flippen, ellers kjør backwards-compat-rollout.**
+Coupled cleanup spanning 9 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop `tasks.md` hardlink and the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Venter på 40 (mill-merge edits landet). ⚠ **Fjerner `hardlinks: { tasks.md: ... }` fra wiki/config.yaml — sjekk at all kode bruker `cfg.get("hardlinks", {})` (forgivable read) før wiki-flippen, ellers kjør backwards-compat-rollout.**
 
 ## 13 (C) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
@@ -100,8 +81,3 @@ Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-review
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
 
 Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-C).
-
-## Home.md state machine + split mill-merge teardown into mill-cleanup
-[[home-md-states-teardown-split]](proposal-home-md-states-teardown-split.md)
-
-Utvid Home.md state-maskinen fra [active]/[done] til [active]/[ready-to-merge]/[pr-pending]/[done]/[abandoned] slik at mill-go's premature [done]-flip elimineres. Samtidig flytt mill-merge sitt teardown-ansvar (steg 8-10: worktree, branch, portal, active-dir) over til mill-cleanup, som kjøres fra parent og kan trygt fjerne child-worktrees. mill-cleanup absorberer også PR-reap: poll gh pr view for [pr-pending] tasks og finalize teardown når PR er merged. Fjerner self-deleting-worktree-design-smellen og lar mill-go's self-report se kildefiler. Blokker task 40 (mill-finalize).
