@@ -13,15 +13,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ### Layer A (parallel)
 
-## 43 (A) — Discussion-review gaps in batches + NOTE-finding handling
-[discussion-review-gap-batching] [done]
-
-Two related fixes to mill-start's Phase: Discussion Review:
-- Currently presents each `GAPS_FOUND` finding one at a time. Should batch instead — present up to 5 gaps at once, wait for user to answer all five, then update discussion.md and continue (remaining gaps roll over). Matches task 39's question-batching rule (max 5 per batch, recommended option always #1).
-- #222: undefined behavior for NOTE-findings on APPROVE verdict. SKILL.md spec what to do with NOTEs (likely: write to discussion.md as informational, do not block APPROVE).
-
-Touches `plugins/mill/skills/mill-start/SKILL.md`, Phase Discussion Review step 5 + APPROVE branch. Builds on task 39's UX work.
-
 ## 44 (A) — Bug-fix batch 4
 [mill-misc-fixes-4] [active]
 
@@ -40,11 +31,6 @@ Fixes accumulated from the 2026-05-09 og 2026-05-11 issue triages:
 - **#226** `python plugins/mill/unit_tests/run-all.py` på main: 3 review-flow-tests feiler med "Missing config at `<tempdir>/container/wiki/config.yaml`". Fixtures konstruerer `<tempdir>/container/`-tre men seeder ikke `wiki/config.yaml` — enten oppdater fixtures eller la `load_config` akseptere fravær. Blokker `mill-merge-in` verify-replay for hver merge inntil fikset.
 - **#225** `_review_common.parse_blocking_count` regex-teller `^###\s+\[<severity>\]\s+`-headings og kan undercounte når LLM hopper over heading for første finding. Forslag: (a) stderr-warn ved divergens med verdict-prose ("Five blocking issues remain"), (b) strengere prompt-template, eller (c) verdict=ERROR når heading-count=0 men verdict-block eksisterer.
 - **#235** `plugins/mill/templates/wiki-config.yaml` ute av synk med produksjon. Fjern `hardlinks:`-block (broken internal links, vi bruker `.wiki/Home.md` direkte), sync `junctions:` til `.wiki:` (kort path), fjern `Layer 02/03/04` subheading-relikvier i kommentarer. Sjekk at `_setup.create_hub_links` håndterer fravær gracefully via `cfg.get("hardlinks", {})`. Dokumenter template-mirror-rulen i CLAUDE.md eller mill-setup SKILL.md.
-
-## 45 (A) — Machine-level config layer
-[machine-level-config] [done]
-
-Add a third deep-merge layer between wiki/config.yaml and `.millhouse/config.local.yaml` (per-worktree). The new layer at `~/.millhouse/config.yaml` is true per-machine config — write once on Gaming-PC vs NORCE-PC, and all current and future worktrees pick it up. Removes the friction of editing every worktree's local config when you want to switch reviewer modes (e.g. cluster-gemini on Gaming-PC, sonnet on NORCE-PC). Touches `_config.load_config` (one extra read + merge) and mill-setup (optional prompt to seed the file on first machine run). No migration — missing file = layer falls away, existing setups keep working.
 
 ## 46 (A) — Home.md state machine + split mill-merge teardown into mill-cleanup
 [[home-md-states-teardown-split]](proposal-home-md-states-teardown-split.md)
