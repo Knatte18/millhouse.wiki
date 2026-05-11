@@ -166,6 +166,14 @@ B's only decisions: which subagent to spawn next, and whether to advance or retr
 - **Task 15 (implementer-self-review):** The warm-context reviewer-in-same-session idea may be less relevant in this architecture — each fixer already has targeted context from the review file. Evaluate whether task 15 is still needed after this ships.
 - **Task 16 (mill-autofix):** The autonomous bug queue drainer can build on top of this pipeline rather than reimplementing it. Revisit scope after this ships.
 - **Task 29 (mill-merge-subagent):** Same philosophy (delegate to subagent, return JSON verdict) — consistent with this design.
+- **Follow-up: `mill-autorun` (to be added after this lands):** A thin operator-facing skill that closes the manual gap between Thread A and Thread B. Operator runs `/mill-autorun`; the skill spawns Thread A with `/mill-start --auto`, waits for `status.md phase=discussed`, then triggers Thread B. Whole pipeline runs autonomously from claim to merge.
+
+  **Design implication for this task:** Thread B's entry-point must be invokable both interactively (operator runs `/mill-orchestrator` or whatever the skill is named) AND programmatically (mill-autorun spawns it without operator presence). That means:
+  - Thread B starts from `status.md phase=discussed` without requiring fresh operator input
+  - Thread B's halt-paths (Planner stuck, review exhausted, mill-merge blocked) must produce clear status.md state that mill-autorun can detect and surface to the operator
+  - No interactive prompts inside Thread B's autonomous loop — every halt must commit a `blocked_reason` to `status.md` and exit cleanly
+
+  If Thread B is designed with these constraints from day one, mill-autorun becomes a ~50-line wrapper. If not, retro-fitting autorun later requires reshuffling the orchestrator's interface.
 
 ---
 

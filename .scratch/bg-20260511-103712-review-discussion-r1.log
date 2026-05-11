@@ -1,0 +1,13 @@
+[subprocess] spawn argv=['git', '-C', 'C:\\Code\\millhouse\\wiki', 'rev-parse', '--git-common-dir'] timeout=None
+[subprocess] exit code=0 duration=0.119s
+Traceback (most recent call last):
+  File "C:\Users\hanf\.claude\plugins\cache\millhouse\mill\2.0.0\scripts\millpy-review-discussion.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\hanf\.claude\plugins\cache\millhouse\mill\2.0.0\scripts\millpy-review-discussion.py", line 43, in main
+    cfg = load_config(wiki_root, mill_dir)
+  File "C:\Users\hanf\.claude\plugins\cache\millhouse\mill\2.0.0\scripts\_review_common.py", line 953, in load_config
+    raise ReviewError(f"Missing config at {shared_path}")
+_review_common.ReviewError: Missing config at C:\Code\millhouse\wiki.wiki\config.yaml
+
+[mill-bg] EXIT 1
