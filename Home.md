@@ -58,7 +58,7 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 Bugs identifisert etter at 44 ble spawnet og scope-låst. Tre strands: **#237** mill-start/plan max_review_rounds leser stale `review.*`-skjema istedenfor `roles.*` (port-bug fra task 34); **#238** `_status.update_field` strict-key kollisjon med auto-mode `blocked_reason`-flow (template mangler key eller helper trenger `add_if_missing`-flag); **#239** mill-start SKILL.md doc-bug (sier reviews i `<worktree_root>/reviews/` men er `task/reviews/`). Pluss observasjon: 14 stale worktrees i wts/ etter mill-merge-failures — rydd via mill-cleanup, langsiktig dekket av 46.
 
 ## 31 (A) — Simple Gemini Flash reviewer
-[gemini-reviewer] [active]
+[gemini-reviewer] [done]
 
 Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota.
 
