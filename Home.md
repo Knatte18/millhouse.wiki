@@ -13,25 +13,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ### Layer A (parallel)
 
-## 44 (A) — Bug-fix batch 4
-[mill-misc-fixes-4] [done]
-
-Fixes accumulated from the 2026-05-09 og 2026-05-11 issue triages:
-- **#214** mill-go SKILL.md: replace bare `status.md` with `task/status.md` in two git-add commands
-- **#216** mill-go: cleanliness gate references nonexistent `_cleanliness` module
-- **#217** mill-go: `.claude/scheduled_tasks.lock` shows as untracked despite `.gitignore` entry — extend gitignore or move the lockfile location
-- **#221** mill-start/mill-plan SKILL.md: name the config-loading helper inline (callers shouldn't need to `inspect`)
-- **#153** (older) `_llm_claude`: `cmd /c claude` exits 1 immediately after session interrupt — investigate root cause, document, or wrap
-- mill-go TodoWrite items must include batch numbers, not just names — e.g. "Implement batch 1 (foundations)" instead of "Implement batch foundations". Makes it trivial to correlate progress with plan files (01-foundations.md, 02-…). SKILL.md tweak in mill-go's Execute loop where todos are emitted.
-- mill-go's Implement step (SKILL.md step 1) invokes `millpy-implement.py` directly with implicit blocking — but Claude Code's Bash-tool max foreground timeout (~10 min) is shorter than `implementer_timeout` (30 min), so the Builder thread always falls back to `run_in_background: true` which routes output to `%TEMP%/claude/...` instead of the worktree's `.scratch/`. Wrap the invocation in `millpy-bg.py` per the same pattern reviewer-CLIs already use. Output then lands in `.scratch/bg-<ts>-implement-<batch_name>.log` and polling works the same way as `review-code-r<N>` polling.
-- Reviewer-spawn flashes a brief terminal window on Windows even though CREATE_NO_WINDOW + DETACHED_PROCESS flags are set on millpy-bg's worker spawn. Source is the `cmd /c claude` chain in `_llm_claude._claude_argv_prefix` — claude.cmd shim or node.exe child can spawn its own console regardless of parent's flags. Investigate: try `pythonw.exe` for worker, or PowerShell `Start-Process -WindowStyle Hidden` instead of `cmd /c`, or locate `claude.exe` directly without the cmd-wrapper.
-- **#231** `millpy-merge-in-subagent.py --mode verify-fix`: rapporterer `{"status":"stuck","stuck_type":"logic","reason":"no structured report"}` selv når verify-replay passerer og fix er committed. Final-message parser i verify-fix-modus mangler structured-JSON-sentinel — fiks parser eller prompt-template så success-contracten matcher `millpy-implement.py`.
-- **#229** mill-go SKILL.md Entry-step 5 routes phases `implementing`/`reviewing`/`fixing` til "resume (see *Resume*)" — men ingen Resume-seksjon eksisterer. Legg til Resume-seksjonen med playbook per non-terminal batch-state (running/reviewing/fixing) inkludert `--resume` vs fresh implementer-policy.
-- **#228** `_review_code.py` propagerer rate-limit-feil som `verdict: REQUEST_CHANGES` med null review-file — bryter implementer-dispatch. Propagér ERROR/BACKEND_FAILURE som distinkt top-level verdict så orchestrator retryer med backoff istedet.
-- **#226** `python plugins/mill/unit_tests/run-all.py` på main: 3 review-flow-tests feiler med "Missing config at `<tempdir>/container/wiki/config.yaml`". Fixtures konstruerer `<tempdir>/container/`-tre men seeder ikke `wiki/config.yaml` — enten oppdater fixtures eller la `load_config` akseptere fravær. Blokker `mill-merge-in` verify-replay for hver merge inntil fikset.
-- **#225** `_review_common.parse_blocking_count` regex-teller `^###\s+\[<severity>\]\s+`-headings og kan undercounte når LLM hopper over heading for første finding. Forslag: (a) stderr-warn ved divergens med verdict-prose ("Five blocking issues remain"), (b) strengere prompt-template, eller (c) verdict=ERROR når heading-count=0 men verdict-block eksisterer.
-- **#235** `plugins/mill/templates/wiki-config.yaml` ute av synk med produksjon. Fjern `hardlinks:`-block (broken internal links, vi bruker `.wiki/Home.md` direkte), sync `junctions:` til `.wiki:` (kort path), fjern `Layer 02/03/04` subheading-relikvier i kommentarer. Sjekk at `_setup.create_hub_links` håndterer fravær gracefully via `cfg.get("hardlinks", {})`. Dokumenter template-mirror-rulen i CLAUDE.md eller mill-setup SKILL.md.
-
 ## 46 (A) — Home.md state machine + split mill-merge teardown into mill-cleanup
 [[home-md-states-teardown-split]](proposal-home-md-states-teardown-split.md)
 
@@ -47,20 +28,10 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 
 `mill-merge-in` step 4 (verify) replayer alle batch-verifies fra plan. Hvis main har pre-eksisterende ureleterte test-failures, halter hver aktive task sin merge på samme vegg selv om feilene ikke er regressions. Add config-key `verify.skip_known_broken: [<test-file>, ...]` som `mill-merge-in` konsulterer før verify-gate kalles. Allowlist sittes i `.millhouse/config.local.yaml` (per-machine opt-in), og hver bypass logges som `[verify] skipped <file> (allowlisted as known-broken)` slik at den er synlig i kjørelog. Sources: #227.
 
-## 49 (A) — Defensive guards mot cwd-inni-wiki kjedereaksjoner
-[[fix-wiki-cwd-cascade]](proposal-fix-wiki-cwd-cascade.md) [done]
-
-2026-05-11: LLM-tråd improviserte `cd .wiki && git pull --ff-only` istedenfor å bruke `_wiki.sync_pull(wiki_path)`. Det utløste en kjede der `git rev-parse` returnerte wiki-rot, `millpy-bg` skrev bg-log til `wiki/.scratch/`, `_sibling.resolve_path('wiki', wiki)` returnerte `wiki.wiki`, og bg-loggen ble pushet til wiki origin. Production-kode bryter ikke regelen — tråd-instruksjonene er ikke streng nok. Fix-scope (ingen `.gitignore`-plaster — symptomet skal forsvinne, ikke skjules): (a) one-time `git rm` av den allerede pushede log-filen, (b) `_paths.resolve_git_root` halter når cwd er inni wiki — load-bearing fix som gjør resten umulig, (c) `_sibling.resolve_path` defensiv check (belt-and-suspenders), (d) CLAUDE.md eksplisitt invariant, (e) LLM-tråd anti-pattern dokumentasjon med tabell `cd .wiki/` → `_wiki.sync_pull` / `git -C <wiki_path>` i CLAUDE.md + headers i hver wiki-touching SKILL.md, (f) regression-test som auditerer prod-kode for `cd .wiki` / `os.chdir`-into-wiki.
-
 ## 50 (A) — Bug-fix batch 5 (post-44 triage)
 [[mill-misc-fixes-5]](proposal-mill-misc-fixes-5.md)
 
 Bugs identifisert etter at 44 ble spawnet og scope-låst. Tre strands: **#237** mill-start/plan max_review_rounds leser stale `review.*`-skjema istedenfor `roles.*` (port-bug fra task 34); **#238** `_status.update_field` strict-key kollisjon med auto-mode `blocked_reason`-flow (template mangler key eller helper trenger `add_if_missing`-flag); **#239** mill-start SKILL.md doc-bug (sier reviews i `<worktree_root>/reviews/` men er `task/reviews/`). Pluss observasjon: 14 stale worktrees i wts/ etter mill-merge-failures — rydd via mill-cleanup, langsiktig dekket av 46.
-
-## 31 (A) — Simple Gemini Flash reviewer
-[gemini-reviewer] [done]
-
-Add `_llm_gemini.py` (mirrors `_llm_claude.py`) plus reviewer-registry entries for Gemini variants. No new reviewer-strategy module needed once task 34's `_reviewer_single.py` is in place. Goal: offload review work from Sonnet weekly quota.
 
 ---
 
