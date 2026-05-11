@@ -14,4 +14,5 @@
 - [33 (C) — Working-dir rename + portals redesign + junction cleanup](proposal-mill-paths-cleanup.md)
 - [13 (C) — Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
-- [Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
+- [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
+- [Defensive guards mot cwd-inni-wiki kjedereaksjoner](proposal-fix-wiki-cwd-cascade.md)
