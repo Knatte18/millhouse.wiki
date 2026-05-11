@@ -24,7 +24,7 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 - **#230** `millpy-merge-in-subagent.py` halter på "task '<slug>' is not [active] in Home.md (phase='done')" — sub-agentens gate aksepterer kun `[active]` mens mill-go's premature `[done]`-flip slipper igjennom. Blir obsolet når state-maskinen flippes til `[ready-to-merge]` istedenfor `[done]`. Sub-agentens gate må også aksepter `[ready-to-merge]`.
 
 ## 47 (A) — mill-merge-in: allowlist for known-broken pre-existing test failures
-[verify-skip-known-broken] [done]
+[verify-skip-known-broken] [active]
 
 `mill-merge-in` step 4 (verify) replayer alle batch-verifies fra plan. Hvis main har pre-eksisterende ureleterte test-failures, halter hver aktive task sin merge på samme vegg selv om feilene ikke er regressions. Add config-key `verify.skip_known_broken: [<test-file>, ...]` som `mill-merge-in` konsulterer før verify-gate kalles. Allowlist sittes i `.millhouse/config.local.yaml` (per-machine opt-in), og hver bypass logges som `[verify] skipped <file> (allowlisted as known-broken)` slik at den er synlig i kjørelog. Sources: #227.
 
