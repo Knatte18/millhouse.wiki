@@ -76,3 +76,8 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
 
 Refactor wiki/reviewers.yaml so entries can declare extends: <other-entry> and inherit provider/model/effort/tooluse fields, overriding only what differs. Today's 5 entries already duplicate near-identical config rows; adding sonnet/opus/gemini variants compounds the redundancy. Parser changes live in _reviewers.py with cycle detection. Ship parser first (reads flat + extends), flip wiki/reviewers.yaml in a second commit. Defer until variant count grows past the break-even point of ~10 entries.
+
+## Env-variable interpolation in config YAML
+[[config-env-interpolation]](proposal-config-env-interpolation.md)
+
+Add dollar-brace env interpolation to config values loaded by _config.py, then remove the machine config layer entirely. Per-machine overrides become shell env vars set in .bashrc/.profile. Eliminates _machine.py, config.machine.yaml template, and test-machine.py. config.local.yaml shrinks to hub_relative_path, wiki:, and verify.skip_known_broken.
