@@ -100,3 +100,8 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
 
 
+
+## Add extends: inheritance to reviewers.yaml
+[[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
+
+Refactor wiki/reviewers.yaml so entries can declare extends: <other-entry> and inherit provider/model/effort/tooluse fields, overriding only what differs. Today's 5 entries already duplicate near-identical config rows; adding sonnet/opus/gemini variants compounds the redundancy. Parser changes live in _reviewers.py with cycle detection. Ship parser first (reads flat + extends), flip wiki/reviewers.yaml in a second commit. Defer until variant count grows past the break-even point of ~10 entries.
