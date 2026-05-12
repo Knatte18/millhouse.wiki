@@ -53,3 +53,8 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 [skills-direct-venv-invocation]
 
 All SKILL.md files document uv run --project as the invocation pattern, which spawns uv on every call. The PS1 wrappers were fixed in task 53 (uv run --active). The equivalent fix for CC/Bash-tool contexts is direct venv Python: "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe" "${CLAUDE_PLUGIN_ROOT}/scripts/millpy-X.py". No uv overhead. Update all SKILL.md invocation examples and the CLAUDE.md convention block. mill-setup SKILL.md is exempt (bootstrapper, no venv yet).
+
+## mill-pause: graceful orchestrator pause between operations
+[mill-pause]
+
+When the user types /mill-pause during a running orchestrator session, the skill instructs the LLM to finish the current operation (shell command, review round, or implementation batch) and then stop — without starting new work. The user can then safely put the machine to sleep. Next session the user types 'fortsett' and the orchestrator resumes from where it left off. The skill is a minimal SKILL.md (~20 lines) with no scripts: it just sets the LLM's behavior for the remainder of the current turn. Layer A — safe to run in parallel.
