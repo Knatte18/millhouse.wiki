@@ -16,7 +16,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 ## 51 (A) — Config infra: env interpolation + reviewers.yaml inheritance
 [[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
 
-**Strand A — env interpolation:** Add dollar-brace env interpolation (`${VAR:-default}`) to config values loaded by `_config.py`, then remove the machine config layer entirely. Per-machine overrides become shell env vars. Eliminates `_machine.py`, `config.machine.yaml` template, and `test-machine.py`. `config.local.yaml` shrinks to `hub_relative_path`, `wiki:`, og `verify.skip_known_broken`.
+**Strand A — roles.yaml split + env interpolation:** Flytt `roles:` ut av `config.yaml` og inn i separat `wiki/roles.yaml` (delt) + `.millhouse/roles.yaml` (per-worktree, identisk format). `config.local.yaml` slankes til `hub_relative_path`, `wiki:`, `verify:`. Machine-overrides via env vars (`${VAR:-default}` i wiki/roles.yaml) — ingen `~/.millhouse/config.machine.yaml`. Eliminerer `_machine.py`, `config.machine.yaml`-malen.
 
 **Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
 
