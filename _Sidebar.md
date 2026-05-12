@@ -9,3 +9,4 @@
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - Add /mill-fold skill with active-task guard
+- Small infra fixes batch 7

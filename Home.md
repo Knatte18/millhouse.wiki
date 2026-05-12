@@ -62,3 +62,8 @@ Lagt til av `mill-add`. Kategoriser til A/B/C/D før `mill-spawn`.
 [mill-fold]
 
 Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or scope item) into an existing Home.md backlog task. Both `mill-fold` and `mill-ghissues-to-tasks` must hard-block when the target task is marked `[active]`, `[ready-to-merge]`, or `[pr-pending]` — the plan is locked from spawn, and scope additions invalidate it. The rule belongs in the skill body / CLAUDE.md, not in personal memory.
+
+## Small infra fixes batch 7
+[mill-misc-fixes-7]
+
+Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at start of each batch (current cryptic "Missing config" error when wiki was wiped between batches). #274 `_setup.create_hub_links` calls `_junction.create` without idempotency check, breaking `/mill-setup` re-runs. #276 `_status.append_phase` leaves stale `blocked_reason:` YAML field after advancing past blocked phase. Sources: #273, #274, #276.
