@@ -31,6 +31,21 @@ Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals
 
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
 
+## (A) — Add /mill-fold skill with active-task guard
+[mill-fold]
+
+Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or scope item) into an existing Home.md backlog task. Both `mill-fold` and `mill-ghissues-to-tasks` must hard-block when the target task is marked `[active]`, `[ready-to-merge]`, or `[pr-pending]` — the plan is locked from spawn, and scope additions invalidate it. The rule belongs in the skill body / CLAUDE.md, not in personal memory.
+
+## (A) — Small infra fixes batch 7
+[mill-misc-fixes-7]
+
+Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at start of each batch (current cryptic "Missing config" error when wiki was wiped between batches). #274 `_setup.create_hub_links` calls `_junction.create` without idempotency check, breaking `/mill-setup` re-runs. #276 `_status.append_phase` leaves stale `blocked_reason:` YAML field after advancing past blocked phase. Sources: #273, #274, #276.
+
+## (A) — Subprocess handling: timeout + JSON-exit + Windows detach
+[subprocess-fixes]
+
+Three subprocess-handling bugs cluster together. #269 `_subprocess.run(..., timeout=1800)` not enforced on Windows (claude ran 1938s, no `TimeoutExpired`). #270 downstream: `millpy-implement.py` falls back to commit-SHA inference because no JSON line was emitted on timeout. #271 `millpy-bg.py --_worker` detached subprocess writes 0 bytes to log when launched from VS Code integrated terminal; sentinel-poll never fires. Fix timeout enforcement, make implementer success-detection robust to timeouts, and fix detached-stdio handling on Windows. Sources: #269, #270, #271.
+
 ---
 
 # Layer D (isolated — run alone)
@@ -57,18 +72,3 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 # New tasks
 
 Lagt til av `mill-add`. Kategoriser til A/B/C/D før `mill-spawn`.
-
-## Add /mill-fold skill with active-task guard
-[mill-fold]
-
-Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or scope item) into an existing Home.md backlog task. Both `mill-fold` and `mill-ghissues-to-tasks` must hard-block when the target task is marked `[active]`, `[ready-to-merge]`, or `[pr-pending]` — the plan is locked from spawn, and scope additions invalidate it. The rule belongs in the skill body / CLAUDE.md, not in personal memory.
-
-## Small infra fixes batch 7
-[mill-misc-fixes-7]
-
-Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at start of each batch (current cryptic "Missing config" error when wiki was wiped between batches). #274 `_setup.create_hub_links` calls `_junction.create` without idempotency check, breaking `/mill-setup` re-runs. #276 `_status.append_phase` leaves stale `blocked_reason:` YAML field after advancing past blocked phase. Sources: #273, #274, #276.
-
-## Subprocess handling: timeout + JSON-exit + Windows detach
-[subprocess-fixes]
-
-Three subprocess-handling bugs cluster together. #269 `_subprocess.run(..., timeout=1800)` not enforced on Windows (claude ran 1938s, no `TimeoutExpired`). #270 downstream: `millpy-implement.py` falls back to commit-SHA inference because no JSON line was emitted on timeout. #271 `millpy-bg.py --_worker` detached subprocess writes 0 bytes to log when launched from VS Code integrated terminal; sentinel-poll never fires. Fix timeout enforcement, make implementer success-detection robust to timeouts, and fix detached-stdio handling on Windows. Sources: #269, #270, #271.
