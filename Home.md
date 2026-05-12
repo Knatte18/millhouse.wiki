@@ -56,6 +56,6 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 Lagt til av `mill-add`. Kategoriser til A/B/C/D før `mill-spawn`.
 
 ## Replace uv-run-project with direct venv Python in SKILL.md invocations
-[skills-direct-venv-invocation] [active]
+[skills-direct-venv-invocation] [ready-to-merge]
 
 All SKILL.md files document uv run --project as the invocation pattern, which spawns uv on every call. The PS1 wrappers were fixed in task 53 (uv run --active). The equivalent fix for CC/Bash-tool contexts is direct venv Python: "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe" "${CLAUDE_PLUGIN_ROOT}/scripts/millpy-X.py". No uv overhead. Update all SKILL.md invocation examples and the CLAUDE.md convention block. mill-setup SKILL.md is exempt (bootstrapper, no venv yet).
