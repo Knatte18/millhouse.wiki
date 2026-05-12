@@ -22,6 +22,9 @@ Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals
 - **#260** Drop `.active/` junction fra default wiki-config — dead weight etter task/-migrasjonen; `.active/` inneholder kun initial `task.md`-seed, ingenting annet leser den.
 - **#55-mill-cleanup-hardening** mill-cleanup safety-hull: les `Home.md` som autoritativ done-kilde (ikke `status.md`), bruk `_wiki.read_junctions` for `junctions_cfg` (ikke `_config.load_config`), og strip junctions FØR enhver rekursiv sletting.
 - **#259** mill-setup Phase 4/4.5b ignorerer `hub_relative_path` — `.wiki`-junction og gitignore-block plasseres ved git-toplevel istedenfor effective hub.
+- **#277** wiki/config.yaml `paths.*` references `_mill/` but worktrees still have `task/` — covered by 33's rename strand.
+- **#275** Wiki directory wiped mid `mill-plan` round 2 — junction-rm cascade; covered by 33's strip-junctions-before-rmtree strand.
+- **#272** mill-go implementer Bash wiped wiki between batches — same junction-rm root cause.
 
 ## 13 (A) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
@@ -54,3 +57,8 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 # New tasks
 
 Lagt til av `mill-add`. Kategoriser til A/B/C/D før `mill-spawn`.
+
+## Add /mill-fold skill with active-task guard
+[mill-fold]
+
+Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or scope item) into an existing Home.md backlog task. Both `mill-fold` and `mill-ghissues-to-tasks` must hard-block when the target task is marked `[active]`, `[ready-to-merge]`, or `[pr-pending]` — the plan is locked from spawn, and scope additions invalidate it. The rule belongs in the skill body / CLAUDE.md, not in personal memory.
