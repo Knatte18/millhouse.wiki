@@ -13,11 +13,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ### Layer A (parallel)
 
-## 55 (A) — Harden mill-cleanup against wiki deletion
-[mill-cleanup-hardening]
-
-mill-cleanup har tre safety-hull: (1) leser `status.md` som kilde for done-state istedenfor `Home.md` — faller med 'unreadable' når `task/` er fjernet av cleanup-commit; (2) kaller `_config.load_config` for `junctions_cfg` og får `{}` tilbake, ingenting strippes; (3) `git worktree remove` feiler stille etter cleanup-commit uten fallback til junction-safe sletting. Fiks alle tre: `Home.md` som autoritativ kilde, `_wiki.read_junctions` for `junctions_cfg`, og alltid strip-then-delete sekvens FØR enhver rekursiv sletting.
-
 ## 33 (A) — Working-dir rename + portals redesign + junction cleanup
 [[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
 
@@ -25,6 +20,7 @@ Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals
 
 **Folded in:**
 - **#260** Drop `.active/` junction fra default wiki-config — dead weight etter task/-migrasjonen; `.active/` inneholder kun initial `task.md`-seed, ingenting annet leser den.
+- **#55-mill-cleanup-hardening** mill-cleanup safety-hull: les `Home.md` som autoritativ done-kilde (ikke `status.md`), bruk `_wiki.read_junctions` for `junctions_cfg` (ikke `_config.load_config`), og strip junctions FØR enhver rekursiv sletting.
 - **#259** mill-setup Phase 4/4.5b ignorerer `hub_relative_path` — `.wiki`-junction og gitignore-block plasseres ved git-toplevel istedenfor effective hub.
 
 ## 13 (A) — Handler/cluster reviewer
