@@ -13,15 +13,12 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ### Layer A (parallel)
 
-## 51 (A) — Add extends: inheritance to reviewers.yaml
-[[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
+## 51 (A) — Config infra: env interpolation + reviewers.yaml inheritance
+[[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
 
-Refactor wiki/reviewers.yaml so entries can declare extends: <other-entry> and inherit provider/model/effort/tooluse fields, overriding only what differs. Today's 5 entries already duplicate near-identical config rows; adding sonnet/opus/gemini variants compounds the redundancy. Parser changes live in _reviewers.py with cycle detection. Ship parser first (reads flat + extends), flip wiki/reviewers.yaml in a second commit. Defer until variant count grows past the break-even point of ~10 entries.
+**Strand A — env interpolation:** Add dollar-brace env interpolation (`${VAR:-default}`) to config values loaded by `_config.py`, then remove the machine config layer entirely. Per-machine overrides become shell env vars. Eliminates `_machine.py`, `config.machine.yaml` template, and `test-machine.py`. `config.local.yaml` shrinks to `hub_relative_path`, `wiki:`, og `verify.skip_known_broken`.
 
-## 52 (A) — Env-variable interpolation in config YAML
-[[config-env-interpolation]](proposal-config-env-interpolation.md)
-
-Add dollar-brace env interpolation to config values loaded by _config.py, then remove the machine config layer entirely. Per-machine overrides become shell env vars set in .bashrc/.profile. Eliminates _machine.py, config.machine.yaml template, and test-machine.py. config.local.yaml shrinks to hub_relative_path, wiki:, and verify.skip_known_broken.
+**Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
 
 ## 53 (A) — Speed up PS1 wrappers by invoking venv Python directly
 [[ps1-startup-speedup]](proposal-ps1-startup-speedup.md)
