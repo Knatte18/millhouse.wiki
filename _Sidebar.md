@@ -13,3 +13,4 @@
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [Add extends: inheritance to reviewers.yaml](proposal-reviewer-config-inheritance.md)
 - [Env-variable interpolation in config YAML](proposal-config-env-interpolation.md)
+- Speed up PS1 wrappers by invoking venv Python directly
