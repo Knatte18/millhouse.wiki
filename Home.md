@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 # Layer A (parallel)
 
 ## 33 (A) — Working-dir rename + portals redesign + junction cleanup
-[[mill-paths-cleanup]](proposal-mill-paths-cleanup.md) [ready-to-merge]
+[[mill-paths-cleanup]](proposal-mill-paths-cleanup.md) [done]
 
 Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Hardlink-drop-strand er fjernet — handled av #235 i task 44 i stedet (raskere bane).
 
