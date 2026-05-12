@@ -72,3 +72,8 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 # New tasks
 
 Lagt til av `mill-add`. Kategoriser til A/B/C/D før `mill-spawn`.
+
+## Switch reviewer to Opus when bulk prompt exceeds threshold
+[review-large-prompt-switch]
+
+Estimate token count after bulk-prompt construction in code-review (and other bulk reviewers). If above configurable threshold (default ~100 KTok), override reviewer spec to an Opus-based variant. Threshold + override-spec configurable in `wiki/config.yaml` under `roles.code-review.holistic.large_prompt`. Logs notification when override triggers. Motivated by #278: 169 KTok bulk on mill-paths-cleanup caused Sonnet (both medium and max) to drift into implementer voice on holistic code-review. Sonnet defaults are kalibrert for normal-størrelse tasks (5–10 filer); store refactors (43 filer, 42 cards) sprenger den. Conditional switch unngår overpriset Opus-default samtidig som store reviews får riktig modell.

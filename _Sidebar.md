@@ -11,3 +11,4 @@
 - (A) — Subprocess handling: timeout + JSON-exit + Windows detach
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
+- Switch reviewer to Opus when bulk prompt exceeds threshold
