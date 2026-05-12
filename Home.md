@@ -22,16 +22,15 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 - **#233** mill-go auto-merge: orchestrator cwd locks the worktree mill-merge tries to remove — løses ved at teardown flyttes til mill-cleanup som kjøres fra parent.
 - **#232** `_worktree.remove_safe`: Windows 'Invalid argument' error ikke klassifisert som locked — `WorktreeError` aborter merge istedenfor å rute til den dokumenterte "close CC session and re-run"-pathen. Mappe `Invalid argument` til `WorktreeLockedError` som del av teardown-move til mill-cleanup.
 - **#230** `millpy-merge-in-subagent.py` halter på "task '<slug>' is not [active] in Home.md (phase='done')" — sub-agentens gate aksepterer kun `[active]` mens mill-go's premature `[done]`-flip slipper igjennom. Blir obsolet når state-maskinen flippes til `[ready-to-merge]` istedenfor `[done]`. Sub-agentens gate må også aksepter `[ready-to-merge]`.
+- **#256/#253/#252/#250/#242** (5 duplikater) mill-go Handoff pre-flipper Home.md `[done]` før mill-merge kjører — mill-merge krever `[active]` via `_marker`. Rotfiksed av `[ready-to-merge]`-state.
+- **#257** mill-merge teardown etterlater cwd broken når worktree er låst — git deregistrerer worktree men dir overlever, påfølgende steps feiler med "not a git repository".
+- **#244** partial worktree delete på Windows: `git worktree remove --force` feiler med "Invalid argument", `_worktree.remove_safe` misklassifiserer som fatal `WorktreeError` istedenfor `WorktreeLockedError`.
 
-## 47 (A) — mill-merge-in: allowlist for known-broken pre-existing test failures
-[verify-skip-known-broken] [done]
-
-`mill-merge-in` step 4 (verify) replayer alle batch-verifies fra plan. Hvis main har pre-eksisterende ureleterte test-failures, halter hver aktive task sin merge på samme vegg selv om feilene ikke er regressions. Add config-key `verify.skip_known_broken: [<test-file>, ...]` som `mill-merge-in` konsulterer før verify-gate kalles. Allowlist sittes i `.millhouse/config.local.yaml` (per-machine opt-in), og hver bypass logges som `[verify] skipped <file> (allowlisted as known-broken)` slik at den er synlig i kjørelog. Sources: #227.
 
 ## 50 (A) — Bug-fix batch 5 (post-44 triage)
 [[mill-misc-fixes-5]](proposal-mill-misc-fixes-5.md)
 
-Bugs identifisert etter at 44 ble spawnet og scope-låst. Tre strands: **#237** mill-start/plan max_review_rounds leser stale `review.*`-skjema istedenfor `roles.*` (port-bug fra task 34); **#238** `_status.update_field` strict-key kollisjon med auto-mode `blocked_reason`-flow (template mangler key eller helper trenger `add_if_missing`-flag); **#239** mill-start SKILL.md doc-bug (sier reviews i `<worktree_root>/reviews/` men er `task/reviews/`). Pluss observasjon: 14 stale worktrees i wts/ etter mill-merge-failures — rydd via mill-cleanup, langsiktig dekket av 46.
+Bugs identifisert etter at 44 ble spawnet og scope-låst. **#237** mill-start/plan max_review_rounds leser stale `review.*`-skjema istedenfor `roles.*`; **#238** `_status.update_field` strict-key kollisjon med `blocked_reason`-flow; **#239** mill-start SKILL.md doc-bug (`<worktree_root>/reviews/` vs `task/reviews/`). Foldet inn: **#246** mill-start SKILL.md stale `review.discussion.*` config-referanser; **#247** mill-plan step 4a mangler NIT-fix substep (inconsistent med mill-start step 4b); **#248** `_status.append_phase` skriver unquoted timestamps, spawn skriver quoted; **#249** mill-plan handoff med `approved=false` og ingen plan-review kjørt; **#251** test-review-common.py UnicodeEncodeError på Windows fra `→` i PASS-print; **#254** mill-merge-in SKILL.md: `sync_pull` mangler `slug=` kwarg; **#243** mill-go implementer: lange sesjoner hopper over final JSON report.
 
 ---
 
@@ -54,7 +53,7 @@ Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals
 ## 13 (C) — Handler/cluster reviewer
 [[cluster-reviewer]](proposal-cluster-reviewer.md)
 
-Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Venter på 31.
+Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
 
 ---
 
