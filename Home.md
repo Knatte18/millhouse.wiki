@@ -82,6 +82,6 @@ Refactor wiki/reviewers.yaml so entries can declare extends: <other-entry> and i
 Add dollar-brace env interpolation to config values loaded by _config.py, then remove the machine config layer entirely. Per-machine overrides become shell env vars set in .bashrc/.profile. Eliminates _machine.py, config.machine.yaml template, and test-machine.py. config.local.yaml shrinks to hub_relative_path, wiki:, and verify.skip_known_broken.
 
 ## Speed up PS1 wrappers by invoking venv Python directly
-[ps1-startup-speedup]
+[[ps1-startup-speedup]](proposal-ps1-startup-speedup.md)
 
-All 11 .millhouse/*.ps1 wrappers call 'uv run --project $latest' which validates the venv and pyproject.toml on every invocation (~200-500ms overhead). Replace with direct venv Python: '$latest\.venv\Scripts\python.exe'. The venv is already correct after update-plugins.ps1 — no need to re-validate. mill-setup's PS1-generation step (Phase 4.7) needs updating to emit the new form. Secondary: _probe_windows() in millpy-vscode.py spawns a powershell process each run for VS Code window detection — consider caching or skipping.
+Benchmark-first task: profile each layer (uv run, Python import, _probe_windows, per-worktree config reads) to find the actual bottleneck before touching anything. Candidates: replace `uv run` with direct venv Python in mill-setup's PS1 generation; skip/lazy-load `_probe_windows()` PowerShell spawn in millpy-vscode.py; hardcode `$latest` path instead of scanning cache on every invocation.
