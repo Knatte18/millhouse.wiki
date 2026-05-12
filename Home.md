@@ -13,12 +13,10 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ### Layer A (parallel)
 
-## 51 (A) — Config infra: env interpolation + reviewers.yaml inheritance
-[[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
+## 55 (A) — Harden mill-cleanup against wiki deletion
+[mill-cleanup-hardening]
 
-**Strand A — roles.yaml split + env interpolation:** Flytt `roles:` ut av `config.yaml` og inn i separat `wiki/roles.yaml` (delt) + `.millhouse/roles.local.yaml` (per-worktree, identisk format). `config.local.yaml` slankes til `hub_relative_path`, `wiki:`, `verify:`. Machine-overrides via env vars (`${VAR:-default}` i wiki/roles.yaml) — ingen `~/.millhouse/config.machine.yaml`. Eliminerer `_machine.py`, `config.machine.yaml`-malen.
-
-**Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
+mill-cleanup har tre safety-hull: (1) leser `status.md` som kilde for done-state istedenfor `Home.md` — faller med 'unreadable' når `task/` er fjernet av cleanup-commit; (2) kaller `_config.load_config` for `junctions_cfg` og får `{}` tilbake, ingenting strippes; (3) `git worktree remove` feiler stille etter cleanup-commit uten fallback til junction-safe sletting. Fiks alle tre: `Home.md` som autoritativ kilde, `_wiki.read_junctions` for `junctions_cfg`, og alltid strip-then-delete sekvens FØR enhver rekursiv sletting.
 
 ---
 
@@ -42,6 +40,13 @@ Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-review
 
 ### Layer D (isolated — run alone)
 
+## 51 (D) — Config infra: env interpolation + reviewers.yaml inheritance
+[[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
+
+**Strand A — roles.yaml split + env interpolation:** Flytt `roles:` ut av `config.yaml` og inn i separat `wiki/roles.yaml` (delt) + `.millhouse/roles.local.yaml` (per-worktree, identisk format). `config.local.yaml` slankes til `hub_relative_path`, `wiki:`, `verify:`. Machine-overrides via env vars (`${VAR:-default}` i wiki/roles.yaml) — ingen `~/.millhouse/config.machine.yaml`. Eliminerer `_machine.py`, `config.machine.yaml`-malen.
+
+**Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
+
 ## 30 (D) — Autonomous orchestrator pipeline
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
 
@@ -51,8 +56,3 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 [[mill-autorun]](proposal-mill-autorun.md)
 
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
-
-## Harden mill-cleanup against wiki deletion
-[mill-cleanup-hardening]
-
-mill-cleanup har tre safety-hull: (1) leser status.md som kilde for done-state istedenfor Home.md — faller med 'unreadable' når task/ er fjernet av cleanup-commit; (2) kaller _config.load_config for junctions_cfg og får {} tilbake, ingenting strippes; (3) 'git worktree remove' feiler stille etter cleanup-commit uten fallback til junction-safe sletting. Fiks alle tre: Home.md som autoritativ kilde, _wiki.read_junctions for junctions_cfg, og alltid strip-then-delete sekvens FØR enhver rekursiv sletting.
