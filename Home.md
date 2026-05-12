@@ -49,12 +49,13 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
 
+---
+
+### Uncategorized (new tasks land here — not part of Layer D)
+
+Nye tasks lagt til av `mill-add` havner nederst uten layer-tag. Kategoriser til A/B/C/D før `mill-spawn`.
+
 ## Replace uv-run-project with direct venv Python in SKILL.md invocations
 [skills-direct-venv-invocation] [active]
 
 All SKILL.md files document uv run --project as the invocation pattern, which spawns uv on every call. The PS1 wrappers were fixed in task 53 (uv run --active). The equivalent fix for CC/Bash-tool contexts is direct venv Python: "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe" "${CLAUDE_PLUGIN_ROOT}/scripts/millpy-X.py". No uv overhead. Update all SKILL.md invocation examples and the CLAUDE.md convention block. mill-setup SKILL.md is exempt (bootstrapper, no venv yet).
-
-## mill-pause: graceful orchestrator pause between operations
-[mill-pause] [done]
-
-When the user types /mill-pause during a running orchestrator session, the skill instructs the LLM to finish the current operation (shell command, review round, or implementation batch) and then stop — without starting new work. The user can then safely put the machine to sleep. Next session the user types 'fortsett' and the orchestrator resumes from where it left off. The skill is a minimal SKILL.md (~20 lines) with no scripts: it just sets the LLM's behavior for the remainder of the current turn. Layer A — safe to run in parallel.
