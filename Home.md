@@ -28,7 +28,7 @@ Utvid Home.md state-maskinen fra `[active]/[done]` til `[active]/[ready-to-merge
 
 
 ## 50 (A) — Bug-fix batch 5 (post-44 triage)
-[[mill-misc-fixes-5]](proposal-mill-misc-fixes-5.md) [active]
+[[mill-misc-fixes-5]](proposal-mill-misc-fixes-5.md) [done]
 
 Bugs identifisert etter at 44 ble spawnet og scope-låst. **#237** mill-start/plan max_review_rounds leser stale `review.*`-skjema istedenfor `roles.*`; **#238** `_status.update_field` strict-key kollisjon med `blocked_reason`-flow; **#239** mill-start SKILL.md doc-bug (`<worktree_root>/reviews/` vs `task/reviews/`). Foldet inn: **#246** mill-start SKILL.md stale `review.discussion.*` config-referanser; **#247** mill-plan step 4a mangler NIT-fix substep (inconsistent med mill-start step 4b); **#248** `_status.append_phase` skriver unquoted timestamps, spawn skriver quoted; **#249** mill-plan handoff med `approved=false` og ingen plan-review kjørt; **#251** test-review-common.py UnicodeEncodeError på Windows fra `→` i PASS-print; **#254** mill-merge-in SKILL.md: `sync_pull` mangler `slug=` kwarg; **#243** mill-go implementer: lange sesjoner hopper over final JSON report.
 
