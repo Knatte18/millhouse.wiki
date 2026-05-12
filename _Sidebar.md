@@ -11,6 +11,6 @@
 - [13 (C) — Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
-- [Add extends: inheritance to reviewers.yaml](proposal-reviewer-config-inheritance.md)
-- [Env-variable interpolation in config YAML](proposal-config-env-interpolation.md)
-- Speed up PS1 wrappers by invoking venv Python directly
+- [51 (A) — Add extends: inheritance to reviewers.yaml](proposal-reviewer-config-inheritance.md)
+- [52 (A) — Env-variable interpolation in config YAML](proposal-config-env-interpolation.md)
+- [53 (A) — Speed up PS1 wrappers by invoking venv Python directly](proposal-ps1-startup-speedup.md)
