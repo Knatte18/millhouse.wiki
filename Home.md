@@ -21,7 +21,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 **Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
 
 ## 53 (A) — Speed up PS1 wrappers by invoking venv Python directly
-[[ps1-startup-speedup]](proposal-ps1-startup-speedup.md) [active]
+[[ps1-startup-speedup]](proposal-ps1-startup-speedup.md) [ready-to-merge]
 
 Benchmark-first task: profile each layer (uv run, Python import, _probe_windows, per-worktree config reads) to find the actual bottleneck before touching anything. Root hypothesis: uv er rask (Rust), men løses én gang per PS1-kall — ikke én gang totalt. Kandidater: erstatt `uv run` med direkte venv Python-path i mill-setup's PS1-generering (mill-setup skriver stien én gang, alle etterfølgende kall bruker den uten uv-overhead); skip/lazy-load `_probe_windows()` PowerShell-spawn i millpy-vscode.py; hardcode `$latest` istedenfor cache-scan på hvert kall.
 
