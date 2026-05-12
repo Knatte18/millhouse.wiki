@@ -26,7 +26,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 Benchmark-first task: profile each layer (uv run, Python import, _probe_windows, per-worktree config reads) to find the actual bottleneck before touching anything. Root hypothesis: uv er rask (Rust), men løses én gang per PS1-kall — ikke én gang totalt. Kandidater: erstatt `uv run` med direkte venv Python-path i mill-setup's PS1-generering (mill-setup skriver stien én gang, alle etterfølgende kall bruker den uten uv-overhead); skip/lazy-load `_probe_windows()` PowerShell-spawn i millpy-vscode.py; hardcode `$latest` istedenfor cache-scan på hvert kall.
 
 ## 54 (A) — Bug-fix batch 6 (post-46/50 triage)
-[[mill-misc-fixes-6]](proposal-mill-misc-fixes-6.md)
+[[mill-misc-fixes-6]](proposal-mill-misc-fixes-6.md) [active]
 
 Bugs identifisert etter at 46 og 50 ble scope-låst. **#265** mill-merge: task worktree mister .git pointer etter cleanup commit — git deregistrerer worktree, påfølgende remove_safe feiler med "is not a working tree"; **#264** `_worktree.remove_safe`: "is not a working tree" klassifiseres ikke som `WorktreeLockedError`, stopper mill-merge istedenfor å printe recovery-instruksjoner; **#262** mill-go: `CLAUDE_PLUGIN_ROOT` tom i Bash subshell — `uv run` feiler med "no-project" error; **#261** mill-go feiler på startup når `spawn.branch_prefix` er unset men branch har user-prefix (`hanf/`); **#267** `_reviewer_*.py`-filer i scripts/ er dead code — reviewers loades fra wiki/reviewers.yaml, ikke disse modulene.
 
