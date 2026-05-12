@@ -11,7 +11,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ---
 
-### Layer A (parallel)
+# Layer A (parallel)
 
 ## 33 (A) — Working-dir rename + portals redesign + junction cleanup
 [[mill-paths-cleanup]](proposal-mill-paths-cleanup.md) [active]
@@ -30,7 +30,7 @@ Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-review
 
 ---
 
-### Layer D (isolated — run alone)
+# Layer D (isolated — run alone)
 
 ## 51 (D) — Config infra: env interpolation + reviewers.yaml inheritance
 [[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
@@ -51,9 +51,9 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 
 ---
 
-### Uncategorized (new tasks land here — not part of Layer D)
+# New tasks
 
-Nye tasks lagt til av `mill-add` havner nederst uten layer-tag. Kategoriser til A/B/C/D før `mill-spawn`.
+Lagt til av `mill-add`. Kategoriser til A/B/C/D før `mill-spawn`.
 
 ## Replace uv-run-project with direct venv Python in SKILL.md invocations
 [skills-direct-venv-invocation] [active]
