@@ -71,17 +71,17 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 
 
 
-## Add extends: inheritance to reviewers.yaml
+## 51 (A) — Add extends: inheritance to reviewers.yaml
 [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
 
 Refactor wiki/reviewers.yaml so entries can declare extends: <other-entry> and inherit provider/model/effort/tooluse fields, overriding only what differs. Today's 5 entries already duplicate near-identical config rows; adding sonnet/opus/gemini variants compounds the redundancy. Parser changes live in _reviewers.py with cycle detection. Ship parser first (reads flat + extends), flip wiki/reviewers.yaml in a second commit. Defer until variant count grows past the break-even point of ~10 entries.
 
-## Env-variable interpolation in config YAML
+## 52 (A) — Env-variable interpolation in config YAML
 [[config-env-interpolation]](proposal-config-env-interpolation.md)
 
 Add dollar-brace env interpolation to config values loaded by _config.py, then remove the machine config layer entirely. Per-machine overrides become shell env vars set in .bashrc/.profile. Eliminates _machine.py, config.machine.yaml template, and test-machine.py. config.local.yaml shrinks to hub_relative_path, wiki:, and verify.skip_known_broken.
 
-## Speed up PS1 wrappers by invoking venv Python directly
+## 53 (A) — Speed up PS1 wrappers by invoking venv Python directly
 [[ps1-startup-speedup]](proposal-ps1-startup-speedup.md)
 
 Benchmark-first task: profile each layer (uv run, Python import, _probe_windows, per-worktree config reads) to find the actual bottleneck before touching anything. Candidates: replace `uv run` with direct venv Python in mill-setup's PS1 generation; skip/lazy-load `_probe_windows()` PowerShell spawn in millpy-vscode.py; hardcode `$latest` path instead of scanning cache on every invocation.
