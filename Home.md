@@ -39,6 +39,9 @@ Bugs identifisert etter at 46 og 50 ble scope-låst. **#265** mill-merge: task w
 
 `mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. ⚠ **Inneholder en config-key-rename-strand (`git.require-pr-to-base` → `git.require_pr_to_base`) — bruk backwards-compat-rollout** (les begge stavemåter under transition). Se top-level wiki-rule.
 
+**Folded in:**
+- **#268** I PR-modus vises `task/` i PR-diffen. Cleanup-commit (`git rm -r task/`) må kjøres på branchen FØR `gh pr create` — filene er fortsatt tilgjengelig i git-historikk etter mergen.
+
 ---
 
 ### Layer C (parallel)
