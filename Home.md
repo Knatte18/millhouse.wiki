@@ -16,7 +16,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 ## 51 (A) — Config infra: env interpolation + reviewers.yaml inheritance
 [[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
 
-**Strand A — roles.yaml split + env interpolation:** Flytt `roles:` ut av `config.yaml` og inn i separat `wiki/roles.yaml` (delt) + `.millhouse/roles.yaml` (per-worktree, identisk format). `config.local.yaml` slankes til `hub_relative_path`, `wiki:`, `verify:`. Machine-overrides via env vars (`${VAR:-default}` i wiki/roles.yaml) — ingen `~/.millhouse/config.machine.yaml`. Eliminerer `_machine.py`, `config.machine.yaml`-malen.
+**Strand A — roles.yaml split + env interpolation:** Flytt `roles:` ut av `config.yaml` og inn i separat `wiki/roles.yaml` (delt) + `.millhouse/roles.local.yaml` (per-worktree, identisk format). `config.local.yaml` slankes til `hub_relative_path`, `wiki:`, `verify:`. Machine-overrides via env vars (`${VAR:-default}` i wiki/roles.yaml) — ingen `~/.millhouse/config.machine.yaml`. Eliminerer `_machine.py`, `config.machine.yaml`-malen.
 
 **Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
 
@@ -25,23 +25,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 Benchmark-first task: profile each layer (uv run, Python import, _probe_windows, per-worktree config reads) to find the actual bottleneck before touching anything. Root hypothesis: uv er rask (Rust), men løses én gang per PS1-kall — ikke én gang totalt. Kandidater: erstatt `uv run` med direkte venv Python-path i mill-setup's PS1-generering (mill-setup skriver stien én gang, alle etterfølgende kall bruker den uten uv-overhead); skip/lazy-load `_probe_windows()` PowerShell-spawn i millpy-vscode.py; hardcode `$latest` istedenfor cache-scan på hvert kall.
 
-## 54 (A) — Bug-fix batch 6 (post-46/50 triage)
-[[mill-misc-fixes-6]](proposal-mill-misc-fixes-6.md) [done]
-
-Bugs identifisert etter at 46 og 50 ble scope-låst. **#265** mill-merge: task worktree mister .git pointer etter cleanup commit — git deregistrerer worktree, påfølgende remove_safe feiler med "is not a working tree"; **#264** `_worktree.remove_safe`: "is not a working tree" klassifiseres ikke som `WorktreeLockedError`, stopper mill-merge istedenfor å printe recovery-instruksjoner; **#262** mill-go: `CLAUDE_PLUGIN_ROOT` tom i Bash subshell — `uv run` feiler med "no-project" error; **#261** mill-go feiler på startup når `spawn.branch_prefix` er unset men branch har user-prefix (`hanf/`); **#267** `_reviewer_*.py`-filer i scripts/ er dead code — reviewers loades fra wiki/reviewers.yaml, ikke disse modulene.
-
----
-
-### Layer B (parallel)
-
-## 40 (B) — mill-finalize: lift PR decision out of mill-merge
-[[mill-finalize]](proposal-mill-finalize.md) [done]
-
-`mill-merge` lover *merge* men oppretter også PR-er, halter på `pr-pending`, og bærer en re-entry-path. Innfør nytt skill `mill-finalize` som er orchestrator-callable end-of-task: avgjør PR-vs-direkte basert på config, dispatcher til `/git-pr` (i PR-modus, etter `mill-merge-in` + push) eller `/mill-merge` (direkte). `mill-merge` reduseres til mill-spesifikke sjekker + squash. mill-go's Handoff Step 5 bytter `/mill-merge` mot `/mill-finalize`. ⚠ **Inneholder en config-key-rename-strand (`git.require-pr-to-base` → `git.require_pr_to_base`) — bruk backwards-compat-rollout** (les begge stavemåter under transition). Se top-level wiki-rule.
-
-**Folded in:**
-- **#268** I PR-modus vises `task/` i PR-diffen. Cleanup-commit (`git rm -r task/`) må kjøres på branchen FØR `gh pr create` — filene er fortsatt tilgjengelig i git-historikk etter mergen.
-
 ---
 
 ### Layer C (parallel)
@@ -49,7 +32,7 @@ Bugs identifisert etter at 46 og 50 ble scope-låst. **#265** mill-merge: task w
 ## 33 (C) — Working-dir rename + portals redesign + junction cleanup
 [[mill-paths-cleanup]](proposal-mill-paths-cleanup.md)
 
-Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Venter på 40 (mill-merge edits landet). Hardlink-drop-strand er fjernet — handled av #235 i task 44 i stedet (raskere bane).
+Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals/<slug>` directly at the worktree's working-dir (drop wiki/active mechanism), drop the `.others` legacy junction, add `.portals` junction, document the task-files contract, fix Unicode-in-output, set `CLAUDE_PLUGIN_ROOT` Windows env var. Hardlink-drop-strand er fjernet — handled av #235 i task 44 i stedet (raskere bane).
 
 **Folded in:**
 - **#260** Drop `.active/` junction fra default wiki-config — dead weight etter task/-migrasjonen; `.active/` inneholder kun initial `task.md`-seed, ingenting annet leser den.
