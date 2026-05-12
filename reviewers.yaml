@@ -34,6 +34,12 @@ opusmax:
   model: claude-opus-4-7
   effort: max
 
+opushigh:
+  type: single
+  provider: claude
+  model: claude-opus-4-7
+  effort: high
+
 opusmedium:
   type: single
   provider: claude
