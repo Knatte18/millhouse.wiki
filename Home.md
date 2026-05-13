@@ -33,7 +33,7 @@ Empirisk test av 3 Flash Preview og 2.5 Pro som standalone single-reviewers — 
 # Layer B (depends on Layer A)
 
 ## (B) — Size-based reviewer switch (mechanism + configurable target)
-[review-large-prompt-switch]
+[review-large-prompt-switch] [active]
 
 Estimate token count after bulk-prompt construction og override reviewer spec når threshold (default ~100 KTok) overskrides. Threshold + override-spec konfigurerbart i `wiki/config.yaml` under `roles.<role>.holistic.large_prompt`. Mekanismen er target-agnostisk — override-spec peker til hvilken som helst reviewer (Opus, Gemini cluster, Gemini single Pro, etc.). Konkret default-target velges etter bench-resultater. Logger notification når override trigger.
 
