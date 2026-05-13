@@ -11,6 +11,7 @@
 - (A) — Subprocess handling: timeout + JSON-exit + Windows detach
 - (A) — Switch reviewer to Opus when bulk prompt exceeds threshold
 - (A) — Central safe-rmtree helper + ban direct rmtree
+- (A) — Add status_md to paths config + refactor 14 callsites
 - (A) — Benchmark Gemini single-reviewers vs sonnetmax baseline
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)

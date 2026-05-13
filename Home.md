@@ -60,6 +60,11 @@ Motivated by #278: 169 KTok bulk on mill-paths-cleanup caused Sonnet (both mediu
 
 Tredje wiki-wipe via test/script `shutil.rmtree` som fulgte junctions inn i shared state (mill-misc-fixes-7 batch 1 verify, 2026-05-13). Lag dedikert `_safe_rmtree.py` som er eneste tillatte måten mill-kode sletter dirs som kan inneholde junctions. Modulen (1) rekursivt detekterer NTFS reparse-points uavhengig av `junctions_cfg`, (2) strip-er dem via `_junction` før sletting, (3) refuser med `SystemExit` hvis target matcher wiki/portals/hub-rot. `_junction.py` beholder sitt eksisterende scope (junction CRUD) — sletting av worktree-trær er separat ansvar. Erstatt eksisterende `shutil.rmtree`/`rmdir /s`-callsites i mill scripts og tests med kall til den nye helperen. Legg til `run-all.py`-gate som grep-er etter direkte bruk utenfor whitelistet helper.
 
+## (A) — Add status_md to paths config + refactor 14 callsites
+[status-md-in-paths-config]
+
+`wiki/config.yaml` mangler `paths.status_md` selv om `discussion_file`, `plan_dir`, `reviews_dir` står der. 14 scripts (`millpy-inspect`, `millpy-spawn`, `millpy-cleanup`, `_status.py`, m.fl.) bygger `status.md`-path lokalt — flere uten `[compat]`-fallback. millpy-inspect rapporterer "(no active tasks)" som direkte konsekvens. Fix: (1) legg til `status_md: _mill/status.md` i `paths:`-blokken (mirror til `templates/wiki-config.yaml`); (2) lag `_paths.status_path(worktree)` helper med compat-fallback til `task/status.md` mens migrasjonen pågår; (3) refaktorer alle 14 callsites til å bruke helperen.
+
 ## (A) — Benchmark Gemini single-reviewers vs sonnetmax baseline
 [bench-gemini-single-reviewers]
 
