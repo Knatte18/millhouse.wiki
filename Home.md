@@ -42,7 +42,7 @@ Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or 
 Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at start of each batch (current cryptic "Missing config" error when wiki was wiped between batches). #274 `_setup.create_hub_links` calls `_junction.create` without idempotency check, breaking `/mill-setup` re-runs. #276 `_status.append_phase` leaves stale `blocked_reason:` YAML field after advancing past blocked phase. Sources: #273, #274, #276.
 
 ## (A) — Subprocess handling: timeout + JSON-exit + Windows detach
-[subprocess-fixes]
+[subprocess-fixes] [active]
 
 Three subprocess-handling bugs cluster together. #269 `_subprocess.run(..., timeout=1800)` not enforced on Windows (claude ran 1938s, no `TimeoutExpired`). #270 downstream: `millpy-implement.py` falls back to commit-SHA inference because no JSON line was emitted on timeout. #271 `millpy-bg.py --_worker` detached subprocess writes 0 bytes to log when launched from VS Code integrated terminal; sentinel-poll never fires. Fix timeout enforcement, make implementer success-detection robust to timeouts, and fix detached-stdio handling on Windows. Sources: #269, #270, #271.
 
