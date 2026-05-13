@@ -32,7 +32,7 @@ Coupled cleanup spanning 8 strands: rename `task/` -> `_mill/`, repoint `portals
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
 
 ## (A) — Add /mill-fold skill with active-task guard
-[mill-fold] [active]
+[mill-fold] [ready-to-merge]
 
 Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or scope item) into an existing Home.md backlog task. Both `mill-fold` and `mill-ghissues-to-tasks` must hard-block when the target task is marked `[active]`, `[ready-to-merge]`, or `[pr-pending]` — the plan is locked from spawn, and scope additions invalidate it. The rule belongs in the skill body / CLAUDE.md, not in personal memory.
 
