@@ -37,7 +37,7 @@ Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-review
 Create a `/mill-fold <issue> <target-slug>` skill that folds a GitHub issue (or scope item) into an existing Home.md backlog task. Both `mill-fold` and `mill-ghissues-to-tasks` must hard-block when the target task is marked `[active]`, `[ready-to-merge]`, or `[pr-pending]` — the plan is locked from spawn, and scope additions invalidate it. The rule belongs in the skill body / CLAUDE.md, not in personal memory.
 
 ## (A) — Small infra fixes batch 7
-[mill-misc-fixes-7] [active]
+[mill-misc-fixes-7] [ready-to-merge]
 
 Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at start of each batch (current cryptic "Missing config" error when wiki was wiped between batches). #274 `_setup.create_hub_links` calls `_junction.create` without idempotency check, breaking `/mill-setup` re-runs. #276 `_status.append_phase` leaves stale `blocked_reason:` YAML field after advancing past blocked phase. Sources: #273, #274, #276.
 
