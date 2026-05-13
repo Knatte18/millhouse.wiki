@@ -46,15 +46,6 @@ Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at star
 
 Three subprocess-handling bugs cluster together. #269 `_subprocess.run(..., timeout=1800)` not enforced on Windows (claude ran 1938s, no `TimeoutExpired`). #270 downstream: `millpy-implement.py` falls back to commit-SHA inference because no JSON line was emitted on timeout. #271 `millpy-bg.py --_worker` detached subprocess writes 0 bytes to log when launched from VS Code integrated terminal; sentinel-poll never fires. Fix timeout enforcement, make implementer success-detection robust to timeouts, and fix detached-stdio handling on Windows. Sources: #269, #270, #271.
 
-## (A) — Switch reviewer to Opus when bulk prompt exceeds threshold
-[review-large-prompt-switch]
-
-Estimate token count after bulk-prompt construction in code-review (and other bulk reviewers). If above configurable threshold (default ~100 KTok), override reviewer spec to an Opus-based variant. Threshold + override-spec configurable in `wiki/config.yaml` under `roles.code-review.holistic.large_prompt`. Logs notification when override triggers.
-
-**Detection:** `len(prompt_text) // 4` for switch decision — char/4 is within ~10% of actual Claude token count for English + code, no dependencies, instant. Optionally call `anthropic.messages.count_tokens()` after the switch for exact logging.
-
-Motivated by #278: 169 KTok bulk on mill-paths-cleanup caused Sonnet (both medium and max) to drift into implementer voice on holistic code-review. Sonnet defaults are kalibrert for normal-størrelse tasks (5–10 filer); store refactors (43 filer, 42 cards) sprenger den. Conditional switch unngår overpriset Opus-default samtidig som store reviews får riktig modell.
-
 ## (A) — Central safe-rmtree helper + ban direct rmtree
 [safe-rmtree]
 
@@ -69,6 +60,21 @@ Tredje wiki-wipe via test/script `shutil.rmtree` som fulgte junctions inn i shar
 [bench-gemini-single-reviewers]
 
 Empirisk test av 3 Flash Preview og 2.5 Pro som standalone single-reviewers — uten cluster-wrapper — målt mot sonnetmax som default-baseline. 2.5 Flash standalone er proven uforutsigbar; cluster fikser Flash-tier men er blokkert på NORCE-laptop (cache-servere mot brannmur). Trenger data på om 3 Flash Preview er mer stabil enn 2.5 Flash som single, og om 2.5 Pro er nær nok sonnetmax-kvalitet til å være NORCE-fallback. Tre måledimensjoner: (1) **verdien av funn** — antall reelle BLOCKING/NIT/GAP-issues fanget vs sonnetmax-baseline, hallusinasjonsrate, role-drift; (2) **timing** — wall-clock per review; (3) **kost** — $/run. Bruk #278's 169 KTok prompt + et utvalg kjente discussion/plan/code-prompts som golden-path. Avgrenset til Gemini single-reviewer — cluster og Claude er ute av scope.
+
+---
+
+# Layer B (depends on Layer A)
+
+## (B) — Size-based reviewer switch (mechanism + configurable target)
+[review-large-prompt-switch]
+
+Estimate token count after bulk-prompt construction og override reviewer spec når threshold (default ~100 KTok) overskrides. Threshold + override-spec konfigurerbart i `wiki/config.yaml` under `roles.<role>.holistic.large_prompt`. Mekanismen er target-agnostisk — override-spec peker til hvilken som helst reviewer (Opus, Gemini cluster, Gemini single Pro, etc.). Konkret default-target velges etter bench-resultater. Logger notification når override trigger.
+
+**Detection:** `len(prompt_text) // 4` for switch decision — char/4 is within ~10% of actual Claude token count for English + code, no dependencies, instant. Optionally call `anthropic.messages.count_tokens()` after the switch for exact logging.
+
+**Depends on:** [bench-gemini-single-reviewers] — bench-resultatene avgjør om default-override peker til Opus (dyrt fallback), Gemini single Pro (1M context, billigere), eller Gemini cluster (kun ikke-NORCE-maskiner pga brannmur mot cache-servere).
+
+Motivated by #278: 169 KTok bulk on mill-paths-cleanup caused Sonnet (both medium and max) to drift into implementer voice on holistic code-review. Sonnet defaults er kalibrert for normal-størrelse tasks (5–10 filer); store refactors (43 filer, 42 cards) sprenger den.
 
 ---
 
