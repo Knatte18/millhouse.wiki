@@ -47,7 +47,7 @@ Three small unrelated infra bugs. #273 mill-go needs a wiki health-check at star
 Three subprocess-handling bugs cluster together. #269 `_subprocess.run(..., timeout=1800)` not enforced on Windows (claude ran 1938s, no `TimeoutExpired`). #270 downstream: `millpy-implement.py` falls back to commit-SHA inference because no JSON line was emitted on timeout. #271 `millpy-bg.py --_worker` detached subprocess writes 0 bytes to log when launched from VS Code integrated terminal; sentinel-poll never fires. Fix timeout enforcement, make implementer success-detection robust to timeouts, and fix detached-stdio handling on Windows. Sources: #269, #270, #271.
 
 ## (A) — Central safe-rmtree helper + ban direct rmtree
-[safe-rmtree]
+[safe-rmtree] [active]
 
 Tredje wiki-wipe via test/script `shutil.rmtree` som fulgte junctions inn i shared state (mill-misc-fixes-7 batch 1 verify, 2026-05-13). Lag dedikert `_safe_rmtree.py` som er eneste tillatte måten mill-kode sletter dirs som kan inneholde junctions. Modulen (1) rekursivt detekterer NTFS reparse-points uavhengig av `junctions_cfg`, (2) strip-er dem via `_junction` før sletting, (3) refuser med `SystemExit` hvis target matcher wiki/portals/hub-rot. `_junction.py` beholder sitt eksisterende scope (junction CRUD) — sletting av worktree-trær er separat ansvar. Erstatt eksisterende `shutil.rmtree`/`rmdir /s`-callsites i mill scripts og tests med kall til den nye helperen. Legg til `run-all.py`-gate som grep-er etter direkte bruk utenfor whitelistet helper.
 
