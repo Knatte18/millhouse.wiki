@@ -19,7 +19,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
 
 ## (A) — Central safe-rmtree helper + ban direct rmtree
-[safe-rmtree] [ready-to-merge]
+[safe-rmtree] [done]
 
 Tredje wiki-wipe via test/script `shutil.rmtree` som fulgte junctions inn i shared state (mill-misc-fixes-7 batch 1 verify, 2026-05-13). Lag dedikert `_safe_rmtree.py` som er eneste tillatte måten mill-kode sletter dirs som kan inneholde junctions. Modulen (1) rekursivt detekterer NTFS reparse-points uavhengig av `junctions_cfg`, (2) strip-er dem via `_junction` før sletting, (3) refuser med `SystemExit` hvis target matcher wiki/portals/hub-rot. `_junction.py` beholder sitt eksisterende scope (junction CRUD) — sletting av worktree-trær er separat ansvar. Erstatt eksisterende `shutil.rmtree`/`rmdir /s`-callsites i mill scripts og tests med kall til den nye helperen. Legg til `run-all.py`-gate som grep-er etter direkte bruk utenfor whitelistet helper.
 
