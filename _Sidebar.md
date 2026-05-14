@@ -10,3 +10,4 @@
 - (B) — Size-based reviewer switch (mechanism + configurable target)
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
+- [Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
