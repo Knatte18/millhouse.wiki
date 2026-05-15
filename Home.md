@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 # Layer A (parallel)
 
 ## 52 (A) — Fix unit_tests/run-all destroying wiki during batch verify
-[run-all-wiki-wipe-fix] [ready-to-merge]
+[run-all-wiki-wipe-fix] [done]
 
 During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) -- likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
 
