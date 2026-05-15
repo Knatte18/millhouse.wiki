@@ -13,11 +13,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 # Layer A (parallel)
 
-## 13 (A) — Handler/cluster reviewer
-[[cluster-reviewer]](proposal-cluster-reviewer.md)
-
-Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
-
 ## 52 (A) — Fix unit_tests/run-all destroying wiki during batch verify
 [run-all-wiki-wipe-fix] [active]
 
@@ -27,11 +22,6 @@ During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml
 [[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
 
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
-
-## 54 (A) — Add Ollama as a local LLM provider for Mill implementation
-[[implementer-ollama]](proposal-implementer-ollama.md)
-
-Mill plans are detailed enough for a smaller local model to follow step by step. This task adds Ollama as a second LLM backend: a generic _llm_ollama.py provider (model + base_url from config), an _implementer_ollama.py, and a startup utility to launch ollama serve and pre-load the model. The base_url defaults to localhost:11434 but is overridable per machine in config.local.yaml, so workstations without a GPU can point to the shared RTX-5090 inference host on the LAN.
 
 ---
 
@@ -63,3 +53,17 @@ Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve
 [[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md)
 
 Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
+
+---
+
+# Layer Z (laveste prioritet)
+
+## 13 (Z) — Handler/cluster reviewer
+[[cluster-reviewer]](proposal-cluster-reviewer.md)
+
+Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
+
+## 54 (Z) — Add Ollama as a local LLM provider for Mill implementation
+[[implementer-ollama]](proposal-implementer-ollama.md)
+
+Mill plans are detailed enough for a smaller local model to follow step by step. This task adds Ollama as a second LLM backend: a generic _llm_ollama.py provider (model + base_url from config), an _implementer_ollama.py, and a startup utility to launch ollama serve and pre-load the model. The base_url defaults to localhost:11434 but is overridable per machine in config.local.yaml, so workstations without a GPU can point to the shared RTX-5090 inference host on the LAN.
