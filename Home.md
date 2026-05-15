@@ -24,7 +24,7 @@ During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
 
 ## 55 (A) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs
-[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md)
+[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md) [active]
 
 Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
 
