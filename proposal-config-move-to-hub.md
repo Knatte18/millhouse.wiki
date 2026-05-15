@@ -42,18 +42,32 @@ Mill-spawn kopierer `.millhouse/config.yaml` (og `.millhouse/agents.yaml`) fra h
 
 ---
 
+### 6. Mill-setup migrerer eksisterende hubs
+
+Eksisterende hubs har `wiki/config.yaml` og `wiki/agents.yaml`. Mill-setup faar en ny migrasjonsfase som kjorer automatisk ved re-run:
+
+1. Sjekker om `wiki/config.yaml` finnes
+2. Kopierer innholdet til `.millhouse/config.yaml` (kun hvis `.millhouse/config.yaml` ikke allerede finnes)
+3. Gjor tilsvarende for `wiki/agents.yaml` → `.millhouse/agents.yaml`
+4. Sletter `wiki/config.yaml` og `wiki/agents.yaml` fra wiki og pusher
+5. Logger hva som ble gjort
+
+Fasen er idempotent — re-run etter fullfort migrering er trygt (detekterer at wiki-filene er borte og hopper over).
+
+---
+
 ## Scope
 
 - `_review_common.load_config()` — implementer overlay-logikk + validering
 - `_reviewers.load()` — les fra hub-path, ikke wiki-path
-- `millpy-spawn.py` — kopier config-filer til ny worktree
-- `mill-setup` skill — seed `.millhouse/config.yaml` fra template, ikke wiki/config.yaml
+- `millpy-spawn.py` — kopier config-filer til ny worktree ved spawn
+- `mill-setup` skill — ny migrasjonsfase + seed `.millhouse/config.yaml` fra template (ikke wiki)
 - `plugins/mill/templates/wiki-config.yaml` — omdøpt til `mill-config.yaml`
-- `wiki/config.yaml` og `wiki/agents.yaml` — slettes fra wiki etter migrering
+- `wiki/config.yaml` og `wiki/agents.yaml` — migreres og slettes av mill-setup
 - Alle `millpy-*.py` som sender `wiki_path` til `load_config()` — oppdateres til hub-path
 - `autonomous_mode`: fjernes fra config, legg til `.millhouse/autonomous.flag`-logikk i mill-autofix
 
-## Apen sprorsmal
+## Apen sporsmal
 
 - Skal `.millhouse/config.yaml` vaere committed til main-branch?
   Ja — deles mellom maskiner via `git pull`, versjonert med koden.
