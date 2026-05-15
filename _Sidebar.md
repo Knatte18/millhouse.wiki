@@ -11,3 +11,4 @@
 - [Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 - [Fix hardcoded _mill/ paths and mill-setup junction/config bugs](proposal-mill-path-hardcodes.md)
 - [Fix mill-go/start/plan/merge runtime behavioral bugs](proposal-mill-go-runtime-bugs.md)
+- Fix unit_tests/run-all destroying wiki during batch verify

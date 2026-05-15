@@ -66,3 +66,8 @@ Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve
 [[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md)
 
 Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
+
+## Fix unit_tests/run-all destroying wiki during batch verify
+[run-all-wiki-wipe-fix]
+
+During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) — likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
