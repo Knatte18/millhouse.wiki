@@ -113,6 +113,7 @@ roles:
     diff_scope_threshold: 0.25
 
   implementer:
+    model: claude-sonnet-4-6
     self_fix_rounds: 2
 
 # ---------------------------------------------------------------------------

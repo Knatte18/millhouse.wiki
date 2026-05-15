@@ -78,3 +78,9 @@ g25pro_tool:
   provider: gemini
   model: gemini-2.5-pro
   tooluse: true
+
+sonnethigh:
+  type: single
+  provider: claude
+  model: claude-sonnet-4-6
+  effort: high
