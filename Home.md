@@ -19,7 +19,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) -- likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
 
 ## 55 (A) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs
-[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md) [active]
+[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md) [ready-to-merge]
 
 Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
 
