@@ -19,7 +19,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
 
 ## 52 (A) — Fix unit_tests/run-all destroying wiki during batch verify
-[run-all-wiki-wipe-fix]
+[run-all-wiki-wipe-fix] [active]
 
 During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) -- likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
 
