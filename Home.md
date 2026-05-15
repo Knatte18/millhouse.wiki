@@ -23,6 +23,16 @@ During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml
 
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
 
+## 55 (A) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs
+[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md)
+
+Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
+
+## 56 (A) — Fix mill-go/start/plan/merge runtime behavioral bugs
+[[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md)
+
+Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
+
 ---
 
 # Layer D (isolated — run alone)
@@ -43,16 +53,6 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 [[mill-autorun]](proposal-mill-autorun.md)
 
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
-
-## 55 (D) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs (ikke parallelt med mill-go-runtime-bugs)
-[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md)
-
-Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
-
-## 56 (D) — Fix mill-go/start/plan/merge runtime behavioral bugs (ikke parallelt med mill-path-hardcodes)
-[[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md)
-
-Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
 
 ---
 
