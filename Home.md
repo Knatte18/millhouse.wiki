@@ -69,7 +69,7 @@ Mill plans are detailed enough for a smaller local model to follow step by step.
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
 
 ## Make implementer model configurable via config.yaml
-[implementer-model-config] [ready-to-merge]
+[implementer-model-config] [done]
 
 The implementer is hardcoded to Sonnet in _implementer_sonnet.py — both the module name and the model string inside it. To support switching models (e.g. Haiku for cheaper runs), the module should be renamed to be model-agnostic, a roles.implementer.model key added to wiki/config.yaml and the template, and millpy-implement.py updated to read and pass through the value. The sonnethigh reviewer entry (already in reviewers.yaml) is a prerequisite and is done.
 
