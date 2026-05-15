@@ -1,28 +1,50 @@
 # Config out of wiki — background
 
-## Why
+## Rot-aarsak
 
-Wiki er et eget git-repo som oppdateres kontinuerlig uavhengig av worktrees. To maskiner som kjorer parallelt kan begge skrive til wiki/config.yaml og wiki/agents.yaml, noe som gir merge-konflikter og ustabil config under kjoring. Config er ikke tasks — den bor ikke i wiki.
+To maskiner som kjorer parallelt skriver begge til `wiki/config.yaml`, noe som gir merge-konflikter. Etter analyse er dette egentlig **to separate issues med ulik prioritet og losning**:
 
-## Hva trenger aa skje
+---
 
-1. Flytte `wiki/config.yaml` og `wiki/agents.yaml` til et committed sted i hub-worktreen (f.eks. `.millhouse/config.yaml` og `.millhouse/agents.yaml`, eller et dedikert toppniva-directory).
-2. Oppdatere `_review_common.load_config()` og alle kallere som i dag sender `wiki_path` — de ma lese fra hub-path i stedet.
-3. Oppdatere `_reviewers.load()` tilsvarende.
-4. Oppdatere `mill-setup`: seed config i hub, ikke wiki. Template `plugins/mill/templates/wiki-config.yaml` domt om eller gitt nytt navn.
-5. Oppdatere `_paths.py` med en dedikert hjelper for aa finne config-fila i hub.
-6. Wiki-innhold etter flytt: kun `Home.md` og `proposal-*.md`. Ikke noe mer.
+## Issue A (hoy prioritet): `autonomous_mode` er ephemeral state, ikke config
 
-## Konsekvenser
+`mill-autofix` skriver `pipeline.autonomous_mode: true` til `wiki/config.yaml` naar den starter, og `false` naar den er ferdig. Dette er **feil design**:
 
-- Config-endringer blir vanlige git-commits pa main-branch, ikke wiki-commits.
-- To maskiner som kjorer parallelt far ikke konflikter pa config (de leser fra sin lokale clone av main).
-- `roles.implementer.model: haiku` og lignende verdier lever i repo, versjonert med koden.
-- `pipeline.autonomous_mode`-flagget (som skrives under kjoring) bor fortsatt vurderes — kanskje dette MA vaere per-maskin (i `.millhouse/`) og aldri i delt config.
+- Det er session-state, ikke konfigurasjon. Wiki-config er delt og persistent — session-state er verken delt eller persistent.
+- Krasjer prosessen, sitter flagget fast paa `true` til det manuelt resettes.
+- To maskiner kan se hverandres autonomous-state og oppfore seg feil.
 
-## Apne sporsmal
+**Losning:** Fjern `autonomous_mode` fra `wiki/config.yaml` helt. Bruk i stedet ett av:
+- Lokal fil `.millhouse/autonomous.flag` (gitignored, cleanup sletter den)
+- Miljovariabel `MILL_AUTONOMOUS=1` sendt eksplisitt til subprosesser
+- CLI-flagg `--autonomous` sendt gjennom subprocess-kjeden
 
-- Skal ny config-fil vaere committed (delt) eller gitignored (per-maskin)?
-  Trolig committed for delt konfig, med `.millhouse/config.local.yaml` for per-maskin-overrides (som i dag).
-- Hva med `agents.yaml`? Bor ogsa til hub.
-- Runtime-skrivbare flagg (`autonomous_mode`) bor muligens skilles ut i en egen per-maskin state-fil under `.millhouse/`.
+All kode som leser `cfg["pipeline"]["autonomous_mode"]` maa oppdateres til aa lese fra ny kilde.
+
+---
+
+## Issue B (lavere prioritet): Full flytt av config.yaml ut av wiki
+
+Bredere sporsmal: bor `wiki/config.yaml` og `wiki/agents.yaml` flyttes til hub-worktreen som committede filer?
+
+**Fordeler:**
+- Wiki blir kun tasks (Home.md, proposal-*.md) — ren separasjon av ansvar.
+- Config-endringer blir vanlige git-commits, ikke wiki-commits.
+- Ingen wiki-skriving under task-runs i det hele tatt.
+
+**Utfordringer:**
+- Task-worktrees paa gamle branches faar gammel config (wiki-config er alltid fersk).
+- Plugin-oppdateringer (`update-plugins.ps1`) endrer ikke committed config automatisk — migrering maa handteres.
+- Alle kallere til `load_config(wiki_path, ...)` og `_reviewers.load(wiki_path)` maa oppdateres.
+- `mill-setup` maa seede config i hub, ikke wiki.
+
+**Konklusjon:** Kan vaere riktig paa sikt, men er et storre inngrep. Issue A bor fixes uavhengig av om B gjennomfores.
+
+---
+
+## Apne sporsmal for Issue B
+
+- Committed (delt via main) eller gitignored (per-maskin)?
+  Trolig committed, med `.millhouse/config.local.yaml` for per-maskin-overrides.
+- `agents.yaml` flytter med `config.yaml` om B gjennomfores.
+- Hva skjer med config i spawned worktrees som er paa eldre branches?
