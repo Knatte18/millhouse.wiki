@@ -18,11 +18,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) -- likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
 
-## 53 (A) — Route Gemini reviews through subscription quota, not API key
-[[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
-
-Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
-
 ## 55 (A) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs
 [[mill-path-hardcodes]](proposal-mill-path-hardcodes.md) [active]
 
@@ -67,3 +62,8 @@ Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-review
 [[implementer-ollama]](proposal-implementer-ollama.md)
 
 Mill plans are detailed enough for a smaller local model to follow step by step. This task adds Ollama as a second LLM backend: a generic _llm_ollama.py provider (model + base_url from config), an _implementer_ollama.py, and a startup utility to launch ollama serve and pre-load the model. The base_url defaults to localhost:11434 but is overridable per machine in config.local.yaml, so workstations without a GPU can point to the shared RTX-5090 inference host on the LAN.
+
+## 53 (Z) — Route Gemini reviews through subscription quota, not API key
+[[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
+
+Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
