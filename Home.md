@@ -24,7 +24,7 @@ During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml
 Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
 
 ## 56 (A) — Fix mill-go/start/plan/merge runtime behavioral bugs
-[[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md) [ready-to-merge]
+[[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md) [done]
 
 Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
 
