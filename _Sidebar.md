@@ -14,3 +14,4 @@
 - [53 (Z) — Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 - Make implementer model configurable via config.yaml
 - [Wrap claude -p via psmux to use subscription instead of API credits](proposal-claude-p-wrapper.md)
+- [Move config.yaml and agents.yaml from wiki to hub worktree](proposal-config-move-to-hub.md)

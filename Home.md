@@ -77,3 +77,8 @@ The implementer is hardcoded to Sonnet in _implementer_sonnet.py — both the mo
 [[claude-p-wrapper]](proposal-claude-p-wrapper.md) [active]
 
 Mill uses claude -p to spawn reviewers and implementers from a Python orchestration layer. On a Max subscription, -p calls bill as API credits rather than subscription usage -- three parallel sessions drain $200/month in a day. This task builds a drop-in wrapper using psmux (Windows-native tmux) that runs claude interactively, routes calls through the subscription, and preserves the LLM-agnostic Python abstraction layer. psmux supports send-keys and capture-pane natively on Windows (no WSL). Key challenges: output capture and ANSI stripping, sentinel protocol for detecting completion, JSON output format handling, and unique session IDs for parallel calls.
+
+## Move config.yaml and agents.yaml from wiki to hub worktree
+[[config-move-to-hub]](proposal-config-move-to-hub.md)
+
+Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and agents.yaml move to a committed location in the hub worktree, so concurrent machines never conflict on config during task runs. Config changes become ordinary git commits on the main branch.
