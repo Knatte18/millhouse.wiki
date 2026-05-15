@@ -114,6 +114,7 @@ roles:
 
   implementer:
     self_fix_rounds: 2
+    model: sonnethigh
 
 # ---------------------------------------------------------------------------
 # Notifications
