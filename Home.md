@@ -18,17 +18,17 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
 
-## Fix unit_tests/run-all destroying wiki during batch verify
+## 52 (A) — Fix unit_tests/run-all destroying wiki during batch verify
 [run-all-wiki-wipe-fix]
 
 During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) -- likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
 
-## Route Gemini reviews through subscription quota, not API key
+## 53 (A) — Route Gemini reviews through subscription quota, not API key
 [[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
 
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
 
-## Add Ollama as a local LLM provider for Mill implementation
+## 54 (A) — Add Ollama as a local LLM provider for Mill implementation
 [[implementer-ollama]](proposal-implementer-ollama.md)
 
 Mill plans are detailed enough for a smaller local model to follow step by step. This task adds Ollama as a second LLM backend: a generic _llm_ollama.py provider (model + base_url from config), an _implementer_ollama.py, and a startup utility to launch ollama serve and pre-load the model. The base_url defaults to localhost:11434 but is overridable per machine in config.local.yaml, so workstations without a GPU can point to the shared RTX-5090 inference host on the LAN.
@@ -54,12 +54,12 @@ Major redesign of post-discussion pipeline: Thread A (Opus) handles user discuss
 
 Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (mill-start --auto, Opus) og Thread B (orchestrator, Sonnet) etter task 30. Operator kjører `/mill-autorun [--slug X]`, skillet spawner Thread A som skriver discussion.md og termineres, deretter spawner Thread B som driver hele plan/implement/review/merge/self-report-loopen autonomt. Return til operator når Home.md viser `[done]` (eller `[pr-pending]` / blocked). ~50 linjer Python + SKILL.md. Venter på task 30 — 30's Thread B må designes med programmatisk invokasjon i tankene (ingen interaktive prompts inne i autonomous-loopen, halt-paths må commit `blocked_reason` til status.md). Ikke en daemon (det er task 16 mill-autofix sitt scope) — one-shot pipeline.
 
-## Fix hardcoded _mill/ paths and mill-setup junction/config bugs (ikke parallelt med mill-go-runtime-bugs)
+## 55 (D) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs (ikke parallelt med mill-go-runtime-bugs)
 [[mill-path-hardcodes]](proposal-mill-path-hardcodes.md)
 
 Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
 
-## Fix mill-go/start/plan/merge runtime behavioral bugs (ikke parallelt med mill-path-hardcodes)
+## 56 (D) — Fix mill-go/start/plan/merge runtime behavioral bugs (ikke parallelt med mill-path-hardcodes)
 [[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md)
 
 Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
