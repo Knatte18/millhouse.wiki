@@ -74,7 +74,7 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 The implementer is hardcoded to Sonnet in _implementer_sonnet.py — both the module name and the model string inside it. To support switching models (e.g. Haiku for cheaper runs), the module should be renamed to be model-agnostic, a roles.implementer.model key added to wiki/config.yaml and the template, and millpy-implement.py updated to read and pass through the value. The sonnethigh reviewer entry (already in reviewers.yaml) is a prerequisite and is done.
 
 ## Wrap claude -p via psmux to use subscription instead of API credits
-[[claude-p-wrapper]](proposal-claude-p-wrapper.md) [active]
+[[claude-p-wrapper]](proposal-claude-p-wrapper.md) [ready-to-merge]
 
 Mill uses claude -p to spawn reviewers and implementers from a Python orchestration layer. On a Max subscription, -p calls bill as API credits rather than subscription usage -- three parallel sessions drain $200/month in a day. This task builds a drop-in wrapper using psmux (Windows-native tmux) that runs claude interactively, routes calls through the subscription, and preserves the LLM-agnostic Python abstraction layer. psmux supports send-keys and capture-pane natively on Windows (no WSL). Key challenges: output capture and ANSI stripping, sentinel protocol for detecting completion, JSON output format handling, and unique session IDs for parallel calls.
 
