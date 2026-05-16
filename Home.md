@@ -11,25 +11,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ---
 
-# Layer A (parallel)
-
-## 52 (A) — Fix unit_tests/run-all destroying wiki during batch verify
-[run-all-wiki-wipe-fix] [done]
-
-During mill-go batch verify, run-all.py wiped the entire wiki clone (config.yaml, Home.md, .git all gone) -- likely via a worktree-removal test's shutil.rmtree fallback following the .wiki junction. Add a safe-rmtree guard to run-all.py's test fixtures and ensure test teardown cannot reach outside the test directory. Sources: #286.
-
-## 55 (A) — Fix hardcoded _mill/ paths and mill-setup junction/config bugs
-[[mill-path-hardcodes]](proposal-mill-path-hardcodes.md) [done]
-
-Mill skills and scripts hardcode _mill/ and task/ paths instead of using resolve_task_path, breaking backward compat with in-flight pre-rename worktrees. Covers SKILL.md drift in mill-go/finalize/merge/start/plan (#284, #288, #291, #280) plus two mill-setup bugs: junctions land in git-root instead of cwd in subdir-hub mode (#293), and Phase 3.1 skips config.yaml block validation causing downstream KeyError (#294).
-
-## 56 (A) — Fix mill-go/start/plan/merge runtime behavioral bugs
-[[mill-go-runtime-bugs]](proposal-mill-go-runtime-bugs.md) [done]
-
-Cluster of behavioral bugs causing silent data loss, blocked automation, or incorrect halts: dirty-worktree detection gaps (#282), interrupted resume path (#290), status.md deleted before use in merge (#285), PLUGIN_ROOT resolving to main worktree (#283, #292), holistic reviewer parser failure (#278), round-cap blocking fix-loop (#279), validator false halt (#281), status.md silently deleted (#289), missing cd-to-parent ban in implementer-brief (#287).
-
----
-
 # Layer D (isolated — run alone)
 
 ## 51 (D) — Config infra: env interpolation + reviewers.yaml inheritance
@@ -67,16 +48,6 @@ Mill plans are detailed enough for a smaller local model to follow step by step.
 [[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
 
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
-
-## Make implementer model configurable via config.yaml
-[implementer-model-config] [done]
-
-The implementer is hardcoded to Sonnet in _implementer_sonnet.py — both the module name and the model string inside it. To support switching models (e.g. Haiku for cheaper runs), the module should be renamed to be model-agnostic, a roles.implementer.model key added to wiki/config.yaml and the template, and millpy-implement.py updated to read and pass through the value. The sonnethigh reviewer entry (already in reviewers.yaml) is a prerequisite and is done.
-
-## Wrap claude -p via psmux to use subscription instead of API credits
-[[claude-p-wrapper]](proposal-claude-p-wrapper.md) [done]
-
-Mill uses claude -p to spawn reviewers and implementers from a Python orchestration layer. On a Max subscription, -p calls bill as API credits rather than subscription usage -- three parallel sessions drain $200/month in a day. This task builds a drop-in wrapper using psmux (Windows-native tmux) that runs claude interactively, routes calls through the subscription, and preserves the LLM-agnostic Python abstraction layer. psmux supports send-keys and capture-pane natively on Windows (no WSL). Key challenges: output capture and ANSI stripping, sentinel protocol for detecting completion, JSON output format handling, and unique session IDs for parallel calls.
 
 ## Move config.yaml and agents.yaml from wiki to hub worktree
 [[config-move-to-hub]](proposal-config-move-to-hub.md)
