@@ -109,7 +109,7 @@ roles:
       reviewer: null
     holistic:
       rounds: 3
-      reviewer: sonnetmedium
+      reviewer: sonnethigh
     diff_scope_threshold: 0.25
 
   implementer:
