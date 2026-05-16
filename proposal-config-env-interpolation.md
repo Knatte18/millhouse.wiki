@@ -1,30 +1,37 @@
-# Config refactor: roles.yaml split + env interpolation — background
+# Config refactor: env interpolation + agents.yaml inheritance — background
 
-## Why
+> **Avhengighet:** Denne tasken forutsetter at task 57 (config-move-to-hub) er squash-merged. Stien-referansene under reflekterer post-57-verdenen.
 
-`config.yaml` blander infrastruktur-settings (timeouts, pipeline, paths, wiki:, verify:)
-med reviewer-roles (hvilken modell for hvilken rolle). Roller endres per maskin og per
-worktree; infrastruktur-settings er sjelden rørt. Å blande dem i én fil gir tunge
-templates og gjør per-worktree reviewer-overrides uklare.
+## Hvorfor
 
-## Target design
+To uavhengige forbedringer på config-laget som henger sammen tematisk:
 
-**To separate config-filer med ulikt scope:**
+- **Strand A:** Maskiner skal kunne overstyre bestemte config-verdier uten å touche committet kode — via env vars med `${VAR:-default}`-syntax i template/repo-config. Eksempel: en cluster-maskin setter `export MILL_CODE_REVIEWER=g25flash_cluster` og bruker da en annen reviewer enn andre maskiner.
+- **Strand B:** `agents.yaml` lister hver agent som flat entry med `provider/model/effort/tooluse` duplisert. Nye varianter (`sonnet`, `sonnetmax`, `sonnetmax_tool`, `opus`, `opusmedium`, `g25pro`, etc.) gjentar de samme feltene. Inheritance reduserer duplikatlinjer.
+
+---
+
+## Strand A — env interpolation
+
+### Post-57 utgangspunkt
+
+Etter task 57 finnes følgende config-lag:
 
 ```
-wiki/config.yaml           ← infrastruktur-settings (delte, git-tracked i wiki)
-wiki/roles.yaml            ← reviewer-role defaults (delte, git-tracked i wiki)
-                              bruker ${VAR:-default} for machine-overridable keys
-.millhouse/config.local.yaml  ← per-worktree infra-overrides (gitignorert)
-                                 kun hub_relative_path, wiki:, verify:
-.millhouse/roles.local.yaml         ← per-worktree role-overrides (gitignorert)
-                                 identisk format som wiki/roles.yaml
+1. Plugin-template   ${CLAUDE_PLUGIN_ROOT}/templates/mill-config.yaml
+2. Repo-config       <repo>/mill-config.yaml                       (tracked, sparse)
+3. Maskin-config     <repo>/.millhouse/config.local.yaml           (gitignored)
 ```
 
-**Machine-level overrides:** env var i `.bashrc`/`.profile` → wiki/roles.yaml
-bruker `${VAR:-default}` på aktuelle keys. Ingen `~/.millhouse/roles.local.yaml` nødvendig.
+### Hva strand A legger til
 
-Eksempel i `wiki/roles.yaml`:
+`_config.load_config()` får en env-interpolasjonspass *etter* overlay-mergen:
+
+- Alle string-verdier i den resulterende dict-en skannes for `${VAR}` og `${VAR:-default}`-patterns
+- `${VAR}` → erstattes med `os.environ["VAR"]`, feiler hardt hvis usatt
+- `${VAR:-default}` → erstattes med env-verdi hvis satt, ellers `default`-strengen
+
+Eksempel i `mill-config.yaml` (eller pluginens template):
 
 ```yaml
 roles:
@@ -34,45 +41,76 @@ roles:
       rounds: 3
 ```
 
-Cluster-maskin setter `export MILL_CODE_REVIEWER=g25flash_cluster` i `.bashrc`.
-Alle andre maskiner får defaulten. Per-worktree: legg inn ønsket reviewer i
-`.millhouse/roles.local.yaml` — ingen env var nødvendig.
+Cluster-maskin setter `MILL_CODE_REVIEWER=g25flash_cluster` i shell-profilen. Alle andre maskiner får defaulten. Per-worktree-override skjer fortsatt via `.millhouse/config.local.yaml` med eksplisitt verdi.
 
-## Merge-rekkefølge
+### Hva den ikke lenger trenger
 
+Det opprinnelige forslaget om å splitte `roles:`-blokken ut i en separat `roles.yaml`-fil utgår — etter task 57 er `mill-config.yaml` allerede sparse (kun overrides), og env-interpolasjon i samme fil dekker machine-override-use-casen. Ingen `mill-roles.yaml`, ingen `.millhouse/roles.local.yaml`.
+
+---
+
+## Strand B — agents.yaml inheritance
+
+### Post-57 utgangspunkt
+
+Etter task 57 lever `agents.yaml` kun som plugin-template (`${CLAUDE_PLUGIN_ROOT}/templates/mill-agents.yaml`) pluss valgfri `.millhouse/agents.local.yaml`-override per maskin. Ingen wiki-fil, ingen tracked repo-fil.
+
+### Hva strand B legger til
+
+`extends:` på agent-entries. Et barn arver alle felt fra navngitt base, overrider kun det som er spesifisert.
+
+Eksempel etter refactor:
+
+```yaml
+sonnet:
+  type: single
+  provider: claude
+  model: claude-sonnet-4-6
+  effort: medium
+
+sonnetmax:
+  extends: sonnet
+  effort: max
+
+sonnetmax_tool:
+  extends: sonnetmax
+  tooluse: true
+
+opus:
+  type: single
+  provider: claude
+  model: claude-opus-4-7
+  effort: medium
+
+opusmax:
+  extends: opus
+  effort: max
 ```
-wiki/config.yaml  →  .millhouse/config.local.yaml   (config-stack, 2 lag)
-wiki/roles.yaml   →  .millhouse/roles.local.yaml           (roles-stack, 2 lag)
-```
 
-Env-interpolasjon kjøres etter merge av roles-stacken.
+Resolusjonsregel: shallow merge, child-felt vinner, uspesifiserte felt arves fra kjeden. Multi-level kjeder tillatt (`sonnetmax_tool → sonnetmax → sonnet`).
 
-## Hva som må gjøres
+### Beslutninger
 
-1. **Splitt `wiki/config.yaml`** — flytt `roles:` blokken til ny `wiki/roles.yaml`.
-2. **`_config.py`:** last roles separat (`_roles.load_config()`?) — merge
-   `wiki/roles.yaml` + `.millhouse/roles.local.yaml`, kjør env-interpolasjon, slå sammen
-   med config-resultatet.
-3. **Ny mal `plugins/mill/templates/roles.yaml`** — brukes for både `wiki/roles.yaml`
-   og `.millhouse/roles.local.yaml` (identisk format).
-4. **Slanke `plugins/mill/templates/config.local.yaml`** til kun `hub_relative_path`,
-   `wiki:`, og `verify.skip_known_broken`.
-5. **Fjern `_machine.py`** og machine-layer fra `_config.py`.
-6. **Fjern `plugins/mill/templates/config.machine.yaml`.**
-7. **Oppdater `test-machine.py`** → env-interpolasjonstester i `test-config.py`.
-8. **Oppdater mill-setup** til å slutte å probe `~/.millhouse/config.machine.yaml`
-   (Phase 4.95), og opprette `.millhouse/roles.local.yaml` (tomt, med kommentert mal) ved
-   spawn/setup.
+- **Cycle detection:** hard feil ved load-time. Ingen silent fallback — en cycle er en config-bug.
+- **Multiple inheritance:** ikke støttet. `extends:` aksepterer én streng.
+- **Required fields etter resolusjon:** `type`, `provider`, `model` må være satt. Missing-after-merge er feil.
 
-## Strand B — reviewers.yaml inheritance (uendret)
+---
 
-Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and
-inherit provider/model/effort/tooluse fields. Parser changes in `_reviewers.py` with
-cycle detection. Defer until variant count grows past ~10 entries.
+## Scope
 
-## Open questions
+- `_config.py` — env-interpolasjonspass etter overlay-merge; gjelder string-verdier i hele config-treet
+- `_reviewers.py` (eller `_agents.py` hvis omdøpt) — extends-kjede-resolver med cycle detection
+- `plugins/mill/templates/mill-config.yaml` — bruk `${VAR:-default}` på maskin-overridable nøkler der det gir mening
+- `plugins/mill/templates/mill-agents.yaml` — refactor eksisterende entries til base + override-pattern
+- `plugins/mill/unit_tests/test-config.py` — env-interp-tester (default, override, usatt var, ingen interpolasjon når ingen pattern)
+- `plugins/mill/unit_tests/test-reviewers.py` — extends-tester (single-level, multi-level, cycle, missing base, override-semantikk)
+- CLAUDE.md `## Review terminology` — note schema-endringen for agent-entries
 
-- Skal `_config.py` og `_roles.py` være separate moduler, eller håndterer `_config.py`
-  begge stack-ene?
-- Env-interpolasjon: kun i roles-stacken, eller også i config-stacken (f.eks. for
-  timeouts)?
+## Rollout
+
+Begge strands forutsetter task 57 squash-merged.
+
+**Strand A:** Ship parser-endringen (env-interpolasjon på), så flip template-entries til `${VAR:-default}`-form. Backwards compatible — entries uten patterns påvirkes ikke.
+
+**Strand B:** Ship parser-endringen (håndterer både flat og extends-form), så flip template til inheritance-form i andre commit. Matcher eksisterende backwards-compat-rollout-pattern. Break-even rundt 10+ entries — gjeldende katalog ligger på ~14, så terskelen er passert.

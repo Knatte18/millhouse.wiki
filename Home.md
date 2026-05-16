@@ -22,12 +22,14 @@ Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and ag
 
 # Layer D (isolated — run alone)
 
-## 51 (D) — Config infra: env interpolation + reviewers.yaml inheritance
-[[config-env-interpolation]](proposal-config-env-interpolation.md) · [[reviewer-config-inheritance]](proposal-reviewer-config-inheritance.md)
+## 51 (D) — Config infra: env interpolation + agents.yaml inheritance
+[[config-env-interpolation]](proposal-config-env-interpolation.md)
 
-**Strand A — roles.yaml split + env interpolation:** Flytt `roles:` ut av `config.yaml` og inn i separat `wiki/roles.yaml` (delt) + `.millhouse/roles.local.yaml` (per-worktree, identisk format). `config.local.yaml` slankes til `hub_relative_path`, `wiki:`, `verify:`. Machine-overrides via env vars (`${VAR:-default}` i wiki/roles.yaml) — ingen `~/.millhouse/config.machine.yaml`. Eliminerer `_machine.py`, `config.machine.yaml`-malen.
+Forutsetter task 57 squash-merged. To uavhengige config-forbedringer bundlet i én proposal:
 
-**Strand B — reviewers.yaml inheritance:** Refactor `wiki/reviewers.yaml` so entries can declare `extends: <other-entry>` and inherit provider/model/effort/tooluse fields, overriding only what differs. Parser changes in `_reviewers.py` with cycle detection. Ship parser first, flip yaml in a second commit. Defer until variant count grows past ~10 entries.
+**Strand A — env interpolation:** `_config.py` får en `${VAR:-default}`-interpolasjonspass etter overlay-merge, så machine-overridable verdier i `mill-config.yaml` kan styres med env vars (`MILL_CODE_REVIEWER=g25flash_cluster` o.l.). Det opprinnelige forslaget om å splitte `roles:` ut i en egen `roles.yaml`-fil utgår — sparse `mill-config.yaml` + env-interp dekker use-casen uten en ny fil.
+
+**Strand B — agents.yaml inheritance:** Refactor `mill-agents.yaml` (plugin-template) til å støtte `extends: <other-entry>` som arver `provider/model/effort/tooluse`-felt og overrider kun det som avviker. Parser-endringer i `_reviewers.py` med cycle detection. Ship parser først (håndterer både flat og extends-form), flip template i andre commit. Break-even passert (~14 entries i dag).
 
 ## 30 (D) — Autonomous orchestrator pipeline
 [[mill-orchestrator]](proposal-mill-orchestrator.md)
