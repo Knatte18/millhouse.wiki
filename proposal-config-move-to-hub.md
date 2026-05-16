@@ -23,14 +23,14 @@ Delt config og lokal state separeres slik at gitignore forblir uberørt og ingen
   mill-config.yaml               ← tracked, committed til main-branch (kun overrides av template)
   .millhouse/                    ← gitignored (uendret semantikk)
     config.local.yaml            ← per-maskin overrides av mill-config
-    agents.local.yaml            ← per-maskin agents-overrides (sjelden — kun for Ollama-LAN, intern API, etc.)
+    agents.local.yaml            ← per-maskin agents-overrides
     millpy-*.ps1                 ← genererte PS-wrappere fra mill-setup
     autonomous.flag              ← ephemeral session-state (se §5)
 ```
 
 `mill-config.yaml` ligger som vanlig repo-rot-konfigfil på linje med `.gitignore`, `CLAUDE.md`, `pyproject.toml` — ingen wrapper-mappe nødvendig.
 
-`agents.yaml` får INGEN tracked repo-fil. Innholdet eies av pluginens template og følger plugin-oppdateringer automatisk; maskiner med spesielle behov lager `.millhouse/agents.local.yaml`.
+`agents.yaml` får INGEN tracked repo-fil. Innholdet eies av pluginens template og følger plugin-oppdateringer automatisk; per-maskin agent-overrides settes i `.millhouse/agents.local.yaml`.
 
 ### 3. Overlay-mønster
 
