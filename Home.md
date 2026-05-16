@@ -11,6 +11,15 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ---
 
+# Layer A (parallel)
+
+## (A) — Move config.yaml and agents.yaml from wiki to hub worktree
+[[config-move-to-hub]](proposal-config-move-to-hub.md)
+
+Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and agents.yaml move to a committed location in the hub worktree, so concurrent machines never conflict on config during task runs. Config changes become ordinary git commits on the main branch.
+
+---
+
 # Layer D (isolated — run alone)
 
 ## 51 (D) — Config infra: env interpolation + reviewers.yaml inheritance
@@ -48,8 +57,3 @@ Mill plans are detailed enough for a smaller local model to follow step by step.
 [[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
 
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
-
-## Move config.yaml and agents.yaml from wiki to hub worktree
-[[config-move-to-hub]](proposal-config-move-to-hub.md)
-
-Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and agents.yaml move to a committed location in the hub worktree, so concurrent machines never conflict on config during task runs. Config changes become ordinary git commits on the main branch.
