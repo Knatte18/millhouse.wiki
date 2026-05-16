@@ -13,7 +13,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 # Layer A (parallel)
 
-## (A) — Move config.yaml and agents.yaml from wiki to hub worktree
+## 57 (A) — Move config.yaml and agents.yaml from wiki to hub worktree
 [[config-move-to-hub]](proposal-config-move-to-hub.md)
 
 Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and agents.yaml move to a committed location in the hub worktree, so concurrent machines never conflict on config during task runs. Config changes become ordinary git commits on the main branch.
