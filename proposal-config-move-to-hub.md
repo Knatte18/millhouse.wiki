@@ -14,50 +14,59 @@ Wiki er et eget git-repo som oppdateres kontinuerlig. To maskiner som kjorer par
 - `Home.md` (task-indeks)
 - `proposal-*.md` (task-bakgrunn)
 
-### 2. To kataloger: `mill/` (tracked) og `.millhouse/` (local)
+### 2. Plassering: én tracked rot-fil + lokal `.millhouse/`
 
-Delt config og lokal state separeres i to ulike kataloger for å unngå gitignore-carve-outs:
+Delt config og lokal state separeres slik at gitignore forblir uberørt og ingen carve-outs trengs:
 
 ```
 <repo>/
-  mill/                          ← tracked (committed til main-branch)
-    config.yaml                  ← delt, sparse (kun overrides av template)
-    agents.yaml                  ← delt
+  mill-config.yaml               ← tracked, committed til main-branch (kun overrides av template)
   .millhouse/                    ← gitignored (uendret semantikk)
-    config.local.yaml            ← per-maskin overrides
+    config.local.yaml            ← per-maskin overrides av mill-config
+    agents.local.yaml            ← per-maskin agents-overrides (sjelden — kun for Ollama-LAN, intern API, etc.)
     millpy-*.ps1                 ← genererte PS-wrappere fra mill-setup
     autonomous.flag              ← ephemeral session-state (se §5)
 ```
 
-Dot-prefiks signaliserer "lokalt verktøystate" konsistent med `.cache/`, `.idea/`, `.vscode/`-konvensjonen. Ingen carve-outs i `.gitignore`. `**/.millhouse/` står som i dag.
+`mill-config.yaml` ligger som vanlig repo-rot-konfigfil på linje med `.gitignore`, `CLAUDE.md`, `pyproject.toml` — ingen wrapper-mappe nødvendig.
 
-`mill/` er den eneste menneskeredigerte delte mappa i repoet — operator finner den naturlig på linje med `docs/`, `config/`, `plugins/`.
+`agents.yaml` får INGEN tracked repo-fil. Innholdet eies av pluginens template og følger plugin-oppdateringer automatisk; maskiner med spesielle behov lager `.millhouse/agents.local.yaml`.
 
-### 3. Overlay-mønster (tre lag)
+### 3. Overlay-mønster
 
-`load_config()` bruker tre lag i prioritetsrekkefølge (sist vinner):
+**Config** — tre lag i prioritetsrekkefølge (sist vinner):
 
 ```
 1. Plugin-template  (${CLAUDE_PLUGIN_ROOT}/templates/mill-config.yaml)   — alle defaults
-2. mill/config.yaml                                                       — repo-overrides (sparse, committed)
+2. mill-config.yaml                                                       — repo-overrides (sparse, committed)
 3. .millhouse/config.local.yaml                                           — per-maskin overrides (gitignored)
 ```
 
+**Agents** — to lag:
+
+```
+1. Plugin-template  (${CLAUDE_PLUGIN_ROOT}/templates/mill-agents.yaml)   — alle agent-definisjoner
+2. .millhouse/agents.local.yaml                                           — per-maskin overrides (valgfri, gitignored)
+```
+
 Fordeler:
-- Plugin-oppdatering legger til nye nøkler automatisk via templaten — `mill/config.yaml` trenger aldri touches for nye keys.
-- `mill/config.yaml` er minimal (kun det som avviker fra defaults).
+- Plugin-oppdatering legger til nye nøkler og nye agenter automatisk via templaten.
+- `mill-config.yaml` er minimal (kun det som avviker fra defaults).
+- Ingen tracked agents-fil — modell-katalogen drives av plugin, ikke av repo.
 
 ### 4. Validering av ukjente nøkler
 
-`load_config()` validerer overrides mot template-skjemaet og advarer (eller feiler) paa ukjente nøkler. Fanger opp stille syntaks-brudd som "du har `pipeline.implementer` men det heter naa `roles.implementer`".
+`load_config()` og `load_agents()` validerer overrides mot template-skjemaet og advarer (eller feiler) paa ukjente nøkler. Fanger opp stille syntaks-brudd som "du har `pipeline.implementer` men det heter naa `roles.implementer`".
 
 ### 5. `autonomous_mode` fjernes fra config
 
 `pipeline.autonomous_mode` er ephemeral session-state, ikke konfigurasjon. Fjernes fra config.yaml. Erstattes med lokal fil `.millhouse/autonomous.flag` (gitignored, cleanup sletter den). All kode som leser `cfg["pipeline"]["autonomous_mode"]` oppdateres.
 
-### 6. Mill-spawn kopierer config-snapshot
+### 6. Mill-spawn og worktree-kopiering
 
-Mill-spawn kopierer `mill/config.yaml` og `mill/agents.yaml` fra hub til ny worktree. Worktreen jobber med sin lokale snapshot — uberort av endringer mens tasken kjorer. (Strengt tatt unødvendig hvis worktreen er en ekte git-worktree med egen branch, men sikrer at parallelle tasks ikke ser hverandres uncommittede config-edits.)
+Worktrees er ekte git-worktrees med felles working state — `mill-config.yaml` er commited til main-branch og er dermed allerede tilgjengelig i hver worktree via git. Ingen ekstra kopiering nødvendig.
+
+`.millhouse/`-mappa er per-worktree og populeres av `mill-setup`/`mill-spawn` med riktige PS-wrappere; `config.local.yaml` og `agents.local.yaml` arves *ikke* automatisk på tvers av worktrees — operatør kopierer manuelt hvis ønsket.
 
 ---
 
@@ -65,26 +74,33 @@ Mill-spawn kopierer `mill/config.yaml` og `mill/agents.yaml` fra hub til ny work
 
 Eksisterende hubs har `wiki/config.yaml` og `wiki/agents.yaml`. Mill-setup faar en ny migrasjonsfase som kjorer automatisk ved re-run:
 
+**Config-migrering:**
 1. Sjekker om `wiki/config.yaml` finnes
-2. Oppretter `mill/`-katalogen hvis den mangler
-3. Kopierer innholdet til `mill/config.yaml` (kun hvis `mill/config.yaml` ikke allerede finnes)
-4. Gjor tilsvarende for `wiki/agents.yaml` → `mill/agents.yaml`
-5. Sletter `wiki/config.yaml` og `wiki/agents.yaml` fra wiki og pusher
-6. Stager `mill/config.yaml` og `mill/agents.yaml` til main-branch (operator committer manuelt — mill-setup driver ikke main-branch-commits)
-7. Logger hva som ble gjort
+2. Kopierer innholdet til `mill-config.yaml` i repo-rota (kun hvis `mill-config.yaml` ikke allerede finnes)
+3. Stager `mill-config.yaml` til main-branch (operatør committer manuelt — mill-setup driver ikke main-branch-commits)
+4. Sletter `wiki/config.yaml` fra wiki og pusher
 
-Fasen er idempotent — re-run etter fullfort migrering er trygt (detekterer at wiki-filene er borte og hopper over).
+**Agents-migrering:**
+1. Sjekker om `wiki/agents.yaml` finnes
+2. Differ mot pluginens `${CLAUDE_PLUGIN_ROOT}/templates/mill-agents.yaml`
+3. Hvis identisk → bare slett wiki-fila
+4. Hvis forskjellig → dump diff til log, og spør operatør (eller la fila stå urørt i denne kjøringa, med stderr-warning som forklarer at unikt innhold må kopieres manuelt til `.millhouse/agents.local.yaml` før migrering kan fullføres)
+5. Etter operatør-bekreftelse: slett `wiki/agents.yaml` og push
+
+Hele fasen er idempotent — re-run etter fullført migrering er trygt (detekterer at wiki-filene er borte og hopper over).
 
 ---
 
 ## Scope
 
-- `_review_common.load_config()` — implementer overlay-logikk + validering
-- `_reviewers.load()` — les fra `mill/`-path, ikke wiki-path
-- `millpy-spawn.py` — kopier `mill/config.yaml` + `mill/agents.yaml` til ny worktree ved spawn
-- `mill-setup` skill — ny migrasjonsfase + seed `mill/config.yaml` fra template (ikke wiki)
-- `plugins/mill/templates/wiki-config.yaml` — omdøpt til `mill-config.yaml`
-- `wiki/config.yaml` og `wiki/agents.yaml` — migreres til `mill/` og slettes fra wiki av mill-setup
-- Alle `millpy-*.py` som sender `wiki_path` til `load_config()` — oppdateres til `mill/`-path
-- `_paths.py` — ny helper `resolve_shared_config_dir(repo_root) -> repo_root / "mill"`; eksisterende `.millhouse/`-helpere uendret
-- `autonomous_mode`: fjernes fra config, legg til `.millhouse/autonomous.flag`-logikk i mill-autofix
+- `_review_common.load_config()` — implementer 3-lags overlay-logikk + validering; les fra `mill-config.yaml` (repo-rot) i stedet for `wiki/config.yaml`
+- `_reviewers.load()` / `load_agents()` — implementer 2-lags overlay; primærkilde er pluginens template, lokal override valgfri
+- `millpy-spawn.py` — ingen endring (config er commited, arves via git-worktree)
+- `mill-setup` skill — ny migrasjonsfase (config + agents med diff-håndtering)
+- `plugins/mill/templates/wiki-config.yaml` → omdøpt til `mill-config.yaml` (template for repo-rot-fila)
+- `plugins/mill/templates/wiki-agents.yaml` → omdøpt til `mill-agents.yaml` (template for plugin-eid agent-katalog)
+- `wiki/config.yaml` → migreres til `mill-config.yaml`, slettes fra wiki
+- `wiki/agents.yaml` → diff-sjekkes mot template, slettes fra wiki (med operatør-confirm hvis ikke-identisk)
+- Alle `millpy-*.py` som sender `wiki_path` til `load_config()` → oppdateres til å lese fra repo-rot
+- `_paths.py` — ny helper `resolve_mill_config_path(repo_root) -> repo_root / "mill-config.yaml"`; eksisterende `.millhouse/`-helpere uendret
+- `autonomous_mode` — fjernes fra config-skjema, legg til `.millhouse/autonomous.flag`-logikk i mill-autofix
