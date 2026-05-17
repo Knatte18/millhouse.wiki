@@ -19,7 +19,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and agents.yaml move to a committed location in the hub worktree, so concurrent machines never conflict on config during task runs. Config changes become ordinary git commits on the main branch.
 
 ## 63 (A) — Reviewer tool-sandbox: git snapshot guard + fix --allowedTools
-[[review-sandbox-guard]](proposal-review-sandbox-guard.md)
+[[review-sandbox-guard]](proposal-review-sandbox-guard.md) [active]
 
 Bulk-mode reviewer violated its no-edit contract in plan-review rounds 4/5: `--allowedTools ''` silently enables full tool access, reviewer used Edit/Write/Bash and made git commits. Three-part fix: (1) git snapshot guard in `_review_plan.py`/`_review_code.py`/`_review_discussion.py` — snapshot HEAD before/after LLM call, raise `ReviewerOverstepError` if changed; (2) fix tool-sandbox argv in `_llm_claude.py` — skip `--allowedTools` when empty, add `--disallowedTools Edit,Write,Bash,NotebookEdit`; (3) prepend read-only reviewer identity to all `templates/review-*.md`.
 - Sources: #310 — plan-review reviewer made auto-commits instead of producing review file (rounds 4/5 broke parse_verdict)
