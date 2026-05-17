@@ -22,6 +22,7 @@ Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and ag
 [[review-sandbox-guard]]
 
 Bulk-mode reviewer violated its no-edit contract in plan-review rounds 4/5: `--allowedTools ''` silently enables full tool access, reviewer used Edit/Write/Bash and made git commits. Three-part fix: (1) git snapshot guard in `_review_plan.py`/`_review_code.py`/`_review_discussion.py` — snapshot HEAD before/after LLM call, raise `ReviewerOverstepError` if changed; (2) fix tool-sandbox argv in `_llm_claude.py` — skip `--allowedTools` when empty, add `--disallowedTools Edit,Write,Bash,NotebookEdit`; (3) prepend read-only reviewer identity to all `templates/review-*.md`.
+- Sources: #310 — plan-review reviewer made auto-commits instead of producing review file (rounds 4/5 broke parse_verdict)
 
 ## (A) — mill-go: self-modifying repo + absent worktree venv silently uses stale scripts
 [[self-modifying-repo-venv]]

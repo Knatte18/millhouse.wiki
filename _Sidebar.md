@@ -5,8 +5,10 @@
 ### Tasks
 
 - [57 (A) — Move config.yaml and agents.yaml from wiki to hub worktree](proposal-config-move-to-hub.md)
+- (A) — Reviewer tool-sandbox: git snapshot guard + fix --allowedTools
+- (A) — mill-go: self-modifying repo + absent worktree venv silently uses stale scripts
+- (A) — Small infra fixes batch 8
 - [58 (D) — Activate psmux-based claude subprocess routing](proposal-claude-psmux-activate.md)
-- [51 (D) — Config infra: env interpolation + agents.yaml inheritance](proposal-config-env-interpolation.md)
 - [30 (D) — Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [48 (D) — Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [13 (Z) — Handler/cluster reviewer](proposal-cluster-reviewer.md)
