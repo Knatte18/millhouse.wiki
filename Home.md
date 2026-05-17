@@ -49,7 +49,7 @@ Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anf�
 - Sources: #339 — _subprocess_util: log output is too verbose, clutters orchestrator logs
 
 ## 61 (A) — Review pipeline fixes (avhenger av 60)
-[[mill-review-pipeline-fixes]](proposal-mill-review-pipeline-fixes.md) [ready-to-merge]
+[[mill-review-pipeline-fixes]](proposal-mill-review-pipeline-fixes.md) [done]
 
 Bugs i review-subsystemet: review-filnavn bruker lokal tid og feil prefix (holistic vs. code), parse_verdict feiler ved prose-preamble, millpy-review-discussion skriver til feil hub-sti i subdirectory-oppsett, .ipynb-bulker inkluderer output-celler, mill-go mangler rate-limit-fallback og EXIT1+no-JSON-branch for holistic.
 - Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
