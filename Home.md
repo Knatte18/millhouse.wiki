@@ -59,6 +59,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #315 — millpy-review-code: parse_verdict fails when bulk reviewer prepends prose summary
 - Sources: #316 — millpy-review-code: holistic review filename uses '-holistic-review-' instead of '-code-review-'
 - Sources: #317 — review file naming uses local time, not UTC
+- Sources: #318 — _setup.create_hub_links: uses cwd-based git_root for config lookup, breaks unit tests
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
