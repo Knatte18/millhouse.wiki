@@ -55,7 +55,7 @@ Bugs i slug-resolusjon, branch-naming og oppstart av review-subprosesser: slug_f
 - Sources: #312 — mill-plan: bash cwd mismatch silently fails first millpy-bg launch in Windows VS Code
 
 ## 59 (A) — Small infra fixes batch 8
-[[mill-misc-fixes-8]](proposal-mill-misc-fixes-8.md)
+[[mill-misc-fixes-8]](proposal-mill-misc-fixes-8.md) [active]
 
 Helper-API-shape, SKILL.md-feil, test-bug på Windows, marketplace-config og merge-in conflict resolver: `_status` missing `read()` (#295); `_paths.resolve_git_root` no optional start arg (#296); `_plan_validate` missing per-batch depends-on cross-check (#303); test-vscode-processes posix mock fails on Windows (#305); CLAUDE_PLUGIN_ROOT pointing at dev repo on directory-source marketplace (#307); mill-start GAPS_FOUND branch doesn't commit review files (#309); mill-go SKILL.md contradictory mill-receiving-review load instruction (#311); merge-in subagent ignores task intent on modify/delete conflicts (#314); _setup.create_hub_links cwd-based git_root (already fixed in main, #318).
 - Sources: #295 — _status: missing read() function leaves callers guessing the API
