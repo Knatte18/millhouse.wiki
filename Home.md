@@ -29,6 +29,7 @@ Bulk-mode reviewer violated its no-edit contract in plan-review rounds 4/5: `--a
 
 When a millhouse task edits plugin scripts AND their consumed wiki schema in the same branch, mill-go's holistic review falls back to the cache's old code (venv absent) and crashes on the new schema. Triggered twice: `implementer-model-config` (agents.yaml rename) and `config-env-interpolation` (_reviewers.py + agents.yaml extends: schema). Fix: mill-go Step 0 SKIP branch auto-runs `uv sync --project plugins/mill` when the worktree plugin dir exists but venv is absent, instead of printing a hint and continuing with stale code.
 - Sources: #299 — mill-go: self-modifying repo + absent worktree venv causes holistic review to silently use stale cache scripts
+- Sources: #313 — mill-go: self-modifying repo with edits to both _reviewers.py and wiki/agents.yaml breaks holistic review because parent PLUGIN_ROOT runs stale code
 
 ## (A) — Small infra fixes batch 8
 [[mill-misc-fixes-8]]
