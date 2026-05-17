@@ -58,6 +58,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #314 — millpy-merge-in-subagent: naive conflict resolver ignores task intent on modify/delete
 - Sources: #315 — millpy-review-code: parse_verdict fails when bulk reviewer prepends prose summary
 - Sources: #316 — millpy-review-code: holistic review filename uses '-holistic-review-' instead of '-code-review-'
+- Sources: #317 — review file naming uses local time, not UTC
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
