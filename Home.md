@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 # Layer A (parallel)
 
 ## 66 (A) — Review sandbox follow-up: guard exceptions + bare-exit + sandbox argv
-[[review-sandbox-followup]](proposal-review-sandbox-followup.md) [active]
+[[review-sandbox-followup]](proposal-review-sandbox-followup.md) [ready-to-merge]
 
 Task 63 fikset kjerneproblem med reviewers som brukte Edit/Write/Bash. Det gjenstår flere hull: `worktree_snapshot_guard` avbryter after-snapshot-sjekken hvis koden inni blokken kaster en exception, slik at en oversteppende reviewer kan skjule seg bak en exception. `_llm_claude._build_argv` dropper `--allowedTools` helt når listen er tom — dette åpner sandboxen i stedet for å lukke den, og re-introduserer hullet task 63 var ment å tette. `millpy-review-code.py` eksiterer med bare stderr-tekst i stedet for et strukturert `verdict: ERROR`-envelope når parse_verdict feiler, slik at orchestratoren ikke har noe JSON å parse. mill-go har ingen recovery-sti for tilfellet der reviewer-subprosessen eksiterer uten å ha skrevet en review-fil til disk. `_wiki.write_commit_push` emitterer en forvirrende tom-stderr-feil når `set_phase_at` er en no-op.
 - Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
