@@ -55,6 +55,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 ---
 
 # Layer D (isolated — run alone)
+- Sources: #314 — millpy-merge-in-subagent: naive conflict resolver ignores task intent on modify/delete
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
