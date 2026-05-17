@@ -39,6 +39,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 ---
 
 # Layer D (isolated — run alone)
+- Sources: #295 — _status: missing read() function leaves callers guessing the API
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
