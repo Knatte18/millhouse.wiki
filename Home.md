@@ -28,7 +28,7 @@ Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and ag
 Den forrige tasken `claude-p-wrapper` bygde infrastrukturen (`_psmux.py`, `_psmux_capture.py`, `millpy-claude-sub.py`) men aktiverte den ikke. `_llm_claude.py` kaller fortsatt `cmd /c claude -p` direkte. Denne tasken legger til `llm.claude.via_psmux` config-toggle (default `false`), wire opp `_llm_claude._invoke()` til å rute via `millpy-claude-sub.py` når flagget er `true`, og avklarer `session_id`/`resume`-semantikk i psmux-stien. Per-maskin opt-in via `.millhouse/config.local.yaml` så maskiner uten psmux installert fortsatt fungerer.
 
 ## 51 (D) — Config infra: env interpolation + agents.yaml inheritance
-[[config-env-interpolation]](proposal-config-env-interpolation.md) [ready-to-merge]
+[[config-env-interpolation]](proposal-config-env-interpolation.md) [done]
 
 Forutsetter task 57 squash-merged. To uavhengige config-forbedringer bundlet i én proposal:
 
