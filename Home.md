@@ -31,7 +31,7 @@ When a millhouse task edits plugin scripts AND their consumed wiki schema in the
 - Sources: #299 — mill-go: self-modifying repo + absent worktree venv causes holistic review to silently use stale cache scripts
 - Sources: #313 — mill-go: self-modifying repo with edits to both _reviewers.py and wiki/agents.yaml breaks holistic review because parent PLUGIN_ROOT runs stale code
 
-## 61 (A) — Review pipeline fixes
+## 61 (A) — Review pipeline fixes (avhenger av 60)
 [[mill-review-pipeline-fixes]](proposal-mill-review-pipeline-fixes.md)
 
 Bugs i review-subsystemet: review-filnavn bruker lokal tid og feil prefix (holistic vs. code), parse_verdict feiler ved prose-preamble, millpy-review-discussion skriver til feil hub-sti i subdirectory-oppsett, .ipynb-bulker inkluderer output-celler, mill-go mangler rate-limit-fallback og EXIT1+no-JSON-branch for holistic.
