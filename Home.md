@@ -13,29 +13,39 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 # Layer A (parallel)
 
-## 64 (A) — Small infra fixes batch 9
-[[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md)
+## 66 (A) — Review sandbox follow-up: guard exceptions + bare-exit + sandbox argv
+[[review-sandbox-followup]](proposal-review-sandbox-followup.md)
 
-Config-load warnings, review-code error handling, subprocess log verbosity, test helper layout, mill-go SKILL.md bugs, reviewer hallucination, rounds=0 misleading error, wiki health-check obsolete premise.
-- Sources: #320 — _config: warns 'unknown key: hub_relative_path' but key is documented in CLAUDE.md
-- Sources: #321 — mill-plan: pre-quoted TASK_TITLE token produces literal quotes in plan-overview.md H1 heading
-- Sources: #322 — mill-go: SKILL.md step 3 calls load_config with wrong arg order (wiki_path instead of worktree_root)
-- Sources: #323 — plan-review: reviewer hallucinates corruption in review-discussion.md template across rounds
-- Sources: #324 — _config.load_config: spurious 'unknown key: hub_relative_path' warning on every invocation
-- Sources: #325 — _test_helpers._make_task_worktree layout incompatible with resolve_wiki_path
-- Sources: #326 — review-code holistic reviewer hallucinated identical BLOCKING three rounds without re-reading file
-- Sources: #327 — millpy-review-code: rounds=0 raises misleading 'Round 1 exceeds max 0' instead of skipped/disabled
-- Sources: #328 — mill-go wiki health-check has obsolete premise after config migration
-- Sources: #329 — _config warn_unknown_keys: hub_relative_path and pipeline.autonomous_mode flagged as unknown despite being consumed
-- Sources: #330 — _review_common.load_config: crashes with NoneType when mill-config.yaml has bare 'roles:' key
-- Sources: #331 — _config.load_config: spurious '[config] unknown key: hub_relative_path' warning on every script invocation
-- Sources: #332 — Pre-existing unit test failures on main: test-vscode-processes.py and test-review-common.py
+Task 63 fikset kjerneproblem med reviewers som brukte Edit/Write/Bash. Det gjenstår flere hull: `worktree_snapshot_guard` avbryter after-snapshot-sjekken hvis koden inni blokken kaster en exception, slik at en oversteppende reviewer kan skjule seg bak en exception. `_llm_claude._build_argv` dropper `--allowedTools` helt når listen er tom — dette åpner sandboxen i stedet for å lukke den, og re-introduserer hullet task 63 var ment å tette. `millpy-review-code.py` eksiterer med bare stderr-tekst i stedet for et strukturert `verdict: ERROR`-envelope når parse_verdict feiler, slik at orchestratoren ikke har noe JSON å parse. mill-go har ingen recovery-sti for tilfellet der reviewer-subprosessen eksiterer uten å ha skrevet en review-fil til disk. `_wiki.write_commit_push` emitterer en forvirrende tom-stderr-feil når `set_phase_at` er en no-op.
 - Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
 - Sources: #334 — Reviewer hallucination not caught by sandbox-guard
 - Sources: #335 — _llm_claude._build_argv: empty allowed_tools drops --allowedTools, defeating sandbox
 - Sources: #336 — worktree_snapshot_guard: exception inside block short-circuits the after-snapshot check
 - Sources: #337 — _wiki.write_commit_push: confusing empty-stderr error when set_phase_at is a no-op
 - Sources: #338 — millpy-review-code.py: bare stderr exit instead of verdict:ERROR envelope on parse failure
+
+## 65 (A) — Config-load og mill-go helse-sjekk etter config-migrasjon
+[[mill-config-load-fixes]](proposal-mill-config-load-fixes.md)
+
+Etter config-move-to-hub-migrasjonen emitterer nesten hvert mill-script en `[config] unknown key: hub_relative_path`-advarsel. Årsaken er at `_config.warn_unknown_keys` ikke kjenner til `hub_relative_path` (en per-maskin nøkkel som skrives av mill-setup, ikke del av schema). `pipeline.autonomous_mode` er en annen nøkkel som brukes internt men ikke er registrert i schema — samme feil. En separat bug krasjer `_review_common.load_config` med `NoneType`-feil når `mill-config.yaml` har en naken `roles:`-nøkkel uten understruktur. mill-go sin wiki-helsesjekk antar at `wiki/config.yaml` finnes, men den er nå slettet — sjekken er utdatert og bør oppdateres til å sjekke `mill-config.yaml` i stedet.
+- Sources: #320 — _config: warns 'unknown key: hub_relative_path' but key is documented in CLAUDE.md
+- Sources: #324 — _config.load_config: spurious 'unknown key: hub_relative_path' warning on every invocation
+- Sources: #328 — mill-go wiki health-check has obsolete premise after config migration
+- Sources: #329 — _config warn_unknown_keys: hub_relative_path and pipeline.autonomous_mode flagged as unknown despite being consumed
+- Sources: #330 — _review_common.load_config: crashes with NoneType when mill-config.yaml has bare 'roles:' key
+- Sources: #331 — _config.load_config: spurious '[config] unknown key: hub_relative_path' warning on every script invocation
+
+## 64 (A) — Small infra fixes batch 9
+[[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md)
+
+Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anførselstegn i tittelen fordi `TASK_TITLE`-tokenet er pre-quotet. mill-go SKILL.md steg 3 kaller `load_config` med feil argument-rekkefølge (`wiki_path` i stedet for `worktree_root`), noe som gir subtile config-feil. `_review_common` lar en `rounds: 0`-config kaste `"Round 1 exceeds max 0"` i stedet for å hoppe over rounden stille. `_test_helpers._make_task_worktree` lager en layout som `resolve_wiki_path` ikke gjenkjenner, slik at unit-tester med fixture-worktrees feiler. Reviewers (spesielt plan-review) hallusinerer den samme BLOCKING-finningen runde etter runde uten å re-lese filen — disse bør fanges og rapporteres som reviewer-quality-issue i stedet for å blokkere merged. To eksisterende unit-test-feil på main (`test-vscode-processes.py`, `test-review-common.py`) som gjør CI rødt uten at det er ny kode som brøt dem. `_subprocess_util` logger to linjer per kall uansett utfall — disse oversvømmer loggen som orkestratorene leser etter at en agent er ferdig; skal bare logge ved feil.
+- Sources: #321 — mill-plan: pre-quoted TASK_TITLE token produces literal quotes in plan-overview.md H1 heading
+- Sources: #322 — mill-go: SKILL.md step 3 calls load_config with wrong arg order (wiki_path instead of worktree_root)
+- Sources: #323 — plan-review: reviewer hallucinates corruption in review-discussion.md template across rounds
+- Sources: #325 — _test_helpers._make_task_worktree layout incompatible with resolve_wiki_path
+- Sources: #326 — review-code holistic reviewer hallucinated identical BLOCKING three rounds without re-reading file
+- Sources: #327 — millpy-review-code: rounds=0 raises misleading 'Round 1 exceeds max 0' instead of skipped/disabled
+- Sources: #332 — Pre-existing unit test failures on main: test-vscode-processes.py and test-review-common.py
 - Sources: #339 — _subprocess_util: log output is too verbose, clutters orchestrator logs
 
 ## 61 (A) — Review pipeline fixes (avhenger av 60)
