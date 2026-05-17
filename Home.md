@@ -47,6 +47,7 @@ Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anf�
 - Sources: #344 — mill-go: mid-session loss of plugins/mill/.venv surfaces as opaque python.exe not-found from implementer CLI
 - Sources: #345 — Mill merge subagent model should be configurable in the config
 - Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
+- Sources: #334 — Reviewer hallucination not caught by sandbox-guard
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
