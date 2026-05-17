@@ -13,6 +13,31 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 # Layer A (parallel)
 
+## 64 (A) — Small infra fixes batch 9
+[[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md)
+
+Config-load warnings, review-code error handling, subprocess log verbosity, test helper layout, mill-go SKILL.md bugs, reviewer hallucination, rounds=0 misleading error, wiki health-check obsolete premise.
+- Sources: #320 — _config: warns 'unknown key: hub_relative_path' but key is documented in CLAUDE.md
+- Sources: #321 — mill-plan: pre-quoted TASK_TITLE token produces literal quotes in plan-overview.md H1 heading
+- Sources: #322 — mill-go: SKILL.md step 3 calls load_config with wrong arg order (wiki_path instead of worktree_root)
+- Sources: #323 — plan-review: reviewer hallucinates corruption in review-discussion.md template across rounds
+- Sources: #324 — _config.load_config: spurious 'unknown key: hub_relative_path' warning on every invocation
+- Sources: #325 — _test_helpers._make_task_worktree layout incompatible with resolve_wiki_path
+- Sources: #326 — review-code holistic reviewer hallucinated identical BLOCKING three rounds without re-reading file
+- Sources: #327 — millpy-review-code: rounds=0 raises misleading 'Round 1 exceeds max 0' instead of skipped/disabled
+- Sources: #328 — mill-go wiki health-check has obsolete premise after config migration
+- Sources: #329 — _config warn_unknown_keys: hub_relative_path and pipeline.autonomous_mode flagged as unknown despite being consumed
+- Sources: #330 — _review_common.load_config: crashes with NoneType when mill-config.yaml has bare 'roles:' key
+- Sources: #331 — _config.load_config: spurious '[config] unknown key: hub_relative_path' warning on every script invocation
+- Sources: #332 — Pre-existing unit test failures on main: test-vscode-processes.py and test-review-common.py
+- Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
+- Sources: #334 — Reviewer hallucination not caught by sandbox-guard
+- Sources: #335 — _llm_claude._build_argv: empty allowed_tools drops --allowedTools, defeating sandbox
+- Sources: #336 — worktree_snapshot_guard: exception inside block short-circuits the after-snapshot check
+- Sources: #337 — _wiki.write_commit_push: confusing empty-stderr error when set_phase_at is a no-op
+- Sources: #338 — millpy-review-code.py: bare stderr exit instead of verdict:ERROR envelope on parse failure
+- Sources: #339 — _subprocess_util: log output is too verbose, clutters orchestrator logs
+
 ## 57 (A) — Move config.yaml and agents.yaml from wiki to hub worktree
 [[config-move-to-hub]](proposal-config-move-to-hub.md) [done]
 
