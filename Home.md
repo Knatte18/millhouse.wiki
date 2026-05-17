@@ -49,6 +49,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #303 — _plan_validate: missing check for per-batch depends-on mismatch with overview DAG
 - Sources: #304 — millpy-claim.py: branch_name construction inconsistent with mill-spawn (adds extra slash)
 - Sources: #305 — test-vscode-processes.py: posix_parser_basic fails on Windows main — find_open_vscode_paths returns 0 items when os.name mocked to posix
+- Sources: #306 — millpy-review-discussion writes review file to git_root/_mill/reviews instead of hub_path/_mill/reviews (wrong base in subdirectory-hub layout)
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
