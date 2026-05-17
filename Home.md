@@ -19,22 +19,38 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 Wiki should contain only task state (Home.md, proposal-*.md). config.yaml and agents.yaml move to a committed location in the hub worktree, so concurrent machines never conflict on config during task runs. Config changes become ordinary git commits on the main branch.
 
 ## (A) — Reviewer tool-sandbox: git snapshot guard + fix --allowedTools
-[[review-sandbox-guard]]
+[[review-sandbox-guard]](proposal-review-sandbox-guard.md)
 
 Bulk-mode reviewer violated its no-edit contract in plan-review rounds 4/5: `--allowedTools ''` silently enables full tool access, reviewer used Edit/Write/Bash and made git commits. Three-part fix: (1) git snapshot guard in `_review_plan.py`/`_review_code.py`/`_review_discussion.py` — snapshot HEAD before/after LLM call, raise `ReviewerOverstepError` if changed; (2) fix tool-sandbox argv in `_llm_claude.py` — skip `--allowedTools` when empty, add `--disallowedTools Edit,Write,Bash,NotebookEdit`; (3) prepend read-only reviewer identity to all `templates/review-*.md`.
 - Sources: #310 — plan-review reviewer made auto-commits instead of producing review file (rounds 4/5 broke parse_verdict)
 
 ## (A) — mill-go: self-modifying repo + absent worktree venv silently uses stale scripts
-[[self-modifying-repo-venv]]
+[[self-modifying-repo-venv]](proposal-self-modifying-repo-venv.md)
 
 When a millhouse task edits plugin scripts AND their consumed wiki schema in the same branch, mill-go's holistic review falls back to the cache's old code (venv absent) and crashes on the new schema. Triggered twice: `implementer-model-config` (agents.yaml rename) and `config-env-interpolation` (_reviewers.py + agents.yaml extends: schema). Fix: mill-go Step 0 SKIP branch auto-runs `uv sync --project plugins/mill` when the worktree plugin dir exists but venv is absent, instead of printing a hint and continuing with stale code.
 - Sources: #299 — mill-go: self-modifying repo + absent worktree venv causes holistic review to silently use stale cache scripts
 - Sources: #313 — mill-go: self-modifying repo with edits to both _reviewers.py and wiki/agents.yaml breaks holistic review because parent PLUGIN_ROOT runs stale code
 
 ## (A) — Small infra fixes batch 8
-[[mill-misc-fixes-8]]
+[[mill-misc-fixes-8]](proposal-mill-misc-fixes-8.md)
 
 Runtime and API bug batch from issues filed against Solgt/py and millhouse runs: slug_from_branch crash + no-JSON exit on prefix mismatch (#297, #298, #302); `_status` missing `read()` (#295); `_paths.resolve_git_root` no optional start arg (#296); millpy-claim extra slash in branch_name (#304); millpy-implement stale branch push after rename (#301); review-discussion wrong hub path in subdirectory layout (#306); `.ipynb` bulker includes output cells, blows context limit (#308); `_plan_validate` missing per-batch depends-on cross-check (#303); test-vscode-processes posix mock fails on Windows (#305); CLAUDE_PLUGIN_ROOT pointing at dev repo on directory-source marketplace (#307); mill-go holistic EXIT1+no-JSON has no explicit handling branch (#300); mill-go SKILL.md contradictory mill-receiving-review load instruction in Builder flow (#311); mill-start GAPS_FOUND branch doesn't commit review files (#309); mill-plan bash cwd mismatch silently fails millpy-bg launch (#312).
+- Sources: #295 — _status: missing read() function leaves callers guessing the API
+- Sources: #296 — _paths.resolve_git_root: takes no args but callers expect an optional start path
+- Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
+- Sources: #298 — mill-plan: no handler when review subprocess exits without producing JSON
+- Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
+- Sources: #301 — millpy-implement: push uses stale branch from status.md, fails silently after branch rename
+- Sources: #302 — _marker.slug_from_branch: hard-fails on prefix mismatch even when slug exists in Home.md
+- Sources: #303 — _plan_validate: missing check for per-batch depends-on mismatch with overview DAG
+- Sources: #304 — millpy-claim.py: branch_name construction inconsistent with mill-spawn (adds extra slash)
+- Sources: #305 — test-vscode-processes.py: posix_parser_basic fails on Windows main -- find_open_vscode_paths returns 0 items when os.name mocked to posix
+- Sources: #306 — millpy-review-discussion writes review file to git_root/_mill/reviews instead of hub_path/_mill/reviews (wrong base in subdirectory-hub layout)
+- Sources: #307 — directory-source marketplace points CLAUDE_PLUGIN_ROOT at dev repo, not installed cache
+- Sources: #308 — review bulker includes raw .ipynb (output cells blow prompt past context limit)
+- Sources: #309 — mill-start: GAPS_FOUND branch doesn't commit review files
+- Sources: #311 — mill-go SKILL.md: contradictory mill-receiving-review load instruction in Builder flow
+- Sources: #312 — mill-plan: bash cwd mismatch silently fails first millpy-bg launch in Windows VS Code
 
 ---
 
