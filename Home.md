@@ -43,6 +43,7 @@ Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anf�
 ---
 
 # Layer D (isolated — run alone)
+- Sources: #341 — millpy-bg worker: [mill-bg] EXIT not written when subprocess.run itself raises
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
