@@ -38,16 +38,16 @@ Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anf�
 - Sources: #326 — review-code holistic reviewer hallucinated identical BLOCKING three rounds without re-reading file
 - Sources: #327 — millpy-review-code: rounds=0 raises misleading 'Round 1 exceeds max 0' instead of skipped/disabled
 - Sources: #332 — Pre-existing unit test failures on main: test-vscode-processes.py and test-review-common.py
+- Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
+- Sources: #334 — Reviewer hallucination not caught by sandbox-guard
 - Sources: #339 — _subprocess_util: log output is too verbose, clutters orchestrator logs
+- Sources: #341 — millpy-bg worker: [mill-bg] EXIT not written when subprocess.run itself raises
+- Sources: #344 — mill-go: mid-session loss of plugins/mill/.venv surfaces as opaque python.exe not-found from implementer CLI
+- Sources: #345 — Mill merge subagent model should be configurable in the config
 
 ---
 
 # Layer D (isolated — run alone)
-- Sources: #341 — millpy-bg worker: [mill-bg] EXIT not written when subprocess.run itself raises
-- Sources: #344 — mill-go: mid-session loss of plugins/mill/.venv surfaces as opaque python.exe not-found from implementer CLI
-- Sources: #345 — Mill merge subagent model should be configurable in the config
-- Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
-- Sources: #334 — Reviewer hallucination not caught by sandbox-guard
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
