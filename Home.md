@@ -31,36 +31,46 @@ When a millhouse task edits plugin scripts AND their consumed wiki schema in the
 - Sources: #299 — mill-go: self-modifying repo + absent worktree venv causes holistic review to silently use stale cache scripts
 - Sources: #313 — mill-go: self-modifying repo with edits to both _reviewers.py and wiki/agents.yaml breaks holistic review because parent PLUGIN_ROOT runs stale code
 
+## (A) — Review pipeline fixes
+[[mill-review-pipeline-fixes]](proposal-mill-review-pipeline-fixes.md)
+
+Bugs i review-subsystemet: review-filnavn bruker lokal tid og feil prefix (holistic vs. code), parse_verdict feiler ved prose-preamble, millpy-review-discussion skriver til feil hub-sti i subdirectory-oppsett, .ipynb-bulker inkluderer output-celler, mill-go mangler rate-limit-fallback og EXIT1+no-JSON-branch for holistic.
+- Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
+- Sources: #306 — millpy-review-discussion writes review file to git_root/_mill/reviews instead of hub_path/_mill/reviews (wrong base in subdirectory-hub layout)
+- Sources: #308 — review bulker includes raw .ipynb (output cells blow prompt past context limit)
+- Sources: #315 — millpy-review-code: parse_verdict fails when bulk reviewer prepends prose summary
+- Sources: #316 — millpy-review-code: holistic review filename uses '-holistic-review-' instead of '-code-review-'
+- Sources: #317 — review file naming uses local time, not UTC
+- Sources: #319 — mill-go: no auto-fallback when holistic reviewer hits rate-limit
+
+## (A) — Branch/slug/claim fixes
+[[mill-branch-slug-fixes]](proposal-mill-branch-slug-fixes.md)
+
+Bugs i slug-resolusjon, branch-naming og oppstart av review-subprosesser: slug_from_branch hard-failer på prefix-mismatch selv om slug finnes i Home.md, review-scripts eksiterer uten JSON ved startup-feil, millpy-implement pusher stale branch, millpy-claim adderer extra slash, mill-plan mangler cwd-validering før millpy-bg-launch.
+- Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
+- Sources: #298 — mill-plan: no handler when review subprocess exits without producing JSON
+- Sources: #301 — millpy-implement: push uses stale branch from status.md, fails silently after branch rename
+- Sources: #302 — _marker.slug_from_branch: hard-fails on prefix mismatch even when slug exists in Home.md
+- Sources: #304 — millpy-claim.py: branch_name construction inconsistent with mill-spawn (adds extra slash)
+- Sources: #312 — mill-plan: bash cwd mismatch silently fails first millpy-bg launch in Windows VS Code
+
 ## (A) — Small infra fixes batch 8
 [[mill-misc-fixes-8]](proposal-mill-misc-fixes-8.md)
 
-Runtime and API bug batch from issues filed against Solgt/py and millhouse runs: slug_from_branch crash + no-JSON exit on prefix mismatch (#297, #298, #302); `_status` missing `read()` (#295); `_paths.resolve_git_root` no optional start arg (#296); millpy-claim extra slash in branch_name (#304); millpy-implement stale branch push after rename (#301); review-discussion wrong hub path in subdirectory layout (#306); `.ipynb` bulker includes output cells, blows context limit (#308); `_plan_validate` missing per-batch depends-on cross-check (#303); test-vscode-processes posix mock fails on Windows (#305); CLAUDE_PLUGIN_ROOT pointing at dev repo on directory-source marketplace (#307); mill-go holistic EXIT1+no-JSON has no explicit handling branch (#300); mill-go SKILL.md contradictory mill-receiving-review load instruction in Builder flow (#311); mill-start GAPS_FOUND branch doesn't commit review files (#309); mill-plan bash cwd mismatch silently fails millpy-bg launch (#312).
+Helper-API-shape, SKILL.md-feil, test-bug på Windows, marketplace-config og merge-in conflict resolver: `_status` missing `read()` (#295); `_paths.resolve_git_root` no optional start arg (#296); `_plan_validate` missing per-batch depends-on cross-check (#303); test-vscode-processes posix mock fails on Windows (#305); CLAUDE_PLUGIN_ROOT pointing at dev repo on directory-source marketplace (#307); mill-start GAPS_FOUND branch doesn't commit review files (#309); mill-go SKILL.md contradictory mill-receiving-review load instruction (#311); merge-in subagent ignores task intent on modify/delete conflicts (#314); _setup.create_hub_links cwd-based git_root (already fixed in main, #318).
 - Sources: #295 — _status: missing read() function leaves callers guessing the API
 - Sources: #296 — _paths.resolve_git_root: takes no args but callers expect an optional start path
-- Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
-- Sources: #298 — mill-plan: no handler when review subprocess exits without producing JSON
-- Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
-- Sources: #301 — millpy-implement: push uses stale branch from status.md, fails silently after branch rename
-- Sources: #302 — _marker.slug_from_branch: hard-fails on prefix mismatch even when slug exists in Home.md
 - Sources: #303 — _plan_validate: missing check for per-batch depends-on mismatch with overview DAG
-- Sources: #304 — millpy-claim.py: branch_name construction inconsistent with mill-spawn (adds extra slash)
 - Sources: #305 — test-vscode-processes.py: posix_parser_basic fails on Windows main -- find_open_vscode_paths returns 0 items when os.name mocked to posix
-- Sources: #306 — millpy-review-discussion writes review file to git_root/_mill/reviews instead of hub_path/_mill/reviews (wrong base in subdirectory-hub layout)
 - Sources: #307 — directory-source marketplace points CLAUDE_PLUGIN_ROOT at dev repo, not installed cache
-- Sources: #308 — review bulker includes raw .ipynb (output cells blow prompt past context limit)
 - Sources: #309 — mill-start: GAPS_FOUND branch doesn't commit review files
 - Sources: #311 — mill-go SKILL.md: contradictory mill-receiving-review load instruction in Builder flow
-- Sources: #312 — mill-plan: bash cwd mismatch silently fails first millpy-bg launch in Windows VS Code
+- Sources: #314 — millpy-merge-in-subagent: naive conflict resolver ignores task intent on modify/delete
+- Sources: #318 — _setup.create_hub_links: uses cwd-based git_root for config lookup, breaks unit tests (already fixed in main)
 
 ---
 
 # Layer D (isolated — run alone)
-- Sources: #314 — millpy-merge-in-subagent: naive conflict resolver ignores task intent on modify/delete
-- Sources: #315 — millpy-review-code: parse_verdict fails when bulk reviewer prepends prose summary
-- Sources: #316 — millpy-review-code: holistic review filename uses '-holistic-review-' instead of '-code-review-'
-- Sources: #317 — review file naming uses local time, not UTC
-- Sources: #318 — _setup.create_hub_links: uses cwd-based git_root for config lookup, breaks unit tests
-- Sources: #319 — mill-go: no auto-fallback when holistic reviewer hits rate-limit
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
