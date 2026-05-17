@@ -44,7 +44,7 @@ Bugs i review-subsystemet: review-filnavn bruker lokal tid og feil prefix (holis
 - Sources: #319 — mill-go: no auto-fallback when holistic reviewer hits rate-limit
 
 ## 60 (A) — Branch/slug/claim fixes
-[[mill-branch-slug-fixes]](proposal-mill-branch-slug-fixes.md) [active]
+[[mill-branch-slug-fixes]](proposal-mill-branch-slug-fixes.md) [ready-to-merge]
 
 Bugs i slug-resolusjon, branch-naming og oppstart av review-subprosesser: slug_from_branch hard-failer på prefix-mismatch selv om slug finnes i Home.md, review-scripts eksiterer uten JSON ved startup-feil, millpy-implement pusher stale branch, millpy-claim adderer extra slash, mill-plan mangler cwd-validering før millpy-bg-launch.
 - Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
