@@ -43,6 +43,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #296 — _paths.resolve_git_root: takes no args but callers expect an optional start path
 - Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
 - Sources: #298 — mill-plan: no handler when review subprocess exits without producing JSON
+- Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
