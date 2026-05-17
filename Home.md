@@ -23,6 +23,7 @@ Etter config-move-to-hub-migrasjonen emitterer nesten hvert mill-script en `[con
 - Sources: #329 — _config warn_unknown_keys: hub_relative_path and pipeline.autonomous_mode flagged as unknown despite being consumed
 - Sources: #330 — _review_common.load_config: crashes with NoneType when mill-config.yaml has bare 'roles:' key
 - Sources: #331 — _config.load_config: spurious '[config] unknown key: hub_relative_path' warning on every script invocation
+- Sources: #340 — _config.resolve_plugin_template_path: invalid CLAUDE_PLUGIN_ROOT silently masks source-tree fallback
 
 ## 64 (A) — Small infra fixes batch 9
 [[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md)
