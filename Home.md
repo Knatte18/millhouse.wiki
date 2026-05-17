@@ -41,6 +41,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 # Layer D (isolated — run alone)
 - Sources: #295 — _status: missing read() function leaves callers guessing the API
 - Sources: #296 — _paths.resolve_git_root: takes no args but callers expect an optional start path
+- Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
