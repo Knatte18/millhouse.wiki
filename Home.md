@@ -25,6 +25,7 @@ Etter config-move-to-hub-migrasjonen emitterer nesten hvert mill-script en `[con
 - Sources: #331 — _config.load_config: spurious '[config] unknown key: hub_relative_path' warning on every script invocation
 - Sources: #340 — _config.resolve_plugin_template_path: invalid CLAUDE_PLUGIN_ROOT silently masks source-tree fallback
 - Sources: #342 — _config._deep_merge: None in overlay silently clobbers nested dict (bare 'roles:' in hub mill-config.yaml crashes validate_role_refs)
+- Sources: #343 — _config.resolve_plugin_template_path: stale CLAUDE_PLUGIN_ROOT silently disables template loading, downstream KeyError far from cause
 
 ## 64 (A) — Small infra fixes batch 9
 [[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md)
