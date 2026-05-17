@@ -53,6 +53,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #307 — directory-source marketplace points CLAUDE_PLUGIN_ROOT at dev repo, not installed cache
 - Sources: #308 — review bulker includes raw .ipynb (output cells blow prompt past context limit)
 - Sources: #309 — mill-start: GAPS_FOUND-grenen commiter ikke reviewfilene
+- Sources: #311 — mill-go SKILL.md: contradictory mill-receiving-review load instruction in Builder flow
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
