@@ -44,6 +44,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #297 — slug_from_branch: review scripts crash when branch lacks configured prefix
 - Sources: #298 — mill-plan: no handler when review subprocess exits without producing JSON
 - Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
+- Sources: #301 — millpy-implement: push uses stale branch from status.md, fails silently after branch rename
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
