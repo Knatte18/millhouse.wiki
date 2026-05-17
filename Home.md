@@ -13,17 +13,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 # Layer A (parallel)
 
-## 66 (A) — Review sandbox follow-up: guard exceptions + bare-exit + sandbox argv
-[[review-sandbox-followup]](proposal-review-sandbox-followup.md) [done]
-
-Task 63 fikset kjerneproblem med reviewers som brukte Edit/Write/Bash. Det gjenstår flere hull: `worktree_snapshot_guard` avbryter after-snapshot-sjekken hvis koden inni blokken kaster en exception, slik at en oversteppende reviewer kan skjule seg bak en exception. `_llm_claude._build_argv` dropper `--allowedTools` helt når listen er tom — dette åpner sandboxen i stedet for å lukke den, og re-introduserer hullet task 63 var ment å tette. `millpy-review-code.py` eksiterer med bare stderr-tekst i stedet for et strukturert `verdict: ERROR`-envelope når parse_verdict feiler, slik at orchestratoren ikke har noe JSON å parse. mill-go har ingen recovery-sti for tilfellet der reviewer-subprosessen eksiterer uten å ha skrevet en review-fil til disk. `_wiki.write_commit_push` emitterer en forvirrende tom-stderr-feil når `set_phase_at` er en no-op.
-- Sources: #333 — mill-go holistic: no recovery when reviewer subprocess exits without writing review file
-- Sources: #334 — Reviewer hallucination not caught by sandbox-guard
-- Sources: #335 — _llm_claude._build_argv: empty allowed_tools drops --allowedTools, defeating sandbox
-- Sources: #336 — worktree_snapshot_guard: exception inside block short-circuits the after-snapshot check
-- Sources: #337 — _wiki.write_commit_push: confusing empty-stderr error when set_phase_at is a no-op
-- Sources: #338 — millpy-review-code.py: bare stderr exit instead of verdict:ERROR envelope on parse failure
-
 ## 65 (A) — Config-load og mill-go helse-sjekk etter config-migrasjon
 [[mill-config-load-fixes]](proposal-mill-config-load-fixes.md)
 
@@ -47,18 +36,6 @@ Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anf�
 - Sources: #327 — millpy-review-code: rounds=0 raises misleading 'Round 1 exceeds max 0' instead of skipped/disabled
 - Sources: #332 — Pre-existing unit test failures on main: test-vscode-processes.py and test-review-common.py
 - Sources: #339 — _subprocess_util: log output is too verbose, clutters orchestrator logs
-
-## 61 (A) — Review pipeline fixes (avhenger av 60)
-[[mill-review-pipeline-fixes]](proposal-mill-review-pipeline-fixes.md) [done]
-
-Bugs i review-subsystemet: review-filnavn bruker lokal tid og feil prefix (holistic vs. code), parse_verdict feiler ved prose-preamble, millpy-review-discussion skriver til feil hub-sti i subdirectory-oppsett, .ipynb-bulker inkluderer output-celler, mill-go mangler rate-limit-fallback og EXIT1+no-JSON-branch for holistic.
-- Sources: #300 — mill-go: holistic review EXIT 1 with no JSON line has no handling branch in skill instructions
-- Sources: #306 — millpy-review-discussion writes review file to git_root/_mill/reviews instead of hub_path/_mill/reviews (wrong base in subdirectory-hub layout)
-- Sources: #308 — review bulker includes raw .ipynb (output cells blow prompt past context limit)
-- Sources: #315 — millpy-review-code: parse_verdict fails when bulk reviewer prepends prose summary
-- Sources: #316 — millpy-review-code: holistic review filename uses '-holistic-review-' instead of '-code-review-'
-- Sources: #317 — review file naming uses local time, not UTC
-- Sources: #319 — mill-go: no auto-fallback when holistic reviewer hits rate-limit
 
 ---
 
