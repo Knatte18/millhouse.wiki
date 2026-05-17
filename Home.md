@@ -47,6 +47,7 @@ Runtime and API bug batch from issues filed against Solgt/py and millhouse runs:
 - Sources: #301 — millpy-implement: push uses stale branch from status.md, fails silently after branch rename
 - Sources: #302 — _marker.slug_from_branch: hard-fails on prefix mismatch even when slug exists in Home.md
 - Sources: #303 — _plan_validate: missing check for per-batch depends-on mismatch with overview DAG
+- Sources: #304 — millpy-claim.py: branch_name construction inconsistent with mill-spawn (adds extra slash)
 
 ## 58 (D) — Activate psmux-based claude subprocess routing
 [[claude-psmux-activate]](proposal-claude-psmux-activate.md)
