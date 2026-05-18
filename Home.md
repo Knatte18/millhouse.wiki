@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 # Layer A (parallel)
 
 ## 65 (A) — Config-load og mill-go helse-sjekk etter config-migrasjon
-[[mill-config-load-fixes]](proposal-mill-config-load-fixes.md)
+[[mill-config-load-fixes]](proposal-mill-config-load-fixes.md) [active]
 
 Etter config-move-to-hub-migrasjonen emitterer nesten hvert mill-script en `[config] unknown key: hub_relative_path`-advarsel. Årsaken er at `_config.warn_unknown_keys` ikke kjenner til `hub_relative_path` (en per-maskin nøkkel som skrives av mill-setup, ikke del av schema). `pipeline.autonomous_mode` er en annen nøkkel som brukes internt men ikke er registrert i schema — samme feil. En separat bug krasjer `_review_common.load_config` med `NoneType`-feil når `mill-config.yaml` har en naken `roles:`-nøkkel uten understruktur. mill-go sin wiki-helsesjekk antar at `wiki/config.yaml` finnes, men den er nå slettet — sjekken er utdatert og bør oppdateres til å sjekke `mill-config.yaml` i stedet.
 - Sources: #320 — _config: warns 'unknown key: hub_relative_path' but key is documented in CLAUDE.md
