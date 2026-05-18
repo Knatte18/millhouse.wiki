@@ -1,2 +1,0 @@
-# config-move-to-hub
-
