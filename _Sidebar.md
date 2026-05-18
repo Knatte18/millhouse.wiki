@@ -12,3 +12,4 @@
 - [13 (Z) — Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [54 (Z) — Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [53 (Z) — Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
+- [Keep psmux TUI alive across calls for session continuity](proposal-psmux-session-keepalive.md)
