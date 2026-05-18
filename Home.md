@@ -84,7 +84,7 @@ Mill plans are detailed enough for a smaller local model to follow step by step.
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
 
 ## Keep psmux TUI alive across calls for session continuity
-[[psmux-session-keepalive]](proposal-psmux-session-keepalive.md) [active]
+[[psmux-session-keepalive]](proposal-psmux-session-keepalive.md) [ready-to-merge]
 
 The claude-psmux-activate task routes _llm_claude._invoke() through millpy-claude-sub.py but kills the psmux session in finally after each call. This breaks resume=True in mill-go's implement-review-fix loop, which loses warm context between rounds. This task adds --psmux-session and --keep-alive flags to the wrapper, and wires _invoke() to derive a deterministic psmux session name from session_id (mill-{id[:12]}) and pass those flags when a session_id is set. Sessions accumulate silently; idle TUI processes are low cost and the operator can clean up with psmux kill-server. Depends on task 58.
 
