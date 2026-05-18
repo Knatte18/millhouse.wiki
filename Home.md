@@ -28,7 +28,7 @@ Etter config-move-to-hub-migrasjonen emitterer nesten hvert mill-script en `[con
 - Sources: #343 — _config.resolve_plugin_template_path: stale CLAUDE_PLUGIN_ROOT silently disables template loading, downstream KeyError far from cause
 
 ## 64 (A) — Small infra fixes batch 9
-[[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md)
+[[mill-misc-fixes-9]](proposal-mill-misc-fixes-9.md) [active]
 
 Diverse småfeil som ikke henger sammen: Plan-overview-headingen får doble anførselstegn i tittelen fordi `TASK_TITLE`-tokenet er pre-quotet. mill-go SKILL.md steg 3 kaller `load_config` med feil argument-rekkefølge (`wiki_path` i stedet for `worktree_root`), noe som gir subtile config-feil. `_review_common` lar en `rounds: 0`-config kaste `"Round 1 exceeds max 0"` i stedet for å hoppe over rounden stille. `_test_helpers._make_task_worktree` lager en layout som `resolve_wiki_path` ikke gjenkjenner, slik at unit-tester med fixture-worktrees feiler. Reviewers (spesielt plan-review) hallusinerer den samme BLOCKING-finningen runde etter runde uten å re-lese filen — disse bør fanges og rapporteres som reviewer-quality-issue i stedet for å blokkere merged. To eksisterende unit-test-feil på main (`test-vscode-processes.py`, `test-review-common.py`) som gjør CI rødt uten at det er ny kode som brøt dem. `_subprocess_util` logger to linjer per kall uansett utfall — disse oversvømmer loggen som orkestratorene leser etter at en agent er ferdig; skal bare logge ved feil.
 - Sources: #321 — mill-plan: pre-quoted TASK_TITLE token produces literal quotes in plan-overview.md H1 heading
