@@ -16,10 +16,12 @@ flag, and matches how mill-go invokes them without knowing its own branch.
    `_mill/<slug>.active` in the **hub** worktree (not the task worktree).
    `_mill/` is gitignored local state — no commit needed.
 
-2. **`find_active_slug` in `_review_common.py`**: extend the fallback chain.
-   After branch detection fails (or before it runs from hub), glob
-   `_mill/*.active` in the project root. If exactly one match, extract slug
-   from filename. If zero or multiple, fall through / error with a clear message.
+2. **`find_active_slug` in `_review_common.py`**: change detection order.
+   **Primary**: glob `_mill/*.active` in the project root. If exactly one
+   match, extract slug from filename and return it. If multiple, error loudly.
+   **Fallback** (file absent): existing branch-name detection via
+   `_marker.slug_from_branch` — unchanged, used when running from a task
+   worktree or before mill-spawn has created the indicator.
 
 3. **mill-cleanup / mill-merge**: delete `_mill/<slug>.active` from the hub
    as part of the cleanup commit or post-merge step. This is the critical
@@ -29,9 +31,11 @@ flag, and matches how mill-go invokes them without knowing its own branch.
 
 - File is empty; the slug is in the filename. No parsing needed.
 - `_mill/` already gitignored — no `.gitignore` changes.
-- Multiple `.active` files would indicate a merge conflict / error state.
-  The resolver should error loudly rather than guess.
-- The `--slug` override added in 9958c13 remains as an escape hatch.
+- `.active` file is the primary source — always written by mill-spawn/mill-claim,
+  so in normal operation it is always present.
+- Multiple `.active` files = error state (two tasks claimed at once). Error loudly.
+- File absent = fall back to branch detection (task worktree, or pre-spawn state).
+- The `--slug` override added in 9958c13 remains as an explicit escape hatch.
 
 ## Open questions
 
