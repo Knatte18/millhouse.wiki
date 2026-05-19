@@ -94,7 +94,7 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 The claude-psmux-activate task routes _llm_claude._invoke() through millpy-claude-sub.py but kills the psmux session in finally after each call. This breaks resume=True in mill-go's implement-review-fix loop, which loses warm context between rounds. This task adds --psmux-session and --keep-alive flags to the wrapper, and wires _invoke() to derive a deterministic psmux session name from session_id (mill-{id[:12]}) and pass those flags when a session_id is set. Sessions accumulate silently; idle TUI processes are low cost and the operator can clean up with psmux kill-server. Depends on task 58.
 
 ## Silence verbose review log lines cluttering orchestrator output
-[review-log-noise] [active]
+[review-log-noise] [ready-to-merge]
 
 Three sources of noise in the orchestrator bg-review poll. (1) mill-go poll bash uses tail -30 after detecting EXIT, dumping the full bg log tail into orchestrator output -- fix is grep for the verdict JSON line only. (2) _llm_claude still emits '[_llm_claude] ... starting...' and '[_llm_claude] ... returned N chars' to stderr; _review_code emits '[_review_code] slug= round= scope=' and '[_review_code] wrote ...' -- task 64 only silenced _subprocess_util, not these modules. (3) psmux-session-keepalive branch was spawned before task 64 merged (merge-base = 60d236e / task 58) and has never rebased, so even the _subprocess_util fix is missing there.
 
