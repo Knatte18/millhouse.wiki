@@ -14,3 +14,4 @@
 - [53 (Z) — Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 - [Keep psmux TUI alive across calls for session continuity](proposal-psmux-session-keepalive.md)
 - Silence verbose review log lines cluttering orchestrator output
+- Dedicated fixer agent for post-holistic-review fix cycles

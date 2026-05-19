@@ -92,3 +92,8 @@ The claude-psmux-activate task routes _llm_claude._invoke() through millpy-claud
 [review-log-noise] [active]
 
 Three sources of noise in the orchestrator bg-review poll. (1) mill-go poll bash uses tail -30 after detecting EXIT, dumping the full bg log tail into orchestrator output -- fix is grep for the verdict JSON line only. (2) _llm_claude still emits '[_llm_claude] ... starting...' and '[_llm_claude] ... returned N chars' to stderr; _review_code emits '[_review_code] slug= round= scope=' and '[_review_code] wrote ...' -- task 64 only silenced _subprocess_util, not these modules. (3) psmux-session-keepalive branch was spawned before task 64 merged (merge-base = 60d236e / task 58) and has never rebased, so even the _subprocess_util fix is missing there.
+
+## Dedicated fixer agent for post-holistic-review fix cycles
+[holistic-fix-agent]
+
+After a holistic code review the current fix cycle tries to resume the original implementer session (--resume), but holistic review spans multiple batch implementers so there is no single session to resume. A dedicated fixer agent (Haiku) solves this cleanly: it receives the holistic review file, the relevant plan batches, and the affected files, and applies targeted fixes without needing the implementer conversation history. The plan is the source of design intent -- it was authored by Opus/Sonnet and multi-round reviewed -- so the fixer has sufficient context. If a review finding conflicts with the plan, the fixer escalates rather than blindly applying the change. This removes the need for psmux keepalive and session resume in the fix cycle, simplifies mill-go infrastructure, and is a prerequisite before tackling task 30 (autonomous orchestrator) whose fix flows must be well-defined.
