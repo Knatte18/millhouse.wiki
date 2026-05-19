@@ -50,3 +50,8 @@ Mill plans are detailed enough for a smaller local model to follow step by step.
 [[gemini-subscription-billing]](proposal-gemini-subscription-billing.md)
 
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
+
+## Accumulated bug fixes
+[mill-bug-fixes]
+
+Seven bugs logged during recent mill-go/mill-plan/mill-start sessions. The CC planning this task must read all linked GitHub issues in full before writing the plan -- each issue contains reproduction steps, root-cause analysis, and fix hints that are not repeated here. Sources: #354 holistic APPROVE review file not committed; #353 millpy-bg EXIT marker missing on crash; #352 implementer exits 0 with dirty tree; #351 llm.claude unknown key spam; #350 _config.py stale docstring; #349 mill-start SKILL.md hardcoded venv paths; #346 mill-plan phase not set to planned after approve.
