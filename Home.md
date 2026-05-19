@@ -14,7 +14,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 # Layer A (parallel)
 
 ## Dedicated fixer agent for post-holistic-review fix cycles
-[[holistic-fix-agent]] [active]
+[[holistic-fix-agent]] [ready-to-merge]
 
 After a holistic code review the current fix cycle tries to resume the original implementer session (--resume), but holistic review spans multiple batch implementers so there is no single session to resume. A dedicated fixer agent (Haiku) solves this cleanly: it receives the holistic review file, the relevant plan batches, and the affected files, and applies targeted fixes without needing the implementer conversation history. The plan is the source of design intent -- it was authored by Opus/Sonnet and multi-round reviewed -- so the fixer has sufficient context. If a review finding conflicts with the plan, the fixer escalates rather than blindly applying the change. This removes the need for psmux keepalive and session resume in the fix cycle, simplifies mill-go infrastructure, and is a prerequisite before tackling task 30 (autonomous orchestrator) whose fix flows must be well-defined.
 
