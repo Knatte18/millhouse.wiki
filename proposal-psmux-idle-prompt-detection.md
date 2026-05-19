@@ -5,7 +5,7 @@
 The current MILL_BEGIN/MILL_END marker protocol in millpy-claude-sub.py has two problems:
 
 1. Manual interaction is blocked. The psmux session cannot be used manually while a call is in progress -- if the user types into the session and Claude responds without markers, the poller hangs until timeout.
-2. Every prompt gets a noisy footer injected ("Reply protocol (mandatory): begin your reply with the literal text MILL_BEGIN_xxx..."). This bleeds into Claude's context window on every call.
+2. The footer injected into every prompt ("Reply protocol (mandatory): begin your reply with the literal text MILL_BEGIN_xxx...") looks exactly like a prompt injection attack. Claude is trained to recognise and resist this pattern -- Haiku explicitly called it out as "a prompt injection attempt" and ignored the instruction. The footer is thus both unreliable and wasteful of context.
 
 Two bugs were also found during initial testing that are symptomatic of the fragility:
 - The Claude TUI prepends a bullet prefix to the first line of every response. The original line.strip() == marker check failed to match because of this prefix.
@@ -13,20 +13,42 @@ Two bugs were also found during initial testing that are symptomatic of the frag
 
 Both bugs are patched in the current code, but they point to the deeper issue: screen-scraping a TUI with injected markers is brittle.
 
+## Idle-prompt detection
+
+The Claude TUI shows `❯` as its input-ready prompt. This is already used in _wait_for_idle_prompt to detect when a reused session is idle. The same signal can drive response detection:
+
+1. Before submitting, record the current pane content (snapshot A).
+2. Submit via bracketed paste + Enter.
+3. Poll until `❯` appears in two consecutive snapshots 1 second apart (not just one -- a single sighting could be a transient state mid-tool-call).
+4. Capture pane (snapshot B). Extract new content added since snapshot A.
+5. No footer injection needed.
+
+Risks:
+- A future CC version changes the prompt character. Mitigation: make the idle character configurable.
+- A tool response contains `❯` as text. Mitigation: two-snapshot stability check reduces (but does not eliminate) false positives.
+- Very long responses scroll off visible area. Mitigation: scrollback is set to 50000 lines; verify this is sufficient in practice.
+
+## Extracting the response without markers
+
+Without begin/end tokens, we need to isolate "what Claude said" from the pane snapshot. Approach: diff snapshot A (before submit) against snapshot B (after idle). The diff is the response, minus the prompt echo. The pane is a fixed-width grid so line-by-line diffing should be straightforward.
+
+## Session resume
+
+When the Claude TUI exits (user closes it, or crash), the TUI prints:
+  Resume this session with: claude --resume <session-id>
+
+The session-id is exactly what millpy-claude-sub.py passes via --session-id. A robust framework should detect that the TUI has exited (no idle prompt within a short window after session creation) and restart it with --resume, preserving conversation context across restarts.
+
 ## What needs to happen
 
-Replace the marker protocol with idle-prompt-based detection:
-
-1. Before submitting the prompt, record the current pane state (line count or content hash) so we know where the response starts.
-2. Submit the prompt via bracketed paste + Enter (unchanged).
-3. Poll for the idle prompt character to reappear (already implemented in _wait_for_idle_prompt). That signals Claude is done.
-4. Capture the pane from the recorded start point to the current position -- that is the response.
-5. Remove the marker footer injection from the prompt entirely.
-
-Update _psmux_capture.py to replace extract_response(capture, begin, end) with a function that extracts new content given a before-snapshot. Update unit tests to cover the bullet-prefix case (currently untested).
+1. Replace marker-based polling in millpy-claude-sub.py with idle-prompt detection (two-snapshot stability).
+2. Implement pane-diff response extraction in _psmux_capture.py.
+3. Remove footer injection from prompt construction entirely.
+4. Add auto-resume logic: if TUI exits mid-session, restart with --resume <session-id>.
+5. Update unit tests to cover: bullet-prefix on response lines, idle-prompt detection, pane-diff extraction.
 
 ## Open questions
 
-- How to reliably capture "only new content" from the pane: psmux capture-pane returns a fixed-width grid, not a diff. Line-count-based offsets may drift if content wraps. A before/after content diff may be more reliable.
-- What happens when responses are very long and scroll off the visible area -- the scrollback limit is set to 50000 lines which should be sufficient, but needs verification.
-- Session reuse: the --keep-alive + --psmux-session flow already uses idle-prompt detection for "is the session ready?". The response-detection refactor is a natural extension of that same signal.
+- What is the right stability window? Two snapshots at 1s is a starting point; may need tuning for slow tool-calls.
+- How to handle the case where the pane has scrolled between snapshot A and snapshot B (very long prompts)?
+- Does --resume preserve tool permissions (--allowedTools) or must they be re-passed?
