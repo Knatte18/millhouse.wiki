@@ -41,11 +41,18 @@ The session-id is exactly what millpy-claude-sub.py passes via --session-id. A r
 
 ## What needs to happen
 
-1. Replace marker-based polling in millpy-claude-sub.py with idle-prompt detection (two-snapshot stability).
-2. Implement pane-diff response extraction in _psmux_capture.py.
-3. Remove footer injection from prompt construction entirely.
-4. Add auto-resume logic: if TUI exits mid-session, restart with --resume <session-id>.
-5. Update unit tests to cover: bullet-prefix on response lines, idle-prompt detection, pane-diff extraction.
+The goal is a simple `claude -p <prompt>` drop-in that routes through the TUI. Start there; add robustness only where tests expose actual failure modes.
+
+**Phase 1 -- minimal working replacement (~30 lines core)**
+1. Remove footer injection from prompt construction entirely.
+2. Replace marker-based polling with idle-prompt detection: submit prompt, poll for `❯` stable across two consecutive snapshots 1s apart, capture pane.
+3. Extract response: take lines prefixed with `●` (Claude output indicator) since the last `❯` before submission.
+4. Update unit tests for bullet-prefix handling in _psmux_capture.py.
+
+**Phase 2 -- robustness (add only as failures are observed)**
+5. Pane-diff extraction if bullet-prefix approach proves unreliable for multi-line responses.
+6. Auto-resume: if TUI exits mid-session, restart with `--resume <session-id>`.
+7. Configurable idle character in case a future CC version changes `❯`.
 
 ## Open questions
 
