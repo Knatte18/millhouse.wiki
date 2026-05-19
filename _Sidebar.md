@@ -12,3 +12,4 @@
 - [54 (Z) — Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [53 (Z) — Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 - [Write active-slug indicator file in hub](proposal-hub-active-slug.md)
+- [Replace psmux marker protocol with idle-prompt detection](proposal-psmux-idle-prompt-detection.md)
