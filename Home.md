@@ -19,7 +19,7 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 After a holistic code review the current fix cycle tries to resume the original implementer session (--resume), but holistic review spans multiple batch implementers so there is no single session to resume. A dedicated fixer agent (Haiku) solves this cleanly: it receives the holistic review file, the relevant plan batches, and the affected files, and applies targeted fixes without needing the implementer conversation history. The plan is the source of design intent -- it was authored by Opus/Sonnet and multi-round reviewed -- so the fixer has sufficient context. If a review finding conflicts with the plan, the fixer escalates rather than blindly applying the change. This removes the need for psmux keepalive and session resume in the fix cycle, simplifies mill-go infrastructure, and is a prerequisite before tackling task 30 (autonomous orchestrator) whose fix flows must be well-defined.
 
 ## Accumulated bug fixes
-[mill-bug-fixes] [active]
+[mill-bug-fixes] [ready-to-merge]
 
 Seven bugs logged during recent mill-go/mill-plan/mill-start sessions. The CC planning this task must read all linked GitHub issues in full before writing the plan -- each issue contains reproduction steps, root-cause analysis, and fix hints that are not repeated here. Sources: #354 holistic APPROVE review file not committed; #353 millpy-bg EXIT marker missing on crash; #352 implementer exits 0 with dirty tree; #351 llm.claude unknown key spam; #350 _config.py stale docstring; #349 mill-start SKILL.md hardcoded venv paths; #346 mill-plan phase not set to planned after approve.
 
