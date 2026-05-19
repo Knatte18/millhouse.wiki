@@ -18,18 +18,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 After a holistic code review the current fix cycle tries to resume the original implementer session (--resume), but holistic review spans multiple batch implementers so there is no single session to resume. A dedicated fixer agent (Haiku) solves this cleanly: it receives the holistic review file, the relevant plan batches, and the affected files, and applies targeted fixes without needing the implementer conversation history. The plan is the source of design intent -- it was authored by Opus/Sonnet and multi-round reviewed -- so the fixer has sufficient context. If a review finding conflicts with the plan, the fixer escalates rather than blindly applying the change. This removes the need for psmux keepalive and session resume in the fix cycle, simplifies mill-go infrastructure, and is a prerequisite before tackling task 30 (autonomous orchestrator) whose fix flows must be well-defined.
 
-## Accumulated bug fixes [[mill-bug-fixes]]
-
-Seven bugs logged during recent mill-go/mill-plan/mill-start sessions. **The CC planning this task must read all linked GitHub issues in full before writing the plan** -- each issue contains reproduction steps, root-cause analysis, and fix hints that are not repeated here.
-
-- Sources: #354 -- mill-go holistic review: review file not committed on APPROVE, leaks as untracked after cleanup
-- Sources: #353 -- millpy-bg.py worker: EXIT marker not written when LLM session init crashes
-- Sources: #352 -- millpy-implement: implementer reports success with batch-start commit sha, leaving working tree dirty
-- Sources: #351 -- _review_common.load_config: unknown key: llm.claude warning spams stdout
-- Sources: #350 -- _config.py: module docstring lists wiki_path as first arg of load_config but actual signature is repo_root
-- Sources: #349 -- mill-start SKILL.md: Discussion Review bash commands use hardcoded source-tree venv paths instead of ${CLAUDE_PLUGIN_ROOT}
-- Sources: #346 -- mill-plan: status phase not updated to planned after plan approval
-
 ---
 
 # Layer D (isolated — run alone)
