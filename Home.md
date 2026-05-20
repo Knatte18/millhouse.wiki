@@ -66,3 +66,8 @@ Review scripts detect the active task from the git branch name, which only works
 [[psmux-idle-prompt-detection]](proposal-psmux-idle-prompt-detection.md)
 
 The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manual interaction with psmux sessions and clutters Claude's context. The TUI idle prompt already signals response completion -- we can replace marker-based polling with idle-prompt detection (submit, wait for prompt to return, capture new content) and remove the footer injection entirely. Also needs unit test coverage for the bullet-prefix bug found during initial testing.
+
+## Fix mill-setup PS profile venv injection
+[[mill-setup-profile-dedup]](proposal-mill-setup-profile-dedup.md)
+
+mill-setup injects a venv activation block into the PowerShell profile at setup time. Two bugs: it does not check for an existing block before writing (causing duplicates on re-run), and it does not handle OneDrive-redirected Documents folders correctly (resolving the wrong profile path). Additionally, the injection may be unnecessary since all mill scripts use the explicit cache venv path directly.
