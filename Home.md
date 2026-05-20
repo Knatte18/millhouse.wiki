@@ -11,20 +11,6 @@ Fanget etter at task 34 ble pushet til wiki uten matching main-deploy 2026-05-09
 
 ---
 
-# Layer A (parallel)
-
-## Dedicated fixer agent for post-holistic-review fix cycles
-[[holistic-fix-agent]] [done]
-
-After a holistic code review the current fix cycle tries to resume the original implementer session (--resume), but holistic review spans multiple batch implementers so there is no single session to resume. A dedicated fixer agent (Haiku) solves this cleanly: it receives the holistic review file, the relevant plan batches, and the affected files, and applies targeted fixes without needing the implementer conversation history. The plan is the source of design intent -- it was authored by Opus/Sonnet and multi-round reviewed -- so the fixer has sufficient context. If a review finding conflicts with the plan, the fixer escalates rather than blindly applying the change. This removes the need for psmux keepalive and session resume in the fix cycle, simplifies mill-go infrastructure, and is a prerequisite before tackling task 30 (autonomous orchestrator) whose fix flows must be well-defined.
-
-## Accumulated bug fixes
-[mill-bug-fixes] [done]
-
-Seven bugs logged during recent mill-go/mill-plan/mill-start sessions. The CC planning this task must read all linked GitHub issues in full before writing the plan -- each issue contains reproduction steps, root-cause analysis, and fix hints that are not repeated here. Sources: #354 holistic APPROVE review file not committed; #353 millpy-bg EXIT marker missing on crash; #352 implementer exits 0 with dirty tree; #351 llm.claude unknown key spam; #350 _config.py stale docstring; #349 mill-start SKILL.md hardcoded venv paths; #346 mill-plan phase not set to planned after approve.
-
----
-
 # Layer D (isolated — run alone)
 
 ## 30 (D) — Autonomous orchestrator pipeline
@@ -71,8 +57,3 @@ The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manu
 [[mill-setup-profile-dedup]](proposal-mill-setup-profile-dedup.md)
 
 mill-setup injects a venv activation block into the PowerShell profile at setup time. Two bugs: it does not check for an existing block before writing (causing duplicates on re-run), and it does not handle OneDrive-redirected Documents folders correctly (resolving the wrong profile path). Additionally, the injection may be unnecessary since all mill scripts use the explicit cache venv path directly.
-
-## Replace git subprocess calls with pygit2
-[pygit2-git-ops] [done]
-
-Mill scripts spawn a new git process per operation, costing ~150ms on Windows per call (process startup plus potential Defender scanning). pygit2 is a Python binding to libgit2 (a C library) that runs git operations in-process with no subprocess overhead. It ships Windows wheels on PyPI, installs via uv add pygit2, and has a full worktree API (list_worktrees, lookup_worktree, add_worktree) covering exactly what mill needs. Replacing the subprocess git calls in the hot paths (_paths.py, millpy-status.py, and similar) would eliminate roughly 280ms of git overhead per script invocation without requiring a daemon or caching infrastructure.
