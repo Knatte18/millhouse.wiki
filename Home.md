@@ -57,3 +57,8 @@ The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manu
 [[mill-setup-profile-dedup]](proposal-mill-setup-profile-dedup.md)
 
 mill-setup injects a venv activation block into the PowerShell profile at setup time. Two bugs: it does not check for an existing block before writing (causing duplicates on re-run), and it does not handle OneDrive-redirected Documents folders correctly (resolving the wrong profile path). Additionally, the injection may be unnecessary since all mill scripts use the explicit cache venv path directly.
+
+## Set MILL_PYTHON via mill-setup, use in all skill invocations
+[mill-python-env-var]
+
+All SKILL.md files and CLAUDE.md reference the mill Python executable as "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe", which is verbose and fills Claude's context on multi-step tasks. mill-setup should write MILL_PYTHON (pointing to the cache venv Python) into .claude/settings.local.json -- CC's per-machine env config, gitignored, loaded automatically. CLAUDE.md's Script invocation section and all ~15-20 SKILL.md files are then updated to use "$MILL_PYTHON" in place of the full path. mill-setup refreshes the value on re-run after update-plugins.ps1.
