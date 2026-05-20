@@ -73,6 +73,6 @@ The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manu
 mill-setup injects a venv activation block into the PowerShell profile at setup time. Two bugs: it does not check for an existing block before writing (causing duplicates on re-run), and it does not handle OneDrive-redirected Documents folders correctly (resolving the wrong profile path). Additionally, the injection may be unnecessary since all mill scripts use the explicit cache venv path directly.
 
 ## Replace git subprocess calls with pygit2
-[pygit2-git-ops]
+[pygit2-git-ops] [active]
 
 Mill scripts spawn a new git process per operation, costing ~150ms on Windows per call (process startup plus potential Defender scanning). pygit2 is a Python binding to libgit2 (a C library) that runs git operations in-process with no subprocess overhead. It ships Windows wheels on PyPI, installs via uv add pygit2, and has a full worktree API (list_worktrees, lookup_worktree, add_worktree) covering exactly what mill needs. Replacing the subprocess git calls in the hot paths (_paths.py, millpy-status.py, and similar) would eliminate roughly 280ms of git overhead per script invocation without requiring a daemon or caching infrastructure.
