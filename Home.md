@@ -43,26 +43,6 @@ Mill plans are detailed enough for a smaller local model to follow step by step.
 Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
 
 
-## Write active-slug indicator file in hub
-[[hub-active-slug]](proposal-hub-active-slug.md) [done]
-
-Review scripts detect the active task from the git branch name, which only works from a task worktree. Add an empty _mill/<slug>.active file written to the hub by mill-spawn/mill-claim and deleted by mill-cleanup. find_active_slug falls back to globbing _mill/*.active when branch detection fails, enabling hub-side review invocations without --slug.
-
-## Replace psmux marker protocol with idle-prompt detection
-[[psmux-idle-prompt-detection]](proposal-psmux-idle-prompt-detection.md) [done]
-
-The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manual interaction with psmux sessions and clutters Claude's context. The TUI idle prompt already signals response completion -- we can replace marker-based polling with idle-prompt detection (submit, wait for prompt to return, capture new content) and remove the footer injection entirely. Also needs unit test coverage for the bullet-prefix bug found during initial testing.
-
-## Set MILL_PYTHON via mill-setup, use in all skill invocations
-[mill-python-env-var] [done]
-
-All SKILL.md files and CLAUDE.md reference the mill Python executable as "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe", which is verbose and fills Claude's context on multi-step tasks. mill-setup should write MILL_PYTHON (pointing to the cache venv Python) into .claude/settings.local.json -- CC's per-machine env config, gitignored, loaded automatically. CLAUDE.md's Script invocation section and all ~15-20 SKILL.md files are then updated to use "$MILL_PYTHON" in place of the full path. mill-setup refreshes the value on re-run after update-plugins.ps1.
-
-## Fix unit test isolation leaks (git repo context and subprocess mocks)
-[fix-test-isolation-leaks] [active]
-
-Three unit tests fail consistently because of test isolation gaps. test-review-cli-error-envelope.py calls the discussion review CLI from bare temp directories that lack a git repo, so the CLI aborts on startup instead of exercising the intended error path. test-cleanup.py hits the same root cause. test-vscode-processes.py fails because the subprocess probe that reads live VS Code window titles is not patched, so the user's actual running VS Code windows bleed into assertions that expect controlled mock output. Fix: initialise a minimal git repo in the affected test fixtures, and patch the VS Code probe subprocess call in test-vscode-processes.py.
-
 ## Replace powershell subprocess with winreg in mill-setup
 [mill-setup-winreg]
 
