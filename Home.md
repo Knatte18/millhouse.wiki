@@ -44,7 +44,7 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 
 
 ## Write active-slug indicator file in hub
-[[hub-active-slug]](proposal-hub-active-slug.md)
+[[hub-active-slug]](proposal-hub-active-slug.md) [active]
 
 Review scripts detect the active task from the git branch name, which only works from a task worktree. Add an empty _mill/<slug>.active file written to the hub by mill-spawn/mill-claim and deleted by mill-cleanup. find_active_slug falls back to globbing _mill/*.active when branch detection fails, enabling hub-side review invocations without --slug.
 
