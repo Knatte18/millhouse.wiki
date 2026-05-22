@@ -57,3 +57,8 @@ The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manu
 [mill-python-env-var] [active]
 
 All SKILL.md files and CLAUDE.md reference the mill Python executable as "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe", which is verbose and fills Claude's context on multi-step tasks. mill-setup should write MILL_PYTHON (pointing to the cache venv Python) into .claude/settings.local.json -- CC's per-machine env config, gitignored, loaded automatically. CLAUDE.md's Script invocation section and all ~15-20 SKILL.md files are then updated to use "$MILL_PYTHON" in place of the full path. mill-setup refreshes the value on re-run after update-plugins.ps1.
+
+## Fix unit test isolation leaks (git repo context and subprocess mocks)
+[fix-test-isolation-leaks]
+
+Three unit tests fail consistently because of test isolation gaps. test-review-cli-error-envelope.py calls the discussion review CLI from bare temp directories that lack a git repo, so the CLI aborts on startup instead of exercising the intended error path. test-cleanup.py hits the same root cause. test-vscode-processes.py fails because the subprocess probe that reads live VS Code window titles is not patched, so the user's actual running VS Code windows bleed into assertions that expect controlled mock output. Fix: initialise a minimal git repo in the affected test fixtures, and patch the VS Code probe subprocess call in test-vscode-processes.py.
