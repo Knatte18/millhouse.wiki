@@ -49,7 +49,7 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 Review scripts detect the active task from the git branch name, which only works from a task worktree. Add an empty _mill/<slug>.active file written to the hub by mill-spawn/mill-claim and deleted by mill-cleanup. find_active_slug falls back to globbing _mill/*.active when branch detection fails, enabling hub-side review invocations without --slug.
 
 ## Replace psmux marker protocol with idle-prompt detection
-[[psmux-idle-prompt-detection]](proposal-psmux-idle-prompt-detection.md) [active]
+[[psmux-idle-prompt-detection]](proposal-psmux-idle-prompt-detection.md) [ready-to-merge]
 
 The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manual interaction with psmux sessions and clutters Claude's context. The TUI idle prompt already signals response completion -- we can replace marker-based polling with idle-prompt detection (submit, wait for prompt to return, capture new content) and remove the footer injection entirely. Also needs unit test coverage for the bullet-prefix bug found during initial testing.
 
