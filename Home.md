@@ -54,7 +54,7 @@ Review scripts detect the active task from the git branch name, which only works
 The MILL_BEGIN/MILL_END marker protocol injected into every prompt prevents manual interaction with psmux sessions and clutters Claude's context. The TUI idle prompt already signals response completion -- we can replace marker-based polling with idle-prompt detection (submit, wait for prompt to return, capture new content) and remove the footer injection entirely. Also needs unit test coverage for the bullet-prefix bug found during initial testing.
 
 ## Set MILL_PYTHON via mill-setup, use in all skill invocations
-[mill-python-env-var] [active]
+[mill-python-env-var] [ready-to-merge]
 
 All SKILL.md files and CLAUDE.md reference the mill Python executable as "${CLAUDE_PLUGIN_ROOT}/.venv/Scripts/python.exe", which is verbose and fills Claude's context on multi-step tasks. mill-setup should write MILL_PYTHON (pointing to the cache venv Python) into .claude/settings.local.json -- CC's per-machine env config, gitignored, loaded automatically. CLAUDE.md's Script invocation section and all ~15-20 SKILL.md files are then updated to use "$MILL_PYTHON" in place of the full path. mill-setup refreshes the value on re-run after update-plugins.ps1.
 
