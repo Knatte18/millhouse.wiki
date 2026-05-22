@@ -13,3 +13,4 @@
 - [Replace psmux marker protocol with idle-prompt detection](proposal-psmux-idle-prompt-detection.md)
 - Set MILL_PYTHON via mill-setup, use in all skill invocations
 - Fix unit test isolation leaks (git repo context and subprocess mocks)
+- Replace powershell subprocess with winreg in mill-setup

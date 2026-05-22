@@ -62,3 +62,8 @@ All SKILL.md files and CLAUDE.md reference the mill Python executable as "${CLAU
 [fix-test-isolation-leaks] [active]
 
 Three unit tests fail consistently because of test isolation gaps. test-review-cli-error-envelope.py calls the discussion review CLI from bare temp directories that lack a git repo, so the CLI aborts on startup instead of exercising the intended error path. test-cleanup.py hits the same root cause. test-vscode-processes.py fails because the subprocess probe that reads live VS Code window titles is not patched, so the user's actual running VS Code windows bleed into assertions that expect controlled mock output. Fix: initialise a minimal git repo in the affected test fixtures, and patch the VS Code probe subprocess call in test-vscode-processes.py.
+
+## Replace powershell subprocess with winreg in mill-setup
+[mill-setup-winreg]
+
+mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variables via [System.Environment]::SetEnvironmentVariable. PS5 startup costs ~500ms due to CLR bootstrap and Defender scanning. Replacing these two calls with Python winreg (stdlib, no extra dependency) eliminates the subprocess entirely -- near-zero overhead, identical result. Small targeted change; no logic to migrate.
