@@ -52,3 +52,8 @@ mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variab
 [[v3-wiki-module]](proposal-v3-wiki-module.md) [done]
 
 First module in the V3 architecture rewrite. Implements wiki as a standalone document store with a persistent daemon process, event-based cache invalidation, and a clean API. Lives at plugins/mill/scripts/wiki/ as a submodule. The daemon serialises concurrent writes from multiple worktree CC sessions and holds an in-process cache valid until a mutation goes through -- no TTL, no stale reads. Replaces scattered git -C calls and ad-hoc wiki_lock usage across V2 scripts.
+
+## Adopt V3 wiki module in V2 scripts
+[wiki-v3-adoption]
+
+Replace all V2 _wiki.py call sites (git -C, wiki_lock, ad-hoc sync_pull) with the new V3 wiki module API (wiki.read, wiki.write_commit_push, wiki.lock). Covers all millpy-*.py CLIs and _*.py helpers that currently call _wiki functions directly. The V3 module is now live in cache after the v3-wiki-module merge.
