@@ -49,6 +49,6 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variables via [System.Environment]::SetEnvironmentVariable. PS5 startup costs ~500ms due to CLR bootstrap and Defender scanning. Replacing these two calls with Python winreg (stdlib, no extra dependency) eliminates the subprocess entirely -- near-zero overhead, identical result. Small targeted change; no logic to migrate.
 
 ## V3 wiki module with daemon and in-process cache
-[[v3-wiki-module]](proposal-v3-wiki-module.md) [ready-to-merge]
+[[v3-wiki-module]](proposal-v3-wiki-module.md) [done]
 
 First module in the V3 architecture rewrite. Implements wiki as a standalone document store with a persistent daemon process, event-based cache invalidation, and a clean API. Lives at plugins/mill/scripts/wiki/ as a submodule. The daemon serialises concurrent writes from multiple worktree CC sessions and holds an in-process cache valid until a mutation goes through -- no TTL, no stale reads. Replaces scattered git -C calls and ad-hoc wiki_lock usage across V2 scripts.
