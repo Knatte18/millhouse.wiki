@@ -56,7 +56,7 @@ JSON-filen (`tasks.json`) lever i wiki-repoet og er den eneste kilden til sannhe
 - Venter på `wiki-v3-adoption` (V2-scripts bruker V3-API) — ellers vil V2-scripts fortsette å skrive direkte til Home.md og overskrive rendered output
 - `tinydb` legges til `pyproject.toml`
 
-## Åpne spørsmål
+## Beslutninger
 
-- Skal `tasks.json` commites til wiki-repoet (synlig på GitHub), eller leve utenfor git?
-- Rekkefølge innen gruppe: eksplisitt `order`-felt, eller bevares fra innleggingsrekkefølge (TinyDB preserverer insertion order)?
+- `tasks.json` commites til wiki-repoet og er synlig på GitHub — samme som Home.md i dag.
+- Rekkefølge innen gruppe: bevares fra innleggingsrekkefølge (TinyDB preserverer insertion order). Inget eget `order`-felt.
