@@ -52,3 +52,8 @@ mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variab
 [wiki-v3-adoption]
 
 Replace all V2 _wiki.py call sites (git -C, wiki_lock, ad-hoc sync_pull) with the new V3 wiki module API (wiki.read, wiki.write_commit_push, wiki.lock). Covers all millpy-*.py CLIs and _*.py helpers that currently call _wiki functions directly. The V3 module is now live in cache after the v3-wiki-module merge.
+
+## Migrate wiki task store to TinyDB
+[[wiki-tinydb]](proposal-wiki-tinydb.md)
+
+Replace Home.md as canonical task store with a TinyDB JSON file (tasks.json). Each task: id, slug, title, group, brief, body (replaces proposal files), status. Daemon reads/writes TinyDB directly; a render() function generates Home.md and _Sidebar.md on the fly after each mutation. Home.md becomes a derived artifact, not the source of truth.
