@@ -49,6 +49,6 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variables via [System.Environment]::SetEnvironmentVariable. PS5 startup costs ~500ms due to CLR bootstrap and Defender scanning. Replacing these two calls with Python winreg (stdlib, no extra dependency) eliminates the subprocess entirely -- near-zero overhead, identical result. Small targeted change; no logic to migrate.
 
 ## Adopt V3 wiki module in V2 scripts
-[wiki-v3-adoption]
+[wiki-v3-adoption] [active]
 
 Replace all V2 _wiki.py call sites (git -C, wiki_lock, ad-hoc sync_pull) with the new V3 wiki module API (wiki.read, wiki.write_commit_push, wiki.lock). Covers all millpy-*.py CLIs and _*.py helpers that currently call _wiki functions directly. The V3 module is now live in cache after the v3-wiki-module merge.

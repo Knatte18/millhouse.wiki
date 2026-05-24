@@ -11,4 +11,3 @@
 - [53 (Z) — Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 - Replace powershell subprocess with winreg in mill-setup
 - Adopt V3 wiki module in V2 scripts
-- [Migrate wiki task store to TinyDB](proposal-wiki-tinydb.md)
