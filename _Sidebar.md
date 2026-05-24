@@ -11,3 +11,4 @@
 - [53 (Z) — Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 - Replace powershell subprocess with winreg in mill-setup
 - Adopt V3 wiki module in V2 scripts
+- [Isolate verify PYTHONPATH so tests validate worktree code](proposal-wiki-v3-verify-isolation.md)
