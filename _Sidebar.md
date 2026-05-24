@@ -12,3 +12,4 @@
 - Replace powershell subprocess with winreg in mill-setup
 - Adopt V3 wiki module in V2 scripts
 - [Isolate verify PYTHONPATH so tests validate worktree code](proposal-wiki-v3-verify-isolation.md)
+- [Finish V3 wiki adoption — complete batch 3 port and test sweep](proposal-wiki-v3-batch3-finish.md)

@@ -57,3 +57,8 @@ Replace all V2 _wiki.py call sites (git -C, wiki_lock, ad-hoc sync_pull) with th
 [[wiki-v3-verify-isolation]](proposal-wiki-v3-verify-isolation.md)
 
 Verify commands run with PYTHONPATH inherited from the parent shell, which mill skills set to the plugin cache. The resulting test subprocess imports a mix of V2 cache and V3 worktree modules and fails in confusing ways unrelated to whatever verify is meant to check. Fix is one line in plan/template verify strings: prepend PYTHONPATH= (or switch to uv run --isolated) so tests test the worktree under change. Prerequisite for wiki-v3-batch3-finish; see _mill/handoff.md on the wiki-v3-adoption branch for diagnosis.
+
+## Finish V3 wiki adoption — complete batch 3 port and test sweep
+[[wiki-v3-batch3-finish]](proposal-wiki-v3-batch3-finish.md)
+
+Pick up from wiki-v3-adoption (branch hanf/wiki-v3-adoption, not main): finish shipping-code cards 25, 26 (partial in worktree), 28, 29; run the test sweep cards 36/37/38 across ~25 test files; and root-cause any V3-daemon-startup-timeout that survives the verify-isolation fix. Planner should produce smaller batches than wiki-v3-adoption did (see issue #371). Hard prerequisite: wiki-v3-verify-isolation must land first, otherwise tests fail for environmental reasons that mask real work. Full per-card status in _mill/handoff.md on the parent branch.
