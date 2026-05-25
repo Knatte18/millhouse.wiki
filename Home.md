@@ -64,6 +64,6 @@ Verify commands run with PYTHONPATH inherited from the parent shell, which mill 
 Pick up from wiki-v3-adoption (branch hanf/wiki-v3-adoption, not main): finish shipping-code cards 25, 26 (partial in worktree), 28, 29; run the test sweep cards 36/37/38 across ~25 test files; and root-cause any V3-daemon-startup-timeout that survives the verify-isolation fix. Planner should produce smaller batches than wiki-v3-adoption did (see issue #371). Hard prerequisite: wiki-v3-verify-isolation must land first, otherwise tests fail for environmental reasons that mask real work. Full per-card status in _mill/handoff.md on the parent branch.
 
 ## Green the unit test suite on wiki-v3-adoption so it can merge to main
-[wiki-v3-test-suite-green] [ready-to-merge]
+[wiki-v3-test-suite-green] [done]
 
 Branch hanf/wiki-v3-adoption is otherwise complete but 11 of 77 unit tests fail. Three distinct root causes documented in [issue #377](https://github.com/Knatte18/millhouse/issues/377): (1) Windows daemon log file lock from RotatingFileHandler not closed in WikiServer.on_stop -- affects 8 test files; (2) test-bg-launcher fixture doesn't seed Home.md with the test branch's slug; (3) test-fold.py uses raw shutil.rmtree instead of _safe_rmtree. Fix all three so verify is fully green, then wiki-v3-adoption can merge to main. Hard prerequisite -- per project rule, no defective code lands on main.
