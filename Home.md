@@ -54,7 +54,7 @@ mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variab
 Replace all V2 _wiki.py call sites (git -C, wiki_lock, ad-hoc sync_pull) with the new V3 wiki module API (wiki.read, wiki.write_commit_push, wiki.lock). Covers all millpy-*.py CLIs and _*.py helpers that currently call _wiki functions directly. The V3 module is now live in cache after the v3-wiki-module merge.
 
 ## Isolate verify PYTHONPATH so tests validate worktree code
-[[wiki-v3-verify-isolation]](proposal-wiki-v3-verify-isolation.md) [ready-to-merge]
+[[wiki-v3-verify-isolation]](proposal-wiki-v3-verify-isolation.md) [done]
 
 Verify commands run with PYTHONPATH inherited from the parent shell, which mill skills set to the plugin cache. The resulting test subprocess imports a mix of V2 cache and V3 worktree modules and fails in confusing ways unrelated to whatever verify is meant to check. Fix is one line in plan/template verify strings: prepend PYTHONPATH= (or switch to uv run --isolated) so tests test the worktree under change. Prerequisite for wiki-v3-batch3-finish; see _mill/handoff.md on the wiki-v3-adoption branch for diagnosis.
 
