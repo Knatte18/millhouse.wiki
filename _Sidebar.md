@@ -1,5 +1,5 @@
 [[— Autonomous orchestrator pipeline]](proposal-mill-orchestrator.md)
-[[— Autonomous claim-to-merge wrapper (mill-autorun)]](proposal-mill-autorun.md)
+[[Autonomous claim-to-merge wrapper (mill-autorun)]](proposal-mill-autorun.md)
 
 [[— Handler/cluster reviewer]](proposal-cluster-reviewer.md)
 [[— Add Ollama as a local LLM provider for Mill implementation]](proposal-implementer-ollama.md)
