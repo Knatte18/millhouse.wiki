@@ -3,7 +3,7 @@
 
 [[Handler/cluster reviewer]](proposal-cluster-reviewer.md)
 [[Add Ollama as a local LLM provider for Mill implementation]](proposal-implementer-ollama.md)
-[[— Route Gemini reviews through subscription quota, not API key]](proposal-gemini-subscription-billing.md)
+[[Route Gemini reviews through subscription quota, not API key]](proposal-gemini-subscription-billing.md)
 Replace powershell subprocess with winreg in mill-setup
 Adopt V3 wiki module in V2 scripts
 [[Isolate verify PYTHONPATH so tests validate worktree code]](proposal-wiki-v3-verify-isolation.md)
