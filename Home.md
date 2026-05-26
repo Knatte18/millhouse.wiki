@@ -49,7 +49,7 @@ Prepended `PYTHONPATH=` to plan/template `verify:` commands so tests run against
 ## Finish V3 wiki adoption — complete batch 3 port and test sweep [#8, Z]
 [wiki-v3-batch3-finish](proposal-wiki-v3-batch3-finish.md) [done]
 
-Pick up from wiki-v3-adoption (branch hanf/wiki-v3-adoption, not main): finish shipping-code cards 25, 26 (partial in worktree), 28, 29; run the test sweep cards 36/37/38 across ~25 test files; and root-cause any V3-daemon-startup-timeout that survives the verify-isolation fix. Planner should produce smaller batches than wiki-v3-adoption did (see issue #371). Hard prerequisite: wiki-v3-verify-isolation must land first, otherwise tests fail for environmental reasons that mask real work. Full per-card status in _mill/handoff.md on the parent branch.
+Finished shipping-code cards (25/26/28/29) and the test sweep (36/37/38) on the wiki-v3-adoption branch, plus root-caused remaining V3-daemon-startup-timeouts.
 
 ## Green the unit test suite on wiki-v3-adoption so it can merge to main [#9, Z]
 [wiki-v3-test-suite-green] [done]
