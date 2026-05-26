@@ -27,7 +27,7 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 ## Route Gemini reviews through subscription quota, not API key [#4, Z]
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
-Mill's _llm_gemini.py bills per token via API key, but the operator has a Google One AI Premium subscription covering Gemini Advanced at flat rate. The official Gemini CLI authenticates via OAuth and draws from the subscription quota instead. This task investigates whether mill can route Gemini calls through the CLI or OAuth to avoid per-token cost -- or documents why it is not possible.
+Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
 
 ## Replace powershell subprocess with winreg in mill-setup [#5, Z]
 [mill-setup-winreg]
