@@ -2,7 +2,7 @@
 
 # Layer D
 
-## — Autonomous orchestrator pipeline
+## Autonomous orchestrator pipeline
 [mill-orchestrator]
 
 Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-C).

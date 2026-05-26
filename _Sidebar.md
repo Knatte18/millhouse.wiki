@@ -1,4 +1,4 @@
-[[— Autonomous orchestrator pipeline]](proposal-mill-orchestrator.md)
+[[Autonomous orchestrator pipeline]](proposal-mill-orchestrator.md)
 [[Autonomous claim-to-merge wrapper (mill-autorun)]](proposal-mill-autorun.md)
 
 [[Handler/cluster reviewer]](proposal-cluster-reviewer.md)
