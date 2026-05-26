@@ -5,7 +5,7 @@
 ## Autonomous orchestrator pipeline [#0, D]
 [mill-orchestrator](proposal-mill-orchestrator.md)
 
-Major redesign of post-discussion pipeline: Thread A (Opus) handles user discussion, Thread B (Sonnet) is a pure orchestrator that spawns subagents and reads short JSON verdicts. Adds a Planner subagent and a blocked-flow with resumable restart. Run isolated on top of cleaned-up infrastructure (paths, registry, helpers from Layers A-C).
+Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (Sonnet) is a pure orchestrator: spawns subagents per phase, reads only JSON verdicts, never reads source files. Planning becomes a separate Opus subagent.
 
 ## Autonomous claim-to-merge wrapper (mill-autorun) [#1, D]
 [mill-autorun](proposal-mill-autorun.md)
