@@ -22,7 +22,7 @@ Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content u
 ## Add Ollama as a local LLM provider for Mill implementation [#3, Z]
 [implementer-ollama](proposal-implementer-ollama.md)
 
-Mill plans are detailed enough for a smaller local model to follow step by step. This task adds Ollama as a second LLM backend: a generic _llm_ollama.py provider (model + base_url from config), an _implementer_ollama.py, and a startup utility to launch ollama serve and pre-load the model. The base_url defaults to localhost:11434 but is overridable per machine in config.local.yaml, so workstations without a GPU can point to the shared RTX-5090 inference host on the LAN.
+Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
 
 ## Route Gemini reviews through subscription quota, not API key [#4, Z]
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
