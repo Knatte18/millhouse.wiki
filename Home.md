@@ -34,6 +34,8 @@ Mill's _llm_gemini.py bills per token via API key, but the operator has a Google
 
 mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variables via [System.Environment]::SetEnvironmentVariable. PS5 startup costs ~500ms due to CLR bootstrap and Defender scanning. Replacing these two calls with Python winreg (stdlib, no extra dependency) eliminates the subprocess entirely -- near-zero overhead, identical result. Small targeted change; no logic to migrate.
 
+# Done
+
 ## 6 (Z) — Adopt V3 wiki module in V2 scripts
 [wiki-v3-adoption] [done]
 
