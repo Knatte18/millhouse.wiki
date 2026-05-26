@@ -54,4 +54,4 @@ Finished shipping-code cards (25/26/28/29) and the test sweep (36/37/38) on the 
 ## Green the unit test suite on wiki-v3-adoption so it can merge to main [#9, Z]
 [wiki-v3-test-suite-green] [done]
 
-Branch hanf/wiki-v3-adoption is otherwise complete but 11 of 77 unit tests fail. Three distinct root causes documented in [issue #377](https://github.com/Knatte18/millhouse/issues/377): (1) Windows daemon log file lock from RotatingFileHandler not closed in WikiServer.on_stop -- affects 8 test files; (2) test-bg-launcher fixture doesn't seed Home.md with the test branch's slug; (3) test-fold.py uses raw shutil.rmtree instead of _safe_rmtree. Fix all three so verify is fully green, then wiki-v3-adoption can merge to main. Hard prerequisite -- per project rule, no defective code lands on main.
+Greened the 11 failing unit tests on wiki-v3-adoption (Windows log handler lock, bg-launcher Home.md fixture, test-fold rmtree) so the branch could merge to main.
