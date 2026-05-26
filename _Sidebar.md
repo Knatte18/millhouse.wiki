@@ -1,1 +1,0 @@
-Dummy V3 smoke test
