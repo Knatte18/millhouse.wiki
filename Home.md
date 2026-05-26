@@ -17,7 +17,7 @@ Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orches
 ## Handler/cluster reviewer [#2, Z]
 [cluster-reviewer](proposal-cluster-reviewer.md)
 
-Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
+Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
 
 ## Add Ollama as a local LLM provider for Mill implementation [#3, Z]
 [implementer-ollama](proposal-implementer-ollama.md)
