@@ -33,25 +33,3 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [mill-setup-winreg]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
-
-# Done
-
-## Adopt V3 wiki module in V2 scripts [#6, Z]
-[wiki-v3-adoption] [done]
-
-Replaced all V2 `_wiki.py` call sites with the V3 wiki module API (upsert_task, list_tasks_brief, set_phase, ...).
-
-## Isolate verify PYTHONPATH so tests validate worktree code [#7, Z]
-[wiki-v3-verify-isolation](proposal-wiki-v3-verify-isolation.md) [done]
-
-Prepended `PYTHONPATH=` to plan/template `verify:` commands so tests run against worktree code, not the plugin cache PYTHONPATH that mill skills inherit.
-
-## Finish V3 wiki adoption — complete batch 3 port and test sweep [#8, Z]
-[wiki-v3-batch3-finish](proposal-wiki-v3-batch3-finish.md) [done]
-
-Finished shipping-code cards (25/26/28/29) and the test sweep (36/37/38) on the wiki-v3-adoption branch, plus root-caused remaining V3-daemon-startup-timeouts.
-
-## Green the unit test suite on wiki-v3-adoption so it can merge to main [#9, Z]
-[wiki-v3-test-suite-green] [done]
-
-Greened the 11 failing unit tests on wiki-v3-adoption (Windows log handler lock, bg-launcher Home.md fixture, test-fold rmtree) so the branch could merge to main.
