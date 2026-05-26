@@ -32,7 +32,7 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 ## Replace powershell subprocess with winreg in mill-setup [#5, Z]
 [mill-setup-winreg]
 
-mill-setup Phase 4.7 and 4.8 spawn powershell.exe to set User environment variables via [System.Environment]::SetEnvironmentVariable. PS5 startup costs ~500ms due to CLR bootstrap and Defender scanning. Replacing these two calls with Python winreg (stdlib, no extra dependency) eliminates the subprocess entirely -- near-zero overhead, identical result. Small targeted change; no logic to migrate.
+Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
 
 # Done
 
