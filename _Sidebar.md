@@ -1,7 +1,7 @@
-- [#000 Autonomous orchestrator pipeline [D]](proposal-mill-orchestrator.md)
-- [#001 Autonomous claim-to-merge wrapper (mill-autorun) [D]](proposal-mill-autorun.md)
+- [**#000:** Autonomous orchestrator pipeline [D]](proposal-mill-orchestrator.md)
+- [**#001:** Autonomous claim-to-merge wrapper (mill-autorun) [D]](proposal-mill-autorun.md)
 
-- [#002 Handler/cluster reviewer [Z]](proposal-cluster-reviewer.md)
-- [#003 Add Ollama as a local LLM provider for Mill implementation [Z]](proposal-implementer-ollama.md)
-- [#004 Route Gemini reviews through subscription quota, not API key [Z]](proposal-gemini-subscription-billing.md)
-- #005 Replace powershell subprocess with winreg in mill-setup [Z]
+- [**#002:** Handler/cluster reviewer [Z]](proposal-cluster-reviewer.md)
+- [**#003:** Add Ollama as a local LLM provider for Mill implementation [Z]](proposal-implementer-ollama.md)
+- [**#004:** Route Gemini reviews through subscription quota, not API key [Z]](proposal-gemini-subscription-billing.md)
+- **#005:** Replace powershell subprocess with winreg in mill-setup [Z]
