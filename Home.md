@@ -14,7 +14,7 @@ Tynn operator-facing skill som lukker det siste manuelle gapet mellom Thread A (
 
 # Layer Z
 
-## — Handler/cluster reviewer
+## Handler/cluster reviewer
 [cluster-reviewer]
 
 Add `_reviewer_cluster.py` per task 34's cluster shape: N parallel single-reviewers share a cached-content upload, a handler aggregates their outputs into one verdict. Builds on 31's `_llm_gemini.py` so Gemini Flash can be a worker. Foldet inn: **#255** reviewers.yaml mangler default cluster-entry — Flash/Medium i single+bulk-modus rubber-stamper holistic review; add `g25flash_cluster` entry med 3 workers + sonnetmedium handler, og advar mot single+bulk Flash for holistic roles.
