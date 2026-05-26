@@ -39,7 +39,7 @@ Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python
 ## Adopt V3 wiki module in V2 scripts [#6, Z]
 [wiki-v3-adoption] [done]
 
-Replace all V2 _wiki.py call sites (git -C, wiki_lock, ad-hoc sync_pull) with the new V3 wiki module API (wiki.read, wiki.write_commit_push, wiki.lock). Covers all millpy-*.py CLIs and _*.py helpers that currently call _wiki functions directly. The V3 module is now live in cache after the v3-wiki-module merge.
+Replaced all V2 `_wiki.py` call sites with the V3 wiki module API (upsert_task, list_tasks_brief, set_phase, ...).
 
 ## Isolate verify PYTHONPATH so tests validate worktree code [#7, Z]
 [wiki-v3-verify-isolation](proposal-wiki-v3-verify-isolation.md) [done]
