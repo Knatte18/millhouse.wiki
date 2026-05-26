@@ -44,7 +44,7 @@ Replaced all V2 `_wiki.py` call sites with the V3 wiki module API (upsert_task, 
 ## Isolate verify PYTHONPATH so tests validate worktree code [#7, Z]
 [wiki-v3-verify-isolation](proposal-wiki-v3-verify-isolation.md) [done]
 
-Verify commands run with PYTHONPATH inherited from the parent shell, which mill skills set to the plugin cache. The resulting test subprocess imports a mix of V2 cache and V3 worktree modules and fails in confusing ways unrelated to whatever verify is meant to check. Fix is one line in plan/template verify strings: prepend PYTHONPATH= (or switch to uv run --isolated) so tests test the worktree under change. Prerequisite for wiki-v3-batch3-finish; see _mill/handoff.md on the wiki-v3-adoption branch for diagnosis.
+Prepended `PYTHONPATH=` to plan/template `verify:` commands so tests run against worktree code, not the plugin cache PYTHONPATH that mill skills inherit.
 
 ## Finish V3 wiki adoption — complete batch 3 port and test sweep [#8, Z]
 [wiki-v3-batch3-finish](proposal-wiki-v3-batch3-finish.md) [done]
