@@ -67,3 +67,8 @@ Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on
 [codeguide-jupyter-support]
 
 Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
+
+## **#012:** Audit and clean up stale V2 references [Z]
+[stale-v2-references-audit](proposal-stale-v2-references-audit.md)
+
+Audit plugins/mill/ for leftover V2 references after the V3 wiki migration. Concrete instance: mill-setup's Home.md check still says "v2 shape detected" — it does the right thing (do not overwrite) for the wrong documented reason. Same kind of stale logic + doc rot likely lives in mill-claim, mill-spawn, mill-cleanup, mill-add, mill-fold, mill-groom.
