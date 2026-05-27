@@ -2,6 +2,11 @@
 
 # Layer A
 
+## **#006:** V3 wiki adoption follow-up bugs [A]
+[wiki-v3-followups](proposal-wiki-v3-followups.md)
+
+Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file after abrupt kill, no-op remove skipping rerender, orphan proposal-*.md not cleaned, junction-strip missing .active, shutil.rmtree leaving read-only git objects on Windows, millpy-fix mis-classifying daemon file locks as transient.
+
 ## **#007:** mill-go / mill-plan loop hardening [A]
 [mill-orchestration-loop-hardening](proposal-mill-orchestration-loop-hardening.md)
 
@@ -52,11 +57,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [mill-setup-winreg]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
-
-## **#006:** V3 wiki adoption follow-up bugs [Z]
-[wiki-v3-followups](proposal-wiki-v3-followups.md)
-
-Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file after abrupt kill, no-op remove skipping rerender, orphan proposal-*.md not cleaned, junction-strip missing .active, shutil.rmtree leaving read-only git objects on Windows, millpy-fix mis-classifying daemon file locks as transient.
 
 ## **#010:** Background worker + shell-metadata edge cases [Z]
 [bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md)

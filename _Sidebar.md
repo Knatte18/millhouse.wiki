@@ -1,3 +1,4 @@
+- [**#006:** V3 wiki adoption follow-up bugs [A]](proposal-wiki-v3-followups.md)
 - [**#007:** mill-go / mill-plan loop hardening [A]](proposal-mill-orchestration-loop-hardening.md)
 - [**#008:** mill-merge / fixer teardown recovery [A]](proposal-mill-merge-teardown-recovery.md)
 
@@ -10,7 +11,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation [Z]](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key [Z]](proposal-gemini-subscription-billing.md)
 - **#005:** Replace powershell subprocess with winreg in mill-setup [Z]
-- [**#006:** V3 wiki adoption follow-up bugs [Z]](proposal-wiki-v3-followups.md)
 - [**#010:** Background worker + shell-metadata edge cases [Z]](proposal-bg-worker-and-shell-edge-cases.md)
 - **#011:** CodeGuide support for .ipynb [Z]
 - [**#012:** Audit and clean up stale V2 references [Z]](proposal-stale-v2-references-audit.md)
