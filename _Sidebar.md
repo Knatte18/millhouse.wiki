@@ -1,8 +1,7 @@
 - [**#006:** V3 wiki adoption follow-up bugs [A]](proposal-wiki-v3-followups.md)
 - [**#007:** mill-go / mill-plan loop hardening [A]](proposal-mill-orchestration-loop-hardening.md)
 - [**#008:** mill-merge / fixer teardown recovery [A]](proposal-mill-merge-teardown-recovery.md)
-
-- [**#009:** Sub-project repo (hub_relative_path) support [B]](proposal-hub-relative-path-support.md)
+- [**#009:** Sub-project repo (hub_relative_path) support [A]](proposal-hub-relative-path-support.md)
 
 - [**#000:** Autonomous orchestrator pipeline [D]](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun) [D]](proposal-mill-autorun.md)

@@ -17,9 +17,7 @@ Harden the current orchestration loop while the #000 redesign is still distant. 
 
 Make /mill-merge safely re-runnable and isolate the fixer subprocess from git state. Archive-tag conflicts, git-merge-continue editor hang, downstream phase-gate crash on missing status.md, fixer GIT_DIR + git-config pollution.
 
-# Layer B
-
-## **#009:** Sub-project repo (hub_relative_path) support [B]
+## **#009:** Sub-project repo (hub_relative_path) support [A]
 [hub-relative-path-support](proposal-hub-relative-path-support.md)
 
 Fix path assumptions that break mill in sub-project repo setups. Strict _config.load_config to fail loudly on swapped args, plus call-site fixes in mill-claim, mill-spawn, mill-go step 4.5, _wiki.health_check, and millpy-review-code.
