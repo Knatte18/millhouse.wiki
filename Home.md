@@ -13,7 +13,7 @@ Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file aft
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
 ## **#008:** mill-merge / fixer teardown recovery [A]
-[mill-merge-teardown-recovery](proposal-mill-merge-teardown-recovery.md)
+[mill-merge-teardown-recovery](proposal-mill-merge-teardown-recovery.md) [active]
 
 Make /mill-merge safely re-runnable and isolate the fixer subprocess from git state. Archive-tag conflicts, git-merge-continue editor hang, downstream phase-gate crash on missing status.md, fixer GIT_DIR + git-config pollution.
 
