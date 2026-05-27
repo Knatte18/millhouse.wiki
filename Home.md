@@ -27,6 +27,11 @@ Fix path assumptions that break mill in sub-project repo setups. Strict _config.
 
 Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
 
+## **#011:** CodeGuide support for .ipynb [A]
+[codeguide-jupyter-support]
+
+Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
+
 # Layer D
 
 ## **#000:** Autonomous orchestrator pipeline [D]
@@ -60,11 +65,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [mill-setup-winreg]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
-
-## **#011:** CodeGuide support for .ipynb [Z]
-[codeguide-jupyter-support]
-
-Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
 
 ## **#012:** Audit and clean up stale V2 references [Z]
 [stale-v2-references-audit](proposal-stale-v2-references-audit.md)
