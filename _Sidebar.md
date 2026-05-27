@@ -16,4 +16,5 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation [Z]](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key [Z]](proposal-gemini-subscription-billing.md)
 - **#005:** Replace powershell subprocess with winreg in mill-setup [Z]
+
 - [**#012:** Audit and clean up stale V2 references [Z]](proposal-stale-v2-references-audit.md)
