@@ -22,6 +22,11 @@ Make /mill-merge safely re-runnable and isolate the fixer subprocess from git st
 
 Fix path assumptions that break mill in sub-project repo setups. Strict _config.load_config to fail loudly on swapped args, plus call-site fixes in mill-claim, mill-spawn, mill-go step 4.5, _wiki.health_check, and millpy-review-code.
 
+## **#010:** Background worker + shell-metadata edge cases [A]
+[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md)
+
+Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
+
 # Layer D
 
 ## **#000:** Autonomous orchestrator pipeline [D]
@@ -55,11 +60,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [mill-setup-winreg]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
-
-## **#010:** Background worker + shell-metadata edge cases [Z]
-[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md)
-
-Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
 
 ## **#011:** CodeGuide support for .ipynb [Z]
 [codeguide-jupyter-support]
