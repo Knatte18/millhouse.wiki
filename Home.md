@@ -32,6 +32,13 @@ Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on
 
 Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
 
+# Layer B
+
+## **#013:** Replace manual layer letters with depends_on + isolated flags [B]
+[task-deps-and-isolation](proposal-task-deps-and-isolation.md)
+
+Replace the operator-assigned layer letter with two explicit fields per task: depends_on (list of slugs) and isolated (bool). Render does topo-sort to derive A/B/C... and Z. Home.md displays deps by task number (#NNN) but storage uses slugs since numbers can be recycled when tasks are deleted and re-added.
+
 # Layer D
 
 ## **#000:** Autonomous orchestrator pipeline [D]

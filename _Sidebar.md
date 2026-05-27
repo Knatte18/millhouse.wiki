@@ -5,6 +5,8 @@
 - [**#010:** Background worker + shell-metadata edge cases [A]](proposal-bg-worker-and-shell-edge-cases.md)
 - **#011:** CodeGuide support for .ipynb [A]
 
+- [**#013:** Replace manual layer letters with depends_on + isolated flags [B]](proposal-task-deps-and-isolation.md)
+
 - [**#000:** Autonomous orchestrator pipeline [D]](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun) [D]](proposal-mill-autorun.md)
 
