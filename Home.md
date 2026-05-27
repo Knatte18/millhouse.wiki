@@ -81,6 +81,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
 
 ## **#012:** Audit and clean up stale V2 references [Z]
-[stale-v2-references-audit](proposal-stale-v2-references-audit.md) [active]
+[stale-v2-references-audit](proposal-stale-v2-references-audit.md) [ready-to-merge]
 
 Audit plugins/mill/ for leftover V2 references after the V3 wiki migration. Concrete instance: mill-setup's Home.md check still says "v2 shape detected" — it does the right thing (do not overwrite) for the wrong documented reason. Same kind of stale logic + doc rot likely lives in mill-claim, mill-spawn, mill-cleanup, mill-add, mill-fold, mill-groom.
