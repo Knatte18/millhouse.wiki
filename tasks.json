@@ -113,7 +113,7 @@
       "group": "A",
       "id": 7,
       "slug": "mill-orchestration-loop-hardening",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go / mill-plan loop hardening"
     },
     "4": {
