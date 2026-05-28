@@ -13,7 +13,7 @@ Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file aft
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
 ## **#011:** CodeGuide support for .ipynb [A]
-[codeguide-jupyter-support] [active]
+[codeguide-jupyter-support] [ready-to-merge]
 
 Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
 
