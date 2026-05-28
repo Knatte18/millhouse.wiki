@@ -1,3 +1,5 @@
+- [**#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2) [A]](proposal-mill-orchestration-hardening-r2.md)
+
 - [**#013:** Replace manual layer letters with depends_on + isolated flags [B]](proposal-task-deps-and-isolation.md)
 
 - [**#000:** Autonomous orchestrator pipeline [D]](proposal-mill-orchestrator.md)
