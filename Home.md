@@ -7,13 +7,6 @@
 
 Replace the operator-assigned layer letter with two explicit fields per task: depends_on (list of slugs) and isolated (bool). Render does topo-sort to derive A/B/C... and Z. Home.md displays deps by task number (#NNN) but storage uses slugs since numbers can be recycled when tasks are deleted and re-added.
 
-# Layer C
-
-## **#014:** Share extended-title + render-order helpers across list views [C]
-[shared-task-display-helpers](proposal-shared-task-display-helpers.md)
-
-Extract extended_title(task) and render_order(tasks) from wiki/_render.py as reusable helpers. Apply in millpy-spawn (and any other task-listing script) so the operator sees the same Home.md-style title + ordering everywhere. Depends on #012 because that task rewrites the bucket logic; extracting helpers should sit on top of the final shape.
-
 # Layer D
 
 ## **#000:** Autonomous orchestrator pipeline [D]
