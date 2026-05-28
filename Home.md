@@ -57,11 +57,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Done
 
-## **#010:** Background worker + shell-metadata edge cases [A]
-[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [done]
-
-Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
-
 ## **#011:** CodeGuide support for .ipynb [A]
 [codeguide-jupyter-support] [done]
 
