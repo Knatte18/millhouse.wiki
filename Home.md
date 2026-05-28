@@ -13,7 +13,7 @@ Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file aft
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
 ## **#010:** Background worker + shell-metadata edge cases [A]
-[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [active]
+[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [ready-to-merge]
 
 Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
 
