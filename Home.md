@@ -53,6 +53,11 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
 
+## **#018:** haiku-4-5 implementer reliability (hang + path mangle) [Z]
+[haiku-implementer-reliability](proposal-haiku-implementer-reliability.md)
+
+Two model-specific implementer bugs only seen with haiku-4-5. Implementer CLI runs to 1800s timeout with no observable output (no JSON, file writes, or commits). On at least one run haiku materialised six files at worktree root with underscore-flattened names and modified files outside batch scope. Sonnet and Opus do not exhibit either; if haiku is to remain a supported implementer tier, the prompt / stream-json wiring needs investigation.
+
 # Unspecified
 
 ## **#015:** Replace claude -p with psmux-routed LLM dispatch

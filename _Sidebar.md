@@ -10,5 +10,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation [Z]](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key [Z]](proposal-gemini-subscription-billing.md)
 - **#005:** Replace powershell subprocess with winreg in mill-setup [Z]
+- [**#018:** haiku-4-5 implementer reliability (hang + path mangle) [Z]](proposal-haiku-implementer-reliability.md)
 
 - [**#015:** Replace claude -p with psmux-routed LLM dispatch](proposal-replace-claude-p-with-psmux.md)
