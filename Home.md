@@ -54,10 +54,3 @@ Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python
 [replace-claude-p-with-psmux](proposal-replace-claude-p-with-psmux.md)
 
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
-
-# Done
-
-## **#012:** Audit and clean up stale V2 references [Z]
-[stale-v2-references-audit](proposal-stale-v2-references-audit.md) [done]
-
-Audit plugins/mill/ for leftover V2 references after the V3 wiki migration. Concrete instance: mill-setup's Home.md check still says "v2 shape detected" — it does the right thing (do not overwrite) for the wrong documented reason. Same kind of stale logic + doc rot likely lives in mill-claim, mill-spawn, mill-cleanup, mill-add, mill-fold, mill-groom.
