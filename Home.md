@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#007:** mill-go / mill-plan loop hardening [A]
-[mill-orchestration-loop-hardening](proposal-mill-orchestration-loop-hardening.md) [active]
+[mill-orchestration-loop-hardening](proposal-mill-orchestration-loop-hardening.md) [ready-to-merge]
 
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
