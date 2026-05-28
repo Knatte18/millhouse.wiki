@@ -7,11 +7,6 @@
 
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
-## **#011:** CodeGuide support for .ipynb [A]
-[codeguide-jupyter-support] [ready-to-merge]
-
-Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
-
 # Layer B
 
 ## **#013:** Replace manual layer letters with depends_on + isolated flags [B]
@@ -88,6 +83,11 @@ Fix path assumptions that break mill in sub-project repo setups. Strict _config.
 [bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [done]
 
 Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
+
+## **#011:** CodeGuide support for .ipynb [A]
+[codeguide-jupyter-support] [done]
+
+Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
 
 ## **#012:** Audit and clean up stale V2 references [Z]
 [stale-v2-references-audit](proposal-stale-v2-references-audit.md) [done]

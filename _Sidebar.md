@@ -1,5 +1,4 @@
 - [**#007:** mill-go / mill-plan loop hardening [A]](proposal-mill-orchestration-loop-hardening.md)
-- **#011:** CodeGuide support for .ipynb [A]
 
 - [**#013:** Replace manual layer letters with depends_on + isolated flags [B]](proposal-task-deps-and-isolation.md)
 
@@ -19,4 +18,5 @@
 - [**#008:** mill-merge / fixer teardown recovery [A]](proposal-mill-merge-teardown-recovery.md)
 - [**#009:** Sub-project repo (hub_relative_path) support [A]](proposal-hub-relative-path-support.md)
 - [**#010:** Background worker + shell-metadata edge cases [A]](proposal-bg-worker-and-shell-edge-cases.md)
+- **#011:** CodeGuide support for .ipynb [A]
 - [**#012:** Audit and clean up stale V2 references [Z]](proposal-stale-v2-references-audit.md)
