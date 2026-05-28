@@ -8,7 +8,7 @@
 Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file after abrupt kill, no-op remove skipping rerender, orphan proposal-*.md not cleaned, junction-strip missing .active, shutil.rmtree leaving read-only git objects on Windows, millpy-fix mis-classifying daemon file locks as transient.
 
 ## **#007:** mill-go / mill-plan loop hardening [A]
-[mill-orchestration-loop-hardening](proposal-mill-orchestration-loop-hardening.md)
+[mill-orchestration-loop-hardening](proposal-mill-orchestration-loop-hardening.md) [active]
 
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
