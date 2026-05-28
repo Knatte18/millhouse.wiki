@@ -57,11 +57,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Done
 
-## **#009:** Sub-project repo (hub_relative_path) support [A]
-[hub-relative-path-support](proposal-hub-relative-path-support.md) [done]
-
-Fix path assumptions that break mill in sub-project repo setups. Strict _config.load_config to fail loudly on swapped args, plus call-site fixes in mill-claim, mill-spawn, mill-go step 4.5, _wiki.health_check, and millpy-review-code.
-
 ## **#010:** Background worker + shell-metadata edge cases [A]
 [bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [done]
 
