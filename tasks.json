@@ -17,15 +17,6 @@
       "status": null,
       "title": "mill-go / mill-plan loop hardening"
     },
-    "16": {
-      "body": "# Background worker + shell-metadata edge cases\n\n## Why\n\nThree small environmental edge cases that bite individually but share no architectural fix. Grouped because each is ~1-file scope and they collectively cause flaky failures in `millpy-bg`-mediated work on Windows.\n\n## What needs to happen\n\n### `_bg.is_bg_worker_alive` WinError 87 (#364)\n\n`os.kill(pid, 0)` raises `OSError(WinError 87, \"Invalid parameter\")` on Windows when the PID is recycled to a process the caller has no rights to. The helper currently lets the exception propagate. Catch `OSError` + treat as alive=False (with a debug log) so stale-PID detection works on Windows.\n\n### millpy-bg missing EXIT sentinel on early crash (#365)\n\nWhen the child process crashes before writing its JSON summary, `millpy-bg.py` exits without writing `[mill-bg] EXIT` to the log file. The Builder polls forever waiting for the sentinel. Wrap child-spawn in `try/finally` so EXIT is always written, even on `OSError` / `subprocess.SubprocessError`.\n\n### Shell metadata vs Bash tool (#355)\n\nThe harness env metadata reports `Shell: PowerShell`, but the Bash tool always uses POSIX shell regardless. Claude then emits `Test-Path` / PowerShell syntax that the Bash tool fails to parse. Either fix the metadata to report `bash`, or document that Bash tool is POSIX regardless of metadata. Most likely a CLAUDE.md update in this repo + an upstream issue at anthropic for the harness metadata.\n\n## Done when\n\nAll 3 issues closed; `_bg.is_bg_worker_alive` returns cleanly on Windows; `millpy-bg.py` always writes the EXIT sentinel; harness env metadata or repo CLAUDE.md disambiguates the shell.\n\n## Sources\n\n- #355, #364, #365\n",
-      "brief": "Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.",
-      "group": "A",
-      "id": 10,
-      "slug": "bg-worker-and-shell-edge-cases",
-      "status": null,
-      "title": "Background worker + shell-metadata edge cases"
-    },
     "17": {
       "body": "",
       "brief": "Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.",
@@ -106,6 +97,15 @@
       "slug": "mill-merge-teardown-recovery",
       "status": "done",
       "title": "mill-merge / fixer teardown recovery"
+    },
+    "28": {
+      "body": "# Background worker + shell-metadata edge cases\n\n## Why\n\nThree small environmental edge cases that bite individually but share no architectural fix. Grouped because each is ~1-file scope and they collectively cause flaky failures in `millpy-bg`-mediated work on Windows.\n\n## What needs to happen\n\n### `_bg.is_bg_worker_alive` WinError 87 (#364)\n\n`os.kill(pid, 0)` raises `OSError(WinError 87, \"Invalid parameter\")` on Windows when the PID is recycled to a process the caller has no rights to. The helper currently lets the exception propagate. Catch `OSError` + treat as alive=False (with a debug log) so stale-PID detection works on Windows.\n\n### millpy-bg missing EXIT sentinel on early crash (#365)\n\nWhen the child process crashes before writing its JSON summary, `millpy-bg.py` exits without writing `[mill-bg] EXIT` to the log file. The Builder polls forever waiting for the sentinel. Wrap child-spawn in `try/finally` so EXIT is always written, even on `OSError` / `subprocess.SubprocessError`.\n\n### Shell metadata vs Bash tool (#355)\n\nThe harness env metadata reports `Shell: PowerShell`, but the Bash tool always uses POSIX shell regardless. Claude then emits `Test-Path` / PowerShell syntax that the Bash tool fails to parse. Either fix the metadata to report `bash`, or document that Bash tool is POSIX regardless of metadata. Most likely a CLAUDE.md update in this repo + an upstream issue at anthropic for the harness metadata.\n\n## Done when\n\nAll 3 issues closed; `_bg.is_bg_worker_alive` returns cleanly on Windows; `millpy-bg.py` always writes the EXIT sentinel; harness env metadata or repo CLAUDE.md disambiguates the shell.\n\n## Sources\n\n- #355, #364, #365\n",
+      "brief": "Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.",
+      "group": "A",
+      "id": 10,
+      "slug": "bg-worker-and-shell-edge-cases",
+      "status": "active",
+      "title": "Background worker + shell-metadata edge cases"
     },
     "3": {
       "body": "## Purpose\n\nCluster reviewers evaluate the same artefact via N parallel workers, then a handler aggregates their opinions into a single verdict. Cost wins come from provider-side prompt caching \u2014 upload the common bulk once, reference it cheaply from N worker calls + 1 handler call.\n\n## Hard constraint: purely additive\n\nNo changes to existing templates, backends, `build_tool_rule`, or `render_prompt`. The cluster reviewer presents the same `run(prompt_text) -> str` interface as simple reviewers; cluster mechanics stay inside its module.\n\n## Components to add\n\n- **`_llm_gemini.py`** \u2014 Gemini provider with `cachedContent` API integration. Upload a context once, reference it in subsequent calls. Amortizes across the N workers + 1 handler call in a single review.\n- **`_reviewer_cluster_g25flash_handler_sonnet.py`** (or similar naming) \u2014 cluster reviewer module. Has `MODE = \"bulk\"` from the backend's perspective. Internally: (1) receive fully-rendered `prompt_text`, (2) upload to Gemini cache, (3) spawn N Gemini workers in parallel referencing the cache, (4) render handler prompt from `templates/review-handler.md` with the N outputs injected, (5) call the handler and return its output.\n- **`templates/review-handler.md`** \u2014 handler/aggregator prompt. Lift from v1 `doc/prompts/handler.md` with verbatim-evidence requirement + finding-dedup rules.\n\n## Config wiring\n\n`review.<type>.{reviewer|batch|holistic}: cluster_g25flash_handler_sonnet` \u2014 same config slot as simple reviewers. Zero changes to backends or schemas.\n",
