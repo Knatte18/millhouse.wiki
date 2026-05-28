@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#006:** V3 wiki adoption follow-up bugs [A]
-[wiki-v3-followups](proposal-wiki-v3-followups.md) [ready-to-merge]
-
-Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file after abrupt kill, no-op remove skipping rerender, orphan proposal-*.md not cleaned, junction-strip missing .active, shutil.rmtree leaving read-only git objects on Windows, millpy-fix mis-classifying daemon file locks as transient.
-
 ## **#007:** mill-go / mill-plan loop hardening [A]
 [mill-orchestration-loop-hardening](proposal-mill-orchestration-loop-hardening.md) [active]
 
@@ -73,6 +68,11 @@ Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
 
 # Done
+
+## **#006:** V3 wiki adoption follow-up bugs [A]
+[wiki-v3-followups](proposal-wiki-v3-followups.md) [done]
+
+Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file after abrupt kill, no-op remove skipping rerender, orphan proposal-*.md not cleaned, junction-strip missing .active, shutil.rmtree leaving read-only git objects on Windows, millpy-fix mis-classifying daemon file locks as transient.
 
 ## **#008:** mill-merge / fixer teardown recovery [A]
 [mill-merge-teardown-recovery](proposal-mill-merge-teardown-recovery.md) [done]
