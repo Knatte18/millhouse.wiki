@@ -57,11 +57,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Done
 
-## **#011:** CodeGuide support for .ipynb [A]
-[codeguide-jupyter-support] [done]
-
-Extend CodeGuide to generate overviews for .ipynb files comparable to .py output, with logic to truncate or skip large embedded output cells.
-
 ## **#012:** Audit and clean up stale V2 references [Z]
 [stale-v2-references-audit](proposal-stale-v2-references-audit.md) [done]
 
