@@ -104,7 +104,7 @@
       "group": "A",
       "id": 8,
       "slug": "mill-merge-teardown-recovery",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge / fixer teardown recovery"
     },
     "3": {

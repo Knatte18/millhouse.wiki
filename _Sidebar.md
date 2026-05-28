@@ -1,6 +1,5 @@
 - [**#006:** V3 wiki adoption follow-up bugs [A]](proposal-wiki-v3-followups.md)
 - [**#007:** mill-go / mill-plan loop hardening [A]](proposal-mill-orchestration-loop-hardening.md)
-- [**#008:** mill-merge / fixer teardown recovery [A]](proposal-mill-merge-teardown-recovery.md)
 - [**#010:** Background worker + shell-metadata edge cases [A]](proposal-bg-worker-and-shell-edge-cases.md)
 - **#011:** CodeGuide support for .ipynb [A]
 
@@ -18,5 +17,6 @@
 
 - [**#015:** Replace claude -p with psmux-routed LLM dispatch](proposal-replace-claude-p-with-psmux.md)
 
+- [**#008:** mill-merge / fixer teardown recovery [A]](proposal-mill-merge-teardown-recovery.md)
 - [**#009:** Sub-project repo (hub_relative_path) support [A]](proposal-hub-relative-path-support.md)
 - [**#012:** Audit and clean up stale V2 references [Z]](proposal-stale-v2-references-audit.md)

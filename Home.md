@@ -12,11 +12,6 @@ Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file aft
 
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
-## **#008:** mill-merge / fixer teardown recovery [A]
-[mill-merge-teardown-recovery](proposal-mill-merge-teardown-recovery.md) [ready-to-merge]
-
-Make /mill-merge safely re-runnable and isolate the fixer subprocess from git state. Archive-tag conflicts, git-merge-continue editor hang, downstream phase-gate crash on missing status.md, fixer GIT_DIR + git-config pollution.
-
 ## **#010:** Background worker + shell-metadata edge cases [A]
 [bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md)
 
@@ -83,6 +78,11 @@ Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
 
 # Done
+
+## **#008:** mill-merge / fixer teardown recovery [A]
+[mill-merge-teardown-recovery](proposal-mill-merge-teardown-recovery.md) [done]
+
+Make /mill-merge safely re-runnable and isolate the fixer subprocess from git state. Archive-tag conflicts, git-merge-continue editor hang, downstream phase-gate crash on missing status.md, fixer GIT_DIR + git-config pollution.
 
 ## **#009:** Sub-project repo (hub_relative_path) support [A]
 [hub-relative-path-support](proposal-hub-relative-path-support.md) [done]
