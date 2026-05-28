@@ -12,11 +12,6 @@ Six edge-case bugs in the V3 wiki daemon + render pipeline: stale state-file aft
 
 Harden the current orchestration loop while the #000 redesign is still distant. Covers holistic-review file-commit gaps, NITs ignored on APPROVE, crash-recovery stale review files, oversized mill-plan batches, review-worker exit-without-JSON, false-positive overstep detection, and implementer-stuck mis-classification on home-dir targets.
 
-## **#010:** Background worker + shell-metadata edge cases [A]
-[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [ready-to-merge]
-
-Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
-
 ## **#011:** CodeGuide support for .ipynb [A]
 [codeguide-jupyter-support]
 
@@ -88,6 +83,11 @@ Make /mill-merge safely re-runnable and isolate the fixer subprocess from git st
 [hub-relative-path-support](proposal-hub-relative-path-support.md) [done]
 
 Fix path assumptions that break mill in sub-project repo setups. Strict _config.load_config to fail loudly on swapped args, plus call-site fixes in mill-claim, mill-spawn, mill-go step 4.5, _wiki.health_check, and millpy-review-code.
+
+## **#010:** Background worker + shell-metadata edge cases [A]
+[bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md) [done]
+
+Three environment edge cases: _bg.is_bg_worker_alive crashes with WinError 87 on stale PIDs, millpy-bg never writes its EXIT sentinel on early child crashes, and harness shell metadata claims PowerShell while the Bash tool is POSIX.
 
 ## **#012:** Audit and clean up stale V2 references [Z]
 [stale-v2-references-audit](proposal-stale-v2-references-audit.md) [done]

@@ -113,7 +113,7 @@
       "group": "A",
       "id": 10,
       "slug": "bg-worker-and-shell-edge-cases",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Background worker + shell-metadata edge cases"
     },
     "4": {
