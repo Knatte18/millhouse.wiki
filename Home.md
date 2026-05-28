@@ -17,11 +17,6 @@ Harden the current orchestration loop while the #000 redesign is still distant. 
 
 Make /mill-merge safely re-runnable and isolate the fixer subprocess from git state. Archive-tag conflicts, git-merge-continue editor hang, downstream phase-gate crash on missing status.md, fixer GIT_DIR + git-config pollution.
 
-## **#009:** Sub-project repo (hub_relative_path) support [A]
-[hub-relative-path-support](proposal-hub-relative-path-support.md) [ready-to-merge]
-
-Fix path assumptions that break mill in sub-project repo setups. Strict _config.load_config to fail loudly on swapped args, plus call-site fixes in mill-claim, mill-spawn, mill-go step 4.5, _wiki.health_check, and millpy-review-code.
-
 ## **#010:** Background worker + shell-metadata edge cases [A]
 [bg-worker-and-shell-edge-cases](proposal-bg-worker-and-shell-edge-cases.md)
 
@@ -88,6 +83,11 @@ Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
 
 # Done
+
+## **#009:** Sub-project repo (hub_relative_path) support [A]
+[hub-relative-path-support](proposal-hub-relative-path-support.md) [done]
+
+Fix path assumptions that break mill in sub-project repo setups. Strict _config.load_config to fail loudly on swapped args, plus call-site fixes in mill-claim, mill-spawn, mill-go step 4.5, _wiki.health_check, and millpy-review-code.
 
 ## **#012:** Audit and clean up stale V2 references [Z]
 [stale-v2-references-audit](proposal-stale-v2-references-audit.md) [done]
