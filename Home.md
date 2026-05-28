@@ -57,11 +57,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Done
 
-## **#008:** mill-merge / fixer teardown recovery [A]
-[mill-merge-teardown-recovery](proposal-mill-merge-teardown-recovery.md) [done]
-
-Make /mill-merge safely re-runnable and isolate the fixer subprocess from git state. Archive-tag conflicts, git-merge-continue editor hang, downstream phase-gate crash on missing status.md, fixer GIT_DIR + git-config pollution.
-
 ## **#009:** Sub-project repo (hub_relative_path) support [A]
 [hub-relative-path-support](proposal-hub-relative-path-support.md) [done]
 

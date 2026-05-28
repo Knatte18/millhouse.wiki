@@ -12,7 +12,6 @@
 
 - [**#015:** Replace claude -p with psmux-routed LLM dispatch](proposal-replace-claude-p-with-psmux.md)
 
-- [**#008:** mill-merge / fixer teardown recovery [A]](proposal-mill-merge-teardown-recovery.md)
 - [**#009:** Sub-project repo (hub_relative_path) support [A]](proposal-hub-relative-path-support.md)
 - [**#010:** Background worker + shell-metadata edge cases [A]](proposal-bg-worker-and-shell-edge-cases.md)
 - **#011:** CodeGuide support for .ipynb [A]
