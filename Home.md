@@ -15,7 +15,7 @@ Four cross-cutting infrastructure follow-ups exposed by concurrent mill-go runs 
 # Layer B
 
 ## **#013:** Replace manual layer letters with depends_on + isolated flags [B]
-[task-deps-and-isolation](proposal-task-deps-and-isolation.md)
+[task-deps-and-isolation](proposal-task-deps-and-isolation.md) [active]
 
 Replace the operator-assigned layer letter with two explicit fields per task: depends_on (list of slugs) and isolated (bool). Render does topo-sort to derive A/B/C... and Z. Home.md displays deps by task number (#NNN) but storage uses slugs since numbers can be recycled when tasks are deleted and re-added.
 
