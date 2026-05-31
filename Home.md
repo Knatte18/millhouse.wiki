@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#000:** Autonomous orchestrator pipeline [A]
-[mill-orchestrator](proposal-mill-orchestrator.md)
-
-Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (Sonnet) is a pure orchestrator: spawns subagents per phase, reads only JSON verdicts, never reads source files. Planning becomes a separate Opus subagent.
-
 ## **#001:** Autonomous claim-to-merge wrapper (mill-autorun) [A]
 [mill-autorun](proposal-mill-autorun.md)
 
@@ -38,6 +33,13 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [haiku-implementer-reliability](proposal-haiku-implementer-reliability.md) [ready-to-merge]
 
 Two model-specific implementer bugs only seen with haiku-4-5. Implementer CLI runs to 1800s timeout with no observable output (no JSON, file writes, or commits). On at least one run haiku materialised six files at worktree root with underscore-flattened names and modified files outside batch scope. Sonnet and Opus do not exhibit either; if haiku is to remain a supported implementer tier, the prompt / stream-json wiring needs investigation.
+
+# Someday
+
+## **#000:** Autonomous orchestrator pipeline
+[mill-orchestrator](proposal-mill-orchestrator.md)
+
+Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (Sonnet) is a pure orchestrator: spawns subagents per phase, reads only JSON verdicts, never reads source files. Planning becomes a separate Opus subagent.
 
 # Done
 
