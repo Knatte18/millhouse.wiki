@@ -9,11 +9,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Layer Z
 
-## **#004:** Route Gemini reviews through subscription quota, not API key [Z]
-[gemini-subscription-billing](proposal-gemini-subscription-billing.md)
-
-Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
 ## **#018:** haiku-4-5 implementer reliability (hang + path mangle) [Z]
 [haiku-implementer-reliability](proposal-haiku-implementer-reliability.md) [ready-to-merge]
 
@@ -40,6 +35,11 @@ Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content u
 [implementer-ollama](proposal-implementer-ollama.md)
 
 Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
+
+## **#004:** Route Gemini reviews through subscription quota, not API key
+[gemini-subscription-billing](proposal-gemini-subscription-billing.md)
+
+Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
 
 # Done
 
