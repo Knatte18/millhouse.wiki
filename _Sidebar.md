@@ -5,5 +5,3 @@
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
-
-- [**#018:** haiku-4-5 implementer reliability (hang + path mangle)](proposal-haiku-implementer-reliability.md)
