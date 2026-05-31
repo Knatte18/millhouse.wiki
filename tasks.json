@@ -77,7 +77,7 @@
       "group": "A",
       "id": 16,
       "slug": "mill-orchestration-hardening-r2",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go / mill-merge / plan-validator follow-up bugs (round 2)"
     },
     "4": {

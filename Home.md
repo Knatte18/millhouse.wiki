@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2) [A]
-[mill-orchestration-hardening-r2](proposal-mill-orchestration-hardening-r2.md) [ready-to-merge]
-
-Six follow-up bugs across mill-go, mill-merge, and plan-validator that surfaced after #007 and #008. Builder cleanliness gate trips on its own commit_sha write; millpy-fix reports stuck-logic on commit-without-JSON; plan-validator allows run-all.py verify; load_config warns on in-use pipeline keys; mill-merge archive-tag crashes when cache lags; mill-merge-in keeps wrong side on modify/delete-as-replacement.
-
 # Layer B
 
 ## **#013:** Replace manual layer letters with depends_on + isolated flags [B]
@@ -61,6 +54,11 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 [mill-setup-winreg] [done]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
+
+## **#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2) [A]
+[mill-orchestration-hardening-r2](proposal-mill-orchestration-hardening-r2.md) [done]
+
+Six follow-up bugs across mill-go, mill-merge, and plan-validator that surfaced after #007 and #008. Builder cleanliness gate trips on its own commit_sha write; millpy-fix reports stuck-logic on commit-without-JSON; plan-validator allows run-all.py verify; load_config warns on in-use pipeline keys; mill-merge archive-tag crashes when cache lags; mill-merge-in keeps wrong side on modify/delete-as-replacement.
 
 ## **#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows [A]
 [infra-robustness-windows](proposal-infra-robustness-windows.md) [done]

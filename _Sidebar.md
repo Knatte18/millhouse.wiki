@@ -1,5 +1,3 @@
-- [**#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2) [A]](proposal-mill-orchestration-hardening-r2.md)
-
 - [**#013:** Replace manual layer letters with depends_on + isolated flags [B]](proposal-task-deps-and-isolation.md)
 
 - [**#000:** Autonomous orchestrator pipeline [D]](proposal-mill-orchestrator.md)
@@ -13,4 +11,5 @@
 - [**#015:** Replace claude -p with psmux-routed LLM dispatch](proposal-replace-claude-p-with-psmux.md)
 
 - **#005:** Replace powershell subprocess with winreg in mill-setup [Z]
+- [**#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2) [A]](proposal-mill-orchestration-hardening-r2.md)
 - [**#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows [A]](proposal-infra-robustness-windows.md)
