@@ -33,7 +33,7 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
 
 ## **#018:** haiku-4-5 implementer reliability (hang + path mangle) [A]
-[haiku-implementer-reliability](proposal-haiku-implementer-reliability.md) [active]
+[haiku-implementer-reliability](proposal-haiku-implementer-reliability.md) [ready-to-merge]
 
 Two model-specific implementer bugs only seen with haiku-4-5. Implementer CLI runs to 1800s timeout with no observable output (no JSON, file writes, or commits). On at least one run haiku materialised six files at worktree root with underscore-flattened names and modified files outside batch scope. Sonnet and Opus do not exhibit either; if haiku is to remain a supported implementer tier, the prompt / stream-json wiring needs investigation.
 
