@@ -9,11 +9,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Layer Z
 
-## **#003:** Add Ollama as a local LLM provider for Mill implementation [Z]
-[implementer-ollama](proposal-implementer-ollama.md)
-
-Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
-
 ## **#004:** Route Gemini reviews through subscription quota, not API key [Z]
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
@@ -40,6 +35,11 @@ Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orches
 [cluster-reviewer](proposal-cluster-reviewer.md)
 
 Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
+
+## **#003:** Add Ollama as a local LLM provider for Mill implementation
+[implementer-ollama](proposal-implementer-ollama.md)
+
+Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
 
 # Done
 
