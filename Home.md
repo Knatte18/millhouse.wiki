@@ -44,7 +44,7 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
 
 ## **#018:** haiku-4-5 implementer reliability (hang + path mangle) [Z]
-[haiku-implementer-reliability](proposal-haiku-implementer-reliability.md)
+[haiku-implementer-reliability](proposal-haiku-implementer-reliability.md) [active]
 
 Two model-specific implementer bugs only seen with haiku-4-5. Implementer CLI runs to 1800s timeout with no observable output (no JSON, file writes, or commits). On at least one run haiku materialised six files at worktree root with underscore-flattened names and modified files outside batch scope. Sonnet and Opus do not exhibit either; if haiku is to remain a supported implementer tier, the prompt / stream-json wiring needs investigation.
 
