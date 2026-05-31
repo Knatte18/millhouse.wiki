@@ -43,11 +43,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#005:** Replace powershell subprocess with winreg in mill-setup
-[mill-setup-winreg] [done]
-
-Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
-
 ## **#013:** Replace manual layer letters with depends_on + isolated flags
 [task-deps-and-isolation](proposal-task-deps-and-isolation.md) [done]
 
