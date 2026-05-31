@@ -8,5 +8,4 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2)](proposal-mill-orchestration-hardening-r2.md)
 - [**#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows](proposal-infra-robustness-windows.md)

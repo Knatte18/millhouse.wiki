@@ -43,11 +43,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2)
-[mill-orchestration-hardening-r2](proposal-mill-orchestration-hardening-r2.md) [done]
-
-Six follow-up bugs across mill-go, mill-merge, and plan-validator that surfaced after #007 and #008. Builder cleanliness gate trips on its own commit_sha write; millpy-fix reports stuck-logic on commit-without-JSON; plan-validator allows run-all.py verify; load_config warns on in-use pipeline keys; mill-merge archive-tag crashes when cache lags; mill-merge-in keeps wrong side on modify/delete-as-replacement.
-
 ## **#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows
 [infra-robustness-windows](proposal-infra-robustness-windows.md) [done]
 
