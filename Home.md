@@ -12,27 +12,29 @@ Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (So
 
 Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.
 
-## **#002:** Handler/cluster reviewer [A]
-[cluster-reviewer](proposal-cluster-reviewer.md)
-
-Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
-
-## **#003:** Add Ollama as a local LLM provider for Mill implementation [A]
-[implementer-ollama](proposal-implementer-ollama.md)
-
-Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
-
-## **#004:** Route Gemini reviews through subscription quota, not API key [A]
-[gemini-subscription-billing](proposal-gemini-subscription-billing.md)
-
-Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
 ## **#015:** Replace claude -p with psmux-routed LLM dispatch [A]
 [replace-claude-p-with-psmux](proposal-replace-claude-p-with-psmux.md)
 
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
 
-## **#018:** haiku-4-5 implementer reliability (hang + path mangle) [A]
+# Layer Z
+
+## **#002:** Handler/cluster reviewer [Z]
+[cluster-reviewer](proposal-cluster-reviewer.md)
+
+Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
+
+## **#003:** Add Ollama as a local LLM provider for Mill implementation [Z]
+[implementer-ollama](proposal-implementer-ollama.md)
+
+Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
+
+## **#004:** Route Gemini reviews through subscription quota, not API key [Z]
+[gemini-subscription-billing](proposal-gemini-subscription-billing.md)
+
+Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
+
+## **#018:** haiku-4-5 implementer reliability (hang + path mangle) [Z]
 [haiku-implementer-reliability](proposal-haiku-implementer-reliability.md) [ready-to-merge]
 
 Two model-specific implementer bugs only seen with haiku-4-5. Implementer CLI runs to 1800s timeout with no observable output (no JSON, file writes, or commits). On at least one run haiku materialised six files at worktree root with underscore-flattened names and modified files outside batch scope. Sonnet and Opus do not exhibit either; if haiku is to remain a supported implementer tier, the prompt / stream-json wiring needs investigation.
