@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#001:** Autonomous claim-to-merge wrapper (mill-autorun) [A]
-[mill-autorun](proposal-mill-autorun.md)
-
-Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.
-
 ## **#015:** Replace claude -p with psmux-routed LLM dispatch [A]
 [replace-claude-p-with-psmux](proposal-replace-claude-p-with-psmux.md)
 
@@ -40,6 +35,11 @@ Two model-specific implementer bugs only seen with haiku-4-5. Implementer CLI ru
 [mill-orchestrator](proposal-mill-orchestrator.md)
 
 Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (Sonnet) is a pure orchestrator: spawns subagents per phase, reads only JSON verdicts, never reads source files. Planning becomes a separate Opus subagent.
+
+## **#001:** Autonomous claim-to-merge wrapper (mill-autorun)
+[mill-autorun](proposal-mill-autorun.md)
+
+Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.
 
 # Done
 
