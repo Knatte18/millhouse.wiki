@@ -9,11 +9,6 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 
 # Layer Z
 
-## **#002:** Handler/cluster reviewer [Z]
-[cluster-reviewer](proposal-cluster-reviewer.md)
-
-Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
-
 ## **#003:** Add Ollama as a local LLM provider for Mill implementation [Z]
 [implementer-ollama](proposal-implementer-ollama.md)
 
@@ -40,6 +35,11 @@ Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (So
 [mill-autorun](proposal-mill-autorun.md)
 
 Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.
+
+## **#002:** Handler/cluster reviewer
+[cluster-reviewer](proposal-cluster-reviewer.md)
+
+Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
 
 # Done
 
