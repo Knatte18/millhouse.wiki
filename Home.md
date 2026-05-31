@@ -40,10 +40,3 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
-# Done
-
-## **#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows
-[infra-robustness-windows](proposal-infra-robustness-windows.md) [done]
-
-Four cross-cutting infrastructure follow-ups exposed by concurrent mill-go runs and Windows session edges. wiki _client.set_phase raises bare TimeoutError under concurrent load; test-fold flakes on daemon-startup race; _bg.is_bg_worker_alive crashes on chained SystemError; millpy-bg children killed by Windows logout and monitor cannot distinguish stuck from died. All fixes are on the client / harness / test-infra side of the daemon-or-worker boundary.

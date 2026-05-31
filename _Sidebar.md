@@ -7,5 +7,3 @@
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
-
-- [**#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows](proposal-infra-robustness-windows.md)
