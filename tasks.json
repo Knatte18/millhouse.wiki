@@ -77,7 +77,7 @@
       "group": "B",
       "id": 13,
       "slug": "task-deps-and-isolation",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Replace manual layer letters with depends_on + isolated flags"
     },
     "4": {
