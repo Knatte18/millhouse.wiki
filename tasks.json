@@ -77,7 +77,7 @@
       "group": "Z",
       "id": 5,
       "slug": "mill-setup-winreg",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Replace powershell subprocess with winreg in mill-setup"
     },
     "4": {
