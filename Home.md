@@ -7,11 +7,6 @@
 
 Six follow-up bugs across mill-go, mill-merge, and plan-validator that surfaced after #007 and #008. Builder cleanliness gate trips on its own commit_sha write; millpy-fix reports stuck-logic on commit-without-JSON; plan-validator allows run-all.py verify; load_config warns on in-use pipeline keys; mill-merge archive-tag crashes when cache lags; mill-merge-in keeps wrong side on modify/delete-as-replacement.
 
-## **#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows [A]
-[infra-robustness-windows](proposal-infra-robustness-windows.md) [ready-to-merge]
-
-Four cross-cutting infrastructure follow-ups exposed by concurrent mill-go runs and Windows session edges. wiki _client.set_phase raises bare TimeoutError under concurrent load; test-fold flakes on daemon-startup race; _bg.is_bg_worker_alive crashes on chained SystemError; millpy-bg children killed by Windows logout and monitor cannot distinguish stuck from died. All fixes are on the client / harness / test-infra side of the daemon-or-worker boundary.
-
 # Layer B
 
 ## **#013:** Replace manual layer letters with depends_on + isolated flags [B]
@@ -66,3 +61,8 @@ Mill currently dispatches reviewers and implementers via 'claude -p', which bill
 [mill-setup-winreg] [done]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
+
+## **#017:** Wiki-daemon + bg-worker + test-suite robustness on Windows [A]
+[infra-robustness-windows](proposal-infra-robustness-windows.md) [done]
+
+Four cross-cutting infrastructure follow-ups exposed by concurrent mill-go runs and Windows session edges. wiki _client.set_phase raises bare TimeoutError under concurrent load; test-fold flakes on daemon-startup race; _bg.is_bg_worker_alive crashes on chained SystemError; millpy-bg children killed by Windows logout and monitor cannot distinguish stuck from died. All fixes are on the client / harness / test-infra side of the daemon-or-worker boundary.

@@ -77,7 +77,7 @@
       "group": "A",
       "id": 17,
       "slug": "infra-robustness-windows",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Wiki-daemon + bg-worker + test-suite robustness on Windows"
     },
     "4": {
