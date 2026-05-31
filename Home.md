@@ -49,7 +49,7 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
 
 ## **#005:** Replace powershell subprocess with winreg in mill-setup [Z]
-[mill-setup-winreg] [active]
+[mill-setup-winreg] [ready-to-merge]
 
 Replace mill-setup's powershell.exe subprocess calls (Phase 4.7/4.8) with Python's stdlib `winreg`. Eliminates ~500 ms PS5 startup × 2 on every setup.
 
