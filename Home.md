@@ -43,11 +43,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#013:** Replace manual layer letters with depends_on + isolated flags
-[task-deps-and-isolation](proposal-task-deps-and-isolation.md) [done]
-
-Replace the operator-assigned layer letter with two explicit fields per task: depends_on (list of slugs) and isolated (bool). Render does topo-sort to derive A/B/C... and Z. Home.md displays deps by task number (#NNN) but storage uses slugs since numbers can be recycled when tasks are deleted and re-added.
-
 ## **#016:** mill-go / mill-merge / plan-validator follow-up bugs (round 2)
 [mill-orchestration-hardening-r2](proposal-mill-orchestration-hardening-r2.md) [done]
 
