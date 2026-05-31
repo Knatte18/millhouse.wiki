@@ -18,7 +18,7 @@
       "id": 15,
       "isolated": false,
       "slug": "replace-claude-p-with-psmux",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Replace claude -p with psmux-routed LLM dispatch"
     },
     "2": {
