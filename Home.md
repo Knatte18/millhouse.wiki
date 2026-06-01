@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#016:** Smoke-test the psmux implementer end-to-end [A]
+[smoke-test-psmux]
+
+The psmux implementer path (llm.psmux.via_psmux) was added as a replacement for the old claude -p subprocess approach. This task verifies the full flow works: set via_psmux: true in .millhouse/config.local.yaml, spawn a trivial single-card task, run mill-go, and confirm the implementer launches via psmux, completes successfully, and the review cycle closes. Local-only config change -- do not commit via_psmux: true.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
