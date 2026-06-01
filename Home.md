@@ -12,6 +12,11 @@ Samler alle kjente feil i millpy-bg og millpy-implement: EXIT-markøren skrives 
 
 Samler 8 infrastruktur-bugs: manglende _archive_tag.py i cache, ConnectionResetError/ConnectionRefusedError uten retry i wiki-daemon, --slug ikke videresendt i mill-start, merge-in-subagent som rapporterer success uten å fikse noe, manglende fase-flip i mill-plan, ukjent config-nøkkel for psmux.shell_path, og stale bash poll-loops i mill-cleanup. Implementer-tråden laster ned alle 8 GitHub-issues.
 
+## **#007:** Revise mill-ghissues-to-tasks to present all at once [A]
+[revise-ghissues-to-tasks]
+
+Nåværende SKILL.md krever issue-for-issue interaksjon. Brukeren ønsker at skillen i stedet: (1) viser alle issues samlet med assistent-forslag til gruppering/folding, (2) ber om én samlet godkjenning, (3) oppretter tasks med issue-referanser i body slik at implementer-tråden kan laste ned dem via gh issue view. Antall tasks bør styres av naturlig gruppering — typisk 2-3 uavhengig av antall issues. Revider SKILL.md tilsvarende.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline

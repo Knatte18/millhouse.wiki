@@ -1,5 +1,6 @@
 - [**#005:** Fix millpy-bg EXIT marker and implementer reliability [A]](proposal-millpy-bg-and-implement-fixes.md)
 - [**#006:** Fix infrastructure bugs across merge, wiki-daemon, config, plan, and cleanup [A]](proposal-mill-infra-bug-fixes.md)
+- **#007:** Revise mill-ghissues-to-tasks to present all at once [A]
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
