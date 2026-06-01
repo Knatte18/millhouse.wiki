@@ -26,10 +26,3 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
-# Done
-
-## **#016:** Smoke-test the psmux implementer end-to-end
-[smoke-test-psmux] [done]
-
-The psmux implementer path (llm.psmux.via_psmux) was added as a replacement for the old claude -p subprocess approach. This task verifies the full flow works: set via_psmux: true in .millhouse/config.local.yaml, spawn a trivial single-card task, run mill-go, and confirm the implementer launches via psmux, completes successfully, and the review cycle closes. Local-only config change -- do not commit via_psmux: true.
