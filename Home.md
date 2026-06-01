@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#005:** Fix millpy-bg EXIT marker and implementer reliability [A]
+[millpy-bg-and-implement-fixes](proposal-millpy-bg-and-implement-fixes.md)
+
+Samler alle kjente feil i millpy-bg og millpy-implement: EXIT-markøren skrives ikke konsekvent (Windows/psmux), hardkodet 600s timeout, startup-race som krasjer første batch, og stuck-JSON sendt selv om commits lyktes. Implementer-tråden laster ned alle 7 GitHub-issues og løser dem samlet.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
