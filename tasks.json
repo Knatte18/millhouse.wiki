@@ -29,7 +29,7 @@
       "id": 16,
       "isolated": false,
       "slug": "smoke-test-psmux",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Smoke-test the psmux implementer end-to-end"
     },
     "2": {

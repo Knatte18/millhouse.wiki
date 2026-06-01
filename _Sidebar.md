@@ -1,5 +1,3 @@
-- **#016:** Smoke-test the psmux implementer end-to-end [A]
-
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
@@ -7,3 +5,4 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#015:** Replace claude -p with psmux-routed LLM dispatch](proposal-replace-claude-p-with-psmux.md)
+- **#016:** Smoke-test the psmux implementer end-to-end

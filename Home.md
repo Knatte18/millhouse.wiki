@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#016:** Smoke-test the psmux implementer end-to-end [A]
-[smoke-test-psmux] [ready-to-merge]
-
-The psmux implementer path (llm.psmux.via_psmux) was added as a replacement for the old claude -p subprocess approach. This task verifies the full flow works: set via_psmux: true in .millhouse/config.local.yaml, spawn a trivial single-card task, run mill-go, and confirm the implementer launches via psmux, completes successfully, and the review cycle closes. Local-only config change -- do not commit via_psmux: true.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -40,3 +33,8 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [replace-claude-p-with-psmux](proposal-replace-claude-p-with-psmux.md) [done]
 
 Mill currently dispatches reviewers and implementers via 'claude -p', which bills against API credits. We need to route through interactive 'claude' inside a psmux session for subscription billing -- hard deadline 15. juni 2026. The 'llm.claude.psmux.via_psmux' flag and 'millpy-claude-sub.py' wrapper already exist but hang silently when enabled, so the flag is disabled. Preliminary diagnosis points at the wrapper's psmux session-spawn call using shell_argv=['pwsh', ...]: psmux PATH-resolves 'pwsh' to the 0-byte WindowsApps alias stub, no shell ever starts in the pane, and the wrapper hangs on its readiness marker. Primary fix is making the shell path configurable. Secondary suspects (Unicode idle-prompt detection, send-keys flags, fixed-sleep timing) listed in the proposal.
+
+## **#016:** Smoke-test the psmux implementer end-to-end
+[smoke-test-psmux] [done]
+
+The psmux implementer path (llm.psmux.via_psmux) was added as a replacement for the old claude -p subprocess approach. This task verifies the full flow works: set via_psmux: true in .millhouse/config.local.yaml, spawn a trivial single-card task, run mill-go, and confirm the implementer launches via psmux, completes successfully, and the review cycle closes. Local-only config change -- do not commit via_psmux: true.
