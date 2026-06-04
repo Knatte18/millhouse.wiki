@@ -17,6 +17,11 @@ Samler 8 infrastruktur-bugs: manglende _archive_tag.py i cache, ConnectionResetE
 
 Nåværende SKILL.md krever issue-for-issue interaksjon. Brukeren ønsker at skillen i stedet: (1) viser alle issues samlet med assistent-forslag til gruppering/folding, (2) ber om én samlet godkjenning, (3) oppretter tasks med issue-referanser i body slik at implementer-tråden kan laste ned dem via gh issue view. Antall tasks bør styres av naturlig gruppering — typisk 2-3 uavhengig av antall issues. Revider SKILL.md tilsvarende.
 
+## **#008:** Fix millpy-bg EXIT marker missing on wrapper crash [A]
+[mill-bg-exit-marker]
+
+millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
