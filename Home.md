@@ -7,11 +7,6 @@
 
 Samler 8 infrastruktur-bugs: manglende _archive_tag.py i cache, ConnectionResetError/ConnectionRefusedError uten retry i wiki-daemon, --slug ikke videresendt i mill-start, merge-in-subagent som rapporterer success uten å fikse noe, manglende fase-flip i mill-plan, ukjent config-nøkkel for psmux.shell_path, og stale bash poll-loops i mill-cleanup. Implementer-tråden laster ned alle 8 GitHub-issues.
 
-## **#008:** Fix millpy-bg EXIT marker missing on wrapper crash [A]
-[mill-bg-exit-marker](proposal-mill-bg-exit-marker.md) [ready-to-merge]
-
-millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -50,6 +45,11 @@ Samler alle kjente feil i millpy-bg og millpy-implement: EXIT-markøren skrives 
 [revise-ghissues-to-tasks] [done]
 
 Nåværende SKILL.md krever issue-for-issue interaksjon. Brukeren ønsker at skillen i stedet: (1) viser alle issues samlet med assistent-forslag til gruppering/folding, (2) ber om én samlet godkjenning, (3) oppretter tasks med issue-referanser i body slik at implementer-tråden kan laste ned dem via gh issue view. Antall tasks bør styres av naturlig gruppering — typisk 2-3 uavhengig av antall issues. Revider SKILL.md tilsvarende.
+
+## **#008:** Fix millpy-bg EXIT marker missing on wrapper crash
+[mill-bg-exit-marker](proposal-mill-bg-exit-marker.md) [done]
+
+millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420
 
 ## **#009:** Replace subprocess dispatch with Claude Code Agent tool
 [subprocess-to-agents](proposal-subprocess-to-agents.md) [done]
