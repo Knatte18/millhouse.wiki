@@ -15,8 +15,15 @@ Concretely:
 3. Retire millpy-bg.py, _bg.py, and check_bg_status once all call sites are migrated.
 4. Update all SKILL.md instructions that reference the millpy-bg polling pattern.
 
+## Decisions
+
+- **Agent tool is the default dispatcher.** No config flag -- Agent replaces subprocess unconditionally.
+
 ## Open questions
 
 - Do review scripts need refactoring to return structured output to the calling skill rather than writing files to disk?
 - What is the migration order -- review first, then implementer, or all at once?
-- Deadline: must work before 15. juni 2026.
+
+## Deadline
+
+15. juni 2026.
