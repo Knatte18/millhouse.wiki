@@ -84,7 +84,7 @@
       "id": 6,
       "isolated": false,
       "slug": "mill-infra-bug-fixes",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix infrastructure bugs across merge, wiki-daemon, config, plan, and cleanup"
     },
     "3": {
