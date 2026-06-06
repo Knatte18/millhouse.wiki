@@ -10,17 +10,6 @@
       "slug": "mill-orchestrator",
       "title": "Autonomous orchestrator pipeline"
     },
-    "15": {
-      "body": "\n- Sources: #424 -- millpy-bg: EXIT marker never written to log -- bg worker always shows dead status",
-      "brief": "millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420",
-      "deferred": false,
-      "depends_on": [],
-      "id": 8,
-      "isolated": false,
-      "slug": "mill-bg-exit-marker",
-      "status": null,
-      "title": "Fix millpy-bg EXIT marker missing on wrapper crash"
-    },
     "18": {
       "body": "## GitHub issues\n\nDenne tasken dekker f\u00f8lgende \u00e5pne issues \u2014 implementer-tr\u00e5den skal laste ned alle via `gh issue view <N>` f\u00f8r den starter:\n\n- #406 millpy-bg: EXIT marker never written to log \u2014 check_bg_status always returns \"dead\" even on success\n- #408 millpy-bg: worker exits without writing [mill-bg] EXIT marker on successful run\n- #410 millpy-bg: [mill-bg] EXIT marker never written on Windows (via_psmux path)\n- #411 mill-go: ambiguous routing when bg status is dead but JSON shows success\n- #412 millpy-implement: batch first-fire crashes immediately with no JSON (possible startup race on Windows)\n- #415 millpy-bg: hardcoded 600s timeout not configurable, breaks long integration-test verify commands\n- #416 millpy-implement: stuck JSON emitted even when card commits succeeded, causing unnecessary retry\n\nLes hvert issue i sin helhet \u2014 de inneholder detaljerte reproduksjonstrinn og feilmeldinger.\n",
       "brief": "Samler alle kjente feil i millpy-bg og millpy-implement: EXIT-mark\u00f8ren skrives ikke konsekvent (Windows/psmux), hardkodet 600s timeout, startup-race som krasjer f\u00f8rste batch, og stuck-JSON sendt selv om commits lyktes. Implementer-tr\u00e5den laster ned alle 7 GitHub-issues og l\u00f8ser dem samlet.",
@@ -75,6 +64,17 @@
       "slug": "revise-ghissues-to-tasks",
       "status": "active",
       "title": "Revise mill-ghissues-to-tasks to present all at once"
+    },
+    "22": {
+      "body": "\n- Sources: #424 -- millpy-bg: EXIT marker never written to log -- bg worker always shows dead status",
+      "brief": "millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420",
+      "deferred": false,
+      "depends_on": [],
+      "id": 8,
+      "isolated": false,
+      "slug": "mill-bg-exit-marker",
+      "status": "active",
+      "title": "Fix millpy-bg EXIT marker missing on wrapper crash"
     },
     "3": {
       "body": "## Purpose\n\nCluster reviewers evaluate the same artefact via N parallel workers, then a handler aggregates their opinions into a single verdict. Cost wins come from provider-side prompt caching \u2014 upload the common bulk once, reference it cheaply from N worker calls + 1 handler call.\n\n## Hard constraint: purely additive\n\nNo changes to existing templates, backends, `build_tool_rule`, or `render_prompt`. The cluster reviewer presents the same `run(prompt_text) -> str` interface as simple reviewers; cluster mechanics stay inside its module.\n\n## Components to add\n\n- **`_llm_gemini.py`** \u2014 Gemini provider with `cachedContent` API integration. Upload a context once, reference it in subsequent calls. Amortizes across the N workers + 1 handler call in a single review.\n- **`_reviewer_cluster_g25flash_handler_sonnet.py`** (or similar naming) \u2014 cluster reviewer module. Has `MODE = \"bulk\"` from the backend's perspective. Internally: (1) receive fully-rendered `prompt_text`, (2) upload to Gemini cache, (3) spawn N Gemini workers in parallel referencing the cache, (4) render handler prompt from `templates/review-handler.md` with the N outputs injected, (5) call the handler and return its output.\n- **`templates/review-handler.md`** \u2014 handler/aggregator prompt. Lift from v1 `doc/prompts/handler.md` with verbatim-evidence requirement + finding-dedup rules.\n\n## Config wiring\n\n`review.<type>.{reviewer|batch|holistic}: cluster_g25flash_handler_sonnet` \u2014 same config slot as simple reviewers. Zero changes to backends or schemas.\n",
