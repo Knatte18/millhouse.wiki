@@ -12,3 +12,17 @@ Denne tasken dekker følgende åpne issues — implementer-tråden skal laste ne
 - #417 mill-cleanup: stale bash poll-loops hold directory handles after mill-go session ends
 
 Les hvert issue i sin helhet — de inneholder detaljerte reproduksjonstrinn og feilmeldinger.
+
+- Sources: #421 -- mill-plan SKILL.md falsely states verify: MUST start with PYTHONPATH=
+- Sources: #422 -- mill-plan Handoff: invokes mill-self-report as Python CLI, not Skill tool
+- Sources: #423 -- millpy-review-plan: holistic review timeout after 1800s on large plan
+- Sources: #425 -- millpy-implement: classifies deterministic verify failure as transient
+- Sources: #426 -- millpy-implement: dirty tree after success -- uncommitted gofmt change
+- Sources: #427 -- millpy-implement/fix: scope_violations always reports .active/.portals/.wiki
+- Sources: #428 -- millpy-claude-sub: bulk wrapper fails with large prompts on Windows
+- Sources: #429 -- config.local.yaml in task worktree silently ignored by load_config
+- Sources: #430 -- millpy-review-discussion: slug detection uses hub, globs stale .active markers
+- Sources: #431 -- review backend: parse_verdict fails (ERROR) when reviewer omits yaml block
+- Sources: #432 -- _review_common._read_for_bulk: holistic review crashes (PermissionError)
+- Sources: #433 -- millpy-claude-sub: bulk response-poll cap (300s) kills holistic reviews
+- Sources: #434 -- mill-cleanup: misidentifies empty dirs under wts/ as orphan worktrees
