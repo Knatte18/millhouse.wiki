@@ -62,7 +62,7 @@
       "id": 9,
       "isolated": false,
       "slug": "subprocess-to-agents",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Replace subprocess dispatch with Claude Code Agent tool"
     },
     "2": {
