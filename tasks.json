@@ -62,7 +62,7 @@
       "id": 9,
       "isolated": false,
       "slug": "subprocess-to-agents",
-      "status": null,
+      "status": "active",
       "title": "Replace subprocess dispatch with Agent SDK calls"
     },
     "2": {
