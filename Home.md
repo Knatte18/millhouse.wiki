@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#005:** Fix millpy-bg EXIT marker and implementer reliability [A]
-[millpy-bg-and-implement-fixes](proposal-millpy-bg-and-implement-fixes.md) [ready-to-merge]
-
-Samler alle kjente feil i millpy-bg og millpy-implement: EXIT-markøren skrives ikke konsekvent (Windows/psmux), hardkodet 600s timeout, startup-race som krasjer første batch, og stuck-JSON sendt selv om commits lyktes. Implementer-tråden laster ned alle 7 GitHub-issues og løser dem samlet.
-
 ## **#006:** Fix infrastructure bugs across merge, wiki-daemon, config, plan, and cleanup [A]
 [mill-infra-bug-fixes](proposal-mill-infra-bug-fixes.md)
 
@@ -53,3 +48,10 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
+
+# Done
+
+## **#005:** Fix millpy-bg EXIT marker and implementer reliability
+[millpy-bg-and-implement-fixes](proposal-millpy-bg-and-implement-fixes.md) [done]
+
+Samler alle kjente feil i millpy-bg og millpy-implement: EXIT-markøren skrives ikke konsekvent (Windows/psmux), hardkodet 600s timeout, startup-race som krasjer første batch, og stuck-JSON sendt selv om commits lyktes. Implementer-tråden laster ned alle 7 GitHub-issues og løser dem samlet.
