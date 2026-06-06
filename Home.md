@@ -22,10 +22,10 @@ Nåværende SKILL.md krever issue-for-issue interaksjon. Brukeren ønsker at ski
 
 millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420
 
-## **#009:** Replace subprocess dispatch with Agent SDK calls [A]
+## **#009:** Replace subprocess dispatch with Claude Code Agent tool [A]
 [subprocess-to-agents](proposal-subprocess-to-agents.md) [active]
 
-psmux-routed subprocess spawning is unreliable on Windows: EXIT markers go missing, wrapper PIDs die before flushing, and the skill polling loop has no safe fallback. Replace millpy-bg.py and all its call sites with Agent SDK calls so background review and implement work is dispatched as agents rather than subprocesses. Retire millpy-bg.py, _bg.py, and check_bg_status once all call sites are migrated.
+psmux-routed subprocess spawning is unreliable on Windows: EXIT markers go missing, wrapper PIDs die before flushing, and the skill polling loop has no safe fallback. Replace millpy-bg.py and all its call sites with Claude Code Agent-tool calls so background review and implement work is dispatched as inline subagents rather than subprocesses. Retire millpy-bg.py, _bg.py, and check_bg_status once all call sites are migrated.
 
 # Someday
 
