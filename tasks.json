@@ -84,7 +84,7 @@
       "id": 10,
       "isolated": false,
       "slug": "track-task-briefs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Track _mill/briefs/ instead of gitignoring them"
     },
     "3": {

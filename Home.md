@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#010:** Track _mill/briefs/ instead of gitignoring them [A]
-[track-task-briefs](proposal-track-task-briefs.md) [ready-to-merge]
-
-Agent-dispatch prepare/finalize stages render briefs and agent responses to _mill/briefs/ (the prompts each sub-agent saw and its raw reply), but the directory is gitignored (.gitignore:40), so they are never committed and get discarded on /mill-cleanup. The rest of _mill/ (status.md, plan/, reviews/) is tracked on the task branch -- briefs are the odd exception. Track them too: drop the .gitignore line and have the dispatch flow commit briefs. Open question is size -- review briefs are ~100KB each because they bulk in reviewed source, which is likely why they were ignored originally; may want to track only the .out responses and non-review briefs.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -60,3 +53,8 @@ millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it 
 [subprocess-to-agents](proposal-subprocess-to-agents.md) [done]
 
 psmux-routed subprocess spawning is unreliable on Windows: EXIT markers go missing, wrapper PIDs die before flushing, and the skill polling loop has no safe fallback. Replace millpy-bg.py and all its call sites with Claude Code Agent-tool calls so background review and implement work is dispatched as inline subagents rather than subprocesses. Retire millpy-bg.py, _bg.py, and check_bg_status once all call sites are migrated.
+
+## **#010:** Track _mill/briefs/ instead of gitignoring them
+[track-task-briefs](proposal-track-task-briefs.md) [done]
+
+Agent-dispatch prepare/finalize stages render briefs and agent responses to _mill/briefs/ (the prompts each sub-agent saw and its raw reply), but the directory is gitignored (.gitignore:40), so they are never committed and get discarded on /mill-cleanup. The rest of _mill/ (status.md, plan/, reviews/) is tracked on the task branch -- briefs are the odd exception. Track them too: drop the .gitignore line and have the dispatch flow commit briefs. Open question is size -- review briefs are ~100KB each because they bulk in reviewed source, which is likely why they were ignored originally; may want to track only the .out responses and non-review briefs.
