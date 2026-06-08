@@ -38,3 +38,24 @@ This directly resolves the size open-question above: review briefs were ~100 KB 
 ### Why this is one task
 
 The briefs-tracking decision hinged entirely on brief size, and brief size was driven by bulking. Removing bulking and tracking briefs are the same change viewed from two ends -- splitting them would force an awkward "track briefs but strip bulked bodies" intermediate that tool-use mode makes unnecessary.
+
+### Naming convention: tool-use is the default, bulk is the suffixed exception
+
+Today in `mill-agents.yaml` the naming implies bulk is the norm:
+
+- `sonnetmax` -- no `tooluse` flag -> bulk variant (current default name)
+- `sonnetmax_tool` -- `tooluse: true` -> tool-use variant (the suffixed special case)
+
+Flip the convention so the unsuffixed name is tool-use and bulk is the explicitly-named exception:
+
+- `sonnetmax` (no suffix) -> tool-use. This is the DEFAULT reviewer: add `tooluse: true` to its definition.
+- `sonnetmax_bulk` -> the bulk variant (no `tooluse` flag). Bulk is retained but becomes the opt-in exception, not the default.
+- Retire `sonnetmax_tool` (its behavior is now just `sonnetmax`); keep it as an alias only if any external config still references it.
+
+Concrete changes:
+
+1. `mill-agents.yaml` template (and any hub-level `mill-agents.yaml`): give `sonnetmax` `tooluse: true`; add `sonnetmax_bulk` as the no-tooluse definition; drop or alias `sonnetmax_tool`.
+2. `mill-config.yaml` template: every role currently set to `sonnetmax_tool` becomes `sonnetmax`; any role that deliberately wants bulking is set to `sonnetmax_bulk`. With tool-use as the default, the expectation is that no role needs `sonnetmax_bulk` unless a specific case demands it.
+3. Update integration tests and `_test_registry.py` references from `sonnetmax`/`sonnetmax_tool` to the new names.
+
+Reconciliation with the bulking-removal item above: bulking is no longer the default and the source-bulking path is no longer on the hot path, but it is NOT deleted outright -- it survives as the `sonnetmax_bulk` opt-in. Treat "retire the bulk path" as "demote bulk to the named exception", not "remove the code".
