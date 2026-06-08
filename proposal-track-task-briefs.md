@@ -22,3 +22,19 @@ Today `_mill/briefs/` is gitignored (`.gitignore:40`). Consequence: the briefs a
 
 - Surfaced while finalizing task `revise-ghissues-to-tasks` (the first agent-dispatch mill-go run on this machine).
 - Sibling agent-dispatch bugs filed this session: millhouse #437 (bare `subagent_type`), #438 (junctions reported as `scope_violations`).
+
+## Scope addition (2026-06-08) -- switch reviewers to tool-use, drop bulking
+
+We have now moved to Claude Code Agent-tool dispatch (see task subprocess-to-agents). A reviewer dispatched as an Agent can use Read/Grep/Glob to fetch exactly the source it needs, so **bulking source into the review prompt is no longer necessary when Claude is the reviewer**.
+
+This directly resolves the size open-question above: review briefs were ~100 KB each *because* they bulked in all reviewed source. With tool-use reviewers there is no bulked body, so the briefs become small enough to track unconditionally -- no need to special-case review briefs or strip bulked bodies.
+
+### Additional work for this task
+
+1. Change all reviewer strategies from MODE "bulk" to MODE "tool-use" (see CLAUDE.md Review terminology: reviewer declares MODE). Audit  /  and the review backend (, ) for every reviewer that currently declares "bulk".
+2. Remove (or retire) the source-bulking path in  ( and the prompt assembly that inlines file bodies) once no reviewer uses bulk mode.
+3. With bulking gone, drop the size-based carve-outs from the briefs-tracking plan: track all briefs +  responses uniformly.
+
+### Why this is one task
+
+The briefs-tracking decision hinged entirely on brief size, and brief size was driven by bulking. Removing bulking and tracking briefs are the same change viewed from two ends -- splitting them would force an awkward "track briefs but strip bulked bodies" intermediate that tool-use mode makes unnecessary.
