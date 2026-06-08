@@ -31,9 +31,9 @@ This directly resolves the size open-question above: review briefs were ~100 KB 
 
 ### Additional work for this task
 
-1. Change all reviewer strategies from MODE "bulk" to MODE "tool-use" (see CLAUDE.md Review terminology: reviewer declares MODE). Audit  /  and the review backend (, ) for every reviewer that currently declares "bulk".
-2. Remove (or retire) the source-bulking path in  ( and the prompt assembly that inlines file bodies) once no reviewer uses bulk mode.
-3. With bulking gone, drop the size-based carve-outs from the briefs-tracking plan: track all briefs +  responses uniformly.
+1. Change all reviewer strategies from MODE "bulk" to MODE "tool-use" (see CLAUDE.md Review terminology: reviewer declares MODE). Audit `_reviewers.py` / `_reviewer_single.py` and the review backend (`_review_*.py`, `_review_common.py`) for every reviewer that currently declares "bulk".
+2. Remove (or retire) the source-bulking path in `_review_common.py` (`_read_for_bulk` and the prompt assembly that inlines file bodies) once no reviewer uses bulk mode.
+3. With bulking gone, drop the size-based carve-outs from the briefs-tracking plan: track all briefs + `.out` responses uniformly.
 
 ### Why this is one task
 
