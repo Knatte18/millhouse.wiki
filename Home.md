@@ -13,7 +13,7 @@ Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-p
 millpy-review-discussion prepare stage resolves project_root via resolve_hub_path() instead of Path.cwd() / the task worktree, causing briefs and .out files to land in the hub _mill/briefs/ rather than the task worktree. This causes cross-task collisions when two tasks run discussion reviews concurrently. All sibling CLIs (millpy-review-plan.py, millpy-review-code.py, millpy-implement.py) use the task worktree correctly.
 
 ## **#013:** Fix agent-pipeline reliability gaps in finalize/success contract [A]
-[agent-pipeline-reliability](proposal-agent-pipeline-reliability.md)
+[agent-pipeline-reliability](proposal-agent-pipeline-reliability.md) [active]
 
 Five distinct reliability gaps: (1) millpy-fix reports success without modifying code for a BLOCKING finding; (2) millpy-implement reports success with uncommitted working-tree changes; (3) millpy-review-discussion finalize envelope reports nit_count=0 with [NOTE] findings present; (4) millpy-implement/fix finalize reports worktree junctions (.portals, .wiki) as scope_violations on every run; (5) mill-plan leaves phase as plan-fix-rN after post-approval plan-fix, which mill-go phase gate does not recognize.
 
