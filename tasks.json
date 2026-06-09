@@ -139,7 +139,7 @@
       "id": 13,
       "isolated": false,
       "slug": "agent-pipeline-reliability",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix agent-pipeline reliability gaps in finalize/success contract"
     },
     "5": {
