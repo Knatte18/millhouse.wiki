@@ -98,17 +98,6 @@
       "status": null,
       "title": "Handler/cluster reviewer"
     },
-    "35": {
-      "body": "- Sources: #438 -- millpy-implement/fix finalize: junctions (.portals, .wiki) reported as scope_violations\n- Sources: #439 -- millpy-fix: fixer reports success while skipping BLOCKING finding (rationalized as already-fixed)\n- Sources: #446 -- millpy-implement: reports success with uncommitted working tree changes\n- Sources: #449 -- millpy-review-discussion: finalize envelope nit_count=0 while review file has [NOTE] findings\n- Sources: #451 -- mill-plan: post-approval plan-fix leaves phase at plan-fix-rN, not recognized by mill-go phase gate\nRun \"gh issue view #N\" for full detail.",
-      "brief": "Five distinct reliability gaps: (1) millpy-fix reports success without modifying code for a BLOCKING finding; (2) millpy-implement reports success with uncommitted working-tree changes; (3) millpy-review-discussion finalize envelope reports nit_count=0 with [NOTE] findings present; (4) millpy-implement/fix finalize reports worktree junctions (.portals, .wiki) as scope_violations on every run; (5) mill-plan leaves phase as plan-fix-rN after post-approval plan-fix, which mill-go phase gate does not recognize.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "agent-pipeline-reliability",
-      "status": "active",
-      "title": "Fix agent-pipeline reliability gaps in finalize/success contract"
-    },
     "38": {
       "body": "- Sources: #435 -- review-discussion: prepare-stage brief path resolves to hub worktree, not task worktree (cross-task collision)\n- Sources: #436 -- millpy-review-discussion: agent-mode brief path resolves to hub, not task worktree (cross-task collision)\n- Sources: #441 -- millpy-review-discussion: prepare writes brief to hub _mill/briefs, not task worktree\n- Sources: #443 -- review-discussion: brief + .out land in hub worktree, off the task branch\nRun \"gh issue view #N\" for full detail.",
       "brief": "millpy-review-discussion prepare stage resolves project_root via resolve_hub_path() instead of Path.cwd() / the task worktree, causing briefs and .out files to land in the hub _mill/briefs/ rather than the task worktree. This causes cross-task collisions when two tasks run discussion reviews concurrently. All sibling CLIs (millpy-review-plan.py, millpy-review-code.py, millpy-implement.py) use the task worktree correctly.",
@@ -141,6 +130,17 @@
       "slug": "implementer-ollama",
       "status": null,
       "title": "Add Ollama as a local LLM provider for Mill implementation"
+    },
+    "40": {
+      "body": "- Sources: #438 -- millpy-implement/fix finalize: junctions (.portals, .wiki) reported as scope_violations\n- Sources: #439 -- millpy-fix: fixer reports success while skipping BLOCKING finding (rationalized as already-fixed)\n- Sources: #446 -- millpy-implement: reports success with uncommitted working tree changes\n- Sources: #449 -- millpy-review-discussion: finalize envelope nit_count=0 while review file has [NOTE] findings\n- Sources: #451 -- mill-plan: post-approval plan-fix leaves phase at plan-fix-rN, not recognized by mill-go phase gate\nRun \"gh issue view #N\" for full detail.",
+      "brief": "Five distinct reliability gaps: (1) millpy-fix reports success without modifying code for a BLOCKING finding; (2) millpy-implement reports success with uncommitted working-tree changes; (3) millpy-review-discussion finalize envelope reports nit_count=0 with [NOTE] findings present; (4) millpy-implement/fix finalize reports worktree junctions (.portals, .wiki) as scope_violations on every run; (5) mill-plan leaves phase as plan-fix-rN after post-approval plan-fix, which mill-go phase gate does not recognize.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 13,
+      "isolated": false,
+      "slug": "agent-pipeline-reliability",
+      "status": "ready-to-merge",
+      "title": "Fix agent-pipeline reliability gaps in finalize/success contract"
     },
     "5": {
       "body": "# Gemini subscription billing \u2014 background\n\n## Why\n\nMill's `_llm_gemini.py` uses a Gemini API key, which bills per token. The operator already\nhas a Google One AI Premium subscription that includes Gemini Advanced at a flat monthly rate.\nThe official Gemini CLI (`gemini`) authenticates via OAuth against the Google account and draws\nfrom the subscription quota instead of the pay-per-token API. This means every review call via\nMill costs real money even though the subscription is already paid for.\n\n## What needs to happen\n\nInvestigate whether `_llm_gemini.py` can be changed to route calls through the subscription\nquota instead of the API key. Two candidate approaches:\n\n1. **Gemini CLI as subprocess** \u2014 invoke `gemini` CLI and capture output, the way some tools\n   shell out to `claude`. Simplest if the CLI has a non-interactive/pipe mode.\n2. **OAuth-based API access** \u2014 use Google OAuth2 credentials (Application Default Credentials\n   or a service-account-style flow) to call the Gemini REST API under the subscription billing\n   context, if Google exposes that endpoint.\n\nIf neither is feasible (Google may not expose subscription quota to third-party API calls at all),\ndocument the finding and close the task.\n\n## Dependencies / open questions\n\n- Does Google actually allow subscription quota to be consumed via API/CLI calls, or is it\n  strictly limited to the Gemini web/app interface?\n- Does the Gemini CLI support non-interactive stdin/stdout mode suitable for scripting?\n- Is the OAuth flow machine-friendly (refresh tokens, headless auth) or does it require a\n  browser on every run?\n\n## Related\n\n- `plugins/mill/scripts/_llm_gemini.py` \u2014 current implementation using API key\n- `implementer-ollama` task \u2014 parallel effort to add a local/free inference backend\n",
