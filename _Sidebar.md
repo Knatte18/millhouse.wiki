@@ -1,3 +1,7 @@
+- [**#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type [A]](proposal-agent-dispatch-namespace-fix.md)
+- [**#012:** Fix millpy-review-discussion to write briefs to the task worktree [A]](proposal-review-discussion-brief-path.md)
+- [**#013:** Fix agent-pipeline reliability gaps in finalize/success contract [A]](proposal-agent-pipeline-reliability.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
