@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type [A]
-[agent-dispatch-namespace-fix](proposal-agent-dispatch-namespace-fix.md) [ready-to-merge]
-
-Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.
-
 ## **#013:** Fix agent-pipeline reliability gaps in finalize/success contract [A]
 [agent-pipeline-reliability](proposal-agent-pipeline-reliability.md) [active]
 
@@ -70,6 +65,11 @@ psmux-routed subprocess spawning is unreliable on Windows: EXIT markers go missi
 [track-task-briefs](proposal-track-task-briefs.md) [done]
 
 Agent-dispatch prepare/finalize stages render briefs and agent responses to _mill/briefs/ (the prompts each sub-agent saw and its raw reply), but the directory is gitignored (.gitignore:40), so they are never committed and get discarded on /mill-cleanup. The rest of _mill/ (status.md, plan/, reviews/) is tracked on the task branch -- briefs are the odd exception. Track them too: drop the .gitignore line and have the dispatch flow commit briefs. Open question is size -- review briefs are ~100KB each because they bulk in reviewed source, which is likely why they were ignored originally; may want to track only the .out responses and non-review briefs.
+
+## **#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type
+[agent-dispatch-namespace-fix](proposal-agent-dispatch-namespace-fix.md) [done]
+
+Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.
 
 ## **#012:** Fix millpy-review-discussion to write briefs to the task worktree
 [review-discussion-brief-path](proposal-review-discussion-brief-path.md) [done]
