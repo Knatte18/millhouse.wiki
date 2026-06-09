@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type [A]
-[agent-dispatch-namespace-fix](proposal-agent-dispatch-namespace-fix.md)
+[agent-dispatch-namespace-fix](proposal-agent-dispatch-namespace-fix.md) [active]
 
 Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.
 

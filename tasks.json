@@ -98,17 +98,6 @@
       "status": null,
       "title": "Handler/cluster reviewer"
     },
-    "30": {
-      "body": "- Sources: #437 -- mill-go agent dispatch: prepare stage emits bare subagent_type; Agent tool needs namespaced form\n- Sources: #440 -- agent-dispatch: prepare-stage subagent_type omits mill: namespace, Agent tool rejects it\n- Sources: #442 -- mill-go agent-dispatch: prepare stage emits bare subagent_type that Agent tool rejects\n- Sources: #444 -- agent-dispatch: prepare-stage subagent_type lacks mill: namespace, Agent tool rejects it\n- Sources: #447 -- millpy-implement --stage prepare: returns subagent_type without mill: namespace prefix, breaking agent dispatch\n- Sources: #448 -- review CLIs (agent-mode prepare): subagent_type emitted as bare mill-reviewer/mill-implementer, Agent tool needs mill: prefix\n- Sources: #450 -- mill-go: Agent-mode dispatch uses bare subagent_type but Agent registry requires mill: prefix\nRun \"gh issue view #N\" for full detail.",
-      "brief": "Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 11,
-      "isolated": false,
-      "slug": "agent-dispatch-namespace-fix",
-      "status": null,
-      "title": "Fix agent-dispatch prepare stage to emit namespaced subagent_type"
-    },
     "31": {
       "body": "- Sources: #435 -- review-discussion: prepare-stage brief path resolves to hub worktree, not task worktree (cross-task collision)\n- Sources: #436 -- millpy-review-discussion: agent-mode brief path resolves to hub, not task worktree (cross-task collision)\n- Sources: #441 -- millpy-review-discussion: prepare writes brief to hub _mill/briefs, not task worktree\n- Sources: #443 -- review-discussion: brief + .out land in hub worktree, off the task branch\nRun \"gh issue view #N\" for full detail.",
       "brief": "millpy-review-discussion prepare stage resolves project_root via resolve_hub_path() instead of Path.cwd() / the task worktree, causing briefs and .out files to land in the hub _mill/briefs/ rather than the task worktree. This causes cross-task collisions when two tasks run discussion reviews concurrently. All sibling CLIs (millpy-review-plan.py, millpy-review-code.py, millpy-implement.py) use the task worktree correctly.",
@@ -130,6 +119,17 @@
       "slug": "agent-pipeline-reliability",
       "status": null,
       "title": "Fix agent-pipeline reliability gaps in finalize/success contract"
+    },
+    "33": {
+      "body": "- Sources: #437 -- mill-go agent dispatch: prepare stage emits bare subagent_type; Agent tool needs namespaced form\n- Sources: #440 -- agent-dispatch: prepare-stage subagent_type omits mill: namespace, Agent tool rejects it\n- Sources: #442 -- mill-go agent-dispatch: prepare stage emits bare subagent_type that Agent tool rejects\n- Sources: #444 -- agent-dispatch: prepare-stage subagent_type lacks mill: namespace, Agent tool rejects it\n- Sources: #447 -- millpy-implement --stage prepare: returns subagent_type without mill: namespace prefix, breaking agent dispatch\n- Sources: #448 -- review CLIs (agent-mode prepare): subagent_type emitted as bare mill-reviewer/mill-implementer, Agent tool needs mill: prefix\n- Sources: #450 -- mill-go: Agent-mode dispatch uses bare subagent_type but Agent registry requires mill: prefix\nRun \"gh issue view #N\" for full detail.",
+      "brief": "Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 11,
+      "isolated": false,
+      "slug": "agent-dispatch-namespace-fix",
+      "status": "active",
+      "title": "Fix agent-dispatch prepare stage to emit namespaced subagent_type"
     },
     "4": {
       "body": "# Ollama implementer \u2014 background\n\n## Why\n\nMill's implementation step is currently locked to Claude (Sonnet via `_implementer_sonnet.py`).\nMill plans are detailed enough that a smaller local model should be able to follow them step by step.\nRunning on a local GPU (RTX 5090) eliminates API cost, removes latency spikes, and allows the model\nto run offline. Multiple machines on the same network can share one inference host.\n\n## What needs to happen\n\n1. **`_llm_ollama.py`** \u2014 thin LLM-provider wrapping the Ollama HTTP API (`/api/generate` or `/api/chat`).\n   Accepts `model` (e.g. `qwen2.5-coder:32b`) and `base_url` (default `http://localhost:11434`) from\n   config. Exposes `run_bulk(prompt_text)` consistent with `_llm_claude.py` and `_llm_gemini.py`.\n\n2. **`_implementer_ollama.py`** \u2014 implementer module that calls `_llm_ollama.py`. Mirrors the shape of\n   `_implementer_sonnet.py`. Reads `implementer.ollama.model` and `implementer.ollama.base_url` from\n   `.millhouse/config.local.yaml` (or wiki `config.yaml` defaults).\n\n3. **Startup utility** \u2014 PowerShell script (or Python helper) that ensures `ollama serve` is running\n   and the configured model is pulled/loaded before mill tries to call it. Should be callable as a\n   pre-flight check from mill-go or standalone.\n\n4. **Config wiring** \u2014 add `implementer.backend: ollama` as a selectable option alongside `sonnet`.\n   `base_url` defaults to `localhost:11434` but is overridable per machine in `config.local.yaml`,\n   so machines without a GPU can point to the RTX-5090 host on the LAN.\n\n## Dependencies / open questions\n\n- Ollama's streaming API vs. blocking \u2014 decide which mode `_llm_ollama.py` uses (blocking simpler for v1).\n- Model selection: start with `qwen2.5-coder:32b`; config-driven so any Ollama model works.\n- Does the startup script belong in `millpy-*.py` or as a standalone `.ps1`?\n- Context window limits: Ollama models have smaller context than Claude; may need to trim plan files\n  passed to the implementer. Out of scope for v1 \u2014 fail loudly if prompt exceeds limit.\n\n## Related\n\n- `_implementer_sonnet.py` \u2014 reference implementation\n- `_llm_gemini.py` \u2014 example of a second LLM provider\n- `wiki/config.yaml` \u2014 where `implementer.backend` default should be documented\n",
