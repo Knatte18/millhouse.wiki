@@ -8,7 +8,7 @@
 Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.
 
 ## **#012:** Fix millpy-review-discussion to write briefs to the task worktree [A]
-[review-discussion-brief-path](proposal-review-discussion-brief-path.md) [active]
+[review-discussion-brief-path](proposal-review-discussion-brief-path.md) [ready-to-merge]
 
 millpy-review-discussion prepare stage resolves project_root via resolve_hub_path() instead of Path.cwd() / the task worktree, causing briefs and .out files to land in the hub _mill/briefs/ rather than the task worktree. This causes cross-task collisions when two tasks run discussion reviews concurrently. All sibling CLIs (millpy-review-plan.py, millpy-review-code.py, millpy-implement.py) use the task worktree correctly.
 
