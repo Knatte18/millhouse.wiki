@@ -1,5 +1,4 @@
 - [**#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type [A]](proposal-agent-dispatch-namespace-fix.md)
-- [**#012:** Fix millpy-review-discussion to write briefs to the task worktree [A]](proposal-review-discussion-brief-path.md)
 - [**#013:** Fix agent-pipeline reliability gaps in finalize/success contract [A]](proposal-agent-pipeline-reliability.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
@@ -14,3 +13,4 @@
 - [**#008:** Fix millpy-bg EXIT marker missing on wrapper crash](proposal-mill-bg-exit-marker.md)
 - [**#009:** Replace subprocess dispatch with Claude Code Agent tool](proposal-subprocess-to-agents.md)
 - [**#010:** Track _mill/briefs/ instead of gitignoring them](proposal-track-task-briefs.md)
+- [**#012:** Fix millpy-review-discussion to write briefs to the task worktree](proposal-review-discussion-brief-path.md)
