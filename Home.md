@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#014:** Add Go skill package (build, test, comments) [A]
+[golang-skills]
+
+Create a golang/ skill plugin package matching the structure of the existing python/ and csharp/ packages. Should cover at minimum: build/test commands (go-build), comment conventions (go-comments), and testing conventions (go-testing). Implementer thread should study the python/ and csharp/ packages for structure and style before authoring.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
