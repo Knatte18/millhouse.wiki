@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#014:** Add Go skill package (build, test, comments) [A]
-[golang-skills] [ready-to-merge]
-
-Create a golang/ skill plugin package matching the structure of the existing python/ and csharp/ packages. Should cover at minimum: build/test commands (go-build), comment conventions (go-comments), and testing conventions (go-testing). Implementer thread should study the python/ and csharp/ packages for structure and style before authoring.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -80,3 +73,8 @@ millpy-review-discussion prepare stage resolves project_root via resolve_hub_pat
 [agent-pipeline-reliability](proposal-agent-pipeline-reliability.md) [done]
 
 Five distinct reliability gaps: (1) millpy-fix reports success without modifying code for a BLOCKING finding; (2) millpy-implement reports success with uncommitted working-tree changes; (3) millpy-review-discussion finalize envelope reports nit_count=0 with [NOTE] findings present; (4) millpy-implement/fix finalize reports worktree junctions (.portals, .wiki) as scope_violations on every run; (5) mill-plan leaves phase as plan-fix-rN after post-approval plan-fix, which mill-go phase gate does not recognize.
+
+## **#014:** Add Go skill package (build, test, comments)
+[golang-skills] [done]
+
+Create a golang/ skill plugin package matching the structure of the existing python/ and csharp/ packages. Should cover at minimum: build/test commands (go-build), comment conventions (go-comments), and testing conventions (go-testing). Implementer thread should study the python/ and csharp/ packages for structure and style before authoring.

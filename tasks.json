@@ -150,7 +150,7 @@
       "id": 14,
       "isolated": false,
       "slug": "golang-skills",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Add Go skill package (build, test, comments)"
     },
     "5": {
