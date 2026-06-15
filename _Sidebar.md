@@ -1,4 +1,3 @@
-- [**#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha [A]](proposal-implement-finalize-session-id.md)
 - [**#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize [A]](proposal-mill-infra-and-path-fixes.md)
 - [**#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling [A]](proposal-review-plan-and-ref-paths.md)
 - [**#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading [A]](proposal-batch-name-and-skill-loading.md)
@@ -20,3 +19,4 @@
 - [**#012:** Fix millpy-review-discussion to write briefs to the task worktree](proposal-review-discussion-brief-path.md)
 - [**#013:** Fix agent-pipeline reliability gaps in finalize/success contract](proposal-agent-pipeline-reliability.md)
 - **#014:** Add Go skill package (build, test, comments)
+- [**#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha](proposal-implement-finalize-session-id.md)

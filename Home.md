@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha [A]
-[implement-finalize-session-id](proposal-implement-finalize-session-id.md) [ready-to-merge]
-
-mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.
-
 ## **#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize [A]
 [mill-infra-and-path-fixes](proposal-mill-infra-and-path-fixes.md) [active]
 
@@ -105,3 +100,8 @@ Five distinct reliability gaps: (1) millpy-fix reports success without modifying
 [golang-skills] [done]
 
 Create a golang/ skill plugin package matching the structure of the existing python/ and csharp/ packages. Should cover at minimum: build/test commands (go-build), comment conventions (go-comments), and testing conventions (go-testing). Implementer thread should study the python/ and csharp/ packages for structure and style before authoring.
+
+## **#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha
+[implement-finalize-session-id](proposal-implement-finalize-session-id.md) [done]
+
+mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.

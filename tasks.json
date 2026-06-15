@@ -216,7 +216,7 @@
       "id": 15,
       "isolated": false,
       "slug": "implement-finalize-session-id",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha"
     }
   }
