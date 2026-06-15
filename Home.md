@@ -8,7 +8,7 @@
 Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).
 
 ## **#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling [A]
-[review-plan-and-ref-paths](proposal-review-plan-and-ref-paths.md) [active]
+[review-plan-and-ref-paths](proposal-review-plan-and-ref-paths.md) [ready-to-merge]
 
 Three plan-review path and validation bugs: (1) the pre-review validator gate (_plan_validate) is silently skipped in agent dispatch mode -- millpy-review-plan.py only runs it in the full stage, but agent mode uses prepare + finalize and the skill doc claims it runs in both (#465); (2) the full-stage validator resolves plan_dir via a wiki-layout resolver that concatenates the slug to the plan_dir, producing slug._mill/plan instead of the real task path (#466); (3) resolve_ref_paths doubles the hub_relative_path prefix when the cwd is already the plan root subfolder, causing every referenced path to 404 in holistic code review (#471).
 
