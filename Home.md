@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize [A]
-[mill-infra-and-path-fixes](proposal-mill-infra-and-path-fixes.md) [ready-to-merge]
-
-Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).
-
 ## **#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading [A]
 [batch-name-and-skill-loading](proposal-batch-name-and-skill-loading.md) [active]
 
@@ -100,6 +95,11 @@ Create a golang/ skill plugin package matching the structure of the existing pyt
 [implement-finalize-session-id](proposal-implement-finalize-session-id.md) [done]
 
 mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.
+
+## **#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize
+[mill-infra-and-path-fixes](proposal-mill-infra-and-path-fixes.md) [done]
+
+Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).
 
 ## **#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling
 [review-plan-and-ref-paths](proposal-review-plan-and-ref-paths.md) [done]
