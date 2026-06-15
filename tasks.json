@@ -216,7 +216,7 @@
       "id": 19,
       "isolated": false,
       "slug": "ghissues-skill-fold-guard",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks"
     }
   }
