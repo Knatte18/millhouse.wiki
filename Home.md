@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading [A]
-[batch-name-and-skill-loading](proposal-batch-name-and-skill-loading.md) [ready-to-merge]
-
-Three distinct gaps in mill-go batch handling: (1) a colon in a batch name creates an NTFS alternate data stream on Windows -- git add fails with did not match any files and the brief content is inaccessible from git history (#454); (2) a slash in a batch name is treated as a directory separator, causing FileNotFoundError in write_brief because the intermediate subdirectory is never created (#456); (3) mill-implementer sub-agents never load language/style skills (golang-comments, code-quality, etc.) because the brief template and agent definition reference no language skills -- Haiku implementers in particular do not self-detect the need to load them, leaving file-level comments, godoc, and other rules silently unenforced (#483).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -100,6 +93,11 @@ Six infrastructure bugs across different components: wiki push fails with no ups
 [review-plan-and-ref-paths](proposal-review-plan-and-ref-paths.md) [done]
 
 Three plan-review path and validation bugs: (1) the pre-review validator gate (_plan_validate) is silently skipped in agent dispatch mode -- millpy-review-plan.py only runs it in the full stage, but agent mode uses prepare + finalize and the skill doc claims it runs in both (#465); (2) the full-stage validator resolves plan_dir via a wiki-layout resolver that concatenates the slug to the plan_dir, producing slug._mill/plan instead of the real task path (#466); (3) resolve_ref_paths doubles the hub_relative_path prefix when the cwd is already the plan root subfolder, causing every referenced path to 404 in holistic code review (#471).
+
+## **#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading
+[batch-name-and-skill-loading](proposal-batch-name-and-skill-loading.md) [done]
+
+Three distinct gaps in mill-go batch handling: (1) a colon in a batch name creates an NTFS alternate data stream on Windows -- git add fails with did not match any files and the brief content is inaccessible from git history (#454); (2) a slash in a batch name is treated as a directory separator, causing FileNotFoundError in write_brief because the intermediate subdirectory is never created (#456); (3) mill-implementer sub-agents never load language/style skills (golang-comments, code-quality, etc.) because the brief template and agent definition reference no language skills -- Haiku implementers in particular do not self-detect the need to load them, leaving file-level comments, godoc, and other rules silently unenforced (#483).
 
 ## **#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks
 [ghissues-skill-fold-guard](proposal-ghissues-skill-fold-guard.md) [done]

@@ -216,7 +216,7 @@
       "id": 18,
       "isolated": false,
       "slug": "batch-name-and-skill-loading",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading"
     }
   }
