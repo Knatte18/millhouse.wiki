@@ -1,3 +1,9 @@
+- [**#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha [A]](proposal-implement-finalize-session-id.md)
+- [**#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize [A]](proposal-mill-infra-and-path-fixes.md)
+- [**#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling [A]](proposal-review-plan-and-ref-paths.md)
+- [**#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading [A]](proposal-batch-name-and-skill-loading.md)
+- [**#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks [A]](proposal-ghissues-skill-fold-guard.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)

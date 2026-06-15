@@ -1,0 +1,14 @@
+- Sources: #457 -- millpy-implement.py: finalize stage rejects --session-id that mill-go SKILL instructs passing
+- Sources: #459 -- millpy-implement.py: finalize stage rejects --session-id that mill-go agent dispatch documents
+- Sources: #460 -- millpy-implement.py finalize: rejects --session-id that mill-go agent-dispatch requires
+- Sources: #461 -- millpy-implement.py: --stage finalize rejects --session-id documented by mill-go Agent dispatch
+- Sources: #463 -- mill-go: millpy-implement.py --stage finalize rejects --session-id that skill instructs passing
+- Sources: #468 -- mill-go/millpy-implement: finalize stage rejects --session-id in Agent-mode dispatch
+- Sources: #472 -- millpy-implement.py finalize rejects --session-id that mill-go SKILL.md tells Builder to pass
+- Sources: #473 -- millpy-implement.py finalize: --session-id and --start-sha flags documented in mill-go but absent from CLI
+- Sources: #474 -- millpy-implement.py finalize rejects --session-id/--start-sha that mill-go agent-dispatch passes
+- Sources: #476 -- millpy-implement.py: --stage finalize rejects --session-id/--start-sha that mill-go instructs
+- Sources: #477 -- millpy-implement: finalize stage rejects --session-id/--start-sha that mill-go SKILL says to pass
+- Sources: #479 -- millpy-implement.py: finalize rejects --session-id/--start-sha
+- Sources: #481 -- millpy-implement.py finalize rejects --session-id that mill-go agent-dispatch passes
+Run gh issue view #N for full detail.

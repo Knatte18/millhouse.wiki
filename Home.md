@@ -1,5 +1,32 @@
 # Tasks
 
+# Layer A
+
+## **#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha [A]
+[implement-finalize-session-id](proposal-implement-finalize-session-id.md)
+
+mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.
+
+## **#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize [A]
+[mill-infra-and-path-fixes](proposal-mill-infra-and-path-fixes.md)
+
+Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).
+
+## **#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling [A]
+[review-plan-and-ref-paths](proposal-review-plan-and-ref-paths.md)
+
+Three plan-review path and validation bugs: (1) the pre-review validator gate (_plan_validate) is silently skipped in agent dispatch mode -- millpy-review-plan.py only runs it in the full stage, but agent mode uses prepare + finalize and the skill doc claims it runs in both (#465); (2) the full-stage validator resolves plan_dir via a wiki-layout resolver that concatenates the slug to the plan_dir, producing slug._mill/plan instead of the real task path (#466); (3) resolve_ref_paths doubles the hub_relative_path prefix when the cwd is already the plan root subfolder, causing every referenced path to 404 in holistic code review (#471).
+
+## **#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading [A]
+[batch-name-and-skill-loading](proposal-batch-name-and-skill-loading.md)
+
+Three distinct gaps in mill-go batch handling: (1) a colon in a batch name creates an NTFS alternate data stream on Windows -- git add fails with did not match any files and the brief content is inaccessible from git history (#454); (2) a slash in a batch name is treated as a directory separator, causing FileNotFoundError in write_brief because the intermediate subdirectory is never created (#456); (3) mill-implementer sub-agents never load language/style skills (golang-comments, code-quality, etc.) because the brief template and agent definition reference no language skills -- Haiku implementers in particular do not self-detect the need to load them, leaving file-level comments, godoc, and other rules silently unenforced (#483).
+
+## **#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks [A]
+[ghissues-skill-fold-guard](proposal-ghissues-skill-fold-guard.md)
+
+The skill locked-phase guard only refuses fold-ins when the target task status is in {active, ready-to-merge, pr-pending}. It does not guard against done or deferred tasks, so the skill may propose appending Sources bullets to tasks that are already shipped or parked -- semantically wrong (a done task work is complete; adding fold-in bullets implies unfinished scope). The guard should also reject done and deferred targets. Issues already fixed and closed belong in the skipped bucket, not as fold-ins.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
