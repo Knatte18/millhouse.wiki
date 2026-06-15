@@ -175,17 +175,6 @@
       "status": null,
       "title": "Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks"
     },
-    "47": {
-      "body": "- Sources: #457 -- millpy-implement.py: finalize stage rejects --session-id that mill-go SKILL instructs passing\n- Sources: #459 -- millpy-implement.py: finalize stage rejects --session-id that mill-go agent dispatch documents\n- Sources: #460 -- millpy-implement.py finalize: rejects --session-id that mill-go agent-dispatch requires\n- Sources: #461 -- millpy-implement.py: --stage finalize rejects --session-id documented by mill-go Agent dispatch\n- Sources: #463 -- mill-go: millpy-implement.py --stage finalize rejects --session-id that skill instructs passing\n- Sources: #468 -- mill-go/millpy-implement: finalize stage rejects --session-id in Agent-mode dispatch\n- Sources: #472 -- millpy-implement.py finalize rejects --session-id that mill-go SKILL.md tells Builder to pass\n- Sources: #473 -- millpy-implement.py finalize: --session-id and --start-sha flags documented in mill-go but absent from CLI\n- Sources: #474 -- millpy-implement.py finalize rejects --session-id/--start-sha that mill-go agent-dispatch passes\n- Sources: #476 -- millpy-implement.py: --stage finalize rejects --session-id/--start-sha that mill-go instructs\n- Sources: #477 -- millpy-implement: finalize stage rejects --session-id/--start-sha that mill-go SKILL says to pass\n- Sources: #479 -- millpy-implement.py: finalize rejects --session-id/--start-sha\n- Sources: #481 -- millpy-implement.py finalize rejects --session-id that mill-go agent-dispatch passes\nRun gh issue view #N for full detail.",
-      "brief": "mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 15,
-      "isolated": false,
-      "slug": "implement-finalize-session-id",
-      "status": "active",
-      "title": "Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha"
-    },
     "48": {
       "body": "- Sources: #462 -- wiki daemon: WikiNotFoundError on set_phase when wiki directory is not a git repo\n- Sources: #467 -- mill-go: terminal cleanliness gate wedges Handoff on unrelated tracked _mill/ tree\n- Sources: #469 -- wiki upsert_task push fails with no upstream branch (bare git push is tracking-dependent)\n- Sources: #470 -- _config.load_config silently ignores repo-layer mill-config.yaml in container (wts) layout\n- Sources: #475 -- _review_common parse_blocking_count divergence warning prints mojibake on Windows console\n- Sources: #482 -- mill-finalize PR cleanup deletes parent tracked _mill/ on stacked task-branches\nRun gh issue view #N for full detail.",
       "brief": "Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).",
@@ -218,6 +207,17 @@
       "slug": "gemini-subscription-billing",
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
+    },
+    "50": {
+      "body": "- Sources: #457 -- millpy-implement.py: finalize stage rejects --session-id that mill-go SKILL instructs passing\n- Sources: #459 -- millpy-implement.py: finalize stage rejects --session-id that mill-go agent dispatch documents\n- Sources: #460 -- millpy-implement.py finalize: rejects --session-id that mill-go agent-dispatch requires\n- Sources: #461 -- millpy-implement.py: --stage finalize rejects --session-id documented by mill-go Agent dispatch\n- Sources: #463 -- mill-go: millpy-implement.py --stage finalize rejects --session-id that skill instructs passing\n- Sources: #468 -- mill-go/millpy-implement: finalize stage rejects --session-id in Agent-mode dispatch\n- Sources: #472 -- millpy-implement.py finalize rejects --session-id that mill-go SKILL.md tells Builder to pass\n- Sources: #473 -- millpy-implement.py finalize: --session-id and --start-sha flags documented in mill-go but absent from CLI\n- Sources: #474 -- millpy-implement.py finalize rejects --session-id/--start-sha that mill-go agent-dispatch passes\n- Sources: #476 -- millpy-implement.py: --stage finalize rejects --session-id/--start-sha that mill-go instructs\n- Sources: #477 -- millpy-implement: finalize stage rejects --session-id/--start-sha that mill-go SKILL says to pass\n- Sources: #479 -- millpy-implement.py: finalize rejects --session-id/--start-sha\n- Sources: #481 -- millpy-implement.py finalize rejects --session-id that mill-go agent-dispatch passes\nRun gh issue view #N for full detail.",
+      "brief": "mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 15,
+      "isolated": false,
+      "slug": "implement-finalize-session-id",
+      "status": "ready-to-merge",
+      "title": "Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha"
     }
   }
 }

@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha [A]
-[implement-finalize-session-id](proposal-implement-finalize-session-id.md) [active]
+[implement-finalize-session-id](proposal-implement-finalize-session-id.md) [ready-to-merge]
 
 mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.
 
