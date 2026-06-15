@@ -164,17 +164,6 @@
       "status": null,
       "title": "Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks"
     },
-    "48": {
-      "body": "- Sources: #462 -- wiki daemon: WikiNotFoundError on set_phase when wiki directory is not a git repo\n- Sources: #467 -- mill-go: terminal cleanliness gate wedges Handoff on unrelated tracked _mill/ tree\n- Sources: #469 -- wiki upsert_task push fails with no upstream branch (bare git push is tracking-dependent)\n- Sources: #470 -- _config.load_config silently ignores repo-layer mill-config.yaml in container (wts) layout\n- Sources: #475 -- _review_common parse_blocking_count divergence warning prints mojibake on Windows console\n- Sources: #482 -- mill-finalize PR cleanup deletes parent tracked _mill/ on stacked task-branches\nRun gh issue view #N for full detail.",
-      "brief": "Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 16,
-      "isolated": false,
-      "slug": "mill-infra-and-path-fixes",
-      "status": "active",
-      "title": "Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize"
-    },
     "5": {
       "body": "# Gemini subscription billing \u2014 background\n\n## Why\n\nMill's `_llm_gemini.py` uses a Gemini API key, which bills per token. The operator already\nhas a Google One AI Premium subscription that includes Gemini Advanced at a flat monthly rate.\nThe official Gemini CLI (`gemini`) authenticates via OAuth against the Google account and draws\nfrom the subscription quota instead of the pay-per-token API. This means every review call via\nMill costs real money even though the subscription is already paid for.\n\n## What needs to happen\n\nInvestigate whether `_llm_gemini.py` can be changed to route calls through the subscription\nquota instead of the API key. Two candidate approaches:\n\n1. **Gemini CLI as subprocess** \u2014 invoke `gemini` CLI and capture output, the way some tools\n   shell out to `claude`. Simplest if the CLI has a non-interactive/pipe mode.\n2. **OAuth-based API access** \u2014 use Google OAuth2 credentials (Application Default Credentials\n   or a service-account-style flow) to call the Gemini REST API under the subscription billing\n   context, if Google exposes that endpoint.\n\nIf neither is feasible (Google may not expose subscription quota to third-party API calls at all),\ndocument the finding and close the task.\n\n## Dependencies / open questions\n\n- Does Google actually allow subscription quota to be consumed via API/CLI calls, or is it\n  strictly limited to the Gemini web/app interface?\n- Does the Gemini CLI support non-interactive stdin/stdout mode suitable for scripting?\n- Is the OAuth flow machine-friendly (refresh tokens, headless auth) or does it require a\n  browser on every run?\n\n## Related\n\n- `plugins/mill/scripts/_llm_gemini.py` \u2014 current implementation using API key\n- `implementer-ollama` task \u2014 parallel effort to add a local/free inference backend\n",
       "brief": "Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key \u2014 or document why it can't be done.",
@@ -218,6 +207,17 @@
       "slug": "review-plan-and-ref-paths",
       "status": "ready-to-merge",
       "title": "Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling"
+    },
+    "53": {
+      "body": "- Sources: #462 -- wiki daemon: WikiNotFoundError on set_phase when wiki directory is not a git repo\n- Sources: #467 -- mill-go: terminal cleanliness gate wedges Handoff on unrelated tracked _mill/ tree\n- Sources: #469 -- wiki upsert_task push fails with no upstream branch (bare git push is tracking-dependent)\n- Sources: #470 -- _config.load_config silently ignores repo-layer mill-config.yaml in container (wts) layout\n- Sources: #475 -- _review_common parse_blocking_count divergence warning prints mojibake on Windows console\n- Sources: #482 -- mill-finalize PR cleanup deletes parent tracked _mill/ on stacked task-branches\nRun gh issue view #N for full detail.",
+      "brief": "Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 16,
+      "isolated": false,
+      "slug": "mill-infra-and-path-fixes",
+      "status": "ready-to-merge",
+      "title": "Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize"
     }
   }
 }
