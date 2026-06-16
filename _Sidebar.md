@@ -1,3 +1,6 @@
+- [**#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup [A]](proposal-mill-external-repo-infra.md)
+- [**#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps [A]](proposal-mill-test-and-implementer-reliability.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
