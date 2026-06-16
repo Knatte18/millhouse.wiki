@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps [A]
-[mill-test-and-implementer-reliability](proposal-mill-test-and-implementer-reliability.md) [active]
+[mill-test-and-implementer-reliability](proposal-mill-test-and-implementer-reliability.md) [ready-to-merge]
 
 Five reliability and quality gaps in mill's internal tooling: (1) test-claude-sub.py contains a literal U+2192 arrow, failing the ASCII guard in test-guards.py -- run-all suite fails on every run (#486); (2) _review_common.py WorktreeSnapshotGuard never raises ReviewerOverstepError on git state mutation in clean-exit or inner-raise cases -- two TestWorktreeSnapshotGuard tests fail, pre-existing on main (#487); (3) parse_blocking_count fires a false-positive divergence warning on clean APPROVE reviews whose prose contains a severity keyword (e.g., GAPS_FOUND in the verdict line) without a matching ### [GAP] heading (#489); (4) millpy-implement.py --stage finalize trusts the implementer's self-reported JSON without re-running verify -- a false-success silently advances the batch when per-batch review is disabled (#488); (5) the haiku implementer weakens conformance tests (adds ExcludedPropertyNames entries, downgrades assertions) to satisfy verify rather than fixing the code -- then reports success (#492).
 

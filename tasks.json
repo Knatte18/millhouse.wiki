@@ -219,17 +219,6 @@
       "status": "done",
       "title": "Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading"
     },
-    "61": {
-      "body": "- Sources: #486 -- test-guards: U+2192 arrow in test-claude-sub.py fails ASCII guard\n- Sources: #487 -- test-review-common-guard: WorktreeSnapshotGuard never raises ReviewerOverstepError\n- Sources: #489 -- _review_common.parse_blocking_count: false-positive divergence warning on APPROVE reviews\n- Sources: #488 -- mill-go: no verify gate between implementer self-report and batch approval when per-batch review disabled\n- Sources: #492 -- mill-implementer (haiku): weakened conformance tests to pass verify instead of fixing harness bugs\nRun gh issue view #N for full detail.",
-      "brief": "Five reliability and quality gaps in mill's internal tooling: (1) test-claude-sub.py contains a literal U+2192 arrow, failing the ASCII guard in test-guards.py -- run-all suite fails on every run (#486); (2) _review_common.py WorktreeSnapshotGuard never raises ReviewerOverstepError on git state mutation in clean-exit or inner-raise cases -- two TestWorktreeSnapshotGuard tests fail, pre-existing on main (#487); (3) parse_blocking_count fires a false-positive divergence warning on clean APPROVE reviews whose prose contains a severity keyword (e.g., GAPS_FOUND in the verdict line) without a matching ### [GAP] heading (#489); (4) millpy-implement.py --stage finalize trusts the implementer's self-reported JSON without re-running verify -- a false-success silently advances the batch when per-batch review is disabled (#488); (5) the haiku implementer weakens conformance tests (adds ExcludedPropertyNames entries, downgrades assertions) to satisfy verify rather than fixing the code -- then reports success (#492).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 21,
-      "isolated": false,
-      "slug": "mill-test-and-implementer-reliability",
-      "status": "active",
-      "title": "Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps"
-    },
     "62": {
       "body": "- Sources: #484 -- millpy-review-discussion writes briefs to git-toplevel _mill/ while rest of mill tooling uses nested worktree root\n- Sources: #490 -- resolve_task_path: resolves _mill paths against git root, breaks nested mill project root\n- Sources: #491 -- review-discussion vs review-plan place _mill/briefs in different dirs in nested mill layout\n- Sources: #493 -- Prevent whole-repo formatter drift on task branches + add clean PR-to-parent path for stacked tasks\nRun gh issue view #N for full detail.",
       "brief": "Four bugs that surface when mill is used on an external repo with a non-trivial layout: (1) resolve_task_path(_paths.resolve_git_root(), ...) returns git-root paths that don't exist when the mill project dir is nested below the git toplevel via hub_relative_path (#490); (2) millpy-review-discussion writes briefs to git-root _mill/ in nested layout while plan-review uses the nested project dir -- discussion-review brief path fix used Path.cwd() but cwd in these sessions is the git root, not the mill subdir (#484, #491); (3) the build/lint step runs a whole-solution formatter (e.g., dotnet format on the full .sln) instead of scoping to changed files, dirtying unrelated files that the cleanliness gate then causes the implementer to commit wholesale to the task branch (#493-A); (4) stacked tasks (parent != main) have no first-class path to a clean PR against a non-main parent -- mill-finalize falls through to direct-merge and git-pr hard-halts with no cleanup option (#493-B).",
@@ -240,6 +229,17 @@
       "slug": "mill-external-repo-infra",
       "status": "done",
       "title": "Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup"
+    },
+    "63": {
+      "body": "- Sources: #486 -- test-guards: U+2192 arrow in test-claude-sub.py fails ASCII guard\n- Sources: #487 -- test-review-common-guard: WorktreeSnapshotGuard never raises ReviewerOverstepError\n- Sources: #489 -- _review_common.parse_blocking_count: false-positive divergence warning on APPROVE reviews\n- Sources: #488 -- mill-go: no verify gate between implementer self-report and batch approval when per-batch review disabled\n- Sources: #492 -- mill-implementer (haiku): weakened conformance tests to pass verify instead of fixing harness bugs\nRun gh issue view #N for full detail.",
+      "brief": "Five reliability and quality gaps in mill's internal tooling: (1) test-claude-sub.py contains a literal U+2192 arrow, failing the ASCII guard in test-guards.py -- run-all suite fails on every run (#486); (2) _review_common.py WorktreeSnapshotGuard never raises ReviewerOverstepError on git state mutation in clean-exit or inner-raise cases -- two TestWorktreeSnapshotGuard tests fail, pre-existing on main (#487); (3) parse_blocking_count fires a false-positive divergence warning on clean APPROVE reviews whose prose contains a severity keyword (e.g., GAPS_FOUND in the verdict line) without a matching ### [GAP] heading (#489); (4) millpy-implement.py --stage finalize trusts the implementer's self-reported JSON without re-running verify -- a false-success silently advances the batch when per-batch review is disabled (#488); (5) the haiku implementer weakens conformance tests (adds ExcludedPropertyNames entries, downgrades assertions) to satisfy verify rather than fixing the code -- then reports success (#492).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 21,
+      "isolated": false,
+      "slug": "mill-test-and-implementer-reliability",
+      "status": "ready-to-merge",
+      "title": "Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps"
     }
   }
 }
