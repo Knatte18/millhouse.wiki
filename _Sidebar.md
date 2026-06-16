@@ -1,4 +1,3 @@
-- [**#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup [A]](proposal-mill-external-repo-infra.md)
 - [**#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps [A]](proposal-mill-test-and-implementer-reliability.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
@@ -22,3 +21,4 @@
 - [**#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling](proposal-review-plan-and-ref-paths.md)
 - [**#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading](proposal-batch-name-and-skill-loading.md)
 - [**#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks](proposal-ghissues-skill-fold-guard.md)
+- [**#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup](proposal-mill-external-repo-infra.md)

@@ -238,7 +238,7 @@
       "id": 20,
       "isolated": false,
       "slug": "mill-external-repo-infra",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup"
     }
   }
