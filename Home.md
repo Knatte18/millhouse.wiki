@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup [A]
-[mill-external-repo-infra](proposal-mill-external-repo-infra.md) [active]
+[mill-external-repo-infra](proposal-mill-external-repo-infra.md) [ready-to-merge]
 
 Four bugs that surface when mill is used on an external repo with a non-trivial layout: (1) resolve_task_path(_paths.resolve_git_root(), ...) returns git-root paths that don't exist when the mill project dir is nested below the git toplevel via hub_relative_path (#490); (2) millpy-review-discussion writes briefs to git-root _mill/ in nested layout while plan-review uses the nested project dir -- discussion-review brief path fix used Path.cwd() but cwd in these sessions is the git root, not the mill subdir (#484, #491); (3) the build/lint step runs a whole-solution formatter (e.g., dotnet format on the full .sln) instead of scoping to changed files, dirtying unrelated files that the cleanliness gate then causes the implementer to commit wholesale to the task branch (#493-A); (4) stacked tasks (parent != main) have no first-class path to a clean PR against a non-main parent -- mill-finalize falls through to direct-merge and git-pr hard-halts with no cleanup option (#493-B).
 
