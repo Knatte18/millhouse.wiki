@@ -260,7 +260,7 @@
       "id": 23,
       "isolated": false,
       "slug": "mill-agent-and-implement-contracts",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes"
     }
   }
