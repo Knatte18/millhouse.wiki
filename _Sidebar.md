@@ -1,3 +1,6 @@
+- [**#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches [A]](proposal-mill-nested-hub-and-skill-sync.md)
+- [**#023:** Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes [A]](proposal-mill-agent-and-implement-contracts.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
