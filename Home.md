@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading [A]
-[mill-junction-and-agent-gaps](proposal-mill-junction-and-agent-gaps.md) [ready-to-merge]
-
-Three bugs: (1) _junction.strip_all_in_worktree scans only the worktree root, misses junctions placed at <worktree>/<hub_relative_path>/ in nested-hub repos -- mill-cleanup reports WorktreeLockedError and leaves live .wiki junctions that wipe wiki/.git on manual rm -rf (#510, confirmed data-loss on 2026-06-17); (2) millpy-merge-in-subagent.py verify-fix and post-verify paths use subprocess.run(..., shell=True) which routes through cmd.exe on Windows and cannot parse the mandated PYTHONPATH= env prefix -- same root cause as the fix already applied to _implementer_common._run_verify_gate in bd35e83c (#508); (3) millpy-review-plan.py --stage finalize requires --round but mill-plan SKILL.md agent-mode dispatch does not document threading it from the prepare envelope -- fix: make finalize auto-discover the round symmetrically with prepare, or add an explicit threading note to the SKILL (#507).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -130,3 +123,8 @@ Six issues where mill code or SKILL.md text assumes a flat layout (worktree_root
 [mill-agent-and-implement-contracts](proposal-mill-agent-and-implement-contracts.md) [done]
 
 Seven bugs and one enhancement spanning agent-mode error handling and implementer/review correctness: (1) no documented recovery when a reviewer/implementer Agent returns a raw API 500 before producing a verdict (#499, #502); (2) haiku implementer reports status:success and echoes the batch-start commit SHA without ever committing edits (#500); (3) millpy-review-discussion finalize reports nit_count=0 despite a [NOTE] finding (#503); (4) VS Code file-watcher follows .portals junctions into every other worktree _mill/ and holds directory handles that prevent git worktree remove after cleanup -- fix: seed files.watcherExclude for .portals/.wiki/.active in .vscode/settings.json (#498); (5) _plan_validate all-files-touched check requires Deletes paths in the overview, contradicting template and SKILL.md which say All Files Touched = Edits union Creates only (#494); (6) holistic fix briefs cite only the specific files the reviewer mentioned rather than sweeping the whole tree for the pattern (#501).
+
+## **#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading
+[mill-junction-and-agent-gaps](proposal-mill-junction-and-agent-gaps.md) [done]
+
+Three bugs: (1) _junction.strip_all_in_worktree scans only the worktree root, misses junctions placed at <worktree>/<hub_relative_path>/ in nested-hub repos -- mill-cleanup reports WorktreeLockedError and leaves live .wiki junctions that wipe wiki/.git on manual rm -rf (#510, confirmed data-loss on 2026-06-17); (2) millpy-merge-in-subagent.py verify-fix and post-verify paths use subprocess.run(..., shell=True) which routes through cmd.exe on Windows and cannot parse the mandated PYTHONPATH= env prefix -- same root cause as the fix already applied to _implementer_common._run_verify_gate in bd35e83c (#508); (3) millpy-review-plan.py --stage finalize requires --round but mill-plan SKILL.md agent-mode dispatch does not document threading it from the prepare envelope -- fix: make finalize auto-discover the round symmetrically with prepare, or add an explicit threading note to the SKILL (#507).

@@ -1,5 +1,3 @@
-- [**#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading [A]](proposal-mill-junction-and-agent-gaps.md)
-
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
@@ -25,3 +23,4 @@
 - [**#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps](proposal-mill-test-and-implementer-reliability.md)
 - [**#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches](proposal-mill-nested-hub-and-skill-sync.md)
 - [**#023:** Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes](proposal-mill-agent-and-implement-contracts.md)
+- [**#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading](proposal-mill-junction-and-agent-gaps.md)
