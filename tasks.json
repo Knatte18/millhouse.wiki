@@ -271,7 +271,7 @@
       "id": 24,
       "isolated": false,
       "slug": "mill-junction-and-agent-gaps",
-      "status": null,
+      "status": "active",
       "title": "Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading"
     }
   }
