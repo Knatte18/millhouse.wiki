@@ -260,7 +260,7 @@
       "id": 22,
       "isolated": false,
       "slug": "mill-nested-hub-and-skill-sync",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches"
     }
   }

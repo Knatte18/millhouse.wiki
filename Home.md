@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches [A]
-[mill-nested-hub-and-skill-sync](proposal-mill-nested-hub-and-skill-sync.md) [ready-to-merge]
-
-Six issues where mill code or SKILL.md text assumes a flat layout (worktree_root == git_root) or references a Python helper that was renamed/removed in the shipped plugin. Fixes span: mill-merge path setup and parent-branch status.md deletion (#497, #506); holistic crash-recovery hardcoding git_root/_mill (#496); plan-validate resolving paths from cwd instead of the mill-project root (#495); and two reports that mill-go step 2b documents _cleanliness.revert_out_of_scope_drift which does not exist -- the actual API is compute_new_dirt / compute_scope_violations (#504, #505).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -120,6 +113,11 @@ Four bugs that surface when mill is used on an external repo with a non-trivial 
 [mill-test-and-implementer-reliability](proposal-mill-test-and-implementer-reliability.md) [done]
 
 Five reliability and quality gaps in mill's internal tooling: (1) test-claude-sub.py contains a literal U+2192 arrow, failing the ASCII guard in test-guards.py -- run-all suite fails on every run (#486); (2) _review_common.py WorktreeSnapshotGuard never raises ReviewerOverstepError on git state mutation in clean-exit or inner-raise cases -- two TestWorktreeSnapshotGuard tests fail, pre-existing on main (#487); (3) parse_blocking_count fires a false-positive divergence warning on clean APPROVE reviews whose prose contains a severity keyword (e.g., GAPS_FOUND in the verdict line) without a matching ### [GAP] heading (#489); (4) millpy-implement.py --stage finalize trusts the implementer's self-reported JSON without re-running verify -- a false-success silently advances the batch when per-batch review is disabled (#488); (5) the haiku implementer weakens conformance tests (adds ExcludedPropertyNames entries, downgrades assertions) to satisfy verify rather than fixing the code -- then reports success (#492).
+
+## **#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches
+[mill-nested-hub-and-skill-sync](proposal-mill-nested-hub-and-skill-sync.md) [done]
+
+Six issues where mill code or SKILL.md text assumes a flat layout (worktree_root == git_root) or references a Python helper that was renamed/removed in the shipped plugin. Fixes span: mill-merge path setup and parent-branch status.md deletion (#497, #506); holistic crash-recovery hardcoding git_root/_mill (#496); plan-validate resolving paths from cwd instead of the mill-project root (#495); and two reports that mill-go step 2b documents _cleanliness.revert_out_of_scope_drift which does not exist -- the actual API is compute_new_dirt / compute_scope_violations (#504, #505).
 
 ## **#023:** Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes
 [mill-agent-and-implement-contracts](proposal-mill-agent-and-implement-contracts.md) [done]

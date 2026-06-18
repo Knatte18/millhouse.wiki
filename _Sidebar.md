@@ -1,5 +1,3 @@
-- [**#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches [A]](proposal-mill-nested-hub-and-skill-sync.md)
-
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
@@ -23,4 +21,5 @@
 - [**#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks](proposal-ghissues-skill-fold-guard.md)
 - [**#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup](proposal-mill-external-repo-infra.md)
 - [**#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps](proposal-mill-test-and-implementer-reliability.md)
+- [**#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches](proposal-mill-nested-hub-and-skill-sync.md)
 - [**#023:** Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes](proposal-mill-agent-and-implement-contracts.md)
