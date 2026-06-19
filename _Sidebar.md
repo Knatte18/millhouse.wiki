@@ -1,3 +1,5 @@
+- [**#025:** Fix config unknown-key warning on git namespace and commit _mill/briefs/ after dispatch [A]](proposal-mill-config-and-brief-gaps.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
