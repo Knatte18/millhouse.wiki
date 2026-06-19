@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#025:** Fix config unknown-key warning on git namespace and commit _mill/briefs/ after dispatch [A]
-[mill-config-and-brief-gaps](proposal-mill-config-and-brief-gaps.md)
+[mill-config-and-brief-gaps](proposal-mill-config-and-brief-gaps.md) [active]
 
 Two small gaps: (1) _mill/briefs/ files (agent prompts and .out responses written by prepare/finalize dispatch stages) are no longer gitignored (track-task-briefs removed the .gitignore line) but the dispatch flow never runs git add on them -- they sit untracked and are lost on mill-cleanup. Fix: add a brief-commit step in the finalize path of each dispatch CLI (millpy-implement.py, millpy-review-{plan,code,discussion}.py, millpy-fix.py). (2) _config.py validator fires [config] unknown key: git (in merged config) on every config load even though git.parent-branch is a valid key consumed by the git-pr skill -- the git namespace is simply not registered in the schema. Fix: register git as a known top-level namespace (#511).
 

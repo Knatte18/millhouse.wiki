@@ -282,7 +282,7 @@
       "id": 25,
       "isolated": false,
       "slug": "mill-config-and-brief-gaps",
-      "status": null,
+      "status": "active",
       "title": "Fix config unknown-key warning on git namespace and commit _mill/briefs/ after dispatch"
     }
   }
