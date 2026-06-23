@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts [A]
-[mill-implementer-and-dispatch-quality](proposal-mill-implementer-and-dispatch-quality.md)
+[mill-implementer-and-dispatch-quality](proposal-mill-implementer-and-dispatch-quality.md) [active]
 
 Six issues in the agent-dispatch implementer pipeline: (1) two overlapping reports that stage CLIs crash with a raw ValueError when invoked from git-root cwd instead of the task hub dir on nested-hub repos -- fix: resolve hub cwd-independently from config (#514, #520); (2) mill-implementer subagent self-terminates after the first per-card commit and omits the required JSON report, forcing multiple Builder re-dispatches (#521); (3) implementer reports success while leaving in-scope files uncommitted, which the cleanliness gate then blocks (#516); (4) haiku implementer violates plan shared-decisions and equivalence guardrail (added git remote set-url, silently dropped tests) but reports success because verify is green (#519); (5) add a one-line note to mill:workflow that harness file-memory (memory/ dir) is ephemeral in task worktrees and lost on mill-cleanup -- durable notes belong in CLAUDE.md or _codeguide/ (#522).
 
