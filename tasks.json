@@ -304,7 +304,7 @@
       "id": 26,
       "isolated": false,
       "slug": "mill-implementer-and-dispatch-quality",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts"
     }
   }

@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts [A]
-[mill-implementer-and-dispatch-quality](proposal-mill-implementer-and-dispatch-quality.md) [ready-to-merge]
-
-Six issues in the agent-dispatch implementer pipeline: (1) two overlapping reports that stage CLIs crash with a raw ValueError when invoked from git-root cwd instead of the task hub dir on nested-hub repos -- fix: resolve hub cwd-independently from config (#514, #520); (2) mill-implementer subagent self-terminates after the first per-card commit and omits the required JSON report, forcing multiple Builder re-dispatches (#521); (3) implementer reports success while leaving in-scope files uncommitted, which the cleanliness gate then blocks (#516); (4) haiku implementer violates plan shared-decisions and equivalence guardrail (added git remote set-url, silently dropped tests) but reports success because verify is green (#519); (5) add a one-line note to mill:workflow that harness file-memory (memory/ dir) is ephemeral in task worktrees and lost on mill-cleanup -- durable notes belong in CLAUDE.md or _codeguide/ (#522).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -140,6 +133,11 @@ Three bugs: (1) _junction.strip_all_in_worktree scans only the worktree root, mi
 [mill-config-and-brief-gaps](proposal-mill-config-and-brief-gaps.md) [done]
 
 Two small gaps: (1) _mill/briefs/ files (agent prompts and .out responses written by prepare/finalize dispatch stages) are no longer gitignored (track-task-briefs removed the .gitignore line) but the dispatch flow never runs git add on them -- they sit untracked and are lost on mill-cleanup. Fix: add a brief-commit step in the finalize path of each dispatch CLI (millpy-implement.py, millpy-review-{plan,code,discussion}.py, millpy-fix.py). (2) _config.py validator fires [config] unknown key: git (in merged config) on every config load even though git.parent-branch is a valid key consumed by the git-pr skill -- the git namespace is simply not registered in the schema. Fix: register git as a known top-level namespace (#511).
+
+## **#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts
+[mill-implementer-and-dispatch-quality](proposal-mill-implementer-and-dispatch-quality.md) [done]
+
+Six issues in the agent-dispatch implementer pipeline: (1) two overlapping reports that stage CLIs crash with a raw ValueError when invoked from git-root cwd instead of the task hub dir on nested-hub repos -- fix: resolve hub cwd-independently from config (#514, #520); (2) mill-implementer subagent self-terminates after the first per-card commit and omits the required JSON report, forcing multiple Builder re-dispatches (#521); (3) implementer reports success while leaving in-scope files uncommitted, which the cleanliness gate then blocks (#516); (4) haiku implementer violates plan shared-decisions and equivalence guardrail (added git remote set-url, silently dropped tests) but reports success because verify is green (#519); (5) add a one-line note to mill:workflow that harness file-memory (memory/ dir) is ephemeral in task worktrees and lost on mill-cleanup -- durable notes belong in CLAUDE.md or _codeguide/ (#522).
 
 ## **#027:** Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling
 [mill-review-and-verify-quality](proposal-mill-review-and-verify-quality.md) [done]
