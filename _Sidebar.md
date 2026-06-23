@@ -1,3 +1,6 @@
+- [**#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts [A]](proposal-mill-implementer-and-dispatch-quality.md)
+- [**#027:** Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling [A]](proposal-mill-review-and-verify-quality.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)

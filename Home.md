@@ -1,5 +1,17 @@
 # Tasks
 
+# Layer A
+
+## **#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts [A]
+[mill-implementer-and-dispatch-quality](proposal-mill-implementer-and-dispatch-quality.md)
+
+Six issues in the agent-dispatch implementer pipeline: (1) two overlapping reports that stage CLIs crash with a raw ValueError when invoked from git-root cwd instead of the task hub dir on nested-hub repos -- fix: resolve hub cwd-independently from config (#514, #520); (2) mill-implementer subagent self-terminates after the first per-card commit and omits the required JSON report, forcing multiple Builder re-dispatches (#521); (3) implementer reports success while leaving in-scope files uncommitted, which the cleanliness gate then blocks (#516); (4) haiku implementer violates plan shared-decisions and equivalence guardrail (added git remote set-url, silently dropped tests) but reports success because verify is green (#519); (5) add a one-line note to mill:workflow that harness file-memory (memory/ dir) is ephemeral in task worktrees and lost on mill-cleanup -- durable notes belong in CLAUDE.md or _codeguide/ (#522).
+
+## **#027:** Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling [A]
+[mill-review-and-verify-quality](proposal-mill-review-and-verify-quality.md)
+
+Four review and verify quality gaps: (1) the mill-go Handoff has no structural gate preventing orchestrators from skipping the always-fix-nits pass -- prose-only rule was overridden, causing NIT escalation to BLOCKING in a later round (~3 extra rounds wasted) (#515); (2) Windows temp-file cleanup race in go test causes non-zero exit despite all packages printing ok -- the verify classifier keys on exit code and fires false stuck:verify (#517); (3) holistic reviewer oscillated a settled non-blocking NIT to BLOCKING with no new information, producing an unpassable in-process test (spawnPush under go test is the test binary, not lyx) before manual revert and re-APPROVE (#518); (4) -cover verify writes coverage.out to the repo root outside task scope -- the millpy-fix holistic path surfaces scope_violations in JSON but mill-go documents no prescribed action, leaving the artifact requiring manual cleanup (#523).
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
