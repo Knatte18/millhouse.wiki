@@ -304,7 +304,7 @@
       "id": 27,
       "isolated": false,
       "slug": "mill-review-and-verify-quality",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling"
     }
   }

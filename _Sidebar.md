@@ -1,5 +1,4 @@
 - [**#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts [A]](proposal-mill-implementer-and-dispatch-quality.md)
-- [**#027:** Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling [A]](proposal-mill-review-and-verify-quality.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
@@ -28,3 +27,4 @@
 - [**#023:** Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes](proposal-mill-agent-and-implement-contracts.md)
 - [**#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading](proposal-mill-junction-and-agent-gaps.md)
 - [**#025:** Fix config unknown-key warning on git namespace and commit _mill/briefs/ after dispatch](proposal-mill-config-and-brief-gaps.md)
+- [**#027:** Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling](proposal-mill-review-and-verify-quality.md)
