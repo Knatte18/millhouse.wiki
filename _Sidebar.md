@@ -1,3 +1,6 @@
+- [**#028:** Fix pre-existing unit-test failures, CRLF cleanliness false-positive, and review false-BLOCKING on Go [A]](proposal-mill-unit-test-and-signal-accuracy.md)
+- [**#029:** Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation [A]](proposal-mill-spawn-and-workflow-integrity.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)

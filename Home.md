@@ -1,5 +1,17 @@
 # Tasks
 
+# Layer A
+
+## **#028:** Fix pre-existing unit-test failures, CRLF cleanliness false-positive, and review false-BLOCKING on Go [A]
+[mill-unit-test-and-signal-accuracy](proposal-mill-unit-test-and-signal-accuracy.md)
+
+Seven test-suite and false-positive signal bugs: four pre-existing unit-test failures on main -- constant rev-parse HEAD mock trips the no-content-commit guard in test-millpy-fix and test-agent-mode-dispatch (#525), holistic review brief resolves to hub_root instead of task dir in test-review-cli (#526), reviewer-overstep guard fires on benign fast-forward HEAD movement in test-review-guard (#527), review-plan/review-discussion finalize do not enforce --round in test-review-finalize (#528); _warn_if_prose_diverges in _review_common overcounts NITs by matching the substring in prose bodies, producing spurious divergence warnings on valid reviews (#524); revert_out_of_scope_drift uses git status --short which reports CRLF-normalized files as M-status on Windows, causing false cleanliness-gate blocks (#533); plan-reviewer demands PYTHONPATH= verify prefix on Go/C# projects where CLAUDE.md explicitly limits the requirement to Python-only (#536).
+
+## **#029:** Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation [A]
+[mill-spawn-and-workflow-integrity](proposal-mill-spawn-and-workflow-integrity.md)
+
+Six workflow integrity and lifecycle gaps: mill-abandon and mill-cleanup leave origin/<slug> on the remote, blocking re-spawn with non-fast-forward; the multi-select spawn picker can claim tasks the user never selected (#543); [s] spawn-ready status referenced in mill-groom and millpy-spawn/claim CLI help is not recognised as pickable in spawn/claim code, making marked tasks silently unspawnable (#544); mill-go SKILL.md states the Agent tool is synchronous but in practice it returns asynchronously via task-notification (#537); merge-in-subagent conflict resolution picks one branch wholesale when each side edits non-overlapping parts of the same region, silently discarding the other side (#540); per-batch verify never re-runs earlier batches after a shared test-helper is edited, allowing cross-package regressions to slip through undetected (#541); implementer brief does not require verifying a pre-existing failure claim against the parent branch before emitting stuck:verify, letting in-task regressions be mislabeled as pre-existing (#542).
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
