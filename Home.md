@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#028:** Fix pre-existing unit-test failures, CRLF cleanliness false-positive, and review false-BLOCKING on Go [A]
-[mill-unit-test-and-signal-accuracy](proposal-mill-unit-test-and-signal-accuracy.md) [ready-to-merge]
-
-Seven test-suite and false-positive signal bugs: four pre-existing unit-test failures on main -- constant rev-parse HEAD mock trips the no-content-commit guard in test-millpy-fix and test-agent-mode-dispatch (#525), holistic review brief resolves to hub_root instead of task dir in test-review-cli (#526), reviewer-overstep guard fires on benign fast-forward HEAD movement in test-review-guard (#527), review-plan/review-discussion finalize do not enforce --round in test-review-finalize (#528); _warn_if_prose_diverges in _review_common overcounts NITs by matching the substring in prose bodies, producing spurious divergence warnings on valid reviews (#524); revert_out_of_scope_drift uses git status --short which reports CRLF-normalized files as M-status on Windows, causing false cleanliness-gate blocks (#533); plan-reviewer demands PYTHONPATH= verify prefix on Go/C# projects where CLAUDE.md explicitly limits the requirement to Python-only (#536).
-
 ## **#029:** Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation [A]
 [mill-spawn-and-workflow-integrity](proposal-mill-spawn-and-workflow-integrity.md) [active]
 
@@ -155,3 +150,8 @@ Six issues in the agent-dispatch implementer pipeline: (1) two overlapping repor
 [mill-review-and-verify-quality](proposal-mill-review-and-verify-quality.md) [done]
 
 Four review and verify quality gaps: (1) the mill-go Handoff has no structural gate preventing orchestrators from skipping the always-fix-nits pass -- prose-only rule was overridden, causing NIT escalation to BLOCKING in a later round (~3 extra rounds wasted) (#515); (2) Windows temp-file cleanup race in go test causes non-zero exit despite all packages printing ok -- the verify classifier keys on exit code and fires false stuck:verify (#517); (3) holistic reviewer oscillated a settled non-blocking NIT to BLOCKING with no new information, producing an unpassable in-process test (spawnPush under go test is the test binary, not lyx) before manual revert and re-APPROVE (#518); (4) -cover verify writes coverage.out to the repo root outside task scope -- the millpy-fix holistic path surfaces scope_violations in JSON but mill-go documents no prescribed action, leaving the artifact requiring manual cleanup (#523).
+
+## **#028:** Fix pre-existing unit-test failures, CRLF cleanliness false-positive, and review false-BLOCKING on Go
+[mill-unit-test-and-signal-accuracy](proposal-mill-unit-test-and-signal-accuracy.md) [done]
+
+Seven test-suite and false-positive signal bugs: four pre-existing unit-test failures on main -- constant rev-parse HEAD mock trips the no-content-commit guard in test-millpy-fix and test-agent-mode-dispatch (#525), holistic review brief resolves to hub_root instead of task dir in test-review-cli (#526), reviewer-overstep guard fires on benign fast-forward HEAD movement in test-review-guard (#527), review-plan/review-discussion finalize do not enforce --round in test-review-finalize (#528); _warn_if_prose_diverges in _review_common overcounts NITs by matching the substring in prose bodies, producing spurious divergence warnings on valid reviews (#524); revert_out_of_scope_drift uses git status --short which reports CRLF-normalized files as M-status on Windows, causing false cleanliness-gate blocks (#533); plan-reviewer demands PYTHONPATH= verify prefix on Go/C# projects where CLAUDE.md explicitly limits the requirement to Python-only (#536).
