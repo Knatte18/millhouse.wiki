@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#029:** Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation [A]
-[mill-spawn-and-workflow-integrity](proposal-mill-spawn-and-workflow-integrity.md) [active]
+[mill-spawn-and-workflow-integrity](proposal-mill-spawn-and-workflow-integrity.md) [ready-to-merge]
 
 Six workflow integrity and lifecycle gaps: mill-abandon and mill-cleanup leave origin/<slug> on the remote, blocking re-spawn with non-fast-forward; the multi-select spawn picker can claim tasks the user never selected (#543); [s] spawn-ready status referenced in mill-groom and millpy-spawn/claim CLI help is not recognised as pickable in spawn/claim code, making marked tasks silently unspawnable (#544); mill-go SKILL.md states the Agent tool is synchronous but in practice it returns asynchronously via task-notification (#537); merge-in-subagent conflict resolution picks one branch wholesale when each side edits non-overlapping parts of the same region, silently discarding the other side (#540); per-batch verify never re-runs earlier batches after a shared test-helper is edited, allowing cross-package regressions to slip through undetected (#541); implementer brief does not require verifying a pre-existing failure claim against the parent branch before emitting stuck:verify, letting in-task regressions be mislabeled as pre-existing (#542).
 
