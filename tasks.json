@@ -326,7 +326,7 @@
       "id": 29,
       "isolated": false,
       "slug": "mill-spawn-and-workflow-integrity",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation"
     }
   }
