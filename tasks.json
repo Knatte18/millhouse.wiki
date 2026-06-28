@@ -359,7 +359,7 @@
       "id": 31,
       "isolated": false,
       "slug": "mill-verify-and-layout-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate"
     }
   }
