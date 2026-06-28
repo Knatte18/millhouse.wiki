@@ -8,7 +8,7 @@
 Five verify and layout bugs: (1) millpy-review-code --stage finalize counts blocking_count/nit_count by scanning for markdown headings, missing findings when the reviewer emits a YAML findings: list -- verdict parses correctly but counts are 0, breaking any skill that gates on count (#552); (2) millpy-review-discussion --stage prepare writes brief_path under git-root _mill/briefs/ instead of the project root (resolve_hub_path) in nested-hub layouts -- the brief never lands where the Handoff expects it (#553); (3) millpy-implement --stage finalize re-runs batch verify from hub cwd but the plan uses git-root-relative paths; the implementer agent adapts its cwd while the deterministic finalize does not, producing MSB1009 false stuck:verify (#554); (4) repeated dotnet test verify runs leak orphaned testhost/build-server processes on Windows that hold file locks, making subsequent verify runs false-fail with locked transient errors (#556); (5) mill-go has no repo-wide test gate before marking done -- holistic review can APPROVE while go test ./... is red, because per-batch verify scopes miss packages outside the touched paths (#561).
 
 ## **#032:** Generalize mill-ghissues-to-tasks to fetch issues from a parameterized source repo [A]
-[mill-ghissues-repo-param](proposal-mill-ghissues-repo-param.md)
+[mill-ghissues-repo-param](proposal-mill-ghissues-repo-param.md) [active]
 
 mill-ghissues-to-tasks currently fetches issues from the active repo own origin. The LoomYard dogfood loop needs to pull issues from Knatte18/loomyard into the lyx mill-wiki via the same skill. Parameterize the source GitHub repo via a flag and/or mill config key, defaulting to the active repo own origin when unspecified; keep the existing fold-into-wiki write target unchanged.
 
