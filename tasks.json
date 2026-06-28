@@ -328,6 +328,28 @@
       "slug": "mill-spawn-and-workflow-integrity",
       "status": "done",
       "title": "Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation"
+    },
+    "82": {
+      "body": "- Sources: #545 -- mill-go agent-mode: implementer can stop mid-batch with no JSON report, needs resume path\n- Sources: #548 -- millpy-implement finalize: false transient stuck when cards share a commit or on fresh retry of a partial batch\n- Sources: #549 -- mill-implementer: subagent stops without final JSON report when cards share files (one-commit-per-card deliberation)\n- Sources: #557 -- millpy-implement finalize: success accepted with commit_sha==start_sha (no code committed), batch reverted+approved empty\n- Sources: #560 -- mill-go agent-dispatch: implementer subagent stops mid-batch without JSON report, forcing escalation\nRun 'gh issue view #N' for full detail.",
+      "brief": "Five implementer-finalize and mid-batch reliability bugs: (1) when a sub-agent implementer stops mid-batch with a non-error, non-JSON message (clean turn exhaustion), mill-go dispatches stuck-logic instead of re-prompting the same agent session to continue -- the skill needs a documented resume-on-clean-mid-work-stop path (#545, #560, two separate occurrences confirming fix did not land); (2) the commits-vs-cards guard in millpy-implement --stage finalize fires a false stuck:transient for legitimate shared-file cards (two cards editing the same file produce one commit, failing the commits >= cards check) and always fails on fresh retry because prepare resets start_sha to current HEAD, counting retry commits against the full card count (#548); (3) implementer sub-agent deliberates one-commit-per-card rules for shared-file cards, exhausts turn budget debating whether to make an empty commit, and stops without the required final JSON report -- brief needs explicit guidance: one combined commit is acceptable for cards that touch the same file, never create empty commits (#549); (4) millpy-implement --stage finalize accepts a success report whose commit_sha equals the batch-start start_sha, meaning the implementer ran verify in-tree without ever committing -- the cleanliness gate then reverts the uncommitted work as out-of-scope drift, and the batch is approved empty (#557).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 30,
+      "isolated": false,
+      "slug": "mill-implement-finalize-gaps",
+      "status": null,
+      "title": "Fix implement finalize correctness: mid-batch stop recovery, commit-count guard, and empty-commit detection"
+    },
+    "83": {
+      "body": "- Sources: #552 -- millpy-review-code finalize: blocking_count/nit_count=0 for YAML findings-list review format\n- Sources: #553 -- discussion-review CLI writes brief to git-root _mill/briefs in nested layouts (should use project root)\n- Sources: #554 -- millpy-implement: finalize-stage verify runs from hub cwd, not git-root (MSB1009 false-negative)\n- Sources: #556 -- Implementer dotnet test verify leaves orphaned testhost/dotnet processes that lock files for later runs\n- Sources: #561 -- mill-go marks task done while full go test ./... is red (no repo-wide test gate)\nRun 'gh issue view #N' for full detail.",
+      "brief": "Five verify and layout bugs: (1) millpy-review-code --stage finalize counts blocking_count/nit_count by scanning for markdown headings, missing findings when the reviewer emits a YAML findings: list -- verdict parses correctly but counts are 0, breaking any skill that gates on count (#552); (2) millpy-review-discussion --stage prepare writes brief_path under git-root _mill/briefs/ instead of the project root (resolve_hub_path) in nested-hub layouts -- the brief never lands where the Handoff expects it (#553); (3) millpy-implement --stage finalize re-runs batch verify from hub cwd but the plan uses git-root-relative paths; the implementer agent adapts its cwd while the deterministic finalize does not, producing MSB1009 false stuck:verify (#554); (4) repeated dotnet test verify runs leak orphaned testhost/build-server processes on Windows that hold file locks, making subsequent verify runs false-fail with locked transient errors (#556); (5) mill-go has no repo-wide test gate before marking done -- holistic review can APPROVE while go test ./... is red, because per-batch verify scopes miss packages outside the touched paths (#561).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 31,
+      "isolated": false,
+      "slug": "mill-verify-and-layout-gaps",
+      "status": null,
+      "title": "Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate"
     }
   }
 }

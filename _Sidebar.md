@@ -1,3 +1,6 @@
+- [**#030:** Fix implement finalize correctness: mid-batch stop recovery, commit-count guard, and empty-commit detection [A]](proposal-mill-implement-finalize-gaps.md)
+- [**#031:** Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate [A]](proposal-mill-verify-and-layout-gaps.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
