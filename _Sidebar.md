@@ -1,4 +1,5 @@
 - [**#031:** Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate [A]](proposal-mill-verify-and-layout-gaps.md)
+- [**#032:** Generalize mill-ghissues-to-tasks to fetch issues from a parameterized source repo [A]](proposal-mill-ghissues-repo-param.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
