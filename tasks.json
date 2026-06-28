@@ -348,7 +348,7 @@
       "id": 30,
       "isolated": false,
       "slug": "mill-implement-finalize-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix implement finalize correctness: mid-batch stop recovery, commit-count guard, and empty-commit detection"
     }
   }
