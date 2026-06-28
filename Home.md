@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#032:** Generalize mill-ghissues-to-tasks to fetch issues from a parameterized source repo [A]
-[mill-ghissues-repo-param](proposal-mill-ghissues-repo-param.md) [active]
+[mill-ghissues-repo-param](proposal-mill-ghissues-repo-param.md)
 
 mill-ghissues-to-tasks currently fetches issues from the active repo own origin. The LoomYard dogfood loop needs to pull issues from Knatte18/loomyard into the lyx mill-wiki via the same skill. Parameterize the source GitHub repo via a flag and/or mill config key, defaulting to the active repo own origin when unspecified; keep the existing fold-into-wiki write target unchanged.
 
