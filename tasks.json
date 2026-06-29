@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "68": {
-      "body": "- Sources: #495 -- millpy-review-plan: misleading non-existent-path validator errors when cwd is not the nested mill-project root\n- Sources: #496 -- mill-go: holistic crash-recovery helper uses git_root/_mill, breaks subfolder hubs\n- Sources: #497 -- mill-merge: subfolder-hub path bug + cleanup-commit deletes parent branch _mill/status.md\n- Sources: #504 -- mill-go: step 2b calls _cleanliness.revert_out_of_scope_drift which is absent in 2.0.0 (loomyard)\n- Sources: #505 -- mill-go: cleanliness gate calls _cleanliness.revert_out_of_scope_drift which is absent in installed plugin (NORCE)\n- Sources: #506 -- mill-merge: Path Setup assumes _mill/ at git root, breaks on nested hub (resolve_task_path(git_root))\nRun gh issue view #N for full detail.",
-      "brief": "Six issues where mill code or SKILL.md text assumes a flat layout (worktree_root == git_root) or references a Python helper that was renamed/removed in the shipped plugin. Fixes span: mill-merge path setup and parent-branch status.md deletion (#497, #506); holistic crash-recovery hardcoding git_root/_mill (#496); plan-validate resolving paths from cwd instead of the mill-project root (#495); and two reports that mill-go step 2b documents _cleanliness.revert_out_of_scope_drift which does not exist -- the actual API is compute_new_dirt / compute_scope_violations (#504, #505).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 22,
-      "isolated": false,
-      "slug": "mill-nested-hub-and-skill-sync",
-      "status": "done",
-      "title": "Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches"
-    },
     "69": {
       "body": "- Sources: #507 -- millpy-review-plan finalize requires --round but mill-plan SKILL omits threading it\n- Sources: #508 -- verify gate: shell=True breaks POSIX PYTHONPATH= verify on Windows (millpy-merge-in-subagent.py)\n- Sources: #510 -- mill-cleanup: strip_all_in_worktree misses nested junctions, leaving live .wiki junction on teardown\nRun gh issue view #N for full detail.",
       "brief": "Three bugs: (1) _junction.strip_all_in_worktree scans only the worktree root, misses junctions placed at <worktree>/<hub_relative_path>/ in nested-hub repos -- mill-cleanup reports WorktreeLockedError and leaves live .wiki junctions that wipe wiki/.git on manual rm -rf (#510, confirmed data-loss on 2026-06-17); (2) millpy-merge-in-subagent.py verify-fix and post-verify paths use subprocess.run(..., shell=True) which routes through cmd.exe on Windows and cannot parse the mandated PYTHONPATH= env prefix -- same root cause as the fix already applied to _implementer_common._run_verify_gate in bd35e83c (#508); (3) millpy-review-plan.py --stage finalize requires --round but mill-plan SKILL.md agent-mode dispatch does not document threading it from the prepare envelope -- fix: make finalize auto-discover the round symmetrically with prepare, or add an explicit threading note to the SKILL (#507).",

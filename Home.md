@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches
-[mill-nested-hub-and-skill-sync](proposal-mill-nested-hub-and-skill-sync.md) [done]
-
-Six issues where mill code or SKILL.md text assumes a flat layout (worktree_root == git_root) or references a Python helper that was renamed/removed in the shipped plugin. Fixes span: mill-merge path setup and parent-branch status.md deletion (#497, #506); holistic crash-recovery hardcoding git_root/_mill (#496); plan-validate resolving paths from cwd instead of the mill-project root (#495); and two reports that mill-go step 2b documents _cleanliness.revert_out_of_scope_drift which does not exist -- the actual API is compute_new_dirt / compute_scope_violations (#504, #505).
-
 ## **#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading
 [mill-junction-and-agent-gaps](proposal-mill-junction-and-agent-gaps.md) [done]
 
