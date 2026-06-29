@@ -9,7 +9,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#028:** Fix pre-existing unit-test failures, CRLF cleanliness false-positive, and review false-BLOCKING on Go](proposal-mill-unit-test-and-signal-accuracy.md)
 - [**#029:** Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation](proposal-mill-spawn-and-workflow-integrity.md)
 - [**#030:** Fix implement finalize correctness: mid-batch stop recovery, commit-count guard, and empty-commit detection](proposal-mill-implement-finalize-gaps.md)
 - [**#031:** Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate](proposal-mill-verify-and-layout-gaps.md)

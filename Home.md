@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#028:** Fix pre-existing unit-test failures, CRLF cleanliness false-positive, and review false-BLOCKING on Go
-[mill-unit-test-and-signal-accuracy](proposal-mill-unit-test-and-signal-accuracy.md) [done]
-
-Seven test-suite and false-positive signal bugs: four pre-existing unit-test failures on main -- constant rev-parse HEAD mock trips the no-content-commit guard in test-millpy-fix and test-agent-mode-dispatch (#525), holistic review brief resolves to hub_root instead of task dir in test-review-cli (#526), reviewer-overstep guard fires on benign fast-forward HEAD movement in test-review-guard (#527), review-plan/review-discussion finalize do not enforce --round in test-review-finalize (#528); _warn_if_prose_diverges in _review_common overcounts NITs by matching the substring in prose bodies, producing spurious divergence warnings on valid reviews (#524); revert_out_of_scope_drift uses git status --short which reports CRLF-normalized files as M-status on Windows, causing false cleanliness-gate blocks (#533); plan-reviewer demands PYTHONPATH= verify prefix on Go/C# projects where CLAUDE.md explicitly limits the requirement to Python-only (#536).
-
 ## **#029:** Fix spawn lifecycle integrity, agent-mode async assumption, merge-in conflicts, and pre-existing failure validation
 [mill-spawn-and-workflow-integrity](proposal-mill-spawn-and-workflow-integrity.md) [done]
 
