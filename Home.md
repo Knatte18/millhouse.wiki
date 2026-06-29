@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type
-[agent-dispatch-namespace-fix](proposal-agent-dispatch-namespace-fix.md) [done]
-
-Every prepare stage (millpy-implement.py, millpy-review-code.py, millpy-review-plan.py, millpy-review-discussion.py, millpy-fix.py) emits a bare subagent_type (mill-implementer / mill-reviewer). The Agent tool only resolves the plugin-namespaced form (mill:mill-implementer / mill:mill-reviewer) and rejects the bare name. All recent mill-go agent-mode sessions hit this on every dispatch; the workaround is to manually prepend mill:. Also update mill-go SKILL.md Agent-mode dispatch section to require the description parameter.
-
 ## **#013:** Fix agent-pipeline reliability gaps in finalize/success contract
 [agent-pipeline-reliability](proposal-agent-pipeline-reliability.md) [done]
 
