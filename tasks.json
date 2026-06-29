@@ -64,17 +64,6 @@
       "slug": "mill-plan-rename-moves",
       "status": "active",
       "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
-    },
-    "94": {
-      "body": "- Sources: #565 -- mill-agents: bare 'sonnet'/'opus' invalid but bare 'haiku' valid (tier naming trap)\n- Sources: #567 -- mill-merge-in: checkpoint creation fails on stale checkpoint branch, leaving rollback target wrong\n- Sources: #571 -- clean_ephemeral_scope_violations: Go build binary (*.exe) blocks Handoff cleanliness gate\nRun 'gh issue view #N' for full detail.",
-      "brief": "Three infrastructure and safety bugs: (1) mill-merge-in checkpoint creation silently fails when a stale checkpoint branch from a prior interrupted run already exists, leaving the rollback target pointing at the wrong commit and the run proceeding unsafely (#567); (2) clean_ephemeral_scope_violations does not recognize Go build artifacts (*.exe, *.test, bare main-package binaries) as ephemeral, treating them as blocking scope violations at Handoff (#571); (3) the agent/reviewer registry accepts bare haiku but rejects bare sonnet/opus with no up-front config-load validation, causing every dispatch to fail with Unknown reviewer until corrected (#565).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 34,
-      "isolated": false,
-      "slug": "mill-scope-and-infra-gaps",
-      "status": "done",
-      "title": "Fix stale checkpoint safety, Go binary ephemeral allowlist, and bare agent-tier name trap"
     }
   }
 }

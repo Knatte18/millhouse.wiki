@@ -33,10 +33,3 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
-# Done
-
-## **#034:** Fix stale checkpoint safety, Go binary ephemeral allowlist, and bare agent-tier name trap
-[mill-scope-and-infra-gaps](proposal-mill-scope-and-infra-gaps.md) [done]
-
-Three infrastructure and safety bugs: (1) mill-merge-in checkpoint creation silently fails when a stale checkpoint branch from a prior interrupted run already exists, leaving the rollback target pointing at the wrong commit and the run proceeding unsafely (#567); (2) clean_ephemeral_scope_violations does not recognize Go build artifacts (*.exe, *.test, bare main-package binaries) as ephemeral, treating them as blocking scope violations at Handoff (#571); (3) the agent/reviewer registry accepts bare haiku but rejects bare sonnet/opus with no up-front config-load validation, causing every dispatch to fail with Unknown reviewer until corrected (#565).
