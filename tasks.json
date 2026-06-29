@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "54": {
-      "body": "- Sources: #465 -- millpy-review-plan: pre-review validator gate skipped in agent dispatch mode\n- Sources: #466 -- millpy-review-plan: full-stage validator mis-resolves plan dir in task-branch layout\n- Sources: #471 -- resolve_ref_paths: holistic code review path-doubling when cwd is the plan root subfolder\nRun gh issue view #N for full detail.",
-      "brief": "Three plan-review path and validation bugs: (1) the pre-review validator gate (_plan_validate) is silently skipped in agent dispatch mode -- millpy-review-plan.py only runs it in the full stage, but agent mode uses prepare + finalize and the skill doc claims it runs in both (#465); (2) the full-stage validator resolves plan_dir via a wiki-layout resolver that concatenates the slug to the plan_dir, producing slug._mill/plan instead of the real task path (#466); (3) resolve_ref_paths doubles the hub_relative_path prefix when the cwd is already the plan root subfolder, causing every referenced path to 404 in holistic code review (#471).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 17,
-      "isolated": false,
-      "slug": "review-plan-and-ref-paths",
-      "status": "done",
-      "title": "Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling"
-    },
     "55": {
       "body": "- Sources: #462 -- wiki daemon: WikiNotFoundError on set_phase when wiki directory is not a git repo\n- Sources: #467 -- mill-go: terminal cleanliness gate wedges Handoff on unrelated tracked _mill/ tree\n- Sources: #469 -- wiki upsert_task push fails with no upstream branch (bare git push is tracking-dependent)\n- Sources: #470 -- _config.load_config silently ignores repo-layer mill-config.yaml in container (wts) layout\n- Sources: #475 -- _review_common parse_blocking_count divergence warning prints mojibake on Windows console\n- Sources: #482 -- mill-finalize PR cleanup deletes parent tracked _mill/ on stacked task-branches\nRun gh issue view #N for full detail.",
       "brief": "Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).",
