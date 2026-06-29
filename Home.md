@@ -56,11 +56,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 Samler 8 infrastruktur-bugs: manglende _archive_tag.py i cache, ConnectionResetError/ConnectionRefusedError uten retry i wiki-daemon, --slug ikke videresendt i mill-start, merge-in-subagent som rapporterer success uten å fikse noe, manglende fase-flip i mill-plan, ukjent config-nøkkel for psmux.shell_path, og stale bash poll-loops i mill-cleanup. Implementer-tråden laster ned alle 8 GitHub-issues.
 
-## **#008:** Fix millpy-bg EXIT marker missing on wrapper crash
-[mill-bg-exit-marker](proposal-mill-bg-exit-marker.md) [done]
-
-millpy-bg.py spawns a worker and should write [mill-bg] EXIT to the log when it finishes. If the wrapper process dies (or throws) after the worker exits but before writing EXIT, check_bg_status sees a dead PID with no EXIT marker and signals failure -- even though the worker completed successfully. Fix: wrap the EXIT-write in try/finally so it is always written. Optionally add a belt-and-suspenders fallback in the polling skill: if PID is dead but the review JSON is in the log, treat it as successful completion. Sources: #420
-
 ## **#010:** Track _mill/briefs/ instead of gitignoring them
 [track-task-briefs](proposal-track-task-briefs.md) [done]
 
