@@ -9,5 +9,4 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#030:** Fix implement finalize correctness: mid-batch stop recovery, commit-count guard, and empty-commit detection](proposal-mill-implement-finalize-gaps.md)
 - [**#031:** Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate](proposal-mill-verify-and-layout-gaps.md)

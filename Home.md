@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#030:** Fix implement finalize correctness: mid-batch stop recovery, commit-count guard, and empty-commit detection
-[mill-implement-finalize-gaps](proposal-mill-implement-finalize-gaps.md) [done]
-
-Five implementer-finalize and mid-batch reliability bugs: (1) when a sub-agent implementer stops mid-batch with a non-error, non-JSON message (clean turn exhaustion), mill-go dispatches stuck-logic instead of re-prompting the same agent session to continue -- the skill needs a documented resume-on-clean-mid-work-stop path (#545, #560, two separate occurrences confirming fix did not land); (2) the commits-vs-cards guard in millpy-implement --stage finalize fires a false stuck:transient for legitimate shared-file cards (two cards editing the same file produce one commit, failing the commits >= cards check) and always fails on fresh retry because prepare resets start_sha to current HEAD, counting retry commits against the full card count (#548); (3) implementer sub-agent deliberates one-commit-per-card rules for shared-file cards, exhausts turn budget debating whether to make an empty commit, and stops without the required final JSON report -- brief needs explicit guidance: one combined commit is acceptable for cards that touch the same file, never create empty commits (#549); (4) millpy-implement --stage finalize accepts a success report whose commit_sha equals the batch-start start_sha, meaning the implementer ran verify in-tree without ever committing -- the cleanliness gate then reverts the uncommitted work as out-of-scope drift, and the batch is approved empty (#557).
-
 ## **#031:** Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate
 [mill-verify-and-layout-gaps](proposal-mill-verify-and-layout-gaps.md) [done]
 
