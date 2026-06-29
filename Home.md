@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha
-[implement-finalize-session-id](proposal-implement-finalize-session-id.md) [done]
-
-mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.
-
 ## **#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize
 [mill-infra-and-path-fixes](proposal-mill-infra-and-path-fixes.md) [done]
 

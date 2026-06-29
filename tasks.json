@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "50": {
-      "body": "- Sources: #457 -- millpy-implement.py: finalize stage rejects --session-id that mill-go SKILL instructs passing\n- Sources: #459 -- millpy-implement.py: finalize stage rejects --session-id that mill-go agent dispatch documents\n- Sources: #460 -- millpy-implement.py finalize: rejects --session-id that mill-go agent-dispatch requires\n- Sources: #461 -- millpy-implement.py: --stage finalize rejects --session-id documented by mill-go Agent dispatch\n- Sources: #463 -- mill-go: millpy-implement.py --stage finalize rejects --session-id that skill instructs passing\n- Sources: #468 -- mill-go/millpy-implement: finalize stage rejects --session-id in Agent-mode dispatch\n- Sources: #472 -- millpy-implement.py finalize rejects --session-id that mill-go SKILL.md tells Builder to pass\n- Sources: #473 -- millpy-implement.py finalize: --session-id and --start-sha flags documented in mill-go but absent from CLI\n- Sources: #474 -- millpy-implement.py finalize rejects --session-id/--start-sha that mill-go agent-dispatch passes\n- Sources: #476 -- millpy-implement.py: --stage finalize rejects --session-id/--start-sha that mill-go instructs\n- Sources: #477 -- millpy-implement: finalize stage rejects --session-id/--start-sha that mill-go SKILL says to pass\n- Sources: #479 -- millpy-implement.py: finalize rejects --session-id/--start-sha\n- Sources: #481 -- millpy-implement.py finalize rejects --session-id that mill-go agent-dispatch passes\nRun gh issue view #N for full detail.",
-      "brief": "mill-go agent-dispatch step 5 instructs the Builder to pass --session-id and --start-sha to millpy-implement.py --stage finalize, but the implement CLI only accepts --stage and --agent-output -- every batch finalize errors with unrecognized arguments: --session-id (exit 2) on the documented happy path. The session_id is already persisted in status.md during prepare, so finalize reads it from there; the fix is either to add --session-id/--start-sha as accepted-but-ignored flags (CLI parity with millpy-fix.py), or to narrow the mill-go SKILL.md step-5 instruction to exclude the implement CLI.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 15,
-      "isolated": false,
-      "slug": "implement-finalize-session-id",
-      "status": "done",
-      "title": "Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha"
-    },
     "54": {
       "body": "- Sources: #465 -- millpy-review-plan: pre-review validator gate skipped in agent dispatch mode\n- Sources: #466 -- millpy-review-plan: full-stage validator mis-resolves plan dir in task-branch layout\n- Sources: #471 -- resolve_ref_paths: holistic code review path-doubling when cwd is the plan root subfolder\nRun gh issue view #N for full detail.",
       "brief": "Three plan-review path and validation bugs: (1) the pre-review validator gate (_plan_validate) is silently skipped in agent dispatch mode -- millpy-review-plan.py only runs it in the full stage, but agent mode uses prepare + finalize and the skill doc claims it runs in both (#465); (2) the full-stage validator resolves plan_dir via a wiki-layout resolver that concatenates the slug to the plan_dir, producing slug._mill/plan instead of the real task path (#466); (3) resolve_ref_paths doubles the hub_relative_path prefix when the cwd is already the plan root subfolder, causing every referenced path to 404 in holistic code review (#471).",
