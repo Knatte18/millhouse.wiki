@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize
-[mill-infra-and-path-fixes](proposal-mill-infra-and-path-fixes.md) [done]
-
-Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).
-
 ## **#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading
 [batch-name-and-skill-loading](proposal-batch-name-and-skill-loading.md) [done]
 

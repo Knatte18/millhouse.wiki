@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "55": {
-      "body": "- Sources: #462 -- wiki daemon: WikiNotFoundError on set_phase when wiki directory is not a git repo\n- Sources: #467 -- mill-go: terminal cleanliness gate wedges Handoff on unrelated tracked _mill/ tree\n- Sources: #469 -- wiki upsert_task push fails with no upstream branch (bare git push is tracking-dependent)\n- Sources: #470 -- _config.load_config silently ignores repo-layer mill-config.yaml in container (wts) layout\n- Sources: #475 -- _review_common parse_blocking_count divergence warning prints mojibake on Windows console\n- Sources: #482 -- mill-finalize PR cleanup deletes parent tracked _mill/ on stacked task-branches\nRun gh issue view #N for full detail.",
-      "brief": "Six infrastructure bugs across different components: wiki push fails with no upstream branch on fresh clones where master lacks tracking config (#469); wiki daemon swallows WikiPushError and surfaces it as misleading WikiNotFoundError (#462); terminal cleanliness gate blocks mill-go Handoff on unrelated committed _mill/ files from a different task (#467); _review_common.parse_blocking_count emits a non-ASCII glyph that mojibakes on Windows cp1252 stdout (#475); _config.load_config silently skips the repo-layer mill-config.yaml in container/wts layout where hub_root does not hold the config (#470); mill-finalize PR cleanup deletes parent task tracked _mill/ when the base branch has its own _mill/status.md (#482).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 16,
-      "isolated": false,
-      "slug": "mill-infra-and-path-fixes",
-      "status": "done",
-      "title": "Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize"
-    },
     "56": {
       "body": "Self-identified during triage session 2026-06-15: fold-in guard missing done/deferred check.\nRun gh issue view #N for full detail.",
       "brief": "The skill locked-phase guard only refuses fold-ins when the target task status is in {active, ready-to-merge, pr-pending}. It does not guard against done or deferred tasks, so the skill may propose appending Sources bullets to tasks that are already shipped or parked -- semantically wrong (a done task work is complete; adding fold-in bullets implies unfinished scope). The guard should also reject done and deferred targets. Issues already fixed and closed belong in the skipped bucket, not as fold-ins.",
