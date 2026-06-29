@@ -1,7 +1,7 @@
-- [**#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches [A]](proposal-mill-plan-rename-moves.md)
-
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
+
+- [**#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches](proposal-mill-plan-rename-moves.md)

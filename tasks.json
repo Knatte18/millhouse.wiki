@@ -18,7 +18,7 @@
       "id": 35,
       "isolated": false,
       "slug": "mill-plan-rename-moves",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
     },
     "2": {

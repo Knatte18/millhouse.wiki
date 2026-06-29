@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches [A]
-[mill-plan-rename-moves](proposal-mill-plan-rename-moves.md) [ready-to-merge]
-
-Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -33,3 +26,10 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
+
+# Done
+
+## **#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches
+[mill-plan-rename-moves](proposal-mill-plan-rename-moves.md) [done]
+
+Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).
