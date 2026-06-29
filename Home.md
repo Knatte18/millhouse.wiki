@@ -8,7 +8,7 @@
 Four bugs in the implement and merge-in prepare/finalize pipeline: (1) prepare-retry does not commit its session/start_sha mutation, causing finalize to reject with a dirty-tree error on status.md (#563); (2) implement finalize returns stuck_type:verify on a partial-batch verify failure instead of stuck_type:transient/commits_made, because the verify gate runs before the completeness gate in all inferred-success paths (#570); (3) implement prepare emits a round field that implement finalize rejects as an unrecognized argument (#568); (4) merge-in-subagent prepare emits a session_id field that conflicts-mode finalize rejects as an unrecognized argument (#569).
 
 ## **#034:** Fix stale checkpoint safety, Go binary ephemeral allowlist, and bare agent-tier name trap [A]
-[mill-scope-and-infra-gaps](proposal-mill-scope-and-infra-gaps.md) [active]
+[mill-scope-and-infra-gaps](proposal-mill-scope-and-infra-gaps.md) [ready-to-merge]
 
 Three infrastructure and safety bugs: (1) mill-merge-in checkpoint creation silently fails when a stale checkpoint branch from a prior interrupted run already exists, leaving the rollback target pointing at the wrong commit and the run proceeding unsafely (#567); (2) clean_ephemeral_scope_violations does not recognize Go build artifacts (*.exe, *.test, bare main-package binaries) as ephemeral, treating them as blocking scope violations at Handoff (#571); (3) the agent/reviewer registry accepts bare haiku but rejects bare sonnet/opus with no up-front config-load validation, causing every dispatch to fail with Unknown reviewer until corrected (#565).
 

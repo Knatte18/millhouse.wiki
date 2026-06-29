@@ -84,7 +84,7 @@
       "id": 34,
       "isolated": false,
       "slug": "mill-scope-and-infra-gaps",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Fix stale checkpoint safety, Go binary ephemeral allowlist, and bare agent-tier name trap"
     }
   }
