@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#010:** Track _mill/briefs/ instead of gitignoring them
-[track-task-briefs](proposal-track-task-briefs.md) [done]
-
-Agent-dispatch prepare/finalize stages render briefs and agent responses to _mill/briefs/ (the prompts each sub-agent saw and its raw reply), but the directory is gitignored (.gitignore:40), so they are never committed and get discarded on /mill-cleanup. The rest of _mill/ (status.md, plan/, reviews/) is tracked on the task branch -- briefs are the odd exception. Track them too: drop the .gitignore line and have the dispatch flow commit briefs. Open question is size -- review briefs are ~100KB each because they bulk in reviewed source, which is likely why they were ignored originally; may want to track only the .out responses and non-review briefs.
-
 ## **#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type
 [agent-dispatch-namespace-fix](proposal-agent-dispatch-namespace-fix.md) [done]
 
