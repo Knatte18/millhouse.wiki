@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#033:** Fix prepare-retry atomicity, partial-batch finalize routing, and envelope field parity [A]
-[mill-pipeline-finalize-gaps](proposal-mill-pipeline-finalize-gaps.md) [active]
+[mill-pipeline-finalize-gaps](proposal-mill-pipeline-finalize-gaps.md) [ready-to-merge]
 
 Four bugs in the implement and merge-in prepare/finalize pipeline: (1) prepare-retry does not commit its session/start_sha mutation, causing finalize to reject with a dirty-tree error on status.md (#563); (2) implement finalize returns stuck_type:verify on a partial-batch verify failure instead of stuck_type:transient/commits_made, because the verify gate runs before the completeness gate in all inferred-success paths (#570); (3) implement prepare emits a round field that implement finalize rejects as an unrecognized argument (#568); (4) merge-in-subagent prepare emits a session_id field that conflicts-mode finalize rejects as an unrecognized argument (#569).
 
