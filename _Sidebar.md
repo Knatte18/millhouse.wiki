@@ -10,7 +10,6 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type](proposal-agent-dispatch-namespace-fix.md)
-- [**#012:** Fix millpy-review-discussion to write briefs to the task worktree](proposal-review-discussion-brief-path.md)
 - [**#013:** Fix agent-pipeline reliability gaps in finalize/success contract](proposal-agent-pipeline-reliability.md)
 - **#014:** Add Go skill package (build, test, comments)
 - [**#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha](proposal-implement-finalize-session-id.md)
