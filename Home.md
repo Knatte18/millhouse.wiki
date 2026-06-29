@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#013:** Fix agent-pipeline reliability gaps in finalize/success contract
-[agent-pipeline-reliability](proposal-agent-pipeline-reliability.md) [done]
-
-Five distinct reliability gaps: (1) millpy-fix reports success without modifying code for a BLOCKING finding; (2) millpy-implement reports success with uncommitted working-tree changes; (3) millpy-review-discussion finalize envelope reports nit_count=0 with [NOTE] findings present; (4) millpy-implement/fix finalize reports worktree junctions (.portals, .wiki) as scope_violations on every run; (5) mill-plan leaves phase as plan-fix-rN after post-approval plan-fix, which mill-go phase gate does not recognize.
-
 ## **#014:** Add Go skill package (build, test, comments)
 [golang-skills] [done]
 

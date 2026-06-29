@@ -43,17 +43,6 @@
       "status": null,
       "title": "Add Ollama as a local LLM provider for Mill implementation"
     },
-    "40": {
-      "body": "- Sources: #438 -- millpy-implement/fix finalize: junctions (.portals, .wiki) reported as scope_violations\n- Sources: #439 -- millpy-fix: fixer reports success while skipping BLOCKING finding (rationalized as already-fixed)\n- Sources: #446 -- millpy-implement: reports success with uncommitted working tree changes\n- Sources: #449 -- millpy-review-discussion: finalize envelope nit_count=0 while review file has [NOTE] findings\n- Sources: #451 -- mill-plan: post-approval plan-fix leaves phase at plan-fix-rN, not recognized by mill-go phase gate\nRun \"gh issue view #N\" for full detail.",
-      "brief": "Five distinct reliability gaps: (1) millpy-fix reports success without modifying code for a BLOCKING finding; (2) millpy-implement reports success with uncommitted working-tree changes; (3) millpy-review-discussion finalize envelope reports nit_count=0 with [NOTE] findings present; (4) millpy-implement/fix finalize reports worktree junctions (.portals, .wiki) as scope_violations on every run; (5) mill-plan leaves phase as plan-fix-rN after post-approval plan-fix, which mill-go phase gate does not recognize.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "agent-pipeline-reliability",
-      "status": "done",
-      "title": "Fix agent-pipeline reliability gaps in finalize/success contract"
-    },
     "41": {
       "body": "",
       "brief": "Create a golang/ skill plugin package matching the structure of the existing python/ and csharp/ packages. Should cover at minimum: build/test commands (go-build), comment conventions (go-comments), and testing conventions (go-testing). Implementer thread should study the python/ and csharp/ packages for structure and style before authoring.",
