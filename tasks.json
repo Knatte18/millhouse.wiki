@@ -360,6 +360,39 @@
       "isolated": false,
       "slug": "mill-ghissues-repo-param",
       "title": "Generalize mill-ghissues-to-tasks to fetch issues from a parameterized source repo"
+    },
+    "90": {
+      "body": "- Sources: #563 -- millpy-implement.py prepare (retry): does not commit updated session/start_sha, causing finalize dirty-tree failure\n- Sources: #568 -- millpy-implement.py: finalize stage rejects --round although prepare envelope emits a round field\n- Sources: #569 -- millpy-merge-in-subagent: --stage finalize rejects --session-id that --stage prepare emits\n- Sources: #570 -- millpy-implement finalize: clean mid-work stop with partial commits returns stuck_type:verify, bypassing mill-go commits_made retry path\nRun 'gh issue view #N' for full detail.",
+      "brief": "Four bugs in the implement and merge-in prepare/finalize pipeline: (1) prepare-retry does not commit its session/start_sha mutation, causing finalize to reject with a dirty-tree error on status.md (#563); (2) implement finalize returns stuck_type:verify on a partial-batch verify failure instead of stuck_type:transient/commits_made, because the verify gate runs before the completeness gate in all inferred-success paths (#570); (3) implement prepare emits a round field that implement finalize rejects as an unrecognized argument (#568); (4) merge-in-subagent prepare emits a session_id field that conflicts-mode finalize rejects as an unrecognized argument (#569).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 33,
+      "isolated": false,
+      "slug": "mill-pipeline-finalize-gaps",
+      "status": null,
+      "title": "Fix prepare-retry atomicity, partial-batch finalize routing, and envelope field parity"
+    },
+    "91": {
+      "body": "- Sources: #565 -- mill-agents: bare 'sonnet'/'opus' invalid but bare 'haiku' valid (tier naming trap)\n- Sources: #567 -- mill-merge-in: checkpoint creation fails on stale checkpoint branch, leaving rollback target wrong\n- Sources: #571 -- clean_ephemeral_scope_violations: Go build binary (*.exe) blocks Handoff cleanliness gate\nRun 'gh issue view #N' for full detail.",
+      "brief": "Three infrastructure and safety bugs: (1) mill-merge-in checkpoint creation silently fails when a stale checkpoint branch from a prior interrupted run already exists, leaving the rollback target pointing at the wrong commit and the run proceeding unsafely (#567); (2) clean_ephemeral_scope_violations does not recognize Go build artifacts (*.exe, *.test, bare main-package binaries) as ephemeral, treating them as blocking scope violations at Handoff (#571); (3) the agent/reviewer registry accepts bare haiku but rejects bare sonnet/opus with no up-front config-load validation, causing every dispatch to fail with Unknown reviewer until corrected (#565).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 34,
+      "isolated": false,
+      "slug": "mill-scope-and-infra-gaps",
+      "status": null,
+      "title": "Fix stale checkpoint safety, Go binary ephemeral allowlist, and bare agent-tier name trap"
+    },
+    "92": {
+      "body": "- Sources: #572 -- mill-plan should express rename/move-heavy work as first-class moves (git mv mechanic)\nRun 'gh issue view #572' for full detail.",
+      "brief": "Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 35,
+      "isolated": false,
+      "slug": "mill-plan-rename-moves",
+      "status": null,
+      "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
     }
   }
 }
