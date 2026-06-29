@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "70": {
-      "body": "- Sources: (user-observed) _mill/briefs/ files written by dispatch CLIs are never git-added -- untracked, lost on mill-cleanup\n- Sources: #511 -- config-loader: warns on valid git key -- [config] unknown key: git fires on every config load despite git.parent-branch being a valid key consumed by git-pr\nRun gh issue view #511 for full detail on the config issue.",
-      "brief": "Two small gaps: (1) _mill/briefs/ files (agent prompts and .out responses written by prepare/finalize dispatch stages) are no longer gitignored (track-task-briefs removed the .gitignore line) but the dispatch flow never runs git add on them -- they sit untracked and are lost on mill-cleanup. Fix: add a brief-commit step in the finalize path of each dispatch CLI (millpy-implement.py, millpy-review-{plan,code,discussion}.py, millpy-fix.py). (2) _config.py validator fires [config] unknown key: git (in merged config) on every config load even though git.parent-branch is a valid key consumed by the git-pr skill -- the git namespace is simply not registered in the schema. Fix: register git as a known top-level namespace (#511).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 25,
-      "isolated": false,
-      "slug": "mill-config-and-brief-gaps",
-      "status": "done",
-      "title": "Fix config unknown-key warning on git namespace and commit _mill/briefs/ after dispatch"
-    },
     "74": {
       "body": "- Sources: #515 -- Enforce always fix nits structurally in mill-go (Handoff gate + non-skip language)\n- Sources: #517 -- millpy-implement finalize: Windows temp-file unlink race misclassified as stuck_type:verify\n- Sources: #518 -- holistic review: reviewer escalated a board-pattern non-issue to BLOCKING, producing an unpassable in-process test\n- Sources: #523 -- millpy-fix: coverage.out left at repo root after -cover verify, no scope_violations handling\nRun gh issue view #N for full detail.",
       "brief": "Four review and verify quality gaps: (1) the mill-go Handoff has no structural gate preventing orchestrators from skipping the always-fix-nits pass -- prose-only rule was overridden, causing NIT escalation to BLOCKING in a later round (~3 extra rounds wasted) (#515); (2) Windows temp-file cleanup race in go test causes non-zero exit despite all packages printing ok -- the verify classifier keys on exit code and fires false stuck:verify (#517); (3) holistic reviewer oscillated a settled non-blocking NIT to BLOCKING with no new information, producing an unpassable in-process test (spawnPush under go test is the test binary, not lyx) before manual revert and re-APPROVE (#518); (4) -cover verify writes coverage.out to the repo root outside task scope -- the millpy-fix holistic path surfaces scope_violations in JSON but mill-go documents no prescribed action, leaving the artifact requiring manual cleanup (#523).",
