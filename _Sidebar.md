@@ -1,4 +1,3 @@
-- [**#033:** Fix prepare-retry atomicity, partial-batch finalize routing, and envelope field parity [A]](proposal-mill-pipeline-finalize-gaps.md)
 - [**#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches [A]](proposal-mill-plan-rename-moves.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
@@ -7,4 +6,5 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
+- [**#033:** Fix prepare-retry atomicity, partial-batch finalize routing, and envelope field parity](proposal-mill-pipeline-finalize-gaps.md)
 - [**#034:** Fix stale checkpoint safety, Go binary ephemeral allowlist, and bare agent-tier name trap](proposal-mill-scope-and-infra-gaps.md)

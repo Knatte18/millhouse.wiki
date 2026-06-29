@@ -84,7 +84,7 @@
       "id": 33,
       "isolated": false,
       "slug": "mill-pipeline-finalize-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix prepare-retry atomicity, partial-batch finalize routing, and envelope field parity"
     }
   }
