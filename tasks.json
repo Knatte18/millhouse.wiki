@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "57": {
-      "body": "- Sources: #454 -- millpy-implement.py: colon in batch name creates NTFS ADS on Windows, breaking prepare stage\n- Sources: #456 -- millpy-implement.py: prepare stage fails FileNotFoundError when batch name contains /\n- Sources: #483 -- mill-implementer sub-agents do not load language/style skills (code-quality, golang-comments)\nRun gh issue view #N for full detail.",
-      "brief": "Three distinct gaps in mill-go batch handling: (1) a colon in a batch name creates an NTFS alternate data stream on Windows -- git add fails with did not match any files and the brief content is inaccessible from git history (#454); (2) a slash in a batch name is treated as a directory separator, causing FileNotFoundError in write_brief because the intermediate subdirectory is never created (#456); (3) mill-implementer sub-agents never load language/style skills (golang-comments, code-quality, etc.) because the brief template and agent definition reference no language skills -- Haiku implementers in particular do not self-detect the need to load them, leaving file-level comments, godoc, and other rules silently unenforced (#483).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 18,
-      "isolated": false,
-      "slug": "batch-name-and-skill-loading",
-      "status": "done",
-      "title": "Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading"
-    },
     "62": {
       "body": "- Sources: #484 -- millpy-review-discussion writes briefs to git-toplevel _mill/ while rest of mill tooling uses nested worktree root\n- Sources: #490 -- resolve_task_path: resolves _mill paths against git root, breaks nested mill project root\n- Sources: #491 -- review-discussion vs review-plan place _mill/briefs in different dirs in nested mill layout\n- Sources: #493 -- Prevent whole-repo formatter drift on task branches + add clean PR-to-parent path for stacked tasks\nRun gh issue view #N for full detail.\n- Note: mill-merge path setup assumes worktree_root == git_root; in nested hub (hub_relative_path set), _mill/ is under the subdir and mill-merge breaks the same way -- mill-go resolves this correctly via resolve_hub_path but mill-merge does not.",
       "brief": "Four bugs that surface when mill is used on an external repo with a non-trivial layout: (1) resolve_task_path(_paths.resolve_git_root(), ...) returns git-root paths that don't exist when the mill project dir is nested below the git toplevel via hub_relative_path (#490); (2) millpy-review-discussion writes briefs to git-root _mill/ in nested layout while plan-review uses the nested project dir -- discussion-review brief path fix used Path.cwd() but cwd in these sessions is the git root, not the mill subdir (#484, #491); (3) the build/lint step runs a whole-solution formatter (e.g., dotnet format on the full .sln) instead of scoping to changed files, dirtying unrelated files that the cleanliness gate then causes the implementer to commit wholesale to the task branch (#493-A); (4) stacked tasks (parent != main) have no first-class path to a clean PR against a non-main parent -- mill-finalize falls through to direct-merge and git-pr hard-halts with no cleanup option (#493-B).",

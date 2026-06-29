@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading
-[batch-name-and-skill-loading](proposal-batch-name-and-skill-loading.md) [done]
-
-Three distinct gaps in mill-go batch handling: (1) a colon in a batch name creates an NTFS alternate data stream on Windows -- git add fails with did not match any files and the brief content is inaccessible from git history (#454); (2) a slash in a batch name is treated as a directory separator, causing FileNotFoundError in write_brief because the intermediate subdirectory is never created (#456); (3) mill-implementer sub-agents never load language/style skills (golang-comments, code-quality, etc.) because the brief template and agent definition reference no language skills -- Haiku implementers in particular do not self-detect the need to load them, leaving file-level comments, godoc, and other rules silently unenforced (#483).
-
 ## **#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup
 [mill-external-repo-infra](proposal-mill-external-repo-infra.md) [done]
 
