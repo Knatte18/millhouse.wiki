@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches [A]
-[mill-plan-rename-moves](proposal-mill-plan-rename-moves.md) [active]
+[mill-plan-rename-moves](proposal-mill-plan-rename-moves.md) [ready-to-merge]
 
 Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).
 

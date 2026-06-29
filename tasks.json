@@ -10,6 +10,17 @@
       "slug": "mill-orchestrator",
       "title": "Autonomous orchestrator pipeline"
     },
+    "12": {
+      "body": "- Sources: #572 -- mill-plan should express rename/move-heavy work as first-class moves (git mv mechanic)\nRun 'gh issue view #572' for full detail.",
+      "brief": "Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 35,
+      "isolated": false,
+      "slug": "mill-plan-rename-moves",
+      "status": "ready-to-merge",
+      "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
+    },
     "2": {
       "body": "# mill-autorun \u2014 background\n\n## Why\n\nEven with task 30's orchestrator architecture (Thread A discussion, Thread B autonomous coordinator), operator must still manually trigger Thread B after Thread A commits `discussion.md`. That manual hand-off is the last barrier to full claim-to-merge autonomy.\n\n`pipeline.auto_merge: true` and `mill-start --auto` (41) already remove operator intervention from *within* a phase. mill-autorun closes the gap *between* phases.\n\n## What\n\nA thin operator-facing skill:\n\n```\n/mill-autorun [--slug <slug>]\n```\n\nFlow:\n\n1. Invoke `mill-spawn [--slug <slug>]` \u2192 claim task, create worktree.\n2. Spawn Thread A (Opus) with `/mill-start --auto` \u2192 writes discussion.md, commits + pushes, terminates. Phase=discussed.\n3. Poll `status.md phase` until it transitions to `discussed` (or `blocked`).\n4. Spawn Thread B (Sonnet orchestrator from task 30) \u2192 handles plan + implement + review + merge + self-report autonomously.\n5. Return to operator when `Home.md` shows `[done]` (or `[pr-pending]` / blocked).\n\nImplementation is essentially:\n- mill-spawn invocation (operator-known)\n- Two `Task tool` spawns (Opus for A, Sonnet for B) with explicit prompts\n- Phase-poll loop with timeout + halt detection\n- Final report\n\nEstimated ~50 lines of Python + a short SKILL.md.\n\n## Dependencies\n\n- **Task 30 (mill-orchestrator)** is hard prerequisite. mill-autorun is a wrapper around Thread B's entry-point. If 30's Thread B isn't programmatically invokable (operator-free), autorun can't drive it.\n- **Task 46 (home-md-states-teardown-split)** preferred but not required \u2014 gives autorun cleaner status signals (`[ready-to-merge]` vs `[done]` vs `[pr-pending]`).\n- **Task wiki-flip-in-merge** preferred \u2014 without it, schema-coupled tasks halt autorun on the manual wiki migration step.\n\n## Open questions\n\n- Should autorun support batched runs (claim N tasks in sequence) or just one-at-a-time?\n- How does autorun handle halt-paths (stuck implementer, review exhausted, PR-pending) \u2014 abort entire pipeline, or fire notification + wait?\n- Does autorun spawn Thread B as a new Claude Code session, or invoke the orchestrator skill inline in the current thread? (Latter is simpler; former isolates context budget.)\n- Backoff / retry policy for transient failures (rate-limit, network).\n- Cost concern: Opus subagent in Thread A burns tokens \u2014 should there be a fallback (`--auto-light` that uses Sonnet for discussion)?\n\n## Not-goals\n\n- Not a daemon. mill-autorun is a one-shot pipeline; it does not loop, drain a queue, or watch for new tasks. (That's task 16's mill-autofix territory.)\n- Not a replacement for individual skills. `/mill-spawn`, `/mill-start`, `/mill-go` etc. remain usable standalone for non-autonomous workflows.\n",
       "brief": "Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.",
@@ -53,17 +64,6 @@
       "slug": "gemini-subscription-billing",
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
-    },
-    "92": {
-      "body": "- Sources: #572 -- mill-plan should express rename/move-heavy work as first-class moves (git mv mechanic)\nRun 'gh issue view #572' for full detail.",
-      "brief": "Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 35,
-      "isolated": false,
-      "slug": "mill-plan-rename-moves",
-      "status": "active",
-      "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
     }
   }
 }
