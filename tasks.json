@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "74": {
-      "body": "- Sources: #515 -- Enforce always fix nits structurally in mill-go (Handoff gate + non-skip language)\n- Sources: #517 -- millpy-implement finalize: Windows temp-file unlink race misclassified as stuck_type:verify\n- Sources: #518 -- holistic review: reviewer escalated a board-pattern non-issue to BLOCKING, producing an unpassable in-process test\n- Sources: #523 -- millpy-fix: coverage.out left at repo root after -cover verify, no scope_violations handling\nRun gh issue view #N for full detail.",
-      "brief": "Four review and verify quality gaps: (1) the mill-go Handoff has no structural gate preventing orchestrators from skipping the always-fix-nits pass -- prose-only rule was overridden, causing NIT escalation to BLOCKING in a later round (~3 extra rounds wasted) (#515); (2) Windows temp-file cleanup race in go test causes non-zero exit despite all packages printing ok -- the verify classifier keys on exit code and fires false stuck:verify (#517); (3) holistic reviewer oscillated a settled non-blocking NIT to BLOCKING with no new information, producing an unpassable in-process test (spawnPush under go test is the test binary, not lyx) before manual revert and re-APPROVE (#518); (4) -cover verify writes coverage.out to the repo root outside task scope -- the millpy-fix holistic path surfaces scope_violations in JSON but mill-go documents no prescribed action, leaving the artifact requiring manual cleanup (#523).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 27,
-      "isolated": false,
-      "slug": "mill-review-and-verify-quality",
-      "status": "done",
-      "title": "Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling"
-    },
     "75": {
       "body": "- Sources: #514 -- millpy-implement: raw ValueError traceback when run from git-root cwd instead of nested task root\n- Sources: #516 -- implementer/cleanliness-gate: implementer reports success while leaving uncommitted in-scope changes\n- Sources: #519 -- mill-implementer (haiku tier) reports status:success despite violating plan directives\n- Sources: #520 -- agent-dispatch CLIs give cryptic status file not found when cwd is git-root not nested hub\n- Sources: #521 -- mill-go agent-dispatch: mill-implementer self-terminates after each card, omits JSON report\n- Sources: #522 -- mill:workflow: note that harness file-memory is useless in ephemeral worktrees\nRun gh issue view #N for full detail.",
       "brief": "Six issues in the agent-dispatch implementer pipeline: (1) two overlapping reports that stage CLIs crash with a raw ValueError when invoked from git-root cwd instead of the task hub dir on nested-hub repos -- fix: resolve hub cwd-independently from config (#514, #520); (2) mill-implementer subagent self-terminates after the first per-card commit and omits the required JSON report, forcing multiple Builder re-dispatches (#521); (3) implementer reports success while leaving in-scope files uncommitted, which the cleanliness gate then blocks (#516); (4) haiku implementer violates plan shared-decisions and equivalence guardrail (added git remote set-url, silently dropped tests) but reports success because verify is green (#519); (5) add a one-line note to mill:workflow that harness file-memory (memory/ dir) is ephemeral in task worktrees and lost on mill-cleanup -- durable notes belong in CLAUDE.md or _codeguide/ (#522).",
