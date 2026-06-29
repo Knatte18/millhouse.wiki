@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#014:** Add Go skill package (build, test, comments)
-[golang-skills] [done]
-
-Create a golang/ skill plugin package matching the structure of the existing python/ and csharp/ packages. Should cover at minimum: build/test commands (go-build), comment conventions (go-comments), and testing conventions (go-testing). Implementer thread should study the python/ and csharp/ packages for structure and style before authoring.
-
 ## **#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha
 [implement-finalize-session-id](proposal-implement-finalize-session-id.md) [done]
 

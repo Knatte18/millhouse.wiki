@@ -9,7 +9,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- **#014:** Add Go skill package (build, test, comments)
 - [**#015:** Fix millpy-implement.py finalize to accept (or not require) --session-id/--start-sha](proposal-implement-finalize-session-id.md)
 - [**#016:** Fix wiki push upstream, cleanliness gate, mojibake, container config, and stacked-branch finalize](proposal-mill-infra-and-path-fixes.md)
 - [**#017:** Fix millpy-review-plan validator gaps and resolve_ref_paths path-doubling](proposal-review-plan-and-ref-paths.md)
