@@ -10,7 +10,6 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#006:** Fix infrastructure bugs across merge, wiki-daemon, config, plan, and cleanup](proposal-mill-infra-bug-fixes.md)
-- **#007:** Revise mill-ghissues-to-tasks to present all at once
 - [**#008:** Fix millpy-bg EXIT marker missing on wrapper crash](proposal-mill-bg-exit-marker.md)
 - [**#010:** Track _mill/briefs/ instead of gitignoring them](proposal-track-task-briefs.md)
 - [**#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type](proposal-agent-dispatch-namespace-fix.md)
