@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#006:** Fix infrastructure bugs across merge, wiki-daemon, config, plan, and cleanup
-[mill-infra-bug-fixes](proposal-mill-infra-bug-fixes.md) [done]
-
-Samler 8 infrastruktur-bugs: manglende _archive_tag.py i cache, ConnectionResetError/ConnectionRefusedError uten retry i wiki-daemon, --slug ikke videresendt i mill-start, merge-in-subagent som rapporterer success uten å fikse noe, manglende fase-flip i mill-plan, ukjent config-nøkkel for psmux.shell_path, og stale bash poll-loops i mill-cleanup. Implementer-tråden laster ned alle 8 GitHub-issues.
-
 ## **#010:** Track _mill/briefs/ instead of gitignoring them
 [track-task-briefs](proposal-track-task-briefs.md) [done]
 

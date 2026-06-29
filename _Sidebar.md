@@ -9,7 +9,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#006:** Fix infrastructure bugs across merge, wiki-daemon, config, plan, and cleanup](proposal-mill-infra-bug-fixes.md)
 - [**#010:** Track _mill/briefs/ instead of gitignoring them](proposal-track-task-briefs.md)
 - [**#011:** Fix agent-dispatch prepare stage to emit namespaced subagent_type](proposal-agent-dispatch-namespace-fix.md)
 - [**#012:** Fix millpy-review-discussion to write briefs to the task worktree](proposal-review-discussion-brief-path.md)
