@@ -54,16 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "89": {
-      "body": "- Sources: #562 -- Generalize mill-ghissues-to-tasks to be repo-parameterizable\nRun 'gh issue view #562' for full detail.",
-      "brief": "mill-ghissues-to-tasks currently fetches issues from the active repo own origin. The LoomYard dogfood loop needs to pull issues from Knatte18/loomyard into the lyx mill-wiki via the same skill. Parameterize the source GitHub repo via a flag and/or mill config key, defaulting to the active repo own origin when unspecified; keep the existing fold-into-wiki write target unchanged.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 32,
-      "isolated": false,
-      "slug": "mill-ghissues-repo-param",
-      "title": "Generalize mill-ghissues-to-tasks to fetch issues from a parameterized source repo"
-    },
     "92": {
       "body": "- Sources: #572 -- mill-plan should express rename/move-heavy work as first-class moves (git mv mechanic)\nRun 'gh issue view #572' for full detail.",
       "brief": "Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).",
