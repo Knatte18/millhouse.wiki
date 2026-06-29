@@ -9,7 +9,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#024:** Fix nested-junction teardown, Windows verify gate in merge-in, and review-plan --round threading](proposal-mill-junction-and-agent-gaps.md)
 - [**#025:** Fix config unknown-key warning on git namespace and commit _mill/briefs/ after dispatch](proposal-mill-config-and-brief-gaps.md)
 - [**#026:** Fix agent-dispatch cwd guard, implementer self-termination, and false-success contracts](proposal-mill-implementer-and-dispatch-quality.md)
 - [**#027:** Fix nit-enforcement gate, Windows verify false-positive, reviewer oscillation, and scope-violation handling](proposal-mill-review-and-verify-quality.md)
