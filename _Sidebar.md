@@ -10,7 +10,6 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#018:** Fix batch-name sanitization (colon/slash on Windows) and implementer skill loading](proposal-batch-name-and-skill-loading.md)
-- [**#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks](proposal-ghissues-skill-fold-guard.md)
 - [**#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup](proposal-mill-external-repo-infra.md)
 - [**#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps](proposal-mill-test-and-implementer-reliability.md)
 - [**#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches](proposal-mill-nested-hub-and-skill-sync.md)

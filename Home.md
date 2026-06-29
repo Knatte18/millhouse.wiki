@@ -56,11 +56,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 Three distinct gaps in mill-go batch handling: (1) a colon in a batch name creates an NTFS alternate data stream on Windows -- git add fails with did not match any files and the brief content is inaccessible from git history (#454); (2) a slash in a batch name is treated as a directory separator, causing FileNotFoundError in write_brief because the intermediate subdirectory is never created (#456); (3) mill-implementer sub-agents never load language/style skills (golang-comments, code-quality, etc.) because the brief template and agent definition reference no language skills -- Haiku implementers in particular do not self-detect the need to load them, leaving file-level comments, godoc, and other rules silently unenforced (#483).
 
-## **#019:** Fix mill-ghissues-to-tasks to refuse fold-ins into done and deferred tasks
-[ghissues-skill-fold-guard](proposal-ghissues-skill-fold-guard.md) [done]
-
-The skill locked-phase guard only refuses fold-ins when the target task status is in {active, ready-to-merge, pr-pending}. It does not guard against done or deferred tasks, so the skill may propose appending Sources bullets to tasks that are already shipped or parked -- semantically wrong (a done task work is complete; adding fold-in bullets implies unfinished scope). The guard should also reject done and deferred targets. Issues already fixed and closed belong in the skipped bucket, not as fold-ins.
-
 ## **#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup
 [mill-external-repo-infra](proposal-mill-external-repo-infra.md) [done]
 
