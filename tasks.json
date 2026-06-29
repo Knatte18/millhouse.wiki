@@ -391,7 +391,7 @@
       "id": 35,
       "isolated": false,
       "slug": "mill-plan-rename-moves",
-      "status": null,
+      "status": "active",
       "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
     }
   }
