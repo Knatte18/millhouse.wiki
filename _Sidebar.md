@@ -9,7 +9,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#020:** Fix nested mill layout paths, whole-repo formatter drift, and stacked-branch PR cleanup](proposal-mill-external-repo-infra.md)
 - [**#021:** Fix unit test suite failures, spurious review warning, and implementer verify-gate gaps](proposal-mill-test-and-implementer-reliability.md)
 - [**#022:** Fix nested-hub path resolution and SKILL.md vs shipped-API mismatches](proposal-mill-nested-hub-and-skill-sync.md)
 - [**#023:** Fix agent error recovery, implementer/review false-success contracts, VS Code watcher, and plan-validator Deletes](proposal-mill-agent-and-implement-contracts.md)
