@@ -48,10 +48,3 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
-# Done
-
-## **#031:** Fix review finding-count parser, nested-layout brief path, verify cwd, process leaks, and missing done-gate
-[mill-verify-and-layout-gaps](proposal-mill-verify-and-layout-gaps.md) [done]
-
-Five verify and layout bugs: (1) millpy-review-code --stage finalize counts blocking_count/nit_count by scanning for markdown headings, missing findings when the reviewer emits a YAML findings: list -- verdict parses correctly but counts are 0, breaking any skill that gates on count (#552); (2) millpy-review-discussion --stage prepare writes brief_path under git-root _mill/briefs/ instead of the project root (resolve_hub_path) in nested-hub layouts -- the brief never lands where the Handoff expects it (#553); (3) millpy-implement --stage finalize re-runs batch verify from hub cwd but the plan uses git-root-relative paths; the implementer agent adapts its cwd while the deterministic finalize does not, producing MSB1009 false stuck:verify (#554); (4) repeated dotnet test verify runs leak orphaned testhost/build-server processes on Windows that hold file locks, making subsequent verify runs false-fail with locked transient errors (#556); (5) mill-go has no repo-wide test gate before marking done -- holistic review can APPROVE while go test ./... is red, because per-batch verify scopes miss packages outside the touched paths (#561).
