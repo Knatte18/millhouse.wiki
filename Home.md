@@ -8,7 +8,7 @@
 Three pipeline reliability gaps: the discussion-review CLI hard-caps at the configured rounds value and rejects round N+1 even when the mill-start --auto non-progress extension branch fires; millpy-implement finalize throws a raw WikiStartupError instead of retrying when the wiki daemon is cold after machine sleep/resume; and millpy-fix --nits-only treats HEAD == start_sha as stuck:logic when the fixer legitimately pushes back on all findings with no commit needed, also skipping the nits-fixed-scope timeline marker and blocking the Handoff nit-enforcement gate.
 
 ## **#040:** Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash [A]
-[mill-plan-and-start-gaps](proposal-mill-plan-and-start-gaps.md) [active]
+[mill-plan-and-start-gaps](proposal-mill-plan-and-start-gaps.md)
 
 Three plan and skill tooling gaps: the all-files-touched-mismatch validator requires Moves: target paths in the overview but the template and SKILL fix-table describe that set as Edits+Creates only; the code-review parse_batch_refs extracts prose backtick tokens from scope sub-bullets, producing phantom ref tokens that hard-fail holistic review with verdict: ERROR; and the mill-start Phase: Select/Explore snippet prints task body/brief without forcing UTF-8, crashing on Windows cp1252 when the body contains non-latin1 characters.
 
