@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge [A]
-[mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [ready-to-merge]
-
-mill-merge assumes an open PR and tries to close it before squash-merging. Three PR states need distinct handling: (1) open -- close PR + squash-merge locally (current); (2) closed without merge -- skip PR-close, proceed with local squash merge; (3) already merged on remote by collaborator -- skip local merge entirely, go straight to post-merge cleanup (archive tag, wiki done, worktree removal). Supports the visibility-PR workflow (create PR for review, close it, mill-merge takes over) and collaborative repos where a team member may merge via GitHub before mill-merge runs.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -50,3 +43,8 @@ Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch w
 [mill-skill-and-tooling-gaps](proposal-mill-skill-and-tooling-gaps.md) [done]
 
 Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix of gate_cmd.lower() in mill-go SKILL.md as a spurious _cmd module reference, causing the test suite to fail on clean main with a false-positive unresolved-helper error; and mill-start never fetches task[body] or task[brief] from the wiki, so agents improvise field names that return empty strings, making a full proposal body invisible during Explore/Discuss.
+
+## **#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge
+[mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [done]
+
+mill-merge assumes an open PR and tries to close it before squash-merging. Three PR states need distinct handling: (1) open -- close PR + squash-merge locally (current); (2) closed without merge -- skip PR-close, proceed with local squash merge; (3) already merged on remote by collaborator -- skip local merge entirely, go straight to post-merge cleanup (archive tag, wiki done, worktree removal). Supports the visibility-PR workflow (create PR for review, close it, mill-merge takes over) and collaborative repos where a team member may merge via GitHub before mill-merge runs.
