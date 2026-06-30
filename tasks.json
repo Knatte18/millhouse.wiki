@@ -51,7 +51,7 @@
       "id": 38,
       "isolated": false,
       "slug": "mill-merge-pr-state-awareness",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Handle pre-closed and pre-merged PRs gracefully in mill-merge"
     },
     "2": {
