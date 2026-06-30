@@ -40,7 +40,7 @@
       "id": 37,
       "isolated": false,
       "slug": "mill-skill-and-tooling-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix drift-guard false positive and mill-start missing task body/brief"
     },
     "2": {
