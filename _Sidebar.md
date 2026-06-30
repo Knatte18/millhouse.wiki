@@ -1,3 +1,5 @@
+- [**#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge [A]](proposal-mill-merge-pr-state-awareness.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)

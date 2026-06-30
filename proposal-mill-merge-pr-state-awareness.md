@@ -1,0 +1,4 @@
+- Workflow: PR created for visibility, reviewed, closed manually, then mill-merge should squash-merge cleanly
+- Workflow: collaborator merges PR on remote; mill-merge should detect this and skip local merge, do cleanup only
+- mill-merge must query PR state at startup and route to the correct path
+- Key risk in case 3: attempting squash-merge of an already-merged branch fails or produces duplicate history
