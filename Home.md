@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize [A]
-[mill-review-and-finalize-gaps](proposal-mill-review-and-finalize-gaps.md)
+[mill-review-and-finalize-gaps](proposal-mill-review-and-finalize-gaps.md) [active]
 
 Three pipeline reliability gaps: the discussion-review CLI hard-caps at the configured rounds value and rejects round N+1 even when the mill-start --auto non-progress extension branch fires; millpy-implement finalize throws a raw WikiStartupError instead of retrying when the wiki daemon is cold after machine sleep/resume; and millpy-fix --nits-only treats HEAD == start_sha as stuck:logic when the fixer legitimately pushes back on all findings with no commit needed, also skipping the nits-fixed-scope timeline marker and blocking the Handoff nit-enforcement gate.
 
