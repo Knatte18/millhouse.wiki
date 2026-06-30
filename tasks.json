@@ -95,6 +95,7 @@
       "id": 40,
       "isolated": false,
       "slug": "mill-plan-and-start-gaps",
+      "status": "active",
       "title": "Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash"
     },
     "3": {
