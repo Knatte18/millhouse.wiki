@@ -40,7 +40,7 @@
       "id": 36,
       "isolated": false,
       "slug": "mill-agent-dispatch-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode"
     },
     "2": {

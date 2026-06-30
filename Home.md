@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#036:** Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode [A]
-[mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md) [ready-to-merge]
-
-Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -40,6 +33,11 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [mill-plan-rename-moves](proposal-mill-plan-rename-moves.md) [done]
 
 Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).
+
+## **#036:** Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode
+[mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md) [done]
+
+Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.
 
 ## **#037:** Fix drift-guard false positive and mill-start missing task body/brief
 [mill-skill-and-tooling-gaps](proposal-mill-skill-and-tooling-gaps.md) [done]
