@@ -54,6 +54,17 @@
       "status": "done",
       "title": "Handle pre-closed and pre-merged PRs gracefully in mill-merge"
     },
+    "19": {
+      "body": "- Sources: #578 -- millpy-review-discussion: hard round-cap blocks mill-start --auto non-progress extension round\n- Sources: #579 -- millpy-implement finalize: raw WikiStartupError instead of daemon retry after machine resume\n- Sources: #582 -- millpy-fix --nits-only finalize: valid all-pushback no-op pass reported stuck:logic, nits-fixed marker skipped\nRun 'gh issue view #N' for full detail.",
+      "brief": "Three pipeline reliability gaps: the discussion-review CLI hard-caps at the configured rounds value and rejects round N+1 even when the mill-start --auto non-progress extension branch fires; millpy-implement finalize throws a raw WikiStartupError instead of retrying when the wiki daemon is cold after machine sleep/resume; and millpy-fix --nits-only treats HEAD == start_sha as stuck:logic when the fixer legitimately pushes back on all findings with no commit needed, also skipping the nits-fixed-scope timeline marker and blocking the Handoff nit-enforcement gate.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 39,
+      "isolated": false,
+      "slug": "mill-review-and-finalize-gaps",
+      "status": null,
+      "title": "Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize"
+    },
     "2": {
       "body": "# mill-autorun \u2014 background\n\n## Why\n\nEven with task 30's orchestrator architecture (Thread A discussion, Thread B autonomous coordinator), operator must still manually trigger Thread B after Thread A commits `discussion.md`. That manual hand-off is the last barrier to full claim-to-merge autonomy.\n\n`pipeline.auto_merge: true` and `mill-start --auto` (41) already remove operator intervention from *within* a phase. mill-autorun closes the gap *between* phases.\n\n## What\n\nA thin operator-facing skill:\n\n```\n/mill-autorun [--slug <slug>]\n```\n\nFlow:\n\n1. Invoke `mill-spawn [--slug <slug>]` \u2192 claim task, create worktree.\n2. Spawn Thread A (Opus) with `/mill-start --auto` \u2192 writes discussion.md, commits + pushes, terminates. Phase=discussed.\n3. Poll `status.md phase` until it transitions to `discussed` (or `blocked`).\n4. Spawn Thread B (Sonnet orchestrator from task 30) \u2192 handles plan + implement + review + merge + self-report autonomously.\n5. Return to operator when `Home.md` shows `[done]` (or `[pr-pending]` / blocked).\n\nImplementation is essentially:\n- mill-spawn invocation (operator-known)\n- Two `Task tool` spawns (Opus for A, Sonnet for B) with explicit prompts\n- Phase-poll loop with timeout + halt detection\n- Final report\n\nEstimated ~50 lines of Python + a short SKILL.md.\n\n## Dependencies\n\n- **Task 30 (mill-orchestrator)** is hard prerequisite. mill-autorun is a wrapper around Thread B's entry-point. If 30's Thread B isn't programmatically invokable (operator-free), autorun can't drive it.\n- **Task 46 (home-md-states-teardown-split)** preferred but not required \u2014 gives autorun cleaner status signals (`[ready-to-merge]` vs `[done]` vs `[pr-pending]`).\n- **Task wiki-flip-in-merge** preferred \u2014 without it, schema-coupled tasks halt autorun on the manual wiki migration step.\n\n## Open questions\n\n- Should autorun support batched runs (claim N tasks in sequence) or just one-at-a-time?\n- How does autorun handle halt-paths (stuck implementer, review exhausted, PR-pending) \u2014 abort entire pipeline, or fire notification + wait?\n- Does autorun spawn Thread B as a new Claude Code session, or invoke the orchestrator skill inline in the current thread? (Latter is simpler; former isolates context budget.)\n- Backoff / retry policy for transient failures (rate-limit, network).\n- Cost concern: Opus subagent in Thread A burns tokens \u2014 should there be a fallback (`--auto-light` that uses Sonnet for discussion)?\n\n## Not-goals\n\n- Not a daemon. mill-autorun is a one-shot pipeline; it does not loop, drain a queue, or watch for new tasks. (That's task 16's mill-autofix territory.)\n- Not a replacement for individual skills. `/mill-spawn`, `/mill-start`, `/mill-go` etc. remain usable standalone for non-autonomous workflows.\n",
       "brief": "Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.",
@@ -64,6 +75,28 @@
       "slug": "mill-autorun",
       "status": null,
       "title": "Autonomous claim-to-merge wrapper (mill-autorun)"
+    },
+    "20": {
+      "body": "- Sources: #584 -- plan-validate: all-files-touched requires Moves targets but docs say Edits+Creates only\n- Sources: #585 -- millpy-validate: all-files-touched-mismatch requires Moves targets but fix-table/template omit them (duplicate, same fix)\n- Sources: #580 -- review-code: non-path backtick tokens in plan scope bullets break holistic code review\n- Sources: #583 -- mill-start: get_task print snippet crashes on Windows cp1252 for non-latin1 body content\nRun 'gh issue view #N' for full detail.",
+      "brief": "Three plan and skill tooling gaps: the all-files-touched-mismatch validator requires Moves: target paths in the overview but the template and SKILL fix-table describe that set as Edits+Creates only; the code-review parse_batch_refs extracts prose backtick tokens from scope sub-bullets, producing phantom ref tokens that hard-fail holistic review with verdict: ERROR; and the mill-start Phase: Select/Explore snippet prints task body/brief without forcing UTF-8, crashing on Windows cp1252 when the body contains non-latin1 characters.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 40,
+      "isolated": false,
+      "slug": "mill-plan-and-start-gaps",
+      "status": null,
+      "title": "Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash"
+    },
+    "21": {
+      "body": "- Sources: #586 -- Split mill-ghissues-to-tasks into source-adapter + source-agnostic analysis (consumer: LoomYard sandbox suite emitting sandbox-report.json)\nRun 'gh issue view #586' for full detail including the proposed contract schema.",
+      "brief": "The analysis half of mill-ghissues-to-tasks (group findings, compare against wiki tasks, consolidated proposal, upsert grouped tasks) is welded to GitHub gh issue list/close, making it impossible to reuse for non-GitHub sources like LoomYard sandbox QA reports. Refactor around a common contract with a ghissues adapter (existing behaviour unchanged) and a sandbox-report adapter (reads local JSON, no close step); add a new skill for the local-JSON path.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 41,
+      "isolated": false,
+      "slug": "mill-ghissues-source-adapter",
+      "status": null,
+      "title": "Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis"
     },
     "3": {
       "body": "## Purpose\n\nCluster reviewers evaluate the same artefact via N parallel workers, then a handler aggregates their opinions into a single verdict. Cost wins come from provider-side prompt caching \u2014 upload the common bulk once, reference it cheaply from N worker calls + 1 handler call.\n\n## Hard constraint: purely additive\n\nNo changes to existing templates, backends, `build_tool_rule`, or `render_prompt`. The cluster reviewer presents the same `run(prompt_text) -> str` interface as simple reviewers; cluster mechanics stay inside its module.\n\n## Components to add\n\n- **`_llm_gemini.py`** \u2014 Gemini provider with `cachedContent` API integration. Upload a context once, reference it in subsequent calls. Amortizes across the N workers + 1 handler call in a single review.\n- **`_reviewer_cluster_g25flash_handler_sonnet.py`** (or similar naming) \u2014 cluster reviewer module. Has `MODE = \"bulk\"` from the backend's perspective. Internally: (1) receive fully-rendered `prompt_text`, (2) upload to Gemini cache, (3) spawn N Gemini workers in parallel referencing the cache, (4) render handler prompt from `templates/review-handler.md` with the N outputs injected, (5) call the handler and return its output.\n- **`templates/review-handler.md`** \u2014 handler/aggregator prompt. Lift from v1 `doc/prompts/handler.md` with verbatim-evidence requirement + finding-dedup rules.\n\n## Config wiring\n\n`review.<type>.{reviewer|batch|holistic}: cluster_g25flash_handler_sonnet` \u2014 same config slot as simple reviewers. Zero changes to backends or schemas.\n",
