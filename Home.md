@@ -1,5 +1,17 @@
 # Tasks
 
+# Layer A
+
+## **#036:** Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode [A]
+[mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md)
+
+Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.
+
+## **#037:** Fix drift-guard false positive and mill-start missing task body/brief [A]
+[mill-skill-and-tooling-gaps](proposal-mill-skill-and-tooling-gaps.md)
+
+Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix of gate_cmd.lower() in mill-go SKILL.md as a spurious _cmd module reference, causing the test suite to fail on clean main with a false-positive unresolved-helper error; and mill-start never fetches task[body] or task[brief] from the wiki, so agents improvise field names that return empty strings, making a full proposal body invisible during Explore/Discuss.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
