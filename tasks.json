@@ -21,17 +21,6 @@
       "status": "done",
       "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
     },
-    "13": {
-      "body": "- Sources: #574 -- mill-go agent-dispatch: implementer stops mid-batch with status=completed and no JSON report\n- Sources: #575 -- millpy-fix: fixer reports success with commit_sha==start_sha and no commit\nRun 'gh issue view #N' for full detail.",
-      "brief": "Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 36,
-      "isolated": false,
-      "slug": "mill-agent-dispatch-gaps",
-      "status": null,
-      "title": "Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode"
-    },
     "14": {
       "body": "- Sources: #576 -- test-skill-helper-drift: false positive on gate_cmd.lower() in mill-go SKILL.md\n- Sources: #577 -- mill-start never reads task body/brief from wiki -- full proposal invisible during Explore/Discuss\nRun 'gh issue view #N' for full detail.",
       "brief": "Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix of gate_cmd.lower() in mill-go SKILL.md as a spurious _cmd module reference, causing the test suite to fail on clean main with a false-positive unresolved-helper error; and mill-start never fetches task[body] or task[brief] from the wiki, so agents improvise field names that return empty strings, making a full proposal body invisible during Explore/Discuss.",
@@ -42,6 +31,17 @@
       "slug": "mill-skill-and-tooling-gaps",
       "status": null,
       "title": "Fix drift-guard false positive and mill-start missing task body/brief"
+    },
+    "15": {
+      "body": "- Sources: #574 -- mill-go agent-dispatch: implementer stops mid-batch with status=completed and no JSON report\n- Sources: #575 -- millpy-fix: fixer reports success with commit_sha==start_sha and no commit\nRun 'gh issue view #N' for full detail.",
+      "brief": "Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 36,
+      "isolated": false,
+      "slug": "mill-agent-dispatch-gaps",
+      "status": "active",
+      "title": "Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode"
     },
     "2": {
       "body": "# mill-autorun \u2014 background\n\n## Why\n\nEven with task 30's orchestrator architecture (Thread A discussion, Thread B autonomous coordinator), operator must still manually trigger Thread B after Thread A commits `discussion.md`. That manual hand-off is the last barrier to full claim-to-merge autonomy.\n\n`pipeline.auto_merge: true` and `mill-start --auto` (41) already remove operator intervention from *within* a phase. mill-autorun closes the gap *between* phases.\n\n## What\n\nA thin operator-facing skill:\n\n```\n/mill-autorun [--slug <slug>]\n```\n\nFlow:\n\n1. Invoke `mill-spawn [--slug <slug>]` \u2192 claim task, create worktree.\n2. Spawn Thread A (Opus) with `/mill-start --auto` \u2192 writes discussion.md, commits + pushes, terminates. Phase=discussed.\n3. Poll `status.md phase` until it transitions to `discussed` (or `blocked`).\n4. Spawn Thread B (Sonnet orchestrator from task 30) \u2192 handles plan + implement + review + merge + self-report autonomously.\n5. Return to operator when `Home.md` shows `[done]` (or `[pr-pending]` / blocked).\n\nImplementation is essentially:\n- mill-spawn invocation (operator-known)\n- Two `Task tool` spawns (Opus for A, Sonnet for B) with explicit prompts\n- Phase-poll loop with timeout + halt detection\n- Final report\n\nEstimated ~50 lines of Python + a short SKILL.md.\n\n## Dependencies\n\n- **Task 30 (mill-orchestrator)** is hard prerequisite. mill-autorun is a wrapper around Thread B's entry-point. If 30's Thread B isn't programmatically invokable (operator-free), autorun can't drive it.\n- **Task 46 (home-md-states-teardown-split)** preferred but not required \u2014 gives autorun cleaner status signals (`[ready-to-merge]` vs `[done]` vs `[pr-pending]`).\n- **Task wiki-flip-in-merge** preferred \u2014 without it, schema-coupled tasks halt autorun on the manual wiki migration step.\n\n## Open questions\n\n- Should autorun support batched runs (claim N tasks in sequence) or just one-at-a-time?\n- How does autorun handle halt-paths (stuck implementer, review exhausted, PR-pending) \u2014 abort entire pipeline, or fire notification + wait?\n- Does autorun spawn Thread B as a new Claude Code session, or invoke the orchestrator skill inline in the current thread? (Latter is simpler; former isolates context budget.)\n- Backoff / retry policy for transient failures (rate-limit, network).\n- Cost concern: Opus subagent in Thread A burns tokens \u2014 should there be a fallback (`--auto-light` that uses Sonnet for discussion)?\n\n## Not-goals\n\n- Not a daemon. mill-autorun is a one-shot pipeline; it does not loop, drain a queue, or watch for new tasks. (That's task 16's mill-autofix territory.)\n- Not a replacement for individual skills. `/mill-spawn`, `/mill-start`, `/mill-go` etc. remain usable standalone for non-autonomous workflows.\n",

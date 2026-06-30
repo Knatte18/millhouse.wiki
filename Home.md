@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#036:** Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode [A]
-[mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md)
+[mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md) [active]
 
 Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.
 
