@@ -94,7 +94,7 @@
       "id": 41,
       "isolated": false,
       "slug": "mill-ghissues-source-adapter",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis"
     },
     "3": {

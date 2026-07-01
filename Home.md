@@ -12,11 +12,6 @@ Three pipeline reliability gaps: the discussion-review CLI hard-caps at the conf
 
 Three plan and skill tooling gaps: the all-files-touched-mismatch validator requires Moves: target paths in the overview but the template and SKILL fix-table describe that set as Edits+Creates only; the code-review parse_batch_refs extracts prose backtick tokens from scope sub-bullets, producing phantom ref tokens that hard-fail holistic review with verdict: ERROR; and the mill-start Phase: Select/Explore snippet prints task body/brief without forcing UTF-8, crashing on Windows cp1252 when the body contains non-latin1 characters.
 
-## **#041:** Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis [A]
-[mill-ghissues-source-adapter](proposal-mill-ghissues-source-adapter.md) [ready-to-merge]
-
-The analysis half of mill-ghissues-to-tasks (group findings, compare against wiki tasks, consolidated proposal, upsert grouped tasks) is welded to GitHub gh issue list/close, making it impossible to reuse for non-GitHub sources like LoomYard sandbox QA reports. Refactor around a common contract with a ghissues adapter (existing behaviour unchanged) and a sandbox-report adapter (reads local JSON, no close step); add a new skill for the local-JSON path.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -65,3 +60,8 @@ Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix
 [mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [done]
 
 mill-merge assumes an open PR and tries to close it before squash-merging. Three PR states need distinct handling: (1) open -- close PR + squash-merge locally (current); (2) closed without merge -- skip PR-close, proceed with local squash merge; (3) already merged on remote by collaborator -- skip local merge entirely, go straight to post-merge cleanup (archive tag, wiki done, worktree removal). Supports the visibility-PR workflow (create PR for review, close it, mill-merge takes over) and collaborative repos where a team member may merge via GitHub before mill-merge runs.
+
+## **#041:** Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis
+[mill-ghissues-source-adapter](proposal-mill-ghissues-source-adapter.md) [done]
+
+The analysis half of mill-ghissues-to-tasks (group findings, compare against wiki tasks, consolidated proposal, upsert grouped tasks) is welded to GitHub gh issue list/close, making it impossible to reuse for non-GitHub sources like LoomYard sandbox QA reports. Refactor around a common contract with a ghissues adapter (existing behaviour unchanged) and a sandbox-report adapter (reads local JSON, no close step); add a new skill for the local-JSON path.
