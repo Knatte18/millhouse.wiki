@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize [A]
-[mill-review-and-finalize-gaps](proposal-mill-review-and-finalize-gaps.md) [ready-to-merge]
-
-Three pipeline reliability gaps: the discussion-review CLI hard-caps at the configured rounds value and rejects round N+1 even when the mill-start --auto non-progress extension branch fires; millpy-implement finalize throws a raw WikiStartupError instead of retrying when the wiki daemon is cold after machine sleep/resume; and millpy-fix --nits-only treats HEAD == start_sha as stuck:logic when the fixer legitimately pushes back on all findings with no commit needed, also skipping the nits-fixed-scope timeline marker and blocking the Handoff nit-enforcement gate.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -55,6 +48,11 @@ Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix
 [mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [done]
 
 mill-merge assumes an open PR and tries to close it before squash-merging. Three PR states need distinct handling: (1) open -- close PR + squash-merge locally (current); (2) closed without merge -- skip PR-close, proceed with local squash merge; (3) already merged on remote by collaborator -- skip local merge entirely, go straight to post-merge cleanup (archive tag, wiki done, worktree removal). Supports the visibility-PR workflow (create PR for review, close it, mill-merge takes over) and collaborative repos where a team member may merge via GitHub before mill-merge runs.
+
+## **#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize
+[mill-review-and-finalize-gaps](proposal-mill-review-and-finalize-gaps.md) [done]
+
+Three pipeline reliability gaps: the discussion-review CLI hard-caps at the configured rounds value and rejects round N+1 even when the mill-start --auto non-progress extension branch fires; millpy-implement finalize throws a raw WikiStartupError instead of retrying when the wiki daemon is cold after machine sleep/resume; and millpy-fix --nits-only treats HEAD == start_sha as stuck:logic when the fixer legitimately pushes back on all findings with no commit needed, also skipping the nits-fixed-scope timeline marker and blocking the Handoff nit-enforcement gate.
 
 ## **#040:** Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash
 [mill-plan-and-start-gaps](proposal-mill-plan-and-start-gaps.md) [done]

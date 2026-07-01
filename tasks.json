@@ -95,7 +95,7 @@
       "id": 39,
       "isolated": false,
       "slug": "mill-review-and-finalize-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize"
     },
     "3": {
