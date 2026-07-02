@@ -1,5 +1,4 @@
 - [**#042:** Fix agent-mode dispatch races and pipeline gaps [A]](proposal-agent-mode-gaps.md)
-- [**#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash [A]](proposal-mill-infra-and-tooling-fixes.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
@@ -14,3 +13,4 @@
 - [**#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize](proposal-mill-review-and-finalize-gaps.md)
 - [**#040:** Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash](proposal-mill-plan-and-start-gaps.md)
 - [**#041:** Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis](proposal-mill-ghissues-source-adapter.md)
+- [**#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash](proposal-mill-infra-and-tooling-fixes.md)

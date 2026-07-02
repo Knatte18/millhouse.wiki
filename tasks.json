@@ -128,7 +128,7 @@
       "id": 43,
       "isolated": false,
       "slug": "mill-infra-and-tooling-fixes",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash"
     },
     "4": {

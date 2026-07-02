@@ -7,11 +7,6 @@
 
 Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any stopped/killed notification without checking whether the original agent is still alive or has already committed (#587, #595); millpy-implement finalize runs the full module-wide verify instead of the batch-scoped verify, blocking on pre-existing unrelated failures (#590); fixer-brief templates pre-emptively force stuck:logic on legitimate zero-commit nits-only passes that _implementer_common.py already handles (#592); mill-receiving-review's before-reading-findings rule is structurally unenforceable in agent-mode since findings arrive embedded in task-notifications (#593).
 
-## **#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash [A]
-[mill-infra-and-tooling-fixes](proposal-mill-infra-and-tooling-fixes.md) [ready-to-merge]
-
-Four infrastructure and tooling gaps: wiki._client.health_check() returns True immediately before set_phase() fails with ConnectionRefusedError, indicating dispatch needs to tolerate transient connection refusals (#594); mill-finalize's MILL_FINALIZE_PR_CLEANUP=1 env-var is undeliverable via the Skill tool, risking a spurious task-branch halt on stacked branches (#591); millpy-skills-index silently drops any SKILL.md whose frontmatter description contains an unquoted colon (#589); mill-start Phase: Select crashes with UnicodeEncodeError on Windows cp1252 when task body contains non-cp1252 characters (#588).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -75,3 +70,8 @@ Three plan and skill tooling gaps: the all-files-touched-mismatch validator requ
 [mill-ghissues-source-adapter](proposal-mill-ghissues-source-adapter.md) [done]
 
 The analysis half of mill-ghissues-to-tasks (group findings, compare against wiki tasks, consolidated proposal, upsert grouped tasks) is welded to GitHub gh issue list/close, making it impossible to reuse for non-GitHub sources like LoomYard sandbox QA reports. Refactor around a common contract with a ghissues adapter (existing behaviour unchanged) and a sandbox-report adapter (reads local JSON, no close step); add a new skill for the local-JSON path.
+
+## **#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash
+[mill-infra-and-tooling-fixes](proposal-mill-infra-and-tooling-fixes.md) [done]
+
+Four infrastructure and tooling gaps: wiki._client.health_check() returns True immediately before set_phase() fails with ConnectionRefusedError, indicating dispatch needs to tolerate transient connection refusals (#594); mill-finalize's MILL_FINALIZE_PR_CLEANUP=1 env-var is undeliverable via the Skill tool, risking a spurious task-branch halt on stacked branches (#591); millpy-skills-index silently drops any SKILL.md whose frontmatter description contains an unquoted colon (#589); mill-start Phase: Select crashes with UnicodeEncodeError on Windows cp1252 when task body contains non-cp1252 characters (#588).
