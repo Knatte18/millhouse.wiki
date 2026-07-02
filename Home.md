@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#042:** Fix agent-mode dispatch races and pipeline gaps [A]
-[agent-mode-gaps](proposal-agent-mode-gaps.md) [ready-to-merge]
-
-Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any stopped/killed notification without checking whether the original agent is still alive or has already committed (#587, #595); millpy-implement finalize runs the full module-wide verify instead of the batch-scoped verify, blocking on pre-existing unrelated failures (#590); fixer-brief templates pre-emptively force stuck:logic on legitimate zero-commit nits-only passes that _implementer_common.py already handles (#592); mill-receiving-review's before-reading-findings rule is structurally unenforceable in agent-mode since findings arrive embedded in task-notifications (#593).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -70,6 +63,11 @@ Three plan and skill tooling gaps: the all-files-touched-mismatch validator requ
 [mill-ghissues-source-adapter](proposal-mill-ghissues-source-adapter.md) [done]
 
 The analysis half of mill-ghissues-to-tasks (group findings, compare against wiki tasks, consolidated proposal, upsert grouped tasks) is welded to GitHub gh issue list/close, making it impossible to reuse for non-GitHub sources like LoomYard sandbox QA reports. Refactor around a common contract with a ghissues adapter (existing behaviour unchanged) and a sandbox-report adapter (reads local JSON, no close step); add a new skill for the local-JSON path.
+
+## **#042:** Fix agent-mode dispatch races and pipeline gaps
+[agent-mode-gaps](proposal-agent-mode-gaps.md) [done]
+
+Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any stopped/killed notification without checking whether the original agent is still alive or has already committed (#587, #595); millpy-implement finalize runs the full module-wide verify instead of the batch-scoped verify, blocking on pre-existing unrelated failures (#590); fixer-brief templates pre-emptively force stuck:logic on legitimate zero-commit nits-only passes that _implementer_common.py already handles (#592); mill-receiving-review's before-reading-findings rule is structurally unenforceable in agent-mode since findings arrive embedded in task-notifications (#593).
 
 ## **#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash
 [mill-infra-and-tooling-fixes](proposal-mill-infra-and-tooling-fixes.md) [done]

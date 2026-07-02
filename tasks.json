@@ -128,7 +128,7 @@
       "id": 42,
       "isolated": false,
       "slug": "agent-mode-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix agent-mode dispatch races and pipeline gaps"
     },
     "4": {
