@@ -8,7 +8,7 @@
 Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any stopped/killed notification without checking whether the original agent is still alive or has already committed (#587, #595); millpy-implement finalize runs the full module-wide verify instead of the batch-scoped verify, blocking on pre-existing unrelated failures (#590); fixer-brief templates pre-emptively force stuck:logic on legitimate zero-commit nits-only passes that _implementer_common.py already handles (#592); mill-receiving-review's before-reading-findings rule is structurally unenforceable in agent-mode since findings arrive embedded in task-notifications (#593).
 
 ## **#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash [A]
-[mill-infra-and-tooling-fixes](proposal-mill-infra-and-tooling-fixes.md) [active]
+[mill-infra-and-tooling-fixes](proposal-mill-infra-and-tooling-fixes.md) [ready-to-merge]
 
 Four infrastructure and tooling gaps: wiki._client.health_check() returns True immediately before set_phase() fails with ConnectionRefusedError, indicating dispatch needs to tolerate transient connection refusals (#594); mill-finalize's MILL_FINALIZE_PR_CLEANUP=1 env-var is undeliverable via the Skill tool, risking a spurious task-branch halt on stacked branches (#591); millpy-skills-index silently drops any SKILL.md whose frontmatter description contains an unquoted colon (#589); mill-start Phase: Select crashes with UnicodeEncodeError on Windows cp1252 when task body contains non-cp1252 characters (#588).
 
