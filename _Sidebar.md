@@ -1,3 +1,6 @@
+- [**#042:** Fix agent-mode dispatch races and pipeline gaps [A]](proposal-agent-mode-gaps.md)
+- [**#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash [A]](proposal-mill-infra-and-tooling-fixes.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
