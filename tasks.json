@@ -142,17 +142,6 @@
       "status": "active",
       "title": "Fix nested-hub-layout path resolution bugs across scope violations and review CLIs"
     },
-    "38": {
-      "body": "- Sources: #605 -- agent-mode dispatch: task-notification payload arrives HTML-escaped, verbatim .out.md capture corrupts review files\nRun 'gh issue view #605' for full detail.\n- Sources: #606 -- mill-go: Agent-mode dispatch finalize step for millpy-fix.py doesn't document --review-file must be re-passed\nRun 'gh issue view #606' for full detail.\n- Sources: #599 -- millpy-fix.py --stage finalize: holistic NIT-fix finalize exceeds default orchestrator timeout, no duration guidance in skill\nRun 'gh issue view #599' for full detail.\n- Sources: #598 -- mill-start: Entry doesn't force-load mill:conversation, allowing AskUserQuestion in Phase: Discuss\nRun 'gh issue view #598' for full detail.\n- Sources: #596 -- mill-finalize/git-pr SKILL.md: Skill tool served stale pre-edit content after in-session implementer edit\nRun 'gh issue view #596' for full detail.",
-      "brief": "Five gaps in the agent-mode dispatch and skill-load path: task-notification payloads arrive HTML-escaped, corrupting .out.md review files when captured verbatim (#605); millpy-fix.py --stage finalize requires --review-file to be re-passed but the SKILL.md Agent-mode dispatch step 6 does not document this (#606); holistic NIT-fix finalize can exceed the default 2-minute timeout with no guidance in the skill on expected duration (#599); mill-start Entry never force-loads mill:conversation, allowing AskUserQuestion to fire in Phase: Discuss (#598); the Skill tool may serve stale pre-edit content when a SKILL.md was edited earlier in the same session, with no warning to the orchestrator (#596).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 45,
-      "isolated": false,
-      "slug": "mill-go-dispatch-and-skill-gaps",
-      "status": "active",
-      "title": "Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content"
-    },
     "39": {
       "body": "- Sources: #600 -- mill-merge-in: no-op check compares against stale local parent-branch ref, not origin\nRun 'gh issue view #600' for full detail.\n- Sources: #602 -- _worktree: process-enum ConvertTo-Json -AsArray fails on Windows PowerShell 5.1\nRun 'gh issue view #602' for full detail.\n- Sources: #597 -- _status.append_phase: raw AttributeError when passed a str path instead of Path\nRun 'gh issue view #597' for full detail.",
       "brief": "Three code-level script fixes: mill-merge-in's no-op check compares HEAD against the local parent-branch ref without fetching first, silently skipping the checkpoint/merge/verify safety net when the local ref is stale (#600); _worktree._default_enumerate_processes uses -AsArray on ConvertTo-Json, a PowerShell 7-only flag that exits non-zero on PS 5.1, disabling the live-process safety check silently (#602); _status.append_phase crashes with a bare AttributeError when passed a str instead of a Path, with no hint about the expected type (#597).",
@@ -174,6 +163,17 @@
       "slug": "implementer-ollama",
       "status": null,
       "title": "Add Ollama as a local LLM provider for Mill implementation"
+    },
+    "40": {
+      "body": "- Sources: #605 -- agent-mode dispatch: task-notification payload arrives HTML-escaped, verbatim .out.md capture corrupts review files\nRun 'gh issue view #605' for full detail.\n- Sources: #606 -- mill-go: Agent-mode dispatch finalize step for millpy-fix.py doesn't document --review-file must be re-passed\nRun 'gh issue view #606' for full detail.\n- Sources: #599 -- millpy-fix.py --stage finalize: holistic NIT-fix finalize exceeds default orchestrator timeout, no duration guidance in skill\nRun 'gh issue view #599' for full detail.\n- Sources: #598 -- mill-start: Entry doesn't force-load mill:conversation, allowing AskUserQuestion in Phase: Discuss\nRun 'gh issue view #598' for full detail.\n- Sources: #596 -- mill-finalize/git-pr SKILL.md: Skill tool served stale pre-edit content after in-session implementer edit\nRun 'gh issue view #596' for full detail.",
+      "brief": "Five gaps in the agent-mode dispatch and skill-load path: task-notification payloads arrive HTML-escaped, corrupting .out.md review files when captured verbatim (#605); millpy-fix.py --stage finalize requires --review-file to be re-passed but the SKILL.md Agent-mode dispatch step 6 does not document this (#606); holistic NIT-fix finalize can exceed the default 2-minute timeout with no guidance in the skill on expected duration (#599); mill-start Entry never force-loads mill:conversation, allowing AskUserQuestion to fire in Phase: Discuss (#598); the Skill tool may serve stale pre-edit content when a SKILL.md was edited earlier in the same session, with no warning to the orchestrator (#596).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 45,
+      "isolated": false,
+      "slug": "mill-go-dispatch-and-skill-gaps",
+      "status": "ready-to-merge",
+      "title": "Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content"
     },
     "5": {
       "body": "# Gemini subscription billing \u2014 background\n\n## Why\n\nMill's `_llm_gemini.py` uses a Gemini API key, which bills per token. The operator already\nhas a Google One AI Premium subscription that includes Gemini Advanced at a flat monthly rate.\nThe official Gemini CLI (`gemini`) authenticates via OAuth against the Google account and draws\nfrom the subscription quota instead of the pay-per-token API. This means every review call via\nMill costs real money even though the subscription is already paid for.\n\n## What needs to happen\n\nInvestigate whether `_llm_gemini.py` can be changed to route calls through the subscription\nquota instead of the API key. Two candidate approaches:\n\n1. **Gemini CLI as subprocess** \u2014 invoke `gemini` CLI and capture output, the way some tools\n   shell out to `claude`. Simplest if the CLI has a non-interactive/pipe mode.\n2. **OAuth-based API access** \u2014 use Google OAuth2 credentials (Application Default Credentials\n   or a service-account-style flow) to call the Gemini REST API under the subscription billing\n   context, if Google exposes that endpoint.\n\nIf neither is feasible (Google may not expose subscription quota to third-party API calls at all),\ndocument the finding and close the task.\n\n## Dependencies / open questions\n\n- Does Google actually allow subscription quota to be consumed via API/CLI calls, or is it\n  strictly limited to the Gemini web/app interface?\n- Does the Gemini CLI support non-interactive stdin/stdout mode suitable for scripting?\n- Is the OAuth flow machine-friendly (refresh tokens, headless auth) or does it require a\n  browser on every run?\n\n## Related\n\n- `plugins/mill/scripts/_llm_gemini.py` \u2014 current implementation using API key\n- `implementer-ollama` task \u2014 parallel effort to add a local/free inference backend\n",
