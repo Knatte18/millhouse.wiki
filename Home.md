@@ -7,11 +7,6 @@
 
 Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).
 
-## **#046:** Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash [A]
-[mill-script-fixes](proposal-mill-script-fixes.md) [ready-to-merge]
-
-Three code-level script fixes: mill-merge-in's no-op check compares HEAD against the local parent-branch ref without fetching first, silently skipping the checkpoint/merge/verify safety net when the local ref is stale (#600); _worktree._default_enumerate_processes uses -AsArray on ConvertTo-Json, a PowerShell 7-only flag that exits non-zero on PS 5.1, disabling the live-process safety check silently (#602); _status.append_phase crashes with a bare AttributeError when passed a str instead of a Path, with no hint about the expected type (#597).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -90,3 +85,8 @@ Four infrastructure and tooling gaps: wiki._client.health_check() returns True i
 [mill-go-dispatch-and-skill-gaps](proposal-mill-go-dispatch-and-skill-gaps.md) [done]
 
 Five gaps in the agent-mode dispatch and skill-load path: task-notification payloads arrive HTML-escaped, corrupting .out.md review files when captured verbatim (#605); millpy-fix.py --stage finalize requires --review-file to be re-passed but the SKILL.md Agent-mode dispatch step 6 does not document this (#606); holistic NIT-fix finalize can exceed the default 2-minute timeout with no guidance in the skill on expected duration (#599); mill-start Entry never force-loads mill:conversation, allowing AskUserQuestion to fire in Phase: Discuss (#598); the Skill tool may serve stale pre-edit content when a SKILL.md was edited earlier in the same session, with no warning to the orchestrator (#596).
+
+## **#046:** Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash
+[mill-script-fixes](proposal-mill-script-fixes.md) [done]
+
+Three code-level script fixes: mill-merge-in's no-op check compares HEAD against the local parent-branch ref without fetching first, silently skipping the checkpoint/merge/verify safety net when the local ref is stale (#600); _worktree._default_enumerate_processes uses -AsArray on ConvertTo-Json, a PowerShell 7-only flag that exits non-zero on PS 5.1, disabling the live-process safety check silently (#602); _status.append_phase crashes with a bare AttributeError when passed a str instead of a Path, with no hint about the expected type (#597).
