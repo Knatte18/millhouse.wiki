@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs [A]
-[nested-layout-fixes](proposal-nested-layout-fixes.md)
+[nested-layout-fixes](proposal-nested-layout-fixes.md) [active]
 
 Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).
 
