@@ -172,7 +172,7 @@
       "id": 45,
       "isolated": false,
       "slug": "mill-go-dispatch-and-skill-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content"
     },
     "5": {

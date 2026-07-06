@@ -1,5 +1,4 @@
 - [**#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs [A]](proposal-nested-layout-fixes.md)
-- [**#045:** Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content [A]](proposal-mill-go-dispatch-and-skill-gaps.md)
 - [**#046:** Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash [A]](proposal-mill-script-fixes.md)
 
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
@@ -17,3 +16,4 @@
 - [**#041:** Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis](proposal-mill-ghissues-source-adapter.md)
 - [**#042:** Fix agent-mode dispatch races and pipeline gaps](proposal-agent-mode-gaps.md)
 - [**#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash](proposal-mill-infra-and-tooling-fixes.md)
+- [**#045:** Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content](proposal-mill-go-dispatch-and-skill-gaps.md)
