@@ -131,6 +131,39 @@
       "status": "done",
       "title": "Fix agent-mode dispatch races and pipeline gaps"
     },
+    "34": {
+      "body": "- Sources: #603 -- compute_scope_violations: junction-skip misses hub junctions in nested layouts, blocks Handoff\nRun 'gh issue view #603' for full detail.\n- Sources: #608 -- _cleanliness.clean_ephemeral_scope_violations: false-positive blocking on .active/.wiki symlinks in nested project roots\nRun 'gh issue view #608' for full detail.\n- Sources: #601 -- millpy-review-plan.py: --stage prepare writes brief_path to the wrong root in nested-project hub layout\nRun 'gh issue view #601' for full detail.\n- Sources: #607 -- millpy-review-code.py: holistic review briefs land in git-root _mill instead of nested project's _mill dir\nRun 'gh issue view #607' for full detail.\n- Sources: #604 -- finalize verify runs from git_root but plan authors hub-relative verify commands (MSB1009 in nested layout)\nRun 'gh issue view #604' for full detail.",
+      "brief": "Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 44,
+      "isolated": false,
+      "slug": "nested-layout-fixes",
+      "status": null,
+      "title": "Fix nested-hub-layout path resolution bugs across scope violations and review CLIs"
+    },
+    "35": {
+      "body": "- Sources: #605 -- agent-mode dispatch: task-notification payload arrives HTML-escaped, verbatim .out.md capture corrupts review files\nRun 'gh issue view #605' for full detail.\n- Sources: #606 -- mill-go: Agent-mode dispatch finalize step for millpy-fix.py doesn't document --review-file must be re-passed\nRun 'gh issue view #606' for full detail.\n- Sources: #599 -- millpy-fix.py --stage finalize: holistic NIT-fix finalize exceeds default orchestrator timeout, no duration guidance in skill\nRun 'gh issue view #599' for full detail.\n- Sources: #598 -- mill-start: Entry doesn't force-load mill:conversation, allowing AskUserQuestion in Phase: Discuss\nRun 'gh issue view #598' for full detail.\n- Sources: #596 -- mill-finalize/git-pr SKILL.md: Skill tool served stale pre-edit content after in-session implementer edit\nRun 'gh issue view #596' for full detail.",
+      "brief": "Five gaps in the agent-mode dispatch and skill-load path: task-notification payloads arrive HTML-escaped, corrupting .out.md review files when captured verbatim (#605); millpy-fix.py --stage finalize requires --review-file to be re-passed but the SKILL.md Agent-mode dispatch step 6 does not document this (#606); holistic NIT-fix finalize can exceed the default 2-minute timeout with no guidance in the skill on expected duration (#599); mill-start Entry never force-loads mill:conversation, allowing AskUserQuestion to fire in Phase: Discuss (#598); the Skill tool may serve stale pre-edit content when a SKILL.md was edited earlier in the same session, with no warning to the orchestrator (#596).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 45,
+      "isolated": false,
+      "slug": "mill-go-dispatch-and-skill-gaps",
+      "status": null,
+      "title": "Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content"
+    },
+    "36": {
+      "body": "- Sources: #600 -- mill-merge-in: no-op check compares against stale local parent-branch ref, not origin\nRun 'gh issue view #600' for full detail.\n- Sources: #602 -- _worktree: process-enum ConvertTo-Json -AsArray fails on Windows PowerShell 5.1\nRun 'gh issue view #602' for full detail.\n- Sources: #597 -- _status.append_phase: raw AttributeError when passed a str path instead of Path\nRun 'gh issue view #597' for full detail.",
+      "brief": "Three code-level script fixes: mill-merge-in's no-op check compares HEAD against the local parent-branch ref without fetching first, silently skipping the checkpoint/merge/verify safety net when the local ref is stale (#600); _worktree._default_enumerate_processes uses -AsArray on ConvertTo-Json, a PowerShell 7-only flag that exits non-zero on PS 5.1, disabling the live-process safety check silently (#602); _status.append_phase crashes with a bare AttributeError when passed a str instead of a Path, with no hint about the expected type (#597).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 46,
+      "isolated": false,
+      "slug": "mill-script-fixes",
+      "status": null,
+      "title": "Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash"
+    },
     "4": {
       "body": "# Ollama implementer \u2014 background\n\n## Why\n\nMill's implementation step is currently locked to Claude (Sonnet via `_implementer_sonnet.py`).\nMill plans are detailed enough that a smaller local model should be able to follow them step by step.\nRunning on a local GPU (RTX 5090) eliminates API cost, removes latency spikes, and allows the model\nto run offline. Multiple machines on the same network can share one inference host.\n\n## What needs to happen\n\n1. **`_llm_ollama.py`** \u2014 thin LLM-provider wrapping the Ollama HTTP API (`/api/generate` or `/api/chat`).\n   Accepts `model` (e.g. `qwen2.5-coder:32b`) and `base_url` (default `http://localhost:11434`) from\n   config. Exposes `run_bulk(prompt_text)` consistent with `_llm_claude.py` and `_llm_gemini.py`.\n\n2. **`_implementer_ollama.py`** \u2014 implementer module that calls `_llm_ollama.py`. Mirrors the shape of\n   `_implementer_sonnet.py`. Reads `implementer.ollama.model` and `implementer.ollama.base_url` from\n   `.millhouse/config.local.yaml` (or wiki `config.yaml` defaults).\n\n3. **Startup utility** \u2014 PowerShell script (or Python helper) that ensures `ollama serve` is running\n   and the configured model is pulled/loaded before mill tries to call it. Should be callable as a\n   pre-flight check from mill-go or standalone.\n\n4. **Config wiring** \u2014 add `implementer.backend: ollama` as a selectable option alongside `sonnet`.\n   `base_url` defaults to `localhost:11434` but is overridable per machine in `config.local.yaml`,\n   so machines without a GPU can point to the RTX-5090 host on the LAN.\n\n## Dependencies / open questions\n\n- Ollama's streaming API vs. blocking \u2014 decide which mode `_llm_ollama.py` uses (blocking simpler for v1).\n- Model selection: start with `qwen2.5-coder:32b`; config-driven so any Ollama model works.\n- Does the startup script belong in `millpy-*.py` or as a standalone `.ps1`?\n- Context window limits: Ollama models have smaller context than Claude; may need to trim plan files\n  passed to the implementer. Out of scope for v1 \u2014 fail loudly if prompt exceeds limit.\n\n## Related\n\n- `_implementer_sonnet.py` \u2014 reference implementation\n- `_llm_gemini.py` \u2014 example of a second LLM provider\n- `wiki/config.yaml` \u2014 where `implementer.backend` default should be documented\n",
       "brief": "Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.",
