@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs [A]
-[nested-layout-fixes](proposal-nested-layout-fixes.md) [ready-to-merge]
-
-Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -80,6 +73,11 @@ Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any sto
 [mill-infra-and-tooling-fixes](proposal-mill-infra-and-tooling-fixes.md) [done]
 
 Four infrastructure and tooling gaps: wiki._client.health_check() returns True immediately before set_phase() fails with ConnectionRefusedError, indicating dispatch needs to tolerate transient connection refusals (#594); mill-finalize's MILL_FINALIZE_PR_CLEANUP=1 env-var is undeliverable via the Skill tool, risking a spurious task-branch halt on stacked branches (#591); millpy-skills-index silently drops any SKILL.md whose frontmatter description contains an unquoted colon (#589); mill-start Phase: Select crashes with UnicodeEncodeError on Windows cp1252 when task body contains non-cp1252 characters (#588).
+
+## **#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs
+[nested-layout-fixes](proposal-nested-layout-fixes.md) [done]
+
+Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).
 
 ## **#045:** Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content
 [mill-go-dispatch-and-skill-gaps](proposal-mill-go-dispatch-and-skill-gaps.md) [done]

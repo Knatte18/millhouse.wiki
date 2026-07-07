@@ -172,7 +172,7 @@
       "id": 44,
       "isolated": false,
       "slug": "nested-layout-fixes",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix nested-hub-layout path resolution bugs across scope violations and review CLIs"
     },
     "5": {
