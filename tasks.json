@@ -10,17 +10,6 @@
       "slug": "mill-orchestrator",
       "title": "Autonomous orchestrator pipeline"
     },
-    "17": {
-      "body": "- Sources: #574 -- mill-go agent-dispatch: implementer stops mid-batch with status=completed and no JSON report\n- Sources: #575 -- millpy-fix: fixer reports success with commit_sha==start_sha and no commit\nRun 'gh issue view #N' for full detail.",
-      "brief": "Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 36,
-      "isolated": false,
-      "slug": "mill-agent-dispatch-gaps",
-      "status": "done",
-      "title": "Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode"
-    },
     "18": {
       "body": "- Workflow: PR created for visibility, reviewed, closed manually, then mill-merge should squash-merge cleanly\n- Workflow: collaborator merges PR on remote; mill-merge should detect this and skip local merge, do cleanup only\n- mill-merge must query PR state at startup and route to the correct path\n- Key risk in case 3: attempting squash-merge of an already-merged branch fails or produces duplicate history",
       "brief": "mill-merge assumes an open PR and tries to close it before squash-merging. Three PR states need distinct handling: (1) open -- close PR + squash-merge locally (current); (2) closed without merge -- skip PR-close, proceed with local squash merge; (3) already merged on remote by collaborator -- skip local merge entirely, go straight to post-merge cleanup (archive tag, wiki done, worktree removal). Supports the visibility-PR workflow (create PR for review, close it, mill-merge takes over) and collaborative repos where a team member may merge via GitHub before mill-merge runs.",

@@ -46,11 +46,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#036:** Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode
-[mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md) [done]
-
-Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.
-
 ## **#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge
 [mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [done]
 
