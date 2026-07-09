@@ -1,2 +1,0 @@
-- Sources: #586 -- Split mill-ghissues-to-tasks into source-adapter + source-agnostic analysis (consumer: LoomYard sandbox suite emitting sandbox-report.json)
-Run 'gh issue view #586' for full detail including the proposed contract schema.
