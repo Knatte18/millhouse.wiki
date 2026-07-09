@@ -9,4 +9,3 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs](proposal-nested-layout-fixes.md)
-- [**#046:** Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash](proposal-mill-script-fixes.md)

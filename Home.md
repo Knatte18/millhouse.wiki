@@ -50,8 +50,3 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 [nested-layout-fixes](proposal-nested-layout-fixes.md) [done]
 
 Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).
-
-## **#046:** Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash
-[mill-script-fixes](proposal-mill-script-fixes.md) [done]
-
-Three code-level script fixes: mill-merge-in's no-op check compares HEAD against the local parent-branch ref without fetching first, silently skipping the checkpoint/merge/verify safety net when the local ref is stale (#600); _worktree._default_enumerate_processes uses -AsArray on ConvertTo-Json, a PowerShell 7-only flag that exits non-zero on PS 5.1, disabling the live-process safety check silently (#602); _status.append_phase crashes with a bare AttributeError when passed a str instead of a Path, with no hint about the expected type (#597).
