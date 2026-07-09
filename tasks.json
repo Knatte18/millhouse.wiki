@@ -32,17 +32,6 @@
       "status": null,
       "title": "Handler/cluster reviewer"
     },
-    "32": {
-      "body": "- Sources: #594 -- wiki._client: health_check() returns healthy immediately before set_phase() fails with ConnectionRefusedError\nRun 'gh issue view #594' for full detail.\n- Sources: #591 -- mill-finalize/git-pr: MILL_FINALIZE_PR_CLEANUP env var has no delivery mechanism via Skill tool\nRun 'gh issue view #591' for full detail.\n- Sources: #589 -- millpy-skills-index: unquoted colon in SKILL.md frontmatter silently drops skill from index\nRun 'gh issue view #589' for full detail.\n- Sources: #588 -- mill-start Phase: Select crashes with UnicodeEncodeError printing task body on Windows cp1252\nRun 'gh issue view #588' for full detail.",
-      "brief": "Four infrastructure and tooling gaps: wiki._client.health_check() returns True immediately before set_phase() fails with ConnectionRefusedError, indicating dispatch needs to tolerate transient connection refusals (#594); mill-finalize's MILL_FINALIZE_PR_CLEANUP=1 env-var is undeliverable via the Skill tool, risking a spurious task-branch halt on stacked branches (#591); millpy-skills-index silently drops any SKILL.md whose frontmatter description contains an unquoted colon (#589); mill-start Phase: Select crashes with UnicodeEncodeError on Windows cp1252 when task body contains non-cp1252 characters (#588).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 43,
-      "isolated": false,
-      "slug": "mill-infra-and-tooling-fixes",
-      "status": "done",
-      "title": "Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash"
-    },
     "33": {
       "body": "- Sources: #587 -- mill-go agent-mode: resumable stopped notification treated as retry-fresh risks double-dispatch\nRun 'gh issue view #587' for full detail.\n- Sources: #595 -- mill-go agent-dispatch: stale killed notification for still-running background agent caused duplicate re-dispatch\nRun 'gh issue view #595' for full detail.\n- Sources: #590 -- millpy-implement finalize: runs module-wide verify instead of batch-scoped verify\nRun 'gh issue view #590' for full detail.\n- Sources: #592 -- fixer-brief templates: pre-report self-check blocks legitimate nits-only zero-commit success\nRun 'gh issue view #592' for full detail.\n- Sources: #593 -- mill-receiving-review: load-before-reading-findings rule is unenforceable under Agent-mode task-notifications\nRun 'gh issue view #593' for full detail.",
       "brief": "Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any stopped/killed notification without checking whether the original agent is still alive or has already committed (#587, #595); millpy-implement finalize runs the full module-wide verify instead of the batch-scoped verify, blocking on pre-existing unrelated failures (#590); fixer-brief templates pre-emptively force stuck:logic on legitimate zero-commit nits-only passes that _implementer_common.py already handles (#592); mill-receiving-review's before-reading-findings rule is structurally unenforceable in agent-mode since findings arrive embedded in task-notifications (#593).",
