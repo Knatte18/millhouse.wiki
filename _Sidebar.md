@@ -7,5 +7,3 @@
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
-
-- [**#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs](proposal-nested-layout-fixes.md)

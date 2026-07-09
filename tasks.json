@@ -43,17 +43,6 @@
       "status": null,
       "title": "Add Ollama as a local LLM provider for Mill implementation"
     },
-    "42": {
-      "body": "- Sources: #603 -- compute_scope_violations: junction-skip misses hub junctions in nested layouts, blocks Handoff\nRun 'gh issue view #603' for full detail.\n- Sources: #608 -- _cleanliness.clean_ephemeral_scope_violations: false-positive blocking on .active/.wiki symlinks in nested project roots\nRun 'gh issue view #608' for full detail.\n- Sources: #601 -- millpy-review-plan.py: --stage prepare writes brief_path to the wrong root in nested-project hub layout\nRun 'gh issue view #601' for full detail.\n- Sources: #607 -- millpy-review-code.py: holistic review briefs land in git-root _mill instead of nested project's _mill dir\nRun 'gh issue view #607' for full detail.\n- Sources: #604 -- finalize verify runs from git_root but plan authors hub-relative verify commands (MSB1009 in nested layout)\nRun 'gh issue view #604' for full detail.",
-      "brief": "Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 44,
-      "isolated": false,
-      "slug": "nested-layout-fixes",
-      "status": "done",
-      "title": "Fix nested-hub-layout path resolution bugs across scope violations and review CLIs"
-    },
     "45": {
       "body": "- Sources: #617 -- codeguide-update: default scope resolves to main..HEAD instead of nearest parent on a triple-stacked task branch\nRun 'gh issue view #617' for full detail.\n- Sources: #621 -- codeguide-update: default no-arg parent-branch resolution picks main instead of task's actual parent on stacked branches\nRun 'gh issue view #621' for full detail.\n- Sources: #611 -- mill-merge-in: codeguide-update scope arg (checkpoint branch..HEAD) unsupported by resolve_scope.py, silently produces wrong scope\nRun 'gh issue view #611' for full detail.",
       "brief": "Three bugs sharing the same fix surface (resolve_scope.py + calling skills): codeguide-update default no-arg scope resolution picks main..HEAD instead of the declared parent branch from status.md on stacked task branches (#621, #617); resolve_scope.py does not recognize checkpoint branch names (non-hex tokens), causing mill-merge-in Step 5 scope arg to silently fall through to _explicit_scope() path producing garbage results (#611).",
