@@ -46,11 +46,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge
-[mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [done]
-
-mill-merge assumes an open PR and tries to close it before squash-merging. Three PR states need distinct handling: (1) open -- close PR + squash-merge locally (current); (2) closed without merge -- skip PR-close, proceed with local squash merge; (3) already merged on remote by collaborator -- skip local merge entirely, go straight to post-merge cleanup (archive tag, wiki done, worktree removal). Supports the visibility-PR workflow (create PR for review, close it, mill-merge takes over) and collaborative repos where a team member may merge via GitHub before mill-merge runs.
-
 ## **#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize
 [mill-review-and-finalize-gaps](proposal-mill-review-and-finalize-gaps.md) [done]
 

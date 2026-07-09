@@ -8,7 +8,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge](proposal-mill-merge-pr-state-awareness.md)
 - [**#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize](proposal-mill-review-and-finalize-gaps.md)
 - [**#040:** Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash](proposal-mill-plan-and-start-gaps.md)
 - [**#041:** Split mill-ghissues-to-tasks into source adapter + source-agnostic analysis](proposal-mill-ghissues-source-adapter.md)
