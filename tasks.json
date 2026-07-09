@@ -10,17 +10,6 @@
       "slug": "mill-orchestrator",
       "title": "Autonomous orchestrator pipeline"
     },
-    "12": {
-      "body": "- Sources: #572 -- mill-plan should express rename/move-heavy work as first-class moves (git mv mechanic)\nRun 'gh issue view #572' for full detail.",
-      "brief": "Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 35,
-      "isolated": false,
-      "slug": "mill-plan-rename-moves",
-      "status": "done",
-      "title": "Add first-class Moves/Renames field to plan cards for rename-heavy batches"
-    },
     "16": {
       "body": "- Sources: #576 -- test-skill-helper-drift: false positive on gate_cmd.lower() in mill-go SKILL.md\n- Sources: #577 -- mill-start never reads task body/brief from wiki -- full proposal invisible during Explore/Discuss\nRun 'gh issue view #N' for full detail.",
       "brief": "Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix of gate_cmd.lower() in mill-go SKILL.md as a spurious _cmd module reference, causing the test suite to fail on clean main with a false-positive unresolved-helper error; and mill-start never fetches task[body] or task[brief] from the wiki, so agents improvise field names that return empty strings, making a full proposal body invisible during Explore/Discuss.",

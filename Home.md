@@ -46,11 +46,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#035:** Add first-class Moves/Renames field to plan cards for rename-heavy batches
-[mill-plan-rename-moves](proposal-mill-plan-rename-moves.md) [done]
-
-Plan cards express file moves as Creates: + Deletes: end-state only; implementers read this as write-from-scratch-then-delete, losing git rename detection and wasting tokens. mill-plan should add a Moves: field (old-to-new path pairs) for rename-heavy cards and require the git mv + surgical-edit mechanic in generated card text, so the implementer reads the mechanic as authoritative rather than inferring it (#572).
-
 ## **#036:** Fix mid-batch stop recovery and fixer false-success in agent-dispatch mode
 [mill-agent-dispatch-gaps](proposal-mill-agent-dispatch-gaps.md) [done]
 
