@@ -46,11 +46,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#042:** Fix agent-mode dispatch races and pipeline gaps
-[agent-mode-gaps](proposal-agent-mode-gaps.md) [done]
-
-Five agent-mode reliability gaps: mill-go re-dispatches a batch fresh on any stopped/killed notification without checking whether the original agent is still alive or has already committed (#587, #595); millpy-implement finalize runs the full module-wide verify instead of the batch-scoped verify, blocking on pre-existing unrelated failures (#590); fixer-brief templates pre-emptively force stuck:logic on legitimate zero-commit nits-only passes that _implementer_common.py already handles (#592); mill-receiving-review's before-reading-findings rule is structurally unenforceable in agent-mode since findings arrive embedded in task-notifications (#593).
-
 ## **#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs
 [nested-layout-fixes](proposal-nested-layout-fixes.md) [done]
 
