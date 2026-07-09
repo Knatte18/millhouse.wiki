@@ -51,11 +51,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 Five bugs that all manifest only when the mill project root is a subdirectory of the git root (nested hub layout): compute_scope_violations uses the git-root-relative first path segment to skip mill junctions, so nested junctions like src/.active are never recognized and block every Handoff (#603, #608); millpy-review-plan.py and millpy-review-code.py both resolve their brief_path under the git-root _mill/ instead of the project-level _mill/, creating stray orphaned directories (#601, #607); and millpy-implement finalize runs the batch verify: command with cwd=git_root, causing MSB1009 when the plan authored hub-relative verify commands (#604).
 
-## **#045:** Fix agent-mode dispatch gaps: HTML escaping, missing flags, timeouts, and stale skill content
-[mill-go-dispatch-and-skill-gaps](proposal-mill-go-dispatch-and-skill-gaps.md) [done]
-
-Five gaps in the agent-mode dispatch and skill-load path: task-notification payloads arrive HTML-escaped, corrupting .out.md review files when captured verbatim (#605); millpy-fix.py --stage finalize requires --review-file to be re-passed but the SKILL.md Agent-mode dispatch step 6 does not document this (#606); holistic NIT-fix finalize can exceed the default 2-minute timeout with no guidance in the skill on expected duration (#599); mill-start Entry never force-loads mill:conversation, allowing AskUserQuestion to fire in Phase: Discuss (#598); the Skill tool may serve stale pre-edit content when a SKILL.md was edited earlier in the same session, with no warning to the orchestrator (#596).
-
 ## **#046:** Fix mill-merge-in stale ref check, PowerShell 5.1 ConvertTo-Json, and _status str-path crash
 [mill-script-fixes](proposal-mill-script-fixes.md) [done]
 
