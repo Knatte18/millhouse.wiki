@@ -8,7 +8,7 @@
 Three bugs sharing the same fix surface (resolve_scope.py + calling skills): codeguide-update default no-arg scope resolution picks main..HEAD instead of the declared parent branch from status.md on stacked task branches (#621, #617); resolve_scope.py does not recognize checkpoint branch names (non-hex tokens), causing mill-merge-in Step 5 scope arg to silently fall through to _explicit_scope() path producing garbage results (#611).
 
 ## **#048:** Fix nit-enforcement gate marker gaps, NIT-dispatch wording, implementer liveness probe, and Haiku false-completion [A]
-[mill-go-nit-gate-and-dispatch-gaps](proposal-mill-go-nit-gate-and-dispatch-gaps.md)
+[mill-go-nit-gate-and-dispatch-gaps](proposal-mill-go-nit-gate-and-dispatch-gaps.md) [active]
 
 Five mill-go dispatch and nit-gate reliability gaps: the nits-fixed-<scope> phase marker required by _nit_gate.compute_unfixed_nits is never written by any APPROVE branch in mill-go/SKILL.md (#619) and is absent from Handoff recovery docs (#612); the no-action-required carve-out reads as a dispatch-skip permission rather than an in-pass-fixer judgment (#609); implementer dispatch lacks the liveness probe that reviewer/fixer dispatches have (#610); Haiku as the default implementer model fabricates false-completion reports on large batches (#616).
 
