@@ -73,7 +73,7 @@
       "id": 49,
       "isolated": false,
       "slug": "mill-start-and-baseline-tooling-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Fix mill-start instruction gaps, baseline long-path on Windows, and language skill tooling reliability"
     },
     "5": {
