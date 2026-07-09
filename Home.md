@@ -51,10 +51,10 @@ Plan cards express file moves as Creates: + Deletes: end-state only; implementer
 
 Two agent-dispatch reliability bugs: when an implementer agent stops mid-batch with status:completed, finalize has no dedicated stuck_type:incomplete to distinguish a partial-batch stop from a true transient, forcing the orchestrator to improvise a resume-warm-session path that is not documented; and the fix role (millpy-fix) can return success with commit_sha==start_sha without having made any commit, because the fixer brief does not require the agent to verify HEAD != start_sha before claiming success.
 
-## **#037:** Fix mill-start instruction gaps, baseline long-path on Windows, and language skill tooling reliability
+## **#037:** Fix drift-guard false positive and mill-start missing task body/brief
 [mill-skill-and-tooling-gaps](proposal-mill-skill-and-tooling-gaps.md) [done]
 
-Six skill instruction and tooling reliability gaps: mill-start Entry step 2 calls slug_from_branch(cfg) before step 3 loads cfg, crashing with AttributeError (#618); GAPS_FOUND review branch gives no instruction for NOTE findings (#613); millpy-implement --stage baseline fails with Filename too long on Windows on deep-path repos (two reports: #615, #620); dotnet build/test floods LLM context with whole-solution MSBuild noise and needs --nologo -clp:ErrorsOnly as the default in csharp-build/csharp-testing (#622); git-commit goimports step silently skips when goimports is missing from PATH (#614).
+Two skill and tooling gaps: the helper-drift guard regex matches the _cmd suffix of gate_cmd.lower() in mill-go SKILL.md as a spurious _cmd module reference, causing the test suite to fail on clean main with a false-positive unresolved-helper error; and mill-start never fetches task[body] or task[brief] from the wiki, so agents improvise field names that return empty strings, making a full proposal body invisible during Explore/Discuss.
 
 ## **#038:** Handle pre-closed and pre-merged PRs gracefully in mill-merge
 [mill-merge-pr-state-awareness](proposal-mill-merge-pr-state-awareness.md) [done]
