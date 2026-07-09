@@ -9,7 +9,6 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#039:** Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize](proposal-mill-review-and-finalize-gaps.md)
-- [**#040:** Fix plan validator Moves-target gap, code-review backtick parser, and mill-start encoding crash](proposal-mill-plan-and-start-gaps.md)
 - [**#042:** Fix agent-mode dispatch races and pipeline gaps](proposal-agent-mode-gaps.md)
 - [**#043:** Fix daemon health-check race, finalize env-var delivery, skills-index drop, and encoding crash](proposal-mill-infra-and-tooling-fixes.md)
 - [**#044:** Fix nested-hub-layout path resolution bugs across scope violations and review CLIs](proposal-nested-layout-fixes.md)
