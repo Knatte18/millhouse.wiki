@@ -21,17 +21,6 @@
       "status": null,
       "title": "Autonomous claim-to-merge wrapper (mill-autorun)"
     },
-    "28": {
-      "body": "- Sources: #578 -- millpy-review-discussion: hard round-cap blocks mill-start --auto non-progress extension round\n- Sources: #579 -- millpy-implement finalize: raw WikiStartupError instead of daemon retry after machine resume\n- Sources: #582 -- millpy-fix --nits-only finalize: valid all-pushback no-op pass reported stuck:logic, nits-fixed marker skipped\nRun 'gh issue view #N' for full detail.",
-      "brief": "Three pipeline reliability gaps: the discussion-review CLI hard-caps at the configured rounds value and rejects round N+1 even when the mill-start --auto non-progress extension branch fires; millpy-implement finalize throws a raw WikiStartupError instead of retrying when the wiki daemon is cold after machine sleep/resume; and millpy-fix --nits-only treats HEAD == start_sha as stuck:logic when the fixer legitimately pushes back on all findings with no commit needed, also skipping the nits-fixed-scope timeline marker and blocking the Handoff nit-enforcement gate.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 39,
-      "isolated": false,
-      "slug": "mill-review-and-finalize-gaps",
-      "status": "done",
-      "title": "Fix discussion review round-cap, daemon cold-start, and nits-only no-op in finalize"
-    },
     "3": {
       "body": "## Purpose\n\nCluster reviewers evaluate the same artefact via N parallel workers, then a handler aggregates their opinions into a single verdict. Cost wins come from provider-side prompt caching \u2014 upload the common bulk once, reference it cheaply from N worker calls + 1 handler call.\n\n## Hard constraint: purely additive\n\nNo changes to existing templates, backends, `build_tool_rule`, or `render_prompt`. The cluster reviewer presents the same `run(prompt_text) -> str` interface as simple reviewers; cluster mechanics stay inside its module.\n\n## Components to add\n\n- **`_llm_gemini.py`** \u2014 Gemini provider with `cachedContent` API integration. Upload a context once, reference it in subsequent calls. Amortizes across the N workers + 1 handler call in a single review.\n- **`_reviewer_cluster_g25flash_handler_sonnet.py`** (or similar naming) \u2014 cluster reviewer module. Has `MODE = \"bulk\"` from the backend's perspective. Internally: (1) receive fully-rendered `prompt_text`, (2) upload to Gemini cache, (3) spawn N Gemini workers in parallel referencing the cache, (4) render handler prompt from `templates/review-handler.md` with the N outputs injected, (5) call the handler and return its output.\n- **`templates/review-handler.md`** \u2014 handler/aggregator prompt. Lift from v1 `doc/prompts/handler.md` with verbatim-evidence requirement + finding-dedup rules.\n\n## Config wiring\n\n`review.<type>.{reviewer|batch|holistic}: cluster_g25flash_handler_sonnet` \u2014 same config slot as simple reviewers. Zero changes to backends or schemas.\n",
       "brief": "Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.",
