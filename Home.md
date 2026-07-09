@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#047:** Fix codeguide-update scope resolution on stacked branches and resolve_scope.py branch-name parsing [A]
-[codeguide-scope-resolution-fixes](proposal-codeguide-scope-resolution-fixes.md) [active]
+[codeguide-scope-resolution-fixes](proposal-codeguide-scope-resolution-fixes.md) [ready-to-merge]
 
 Three bugs sharing the same fix surface (resolve_scope.py + calling skills): codeguide-update default no-arg scope resolution picks main..HEAD instead of the declared parent branch from status.md on stacked task branches (#621, #617); resolve_scope.py does not recognize checkpoint branch names (non-hex tokens), causing mill-merge-in Step 5 scope arg to silently fall through to _explicit_scope() path producing garbage results (#611).
 
