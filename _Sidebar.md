@@ -1,3 +1,5 @@
+- [**#050:** Explore and adopt Claude Code fork-agents in mill orchestration [A]](proposal-explore-fork-agent-opportunities.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
