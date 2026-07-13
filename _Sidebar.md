@@ -1,3 +1,5 @@
+- [**#051:** Port mill to POSIX, not just Windows [A]](proposal-posix-cross-platform-port.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
