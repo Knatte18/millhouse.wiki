@@ -1,5 +1,3 @@
-- [**#051:** Port mill to POSIX, not just Windows [A]](proposal-posix-cross-platform-port.md)
-
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
@@ -10,3 +8,4 @@
 - [**#048:** Fix nit-enforcement gate marker gaps, NIT-dispatch wording, implementer liveness probe, and Haiku false-completion](proposal-mill-go-nit-gate-and-dispatch-gaps.md)
 - [**#049:** Fix mill-start instruction gaps, baseline long-path on Windows, and language skill tooling reliability](proposal-mill-start-and-baseline-tooling-gaps.md)
 - [**#050:** Explore and adopt Claude Code fork-agents in mill orchestration](proposal-explore-fork-agent-opportunities.md)
+- [**#051:** Port mill to POSIX, not just Windows](proposal-posix-cross-platform-port.md)

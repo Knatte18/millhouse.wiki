@@ -106,7 +106,7 @@
       "id": 51,
       "isolated": false,
       "slug": "posix-cross-platform-port",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Port mill to POSIX, not just Windows"
     }
   }

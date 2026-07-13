@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#051:** Port mill to POSIX, not just Windows [A]
-[posix-cross-platform-port](proposal-posix-cross-platform-port.md) [ready-to-merge]
-
-millhouse was built assuming Windows throughout: hardcoded .venv\Scripts\python.exe paths, winreg for env vars, USERPROFILE, and pwsh/.ps1 as the only shell target. Bootstrapping the repo from scratch on a fresh native Linux machine surfaced these one by one. mill-setup itself is now fully ported (dual support, same if os.name == "nt" pattern _junction.py already uses), along with update-plugins.sh (POSIX counterpart to update-plugins.ps1) and several real portability bugs in _gitignore.py, _winenv.py, vscode-tasks.json, and a handful of test fixtures. What remains: sweep the rest of plugins/mill/skills/*/SKILL.md and scripts/*.py for the same class of Windows-only assumptions -- most skill docs still show PowerShell-only invocation examples. See the proposal for the full list of what's done, what's left, and a few unrelated pre-existing bugs found along the way that are explicitly out of scope here.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -55,3 +48,8 @@ Six skill instruction and tooling reliability gaps: mill-start Entry step 2 call
 [explore-fork-agent-opportunities](proposal-explore-fork-agent-opportunities.md) [done]
 
 Investigate where Claude Code's native fork-agent capability (continues from the parent's own context instead of starting fresh) could replace or supplement mill's current fresh-context Agent dispatches, propose concrete adoption sites, discuss, then implement approved fixes.
+
+## **#051:** Port mill to POSIX, not just Windows
+[posix-cross-platform-port](proposal-posix-cross-platform-port.md) [done]
+
+millhouse was built assuming Windows throughout: hardcoded .venv\Scripts\python.exe paths, winreg for env vars, USERPROFILE, and pwsh/.ps1 as the only shell target. Bootstrapping the repo from scratch on a fresh native Linux machine surfaced these one by one. mill-setup itself is now fully ported (dual support, same if os.name == "nt" pattern _junction.py already uses), along with update-plugins.sh (POSIX counterpart to update-plugins.ps1) and several real portability bugs in _gitignore.py, _winenv.py, vscode-tasks.json, and a handful of test fixtures. What remains: sweep the rest of plugins/mill/skills/*/SKILL.md and scripts/*.py for the same class of Windows-only assumptions -- most skill docs still show PowerShell-only invocation examples. See the proposal for the full list of what's done, what's left, and a few unrelated pre-existing bugs found along the way that are explicitly out of scope here.
