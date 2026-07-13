@@ -95,7 +95,7 @@
       "id": 50,
       "isolated": false,
       "slug": "explore-fork-agent-opportunities",
-      "status": "pr-pending",
+      "status": "done",
       "title": "Explore and adopt Claude Code fork-agents in mill orchestration"
     }
   }
