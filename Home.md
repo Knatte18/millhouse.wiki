@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#050:** Explore and adopt Claude Code fork-agents in mill orchestration [A]
-[explore-fork-agent-opportunities](proposal-explore-fork-agent-opportunities.md) [ready-to-merge]
+[explore-fork-agent-opportunities](proposal-explore-fork-agent-opportunities.md) [pr-pending]
 
 Investigate where Claude Code's native fork-agent capability (continues from the parent's own context instead of starting fresh) could replace or supplement mill's current fresh-context Agent dispatches, propose concrete adoption sites, discuss, then implement approved fixes.
 
