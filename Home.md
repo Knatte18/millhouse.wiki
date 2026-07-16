@@ -13,7 +13,7 @@ When a task's parent branch is itself an active mill task, mill-finalize's PR-mo
 The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.
 
 ## **#055:** Agent-mode dispatch: envelope fields and session/runtime state are unreliable [A]
-[mill-go-agent-dispatch-reliability-gaps](proposal-mill-go-agent-dispatch-reliability-gaps.md)
+[mill-go-agent-dispatch-reliability-gaps](proposal-mill-go-agent-dispatch-reliability-gaps.md) [active]
 
 Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.
 
