@@ -161,7 +161,7 @@
       "id": 54,
       "isolated": false,
       "slug": "mill-go-batch-verify-baseline-reliability",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Batch verify/baseline/completeness gates produce false positives or time out"
     }
   }
