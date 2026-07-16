@@ -1,3 +1,9 @@
+- [**#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully [A]](proposal-mill-orchestration-crash-hardening.md)
+- [**#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches [A]](proposal-mill-merge-stacked-branch-status-corruption.md)
+- [**#054:** Batch verify/baseline/completeness gates produce false positives or time out [A]](proposal-mill-go-batch-verify-baseline-reliability.md)
+- [**#055:** Agent-mode dispatch: envelope fields and session/runtime state are unreliable [A]](proposal-mill-go-agent-dispatch-reliability-gaps.md)
+- [**#056:** Miscellaneous small tooling and doc/template accuracy gaps [A]](proposal-mill-misc-tooling-and-docs-gaps.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)

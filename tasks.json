@@ -108,6 +108,61 @@
       "slug": "posix-cross-platform-port",
       "status": "done",
       "title": "Port mill to POSIX, not just Windows"
+    },
+    "54": {
+      "body": "- Sources: #661 \u2014 mill-go: cleanup_session crashes with FileNotFoundError when dispatch=agent (psmux not installed)\n  Run 'gh issue view #661' for full detail.\n- Sources: #657 \u2014 _llm_claude.cleanup_session: unguarded psmux ls dumps FileNotFoundError traceback in agent-dispatch mode\n  Run 'gh issue view #657' for full detail.\n- Sources: #655 \u2014 mill-go: per-batch/holistic cleanup block unconditionally shells out to psmux even under agent-mode dispatch\n  Run 'gh issue view #655' for full detail.\n- Sources: #647 \u2014 _llm_claude.cleanup_session: unhandled FileNotFoundError when psmux binary absent\n  Run 'gh issue view #647' for full detail.\n- Sources: #654 \u2014 wiki daemon: unhandled JSONDecodeError in _handle_connection during mill-go finalize\n  Run 'gh issue view #654' for full detail.\n- Sources: #652 \u2014 wiki daemon: JSONDecodeError in _handle_connection during millpy-implement.py --stage finalize\n  Run 'gh issue view #652' for full detail.\n- Sources: #646 \u2014 wiki-daemon: spurious JSONDecodeError('Expecting value') logged on connection during review prepare\n  Run 'gh issue view #646' for full detail.\n",
+      "brief": "_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 52,
+      "isolated": false,
+      "slug": "mill-orchestration-crash-hardening",
+      "status": null,
+      "title": "Unhandled exceptions in mill-go orchestration components should degrade gracefully"
+    },
+    "55": {
+      "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
+      "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 53,
+      "isolated": false,
+      "slug": "mill-merge-stacked-branch-status-corruption",
+      "status": null,
+      "title": "mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches"
+    },
+    "56": {
+      "body": "- Sources: #642 \u2014 mill-plan: batch verify commands miss Tier-1 compile breaks from build-tag re-tiering\n  Run 'gh issue view #642' for full detail.\n- Sources: #638 \u2014 mill-plan: batch verify commands can include out-of-scope pre-existing-failing tests, causing false stuck_type:verify escalations\n  Run 'gh issue view #638' for full detail.\n- Sources: #660 \u2014 mill-go bug: finalize completeness recount misclassifies brief-sanctioned combined commits as incomplete\n  Run 'gh issue view #660' for full detail.\n- Sources: #650 \u2014 mill-go: done_gate has no baseline pre-flight for self-capturing regression/snapshot test patterns\n  Run 'gh issue view #650' for full detail.\n- Sources: #639 \u2014 mill-go SKILL.md: missing extended-timeout guidance for millpy-implement.py --stage finalize\n  Run 'gh issue view #639' for full detail.\n- Sources: #624 \u2014 mill-go: implementer --stage finalize can exceed default Bash timeout replaying batch verify\n  Run 'gh issue view #624' for full detail.\n- Sources: #629 \u2014 millpy-implement.py --stage baseline: WinError 3 on long nested fixture paths during module-wide verify baseline copy\n  Run 'gh issue view #629' for full detail.\n",
+      "brief": "The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 54,
+      "isolated": false,
+      "slug": "mill-go-batch-verify-baseline-reliability",
+      "status": null,
+      "title": "Batch verify/baseline/completeness gates produce false positives or time out"
+    },
+    "57": {
+      "body": "- Sources: #643 \u2014 millpy-implement.py: prepare-stage envelope never emits start_sha\n  Run 'gh issue view #643' for full detail.\n- Sources: #635 \u2014 millpy-implement.py: --stage prepare never emits start_sha despite mill-go threading --start-sha\n  Run 'gh issue view #635' for full detail.\n- Sources: #633 \u2014 mill-go: holistic.reviewer \"sonnethigh\" effort tier not threaded through agent-mode dispatch\n  Run 'gh issue view #633' for full detail.\n- Sources: #628 \u2014 Agent-mode dispatch prepare envelope drops effort tier for compound reviewer names like sonnethigh\n  Run 'gh issue view #628' for full detail.\n- Sources: #644 \u2014 millpy-review finalize: review-file reviewer_model records config value, not the actually-dispatched Agent model (agent-mode override invisible in audit trail)\n  Run 'gh issue view #644' for full detail.\n- Sources: #636 \u2014 _agent_dispatch.resolve_dispatch_mode defaults to subprocess while both shipped configs set agent\n  Run 'gh issue view #636' for full detail.\n- Sources: #631 \u2014 mill-go agent-mode dispatch: implementer subagent tool call can trigger an unlogged interactive permission prompt that stalls the autonomous run\n  Run 'gh issue view #631' for full detail.\n- Sources: #626 \u2014 millpy-implement: prepare aborts (exit 1, no envelope) on git-push failure after committing local state\n  Run 'gh issue view #626' for full detail.\n- Sources: #625 \u2014 millpy-implement: prepare re-run desyncs brief session_id from status.md implementer_session\n  Run 'gh issue view #625' for full detail.\n",
+      "brief": "Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 55,
+      "isolated": false,
+      "slug": "mill-go-agent-dispatch-reliability-gaps",
+      "status": null,
+      "title": "Agent-mode dispatch: envelope fields and session/runtime state are unreliable"
+    },
+    "58": {
+      "body": "- Sources: #651 \u2014 mill-go config: roles.fixer.model is a separate, easy-to-miss key from reviewer/implementer escalation\n  Run 'gh issue view #651' for full detail.\n- Sources: #640 \u2014 _cleanliness.revert_out_of_scope_drift: git-checkout revert silently fails in nested-hub layouts (hub_root != git_root)\n  Run 'gh issue view #640' for full detail.\n- Sources: #658 \u2014 golang-build: tool-detection false negative when goimports/golangci-lint installed under $GOPATH/bin not on PATH\n  Run 'gh issue view #658' for full detail.\n- Sources: #632 \u2014 plan-overview template: All Files Touched comment claims mill-go reads it, but no code consumes the section\n  Run 'gh issue view #632' for full detail.\n- Sources: #623 \u2014 mill-plan: Phase Plan Review lacks explicit guardrail against editing actual source instead of plan files\n  Run 'gh issue view #623' for full detail.\n",
+      "brief": "roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 56,
+      "isolated": false,
+      "slug": "mill-misc-tooling-and-docs-gaps",
+      "status": null,
+      "title": "Miscellaneous small tooling and doc/template accuracy gaps"
     }
   }
 }

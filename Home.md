@@ -1,5 +1,32 @@
 # Tasks
 
+# Layer A
+
+## **#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully [A]
+[mill-orchestration-crash-hardening](proposal-mill-orchestration-crash-hardening.md)
+
+_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.
+
+## **#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches [A]
+[mill-merge-stacked-branch-status-corruption](proposal-mill-merge-stacked-branch-status-corruption.md)
+
+When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.
+
+## **#054:** Batch verify/baseline/completeness gates produce false positives or time out [A]
+[mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md)
+
+The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.
+
+## **#055:** Agent-mode dispatch: envelope fields and session/runtime state are unreliable [A]
+[mill-go-agent-dispatch-reliability-gaps](proposal-mill-go-agent-dispatch-reliability-gaps.md)
+
+Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.
+
+## **#056:** Miscellaneous small tooling and doc/template accuracy gaps [A]
+[mill-misc-tooling-and-docs-gaps](proposal-mill-misc-tooling-and-docs-gaps.md)
+
+roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.
+
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
