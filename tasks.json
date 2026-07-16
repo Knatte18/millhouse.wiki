@@ -109,17 +109,6 @@
       "status": "done",
       "title": "Port mill to POSIX, not just Windows"
     },
-    "58": {
-      "body": "- Sources: #651 \u2014 mill-go config: roles.fixer.model is a separate, easy-to-miss key from reviewer/implementer escalation\n  Run 'gh issue view #651' for full detail.\n- Sources: #640 \u2014 _cleanliness.revert_out_of_scope_drift: git-checkout revert silently fails in nested-hub layouts (hub_root != git_root)\n  Run 'gh issue view #640' for full detail.\n- Sources: #658 \u2014 golang-build: tool-detection false negative when goimports/golangci-lint installed under $GOPATH/bin not on PATH\n  Run 'gh issue view #658' for full detail.\n- Sources: #632 \u2014 plan-overview template: All Files Touched comment claims mill-go reads it, but no code consumes the section\n  Run 'gh issue view #632' for full detail.\n- Sources: #623 \u2014 mill-plan: Phase Plan Review lacks explicit guardrail against editing actual source instead of plan files\n  Run 'gh issue view #623' for full detail.\n",
-      "brief": "roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 56,
-      "isolated": false,
-      "slug": "mill-misc-tooling-and-docs-gaps",
-      "status": null,
-      "title": "Miscellaneous small tooling and doc/template accuracy gaps"
-    },
     "61": {
       "body": "- Sources: #642 \u2014 mill-plan: batch verify commands miss Tier-1 compile breaks from build-tag re-tiering\n  Run 'gh issue view #642' for full detail.\n- Sources: #638 \u2014 mill-plan: batch verify commands can include out-of-scope pre-existing-failing tests, causing false stuck_type:verify escalations\n  Run 'gh issue view #638' for full detail.\n- Sources: #660 \u2014 mill-go bug: finalize completeness recount misclassifies brief-sanctioned combined commits as incomplete\n  Run 'gh issue view #660' for full detail.\n- Sources: #650 \u2014 mill-go: done_gate has no baseline pre-flight for self-capturing regression/snapshot test patterns\n  Run 'gh issue view #650' for full detail.\n- Sources: #639 \u2014 mill-go SKILL.md: missing extended-timeout guidance for millpy-implement.py --stage finalize\n  Run 'gh issue view #639' for full detail.\n- Sources: #624 \u2014 mill-go: implementer --stage finalize can exceed default Bash timeout replaying batch verify\n  Run 'gh issue view #624' for full detail.\n- Sources: #629 \u2014 millpy-implement.py --stage baseline: WinError 3 on long nested fixture paths during module-wide verify baseline copy\n  Run 'gh issue view #629' for full detail.\n",
       "brief": "The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.",
@@ -163,6 +152,17 @@
       "slug": "mill-go-agent-dispatch-reliability-gaps",
       "status": "active",
       "title": "Agent-mode dispatch: envelope fields and session/runtime state are unreliable"
+    },
+    "65": {
+      "body": "- Sources: #651 \u2014 mill-go config: roles.fixer.model is a separate, easy-to-miss key from reviewer/implementer escalation\n  Run 'gh issue view #651' for full detail.\n- Sources: #640 \u2014 _cleanliness.revert_out_of_scope_drift: git-checkout revert silently fails in nested-hub layouts (hub_root != git_root)\n  Run 'gh issue view #640' for full detail.\n- Sources: #658 \u2014 golang-build: tool-detection false negative when goimports/golangci-lint installed under $GOPATH/bin not on PATH\n  Run 'gh issue view #658' for full detail.\n- Sources: #632 \u2014 plan-overview template: All Files Touched comment claims mill-go reads it, but no code consumes the section\n  Run 'gh issue view #632' for full detail.\n- Sources: #623 \u2014 mill-plan: Phase Plan Review lacks explicit guardrail against editing actual source instead of plan files\n  Run 'gh issue view #623' for full detail.\n",
+      "brief": "roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 56,
+      "isolated": false,
+      "slug": "mill-misc-tooling-and-docs-gaps",
+      "status": "active",
+      "title": "Miscellaneous small tooling and doc/template accuracy gaps"
     }
   }
 }

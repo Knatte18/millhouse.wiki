@@ -18,7 +18,7 @@ The completeness recount is a bare commits-vs-cards count with no allowance for 
 Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.
 
 ## **#056:** Miscellaneous small tooling and doc/template accuracy gaps [A]
-[mill-misc-tooling-and-docs-gaps](proposal-mill-misc-tooling-and-docs-gaps.md)
+[mill-misc-tooling-and-docs-gaps](proposal-mill-misc-tooling-and-docs-gaps.md) [active]
 
 roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.
 
