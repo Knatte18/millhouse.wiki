@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#054:** Batch verify/baseline/completeness gates produce false positives or time out [A]
-[mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md) [active]
+[mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md) [ready-to-merge]
 
 The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.
 
