@@ -13,7 +13,7 @@ _llm_claude.cleanup_session still unconditionally shells out to psmux and neithe
 When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.
 
 ## **#054:** Batch verify/baseline/completeness gates produce false positives or time out [A]
-[mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md)
+[mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md) [active]
 
 The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.
 
