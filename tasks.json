@@ -131,17 +131,6 @@
       "status": null,
       "title": "Miscellaneous small tooling and doc/template accuracy gaps"
     },
-    "60": {
-      "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
-      "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 53,
-      "isolated": false,
-      "slug": "mill-merge-stacked-branch-status-corruption",
-      "status": "active",
-      "title": "mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches"
-    },
     "61": {
       "body": "- Sources: #642 \u2014 mill-plan: batch verify commands miss Tier-1 compile breaks from build-tag re-tiering\n  Run 'gh issue view #642' for full detail.\n- Sources: #638 \u2014 mill-plan: batch verify commands can include out-of-scope pre-existing-failing tests, causing false stuck_type:verify escalations\n  Run 'gh issue view #638' for full detail.\n- Sources: #660 \u2014 mill-go bug: finalize completeness recount misclassifies brief-sanctioned combined commits as incomplete\n  Run 'gh issue view #660' for full detail.\n- Sources: #650 \u2014 mill-go: done_gate has no baseline pre-flight for self-capturing regression/snapshot test patterns\n  Run 'gh issue view #650' for full detail.\n- Sources: #639 \u2014 mill-go SKILL.md: missing extended-timeout guidance for millpy-implement.py --stage finalize\n  Run 'gh issue view #639' for full detail.\n- Sources: #624 \u2014 mill-go: implementer --stage finalize can exceed default Bash timeout replaying batch verify\n  Run 'gh issue view #624' for full detail.\n- Sources: #629 \u2014 millpy-implement.py --stage baseline: WinError 3 on long nested fixture paths during module-wide verify baseline copy\n  Run 'gh issue view #629' for full detail.\n",
       "brief": "The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.",
@@ -163,6 +152,17 @@
       "slug": "mill-orchestration-crash-hardening",
       "status": "done",
       "title": "Unhandled exceptions in mill-go orchestration components should degrade gracefully"
+    },
+    "63": {
+      "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
+      "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 53,
+      "isolated": false,
+      "slug": "mill-merge-stacked-branch-status-corruption",
+      "status": "ready-to-merge",
+      "title": "mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches"
     }
   }
 }
