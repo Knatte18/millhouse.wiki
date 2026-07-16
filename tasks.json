@@ -161,7 +161,7 @@
       "id": 52,
       "isolated": false,
       "slug": "mill-orchestration-crash-hardening",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Unhandled exceptions in mill-go orchestration components should degrade gracefully"
     }
   }

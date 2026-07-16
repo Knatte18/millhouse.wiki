@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully [A]
-[mill-orchestration-crash-hardening](proposal-mill-orchestration-crash-hardening.md) [ready-to-merge]
-
-_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.
-
 ## **#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches [A]
 [mill-merge-stacked-branch-status-corruption](proposal-mill-merge-stacked-branch-status-corruption.md) [active]
 
@@ -80,3 +75,8 @@ Investigate where Claude Code's native fork-agent capability (continues from the
 [posix-cross-platform-port](proposal-posix-cross-platform-port.md) [done]
 
 millhouse was built assuming Windows throughout: hardcoded .venv\Scripts\python.exe paths, winreg for env vars, USERPROFILE, and pwsh/.ps1 as the only shell target. Bootstrapping the repo from scratch on a fresh native Linux machine surfaced these one by one. mill-setup itself is now fully ported (dual support, same if os.name == "nt" pattern _junction.py already uses), along with update-plugins.sh (POSIX counterpart to update-plugins.ps1) and several real portability bugs in _gitignore.py, _winenv.py, vscode-tasks.json, and a handful of test fixtures. What remains: sweep the rest of plugins/mill/skills/*/SKILL.md and scripts/*.py for the same class of Windows-only assumptions -- most skill docs still show PowerShell-only invocation examples. See the proposal for the full list of what's done, what's left, and a few unrelated pre-existing bugs found along the way that are explicitly out of scope here.
+
+## **#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully
+[mill-orchestration-crash-hardening](proposal-mill-orchestration-crash-hardening.md) [done]
+
+_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.
