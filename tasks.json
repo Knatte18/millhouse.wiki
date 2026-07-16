@@ -131,17 +131,6 @@
       "status": "active",
       "title": "Agent-mode dispatch: envelope fields and session/runtime state are unreliable"
     },
-    "65": {
-      "body": "- Sources: #651 \u2014 mill-go config: roles.fixer.model is a separate, easy-to-miss key from reviewer/implementer escalation\n  Run 'gh issue view #651' for full detail.\n- Sources: #640 \u2014 _cleanliness.revert_out_of_scope_drift: git-checkout revert silently fails in nested-hub layouts (hub_root != git_root)\n  Run 'gh issue view #640' for full detail.\n- Sources: #658 \u2014 golang-build: tool-detection false negative when goimports/golangci-lint installed under $GOPATH/bin not on PATH\n  Run 'gh issue view #658' for full detail.\n- Sources: #632 \u2014 plan-overview template: All Files Touched comment claims mill-go reads it, but no code consumes the section\n  Run 'gh issue view #632' for full detail.\n- Sources: #623 \u2014 mill-plan: Phase Plan Review lacks explicit guardrail against editing actual source instead of plan files\n  Run 'gh issue view #623' for full detail.\n",
-      "brief": "roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 56,
-      "isolated": false,
-      "slug": "mill-misc-tooling-and-docs-gaps",
-      "status": "active",
-      "title": "Miscellaneous small tooling and doc/template accuracy gaps"
-    },
     "66": {
       "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
       "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
@@ -163,6 +152,17 @@
       "slug": "mill-go-batch-verify-baseline-reliability",
       "status": "done",
       "title": "Batch verify/baseline/completeness gates produce false positives or time out"
+    },
+    "68": {
+      "body": "- Sources: #651 \u2014 mill-go config: roles.fixer.model is a separate, easy-to-miss key from reviewer/implementer escalation\n  Run 'gh issue view #651' for full detail.\n- Sources: #640 \u2014 _cleanliness.revert_out_of_scope_drift: git-checkout revert silently fails in nested-hub layouts (hub_root != git_root)\n  Run 'gh issue view #640' for full detail.\n- Sources: #658 \u2014 golang-build: tool-detection false negative when goimports/golangci-lint installed under $GOPATH/bin not on PATH\n  Run 'gh issue view #658' for full detail.\n- Sources: #632 \u2014 plan-overview template: All Files Touched comment claims mill-go reads it, but no code consumes the section\n  Run 'gh issue view #632' for full detail.\n- Sources: #623 \u2014 mill-plan: Phase Plan Review lacks explicit guardrail against editing actual source instead of plan files\n  Run 'gh issue view #623' for full detail.\n",
+      "brief": "roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 56,
+      "isolated": false,
+      "slug": "mill-misc-tooling-and-docs-gaps",
+      "status": "ready-to-merge",
+      "title": "Miscellaneous small tooling and doc/template accuracy gaps"
     }
   }
 }
