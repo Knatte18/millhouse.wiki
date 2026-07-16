@@ -161,7 +161,7 @@
       "id": 55,
       "isolated": false,
       "slug": "mill-go-agent-dispatch-reliability-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Agent-mode dispatch: envelope fields and session/runtime state are unreliable"
     }
   }
