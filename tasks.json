@@ -131,17 +131,6 @@
       "status": "done",
       "title": "Unhandled exceptions in mill-go orchestration components should degrade gracefully"
     },
-    "63": {
-      "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
-      "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 53,
-      "isolated": false,
-      "slug": "mill-merge-stacked-branch-status-corruption",
-      "status": "ready-to-merge",
-      "title": "mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches"
-    },
     "64": {
       "body": "- Sources: #643 \u2014 millpy-implement.py: prepare-stage envelope never emits start_sha\n  Run 'gh issue view #643' for full detail.\n- Sources: #635 \u2014 millpy-implement.py: --stage prepare never emits start_sha despite mill-go threading --start-sha\n  Run 'gh issue view #635' for full detail.\n- Sources: #633 \u2014 mill-go: holistic.reviewer \"sonnethigh\" effort tier not threaded through agent-mode dispatch\n  Run 'gh issue view #633' for full detail.\n- Sources: #628 \u2014 Agent-mode dispatch prepare envelope drops effort tier for compound reviewer names like sonnethigh\n  Run 'gh issue view #628' for full detail.\n- Sources: #644 \u2014 millpy-review finalize: review-file reviewer_model records config value, not the actually-dispatched Agent model (agent-mode override invisible in audit trail)\n  Run 'gh issue view #644' for full detail.\n- Sources: #636 \u2014 _agent_dispatch.resolve_dispatch_mode defaults to subprocess while both shipped configs set agent\n  Run 'gh issue view #636' for full detail.\n- Sources: #631 \u2014 mill-go agent-mode dispatch: implementer subagent tool call can trigger an unlogged interactive permission prompt that stalls the autonomous run\n  Run 'gh issue view #631' for full detail.\n- Sources: #626 \u2014 millpy-implement: prepare aborts (exit 1, no envelope) on git-push failure after committing local state\n  Run 'gh issue view #626' for full detail.\n- Sources: #625 \u2014 millpy-implement: prepare re-run desyncs brief session_id from status.md implementer_session\n  Run 'gh issue view #625' for full detail.\n",
       "brief": "Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.",
@@ -163,6 +152,17 @@
       "slug": "mill-misc-tooling-and-docs-gaps",
       "status": "active",
       "title": "Miscellaneous small tooling and doc/template accuracy gaps"
+    },
+    "66": {
+      "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
+      "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 53,
+      "isolated": false,
+      "slug": "mill-merge-stacked-branch-status-corruption",
+      "status": "done",
+      "title": "mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches"
     }
   }
 }
