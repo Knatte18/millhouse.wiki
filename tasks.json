@@ -109,17 +109,6 @@
       "status": "done",
       "title": "Port mill to POSIX, not just Windows"
     },
-    "54": {
-      "body": "- Sources: #661 \u2014 mill-go: cleanup_session crashes with FileNotFoundError when dispatch=agent (psmux not installed)\n  Run 'gh issue view #661' for full detail.\n- Sources: #657 \u2014 _llm_claude.cleanup_session: unguarded psmux ls dumps FileNotFoundError traceback in agent-dispatch mode\n  Run 'gh issue view #657' for full detail.\n- Sources: #655 \u2014 mill-go: per-batch/holistic cleanup block unconditionally shells out to psmux even under agent-mode dispatch\n  Run 'gh issue view #655' for full detail.\n- Sources: #647 \u2014 _llm_claude.cleanup_session: unhandled FileNotFoundError when psmux binary absent\n  Run 'gh issue view #647' for full detail.\n- Sources: #654 \u2014 wiki daemon: unhandled JSONDecodeError in _handle_connection during mill-go finalize\n  Run 'gh issue view #654' for full detail.\n- Sources: #652 \u2014 wiki daemon: JSONDecodeError in _handle_connection during millpy-implement.py --stage finalize\n  Run 'gh issue view #652' for full detail.\n- Sources: #646 \u2014 wiki-daemon: spurious JSONDecodeError('Expecting value') logged on connection during review prepare\n  Run 'gh issue view #646' for full detail.\n",
-      "brief": "_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 52,
-      "isolated": false,
-      "slug": "mill-orchestration-crash-hardening",
-      "status": null,
-      "title": "Unhandled exceptions in mill-go orchestration components should degrade gracefully"
-    },
     "55": {
       "body": "- Sources: #662 \u2014 mill-merge: phase gate misreads status.md after stacked-branch PR cleanup restores parent's own status.md\n  Run 'gh issue view #662' for full detail.\n- Sources: #659 \u2014 mill-finalize: PR-mode cleanup overwrites child's _mill/status.md with parent's own when parent is itself an active mill task\n  Run 'gh issue view #659' for full detail.\n- Sources: #656 \u2014 mill-finalize cleanup can corrupt a task's own status.md with an unrelated task's data, misdirecting mill-merge's parent resolution\n  Run 'gh issue view #656' for full detail.\n- Sources: #653 \u2014 mill-finalize: pre-merge cleanup's `git checkout <base> -- _mill` leaves orphaned task files when base only tracks a subset of _mill/\n  Run 'gh issue view #653' for full detail.\n- Sources: #648 \u2014 mill-merge: Step 5 task_dir restore fails 'outside repository' in worktree mode\n  Run 'gh issue view #648' for full detail.\n",
       "brief": "When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.",
@@ -163,6 +152,17 @@
       "slug": "mill-misc-tooling-and-docs-gaps",
       "status": null,
       "title": "Miscellaneous small tooling and doc/template accuracy gaps"
+    },
+    "59": {
+      "body": "- Sources: #661 \u2014 mill-go: cleanup_session crashes with FileNotFoundError when dispatch=agent (psmux not installed)\n  Run 'gh issue view #661' for full detail.\n- Sources: #657 \u2014 _llm_claude.cleanup_session: unguarded psmux ls dumps FileNotFoundError traceback in agent-dispatch mode\n  Run 'gh issue view #657' for full detail.\n- Sources: #655 \u2014 mill-go: per-batch/holistic cleanup block unconditionally shells out to psmux even under agent-mode dispatch\n  Run 'gh issue view #655' for full detail.\n- Sources: #647 \u2014 _llm_claude.cleanup_session: unhandled FileNotFoundError when psmux binary absent\n  Run 'gh issue view #647' for full detail.\n- Sources: #654 \u2014 wiki daemon: unhandled JSONDecodeError in _handle_connection during mill-go finalize\n  Run 'gh issue view #654' for full detail.\n- Sources: #652 \u2014 wiki daemon: JSONDecodeError in _handle_connection during millpy-implement.py --stage finalize\n  Run 'gh issue view #652' for full detail.\n- Sources: #646 \u2014 wiki-daemon: spurious JSONDecodeError('Expecting value') logged on connection during review prepare\n  Run 'gh issue view #646' for full detail.\n",
+      "brief": "_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 52,
+      "isolated": false,
+      "slug": "mill-orchestration-crash-hardening",
+      "status": "active",
+      "title": "Unhandled exceptions in mill-go orchestration components should degrade gracefully"
     }
   }
 }
