@@ -7,11 +7,6 @@
 
 Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.
 
-## **#056:** Miscellaneous small tooling and doc/template accuracy gaps [A]
-[mill-misc-tooling-and-docs-gaps](proposal-mill-misc-tooling-and-docs-gaps.md) [ready-to-merge]
-
-roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.
-
 # Someday
 
 ## **#000:** Autonomous orchestrator pipeline
@@ -80,3 +75,8 @@ When a task's parent branch is itself an active mill task, mill-finalize's PR-mo
 [mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md) [done]
 
 The completeness recount is a bare commits-vs-cards count with no allowance for brief-sanctioned combined commits; verify commands can miss Tier-1 compile breaks or fold in unrelated pre-existing failures; done_gate has no pre-implementation baseline pre-flight for self-capturing snapshot suites; implementer finalize has no extended-timeout guidance for slow verify replays; and baseline computation has no Windows long-path handling.
+
+## **#056:** Miscellaneous small tooling and doc/template accuracy gaps
+[mill-misc-tooling-and-docs-gaps](proposal-mill-misc-tooling-and-docs-gaps.md) [done]
+
+roles.fixer.model is a separate, easy-to-miss escalation key from reviewer/implementer; _cleanliness.revert_out_of_scope_drift double-prefixes paths in nested-hub layouts; golang-build's tool detection has no $GOPATH/bin fallback; the plan-overview template claims a mill-go consumer that doesn't exist; and mill-plan's Phase Plan Review has no guardrail against editing real source instead of plan files.
