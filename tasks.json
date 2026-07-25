@@ -122,7 +122,7 @@
       "id": 59,
       "isolated": false,
       "slug": "mill-plan-review-validation-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-plan review severity counting and validation schema gaps"
     }
   }
