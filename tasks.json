@@ -100,20 +100,6 @@
       "status": "done",
       "title": "Batch review/verify pipeline doesn't account for cross-batch state changes"
     },
-    "85": {
-      "body": "- Sources: #672 \u2014 millpy-implement.py: bare invocation (no --stage) hangs ~2min under dispatch=agent instead of failing fast\n  Run 'gh issue view #672' for full detail.\n- Sources: #680 \u2014 mill-go: Resume section for state=running doesn't detect partial batch progress before choosing dispatch mode\n  Run 'gh issue view #680' for full detail.\n- Sources: #665 \u2014 review-prepare: --stage prepare hangs to 2min tool timeout in foreground\n  Run 'gh issue view #665' for full detail.\n- Sources: #683 \u2014 millpy-review-plan.py: --stage prepare can exceed 2-min tool timeout on cold start (agent-mode)\n  Run 'gh issue view #683' for full detail.\n- Sources: #693 \u2014 review-prepare CLI: --stage prepare hangs ~2min on active-slug discovery when --slug omitted\n  Run 'gh issue view #693' for full detail.\n- Sources: #691 \u2014 review-discussion prepare stage hangs ~2min then succeeds on retry, no diagnostic (suspected stale lock)\n  Run 'gh issue view #691' for full detail.\n- Sources: #675 \u2014 _paths.resolve_hub_path: fallback escapes to main worktree instead of local worktree\n  Run 'gh issue view #675' for full detail.\n",
-      "brief": "millpy-implement.py's default stage still falls through to subprocess/psmux dispatch with no dispatch==agent guard, hanging bare invocations to the Bash tool timeout. mill-go's Resume section for state=running resets to a fresh batch start with no partial-commit check. Every review CLI's prepare() round-trips through the wiki daemon's _dispatch() retry loop (4x30s + backoff, ~134s worst case) via find_active_slug/load_task_title, which is the real root cause behind several independently-diagnosed ~2min hang reports; the daemon's single-threaded accept loop also serializes concurrent callers, which one report misdiagnosed as a stale lock. resolve_hub_path's fallback still escapes to the main worktree instead of the local task worktree at 5 remaining briefs_dir call sites.",
-      "deferred": false,
-      "depends_on": [
-        "mill-background-noise-and-stale-config",
-        "mill-review-verify-pipeline-state-gaps"
-      ],
-      "id": 64,
-      "isolated": false,
-      "slug": "mill-go-dispatch-path-gaps",
-      "status": "active",
-      "title": "mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps"
-    },
     "86": {
       "body": "- Sources: #663 \u2014 review-plan: [MAJOR] findings counted as neither blocking nor NIT \u2014 step 4c wrongly auto-approves\n  Run 'gh issue view #663' for full detail.\n- Sources: #685 \u2014 millpy-review-plan: [MAJOR]/[MINOR] findings not counted in blocking_count or nit_count\n  Run 'gh issue view #685' for full detail.\n- Sources: #695 \u2014 millpy-review-plan: [MEDIUM]/[HIGH] findings uncounted, collapsing REQUEST_CHANGES into 0-blocking auto-approve\n  Run 'gh issue view #695' for full detail.\n- Sources: #664 \u2014 _plan_validate: no way to express a verification-only card (Commit is unconditionally required)\n  Run 'gh issue view #664' for full detail.\n",
       "brief": "parse_blocking_count only recognizes BLOCKING/NIT -- MAJOR/MINOR and MEDIUM/HIGH severity labels are invisible to both counters, so mill-plan's step 4c auto-approves rounds containing real compile breaks as if cosmetic-only. Separately, _plan_validate._REQUIRED_CARD_FIELDS unconditionally requires Commit, with no `none` literal accepted the way Edits/Creates/Deletes/Moves already allow, so a verification-only card can't be expressed.",
@@ -124,6 +110,20 @@
       "slug": "mill-plan-review-validation-gaps",
       "status": "done",
       "title": "mill-plan review severity counting and validation schema gaps"
+    },
+    "87": {
+      "body": "- Sources: #672 \u2014 millpy-implement.py: bare invocation (no --stage) hangs ~2min under dispatch=agent instead of failing fast\n  Run 'gh issue view #672' for full detail.\n- Sources: #680 \u2014 mill-go: Resume section for state=running doesn't detect partial batch progress before choosing dispatch mode\n  Run 'gh issue view #680' for full detail.\n- Sources: #665 \u2014 review-prepare: --stage prepare hangs to 2min tool timeout in foreground\n  Run 'gh issue view #665' for full detail.\n- Sources: #683 \u2014 millpy-review-plan.py: --stage prepare can exceed 2-min tool timeout on cold start (agent-mode)\n  Run 'gh issue view #683' for full detail.\n- Sources: #693 \u2014 review-prepare CLI: --stage prepare hangs ~2min on active-slug discovery when --slug omitted\n  Run 'gh issue view #693' for full detail.\n- Sources: #691 \u2014 review-discussion prepare stage hangs ~2min then succeeds on retry, no diagnostic (suspected stale lock)\n  Run 'gh issue view #691' for full detail.\n- Sources: #675 \u2014 _paths.resolve_hub_path: fallback escapes to main worktree instead of local worktree\n  Run 'gh issue view #675' for full detail.\n",
+      "brief": "millpy-implement.py's default stage still falls through to subprocess/psmux dispatch with no dispatch==agent guard, hanging bare invocations to the Bash tool timeout. mill-go's Resume section for state=running resets to a fresh batch start with no partial-commit check. Every review CLI's prepare() round-trips through the wiki daemon's _dispatch() retry loop (4x30s + backoff, ~134s worst case) via find_active_slug/load_task_title, which is the real root cause behind several independently-diagnosed ~2min hang reports; the daemon's single-threaded accept loop also serializes concurrent callers, which one report misdiagnosed as a stale lock. resolve_hub_path's fallback still escapes to the main worktree instead of the local task worktree at 5 remaining briefs_dir call sites.",
+      "deferred": false,
+      "depends_on": [
+        "mill-background-noise-and-stale-config",
+        "mill-review-verify-pipeline-state-gaps"
+      ],
+      "id": 64,
+      "isolated": false,
+      "slug": "mill-go-dispatch-path-gaps",
+      "status": "ready-to-merge",
+      "title": "mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps"
     }
   }
 }
