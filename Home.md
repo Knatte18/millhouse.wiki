@@ -7,22 +7,15 @@
 
 parse_blocking_count only recognizes BLOCKING/NIT -- MAJOR/MINOR and MEDIUM/HIGH severity labels are invisible to both counters, so mill-plan's step 4c auto-approves rounds containing real compile breaks as if cosmetic-only. Separately, _plan_validate._REQUIRED_CARD_FIELDS unconditionally requires Commit, with no `none` literal accepted the way Edits/Creates/Deletes/Moves already allow, so a verification-only card can't be expressed.
 
-## **#061:** Batch review/verify pipeline doesn't account for cross-batch state changes [A]
-[mill-review-verify-pipeline-state-gaps](proposal-mill-review-verify-pipeline-state-gaps.md) [ready-to-merge]
-
-millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.
-
-# Layer B
-
-## **#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps [B]
+## **#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps [A]
 [mill-go-dispatch-path-gaps](proposal-mill-go-dispatch-path-gaps.md)
 Depends on: #057, #061
 
 millpy-implement.py's default stage still falls through to subprocess/psmux dispatch with no dispatch==agent guard, hanging bare invocations to the Bash tool timeout. mill-go's Resume section for state=running resets to a fresh batch start with no partial-commit check. Every review CLI's prepare() round-trips through the wiki daemon's _dispatch() retry loop (4x30s + backoff, ~134s worst case) via find_active_slug/load_task_title, which is the real root cause behind several independently-diagnosed ~2min hang reports; the daemon's single-threaded accept loop also serializes concurrent callers, which one report misdiagnosed as a stale lock. resolve_hub_path's fallback still escapes to the main worktree instead of the local task worktree at 5 remaining briefs_dir call sites.
 
-# Layer C
+# Layer B
 
-## **#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax) [C]
+## **#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax) [B]
 [mill-agent-effort-gap](proposal-mill-agent-effort-gap.md)
 Depends on: #064
 
@@ -68,3 +61,8 @@ The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the sam
 [mill-skill-docs-and-tooling-accuracy](proposal-mill-skill-docs-and-tooling-accuracy.md) [done]
 
 mill-groom's Entry checks still verify the stale .millhouse/wiki/ junction path instead of .wiki. mill-start's Agent-mode dispatch section never names the --agent-output flag that millpy-review-discussion.py --stage finalize unconditionally requires. Neither implementer-brief.md nor python-build/SKILL.md mentions uvx for ephemeral lint invocations, risking an accidental uv add mutation. mill-start's step 4b appends phase discussion-fix-rN on a fix-round loop-break, but mill-plan's entry table has no row for it, leaving an interrupted task stuck with no recognized entry point.
+
+## **#061:** Batch review/verify pipeline doesn't account for cross-batch state changes
+[mill-review-verify-pipeline-state-gaps](proposal-mill-review-verify-pipeline-state-gaps.md) [done]
+
+millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.

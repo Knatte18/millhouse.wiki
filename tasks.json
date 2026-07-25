@@ -122,7 +122,7 @@
       "id": 61,
       "isolated": false,
       "slug": "mill-review-verify-pipeline-state-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Batch review/verify pipeline doesn't account for cross-batch state changes"
     }
   }
