@@ -79,17 +79,6 @@
       "status": null,
       "title": "mill-plan review severity counting and validation schema gaps"
     },
-    "73": {
-      "body": "- Sources: #682 \u2014 mill-groom Entry checks still verify stale .millhouse/wiki/ junction\n  Run 'gh issue view #682' for full detail.\n- Sources: #678 \u2014 millpy-review-discussion: finalize requires --agent-output but mill-start SKILL.md never names the flag\n  Run 'gh issue view #678' for full detail.\n- Sources: #671 \u2014 implementer-brief: lint step risks accidental uv add mutation during pre-commit checks\n  Run 'gh issue view #671' for full detail.\n- Sources: #697 \u2014 mill-start: final APPROVE-with-notes fix round leaves phase discussion-fix-rN, unrecognized by mill-plan entry table\n  Run 'gh issue view #697' for full detail.\n",
-      "brief": "mill-groom's Entry checks still verify the stale .millhouse/wiki/ junction path instead of .wiki. mill-start's Agent-mode dispatch section never names the --agent-output flag that millpy-review-discussion.py --stage finalize unconditionally requires. Neither implementer-brief.md nor python-build/SKILL.md mentions uvx for ephemeral lint invocations, risking an accidental uv add mutation. mill-start's step 4b appends phase discussion-fix-rN on a fix-round loop-break, but mill-plan's entry table has no row for it, leaving an interrupted task stuck with no recognized entry point.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 60,
-      "isolated": false,
-      "slug": "mill-skill-docs-and-tooling-accuracy",
-      "status": null,
-      "title": "Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief"
-    },
     "75": {
       "body": "- Sources: #677 \u2014 wiki daemon: JSONDecodeError logged at ERROR via outer handler despite inner debug-level guard\n  Run 'gh issue view #677' for full detail.\n- Sources: #684 \u2014 wiki daemon: JSONDecodeError spam in _handle_connection during review prepare\n  Run 'gh issue view #684' for full detail.\n- Sources: #687 \u2014 wiki daemon: JSONDecodeError in _handle_connection during millpy-implement --stage finalize\n  Run 'gh issue view #687' for full detail.\n- Sources: #688 \u2014 wiki daemon: repeated JSONDecodeError in _handle_connection during review-discussion prepare\n  Run 'gh issue view #688' for full detail.\n- Sources: #676 \u2014 _config.warn_unknown_keys reads stale cached plugin template, false-positives on new config keys\n  Run 'gh issue view #676' for full detail.\n- Sources: #670 \u2014 _config: unknown-key warning for pipeline.done_gate_baseline_preflight after merge-in baseline recompute\n  Run 'gh issue view #670' for full detail.\n",
       "brief": "The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the same stderr line still leaks through the outer generic except-Exception handler at ERROR severity from several different call paths (review prepare, implement finalize, review-discussion prepare) -- reproduced live repeatedly. Separately, _config.resolve_plugin_template_path still reads the installed plugin cache with no dev-checkout override, so warn_unknown_keys false-positives on config keys that landed in the worktree's own template but not yet in the cached one.",
@@ -111,6 +100,17 @@
       "slug": "mill-review-verify-pipeline-state-gaps",
       "status": "active",
       "title": "Batch review/verify pipeline doesn't account for cross-batch state changes"
+    },
+    "77": {
+      "body": "- Sources: #682 \u2014 mill-groom Entry checks still verify stale .millhouse/wiki/ junction\n  Run 'gh issue view #682' for full detail.\n- Sources: #678 \u2014 millpy-review-discussion: finalize requires --agent-output but mill-start SKILL.md never names the flag\n  Run 'gh issue view #678' for full detail.\n- Sources: #671 \u2014 implementer-brief: lint step risks accidental uv add mutation during pre-commit checks\n  Run 'gh issue view #671' for full detail.\n- Sources: #697 \u2014 mill-start: final APPROVE-with-notes fix round leaves phase discussion-fix-rN, unrecognized by mill-plan entry table\n  Run 'gh issue view #697' for full detail.\n",
+      "brief": "mill-groom's Entry checks still verify the stale .millhouse/wiki/ junction path instead of .wiki. mill-start's Agent-mode dispatch section never names the --agent-output flag that millpy-review-discussion.py --stage finalize unconditionally requires. Neither implementer-brief.md nor python-build/SKILL.md mentions uvx for ephemeral lint invocations, risking an accidental uv add mutation. mill-start's step 4b appends phase discussion-fix-rN on a fix-round loop-break, but mill-plan's entry table has no row for it, leaving an interrupted task stuck with no recognized entry point.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 60,
+      "isolated": false,
+      "slug": "mill-skill-docs-and-tooling-accuracy",
+      "status": "active",
+      "title": "Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief"
     }
   }
 }
