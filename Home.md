@@ -8,7 +8,7 @@
 parse_blocking_count only recognizes BLOCKING/NIT -- MAJOR/MINOR and MEDIUM/HIGH severity labels are invisible to both counters, so mill-plan's step 4c auto-approves rounds containing real compile breaks as if cosmetic-only. Separately, _plan_validate._REQUIRED_CARD_FIELDS unconditionally requires Commit, with no `none` literal accepted the way Edits/Creates/Deletes/Moves already allow, so a verification-only card can't be expressed.
 
 ## **#061:** Batch review/verify pipeline doesn't account for cross-batch state changes [A]
-[mill-review-verify-pipeline-state-gaps](proposal-mill-review-verify-pipeline-state-gaps.md) [active]
+[mill-review-verify-pipeline-state-gaps](proposal-mill-review-verify-pipeline-state-gaps.md) [ready-to-merge]
 
 millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.
 
