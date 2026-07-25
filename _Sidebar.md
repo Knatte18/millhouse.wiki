@@ -5,6 +5,8 @@
 
 - [**#058:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps [B]](proposal-mill-go-cli-dispatch-and-path-gaps.md)
 
+- [**#062:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax) [C]](proposal-mill-agent-dispatch-effort-tier-not-forwarded.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
