@@ -53,10 +53,3 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
-# Done
-
-## **#055:** Agent-mode dispatch: envelope fields and session/runtime state are unreliable
-[mill-go-agent-dispatch-reliability-gaps](proposal-mill-go-agent-dispatch-reliability-gaps.md) [done]
-
-Prepare-stage envelopes never emit start_sha and drop the effort tier for compound reviewer names like sonnethigh; the finalized reviewer_model doesn't reflect an actual agent-mode model override; resolve_dispatch_mode still defaults to subprocess against shipped agent configs; a trailing git-push failure in prepare aborts with no envelope despite already-committed state; a plain prepare re-run regenerates session_id even when reusing an existing brief; and there is no signal to distinguish a stalled permission prompt from a genuinely running agent.
