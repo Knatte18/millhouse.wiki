@@ -56,11 +56,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully
-[mill-orchestration-crash-hardening](proposal-mill-orchestration-crash-hardening.md) [done]
-
-_llm_claude.cleanup_session still unconditionally shells out to psmux and neither it nor _subprocess_util.run catches FileNotFoundError when the binary is absent under agent-mode dispatch. The wiki daemon's _handle_connection still logs a raw JSONDecodeError on every empty/malformed probe instead of treating it as benign.
-
 ## **#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches
 [mill-merge-stacked-branch-status-corruption](proposal-mill-merge-stacked-branch-status-corruption.md) [done]
 
