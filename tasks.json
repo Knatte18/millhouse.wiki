@@ -122,7 +122,7 @@
       "id": 64,
       "isolated": false,
       "slug": "mill-go-dispatch-path-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps"
     }
   }
