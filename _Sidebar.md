@@ -11,4 +11,3 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#055:** Agent-mode dispatch: envelope fields and session/runtime state are unreliable](proposal-mill-go-agent-dispatch-reliability-gaps.md)
-- [**#056:** Miscellaneous small tooling and doc/template accuracy gaps](proposal-mill-misc-tooling-and-docs-gaps.md)
