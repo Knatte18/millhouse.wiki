@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#059:** mill-plan review severity counting and validation schema gaps [A]
-[mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md) [active]
+[mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md) [ready-to-merge]
 
 parse_blocking_count only recognizes BLOCKING/NIT -- MAJOR/MINOR and MEDIUM/HIGH severity labels are invisible to both counters, so mill-plan's step 4c auto-approves rounds containing real compile breaks as if cosmetic-only. Separately, _plan_validate._REQUIRED_CARD_FIELDS unconditionally requires Commit, with no `none` literal accepted the way Edits/Creates/Deletes/Moves already allow, so a verification-only card can't be expressed.
 
