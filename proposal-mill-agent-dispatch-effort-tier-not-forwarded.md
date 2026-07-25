@@ -1,1 +1,0 @@
-- Sources: manual finding -- raised while investigating why Opus effort felt too high after the Opus 5 release; confirmed as a pre-existing documented gap in mill-go/SKILL.md step 3 (Call Agent tool), not something introduced by this investigation.
