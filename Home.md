@@ -56,11 +56,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches
-[mill-merge-stacked-branch-status-corruption](proposal-mill-merge-stacked-branch-status-corruption.md) [done]
-
-When a task's parent branch is itself an active mill task, mill-finalize's PR-mode cleanup step blindly restores/checks-out from the parent, overwriting the child's own status.md and leaving orphaned files, and mill-merge's own Step 5 task_dir restore uses a child-anchored absolute path that fails outside the repository in worktree mode.
-
 ## **#054:** Batch verify/baseline/completeness gates produce false positives or time out
 [mill-go-batch-verify-baseline-reliability](proposal-mill-go-batch-verify-baseline-reliability.md) [done]
 

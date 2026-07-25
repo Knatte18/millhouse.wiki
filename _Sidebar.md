@@ -10,7 +10,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches](proposal-mill-merge-stacked-branch-status-corruption.md)
 - [**#054:** Batch verify/baseline/completeness gates produce false positives or time out](proposal-mill-go-batch-verify-baseline-reliability.md)
 - [**#055:** Agent-mode dispatch: envelope fields and session/runtime state are unreliable](proposal-mill-go-agent-dispatch-reliability-gaps.md)
 - [**#056:** Miscellaneous small tooling and doc/template accuracy gaps](proposal-mill-misc-tooling-and-docs-gaps.md)
