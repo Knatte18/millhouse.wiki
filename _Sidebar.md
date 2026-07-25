@@ -10,7 +10,6 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
-- [**#050:** Explore and adopt Claude Code fork-agents in mill orchestration](proposal-explore-fork-agent-opportunities.md)
 - [**#051:** Port mill to POSIX, not just Windows](proposal-posix-cross-platform-port.md)
 - [**#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully](proposal-mill-orchestration-crash-hardening.md)
 - [**#053:** mill-finalize/mill-merge corrupt or mishandle _mill/status.md and task_dir on stacked branches](proposal-mill-merge-stacked-branch-status-corruption.md)

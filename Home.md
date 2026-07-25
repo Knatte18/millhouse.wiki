@@ -56,11 +56,6 @@ Route Gemini reviews through the Google One Premium subscription (via Gemini CLI
 
 # Done
 
-## **#050:** Explore and adopt Claude Code fork-agents in mill orchestration
-[explore-fork-agent-opportunities](proposal-explore-fork-agent-opportunities.md) [done]
-
-Investigate where Claude Code's native fork-agent capability (continues from the parent's own context instead of starting fresh) could replace or supplement mill's current fresh-context Agent dispatches, propose concrete adoption sites, discuss, then implement approved fixes.
-
 ## **#051:** Port mill to POSIX, not just Windows
 [posix-cross-platform-port](proposal-posix-cross-platform-port.md) [done]
 
