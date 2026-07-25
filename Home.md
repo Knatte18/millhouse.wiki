@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise [A]
-[mill-background-noise-and-stale-config](proposal-mill-background-noise-and-stale-config.md)
+[mill-background-noise-and-stale-config](proposal-mill-background-noise-and-stale-config.md) [active]
 
 The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the same stderr line still leaks through the outer generic except-Exception handler at ERROR severity from several different call paths (review prepare, implement finalize, review-discussion prepare) -- reproduced live repeatedly. Separately, _config.resolve_plugin_template_path still reads the installed plugin cache with no dev-checkout override, so warn_unknown_keys false-positives on config keys that landed in the worktree's own template but not yet in the cached one.
 
