@@ -163,6 +163,61 @@
       "slug": "mill-go-agent-dispatch-reliability-gaps",
       "status": "done",
       "title": "Agent-mode dispatch: envelope fields and session/runtime state are unreliable"
+    },
+    "70": {
+      "body": "- Sources: #677 \u2014 wiki daemon: JSONDecodeError logged at ERROR via outer handler despite inner debug-level guard\n  Run 'gh issue view #677' for full detail.\n- Sources: #684 \u2014 wiki daemon: JSONDecodeError spam in _handle_connection during review prepare\n  Run 'gh issue view #684' for full detail.\n- Sources: #687 \u2014 wiki daemon: JSONDecodeError in _handle_connection during millpy-implement --stage finalize\n  Run 'gh issue view #687' for full detail.\n- Sources: #688 \u2014 wiki daemon: repeated JSONDecodeError in _handle_connection during review-discussion prepare\n  Run 'gh issue view #688' for full detail.\n- Sources: #676 \u2014 _config.warn_unknown_keys reads stale cached plugin template, false-positives on new config keys\n  Run 'gh issue view #676' for full detail.\n- Sources: #670 \u2014 _config: unknown-key warning for pipeline.done_gate_baseline_preflight after merge-in baseline recompute\n  Run 'gh issue view #670' for full detail.\n",
+      "brief": "The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the same stderr line still leaks through the outer generic except-Exception handler at ERROR severity from several different call paths (review prepare, implement finalize, review-discussion prepare) -- reproduced live repeatedly. Separately, _config.resolve_plugin_template_path still reads the installed plugin cache with no dev-checkout override, so warn_unknown_keys false-positives on config keys that landed in the worktree's own template but not yet in the cached one.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 57,
+      "isolated": false,
+      "slug": "mill-background-noise-and-stale-config",
+      "status": null,
+      "title": "Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise"
+    },
+    "71": {
+      "body": "- Sources: #672 \u2014 millpy-implement.py: bare invocation (no --stage) hangs ~2min under dispatch=agent instead of failing fast\n  Run 'gh issue view #672' for full detail.\n- Sources: #680 \u2014 mill-go: Resume section for state=running doesn't detect partial batch progress before choosing dispatch mode\n  Run 'gh issue view #680' for full detail.\n- Sources: #665 \u2014 review-prepare: --stage prepare hangs to 2min tool timeout in foreground\n  Run 'gh issue view #665' for full detail.\n- Sources: #683 \u2014 millpy-review-plan.py: --stage prepare can exceed 2-min tool timeout on cold start (agent-mode)\n  Run 'gh issue view #683' for full detail.\n- Sources: #693 \u2014 review-prepare CLI: --stage prepare hangs ~2min on active-slug discovery when --slug omitted\n  Run 'gh issue view #693' for full detail.\n- Sources: #691 \u2014 review-discussion prepare stage hangs ~2min then succeeds on retry, no diagnostic (suspected stale lock)\n  Run 'gh issue view #691' for full detail.\n- Sources: #675 \u2014 _paths.resolve_hub_path: fallback escapes to main worktree instead of local worktree\n  Run 'gh issue view #675' for full detail.\n",
+      "brief": "millpy-implement.py's default stage still falls through to subprocess/psmux dispatch with no dispatch==agent guard, hanging bare invocations to the Bash tool timeout. mill-go's Resume section for state=running resets to a fresh batch start with no partial-commit check. Every review CLI's prepare() round-trips through the wiki daemon's _dispatch() retry loop (4x30s + backoff, ~134s worst case) via find_active_slug/load_task_title, which is the real root cause behind several independently-diagnosed ~2min hang reports; the daemon's single-threaded accept loop also serializes concurrent callers, which one report misdiagnosed as a stale lock. resolve_hub_path's fallback still escapes to the main worktree instead of the local task worktree at 5 remaining briefs_dir call sites.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 58,
+      "isolated": false,
+      "slug": "mill-go-cli-dispatch-and-path-gaps",
+      "status": null,
+      "title": "mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps"
+    },
+    "72": {
+      "body": "- Sources: #663 \u2014 review-plan: [MAJOR] findings counted as neither blocking nor NIT \u2014 step 4c wrongly auto-approves\n  Run 'gh issue view #663' for full detail.\n- Sources: #685 \u2014 millpy-review-plan: [MAJOR]/[MINOR] findings not counted in blocking_count or nit_count\n  Run 'gh issue view #685' for full detail.\n- Sources: #695 \u2014 millpy-review-plan: [MEDIUM]/[HIGH] findings uncounted, collapsing REQUEST_CHANGES into 0-blocking auto-approve\n  Run 'gh issue view #695' for full detail.\n- Sources: #664 \u2014 _plan_validate: no way to express a verification-only card (Commit is unconditionally required)\n  Run 'gh issue view #664' for full detail.\n",
+      "brief": "parse_blocking_count only recognizes BLOCKING/NIT -- MAJOR/MINOR and MEDIUM/HIGH severity labels are invisible to both counters, so mill-plan's step 4c auto-approves rounds containing real compile breaks as if cosmetic-only. Separately, _plan_validate._REQUIRED_CARD_FIELDS unconditionally requires Commit, with no `none` literal accepted the way Edits/Creates/Deletes/Moves already allow, so a verification-only card can't be expressed.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 59,
+      "isolated": false,
+      "slug": "mill-plan-review-validation-gaps",
+      "status": null,
+      "title": "mill-plan review severity counting and validation schema gaps"
+    },
+    "73": {
+      "body": "- Sources: #682 \u2014 mill-groom Entry checks still verify stale .millhouse/wiki/ junction\n  Run 'gh issue view #682' for full detail.\n- Sources: #678 \u2014 millpy-review-discussion: finalize requires --agent-output but mill-start SKILL.md never names the flag\n  Run 'gh issue view #678' for full detail.\n- Sources: #671 \u2014 implementer-brief: lint step risks accidental uv add mutation during pre-commit checks\n  Run 'gh issue view #671' for full detail.\n- Sources: #697 \u2014 mill-start: final APPROVE-with-notes fix round leaves phase discussion-fix-rN, unrecognized by mill-plan entry table\n  Run 'gh issue view #697' for full detail.\n",
+      "brief": "mill-groom's Entry checks still verify the stale .millhouse/wiki/ junction path instead of .wiki. mill-start's Agent-mode dispatch section never names the --agent-output flag that millpy-review-discussion.py --stage finalize unconditionally requires. Neither implementer-brief.md nor python-build/SKILL.md mentions uvx for ephemeral lint invocations, risking an accidental uv add mutation. mill-start's step 4b appends phase discussion-fix-rN on a fix-round loop-break, but mill-plan's entry table has no row for it, leaving an interrupted task stuck with no recognized entry point.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 60,
+      "isolated": false,
+      "slug": "mill-skill-docs-and-tooling-accuracy",
+      "status": null,
+      "title": "Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief"
+    },
+    "74": {
+      "body": "- Sources: #686 \u2014 millpy-review-code: holistic prepare ERRORs on batch Context refs to task-relocated paths\n  Run 'gh issue view #686' for full detail.\n- Sources: #689 \u2014 millpy-fix holistic finalize: verify-replay fails on build targets a later batch reverts\n  Run 'gh issue view #689' for full detail.\n- Sources: #698 \u2014 mill-merge-in: verify replay assumes implemented batches; pre-implementation merge-in would dispatch vacuous verify-fix\n  Run 'gh issue view #698' for full detail.\n",
+      "brief": "millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 61,
+      "isolated": false,
+      "slug": "mill-review-verify-pipeline-state-gaps",
+      "status": null,
+      "title": "Batch review/verify pipeline doesn't account for cross-batch state changes"
     }
   }
 }
