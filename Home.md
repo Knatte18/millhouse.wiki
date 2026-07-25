@@ -66,11 +66,6 @@ Three bugs sharing the same fix surface (resolve_scope.py + calling skills): cod
 
 Five mill-go dispatch and nit-gate reliability gaps: the nits-fixed-<scope> phase marker required by _nit_gate.compute_unfixed_nits is never written by any APPROVE branch in mill-go/SKILL.md (#619) and is absent from Handoff recovery docs (#612); the no-action-required carve-out reads as a dispatch-skip permission rather than an in-pass-fixer judgment (#609); implementer dispatch lacks the liveness probe that reviewer/fixer dispatches have (#610); Haiku as the default implementer model fabricates false-completion reports on large batches (#616).
 
-## **#049:** Fix mill-start instruction gaps, baseline long-path on Windows, and language skill tooling reliability
-[mill-start-and-baseline-tooling-gaps](proposal-mill-start-and-baseline-tooling-gaps.md) [done]
-
-Six skill instruction and tooling reliability gaps: mill-start Entry step 2 calls slug_from_branch(cfg) before step 3 loads cfg, crashing with AttributeError (#618); GAPS_FOUND review branch gives no instruction for NOTE findings (#613); millpy-implement --stage baseline fails with Filename too long on Windows on deep-path repos (two reports: #615, #620); dotnet build/test floods LLM context with whole-solution MSBuild noise and needs --nologo -clp:ErrorsOnly as the default in csharp-build/csharp-testing (#622); git-commit goimports step silently skips when goimports is missing from PATH (#614).
-
 ## **#050:** Explore and adopt Claude Code fork-agents in mill orchestration
 [explore-fork-agent-opportunities](proposal-explore-fork-agent-opportunities.md) [done]
 
