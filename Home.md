@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax) [A]
-[mill-agent-effort-gap](proposal-mill-agent-effort-gap.md)
+[mill-agent-effort-gap](proposal-mill-agent-effort-gap.md) [active]
 Depends on: #064
 
 Under dispatch: agent, mill-go SKILL.md step 3 explicitly documents that the resolved reviewer/implementer spec effort field (e.g. opushigh -> high, opusmedium -> medium, opusmax -> max, from mill-agents.yaml) has no corresponding Agent-tool call parameter to forward it to -- the Agent tool call only takes subagent_type, model, prompt, and optionally isolation. This is called out as a documented, intentional gap, not a silent one, but it means every dispatch actual reasoning effort is whatever the invoking session default is (or whatever the mill-implementer.md / mill-reviewer.md agent definitions default to), regardless of which alias (opushigh vs opusmedium vs opusmax vs sonnethigh vs sonnetmax) mill-config.yaml roles.*.reviewer / roles.implementer.model actually names.
