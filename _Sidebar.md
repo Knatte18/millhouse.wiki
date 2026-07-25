@@ -11,7 +11,6 @@
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
 - [**#047:** Fix codeguide-update scope resolution on stacked branches and resolve_scope.py branch-name parsing](proposal-codeguide-scope-resolution-fixes.md)
-- [**#048:** Fix nit-enforcement gate marker gaps, NIT-dispatch wording, implementer liveness probe, and Haiku false-completion](proposal-mill-go-nit-gate-and-dispatch-gaps.md)
 - [**#050:** Explore and adopt Claude Code fork-agents in mill orchestration](proposal-explore-fork-agent-opportunities.md)
 - [**#051:** Port mill to POSIX, not just Windows](proposal-posix-cross-platform-port.md)
 - [**#052:** Unhandled exceptions in mill-go orchestration components should degrade gracefully](proposal-mill-orchestration-crash-hardening.md)

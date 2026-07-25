@@ -54,17 +54,6 @@
       "status": null,
       "title": "Route Gemini reviews through subscription quota, not API key"
     },
-    "50": {
-      "body": "- Sources: #619 -- mill-go: nit-enforcement gate requires a nits-fixed-<scope> marker that no documented step ever writes\nRun 'gh issue view #619' for full detail.\n- Sources: #612 -- mill-go: nit-enforcement gate marker (nits-fixed-<scope>) undocumented in Handoff/recovery section of SKILL.md\nRun 'gh issue view #612' for full detail.\n- Sources: #609 -- mill-go SKILL.md: NIT-fix-pass dispatch instruction reads as skippable when the sole nit is marked 'no action required'\nRun 'gh issue view #609' for full detail.\n- Sources: #610 -- mill-go: implementer dispatch has no liveness probe like reviewer/fixer\nRun 'gh issue view #610' for full detail.\n- Sources: #616 -- mill-go implementer: default roles.implementer.model=haiku self-reports false completion on large batches\nRun 'gh issue view #616' for full detail.",
-      "brief": "Five mill-go dispatch and nit-gate reliability gaps: the nits-fixed-<scope> phase marker required by _nit_gate.compute_unfixed_nits is never written by any APPROVE branch in mill-go/SKILL.md (#619) and is absent from Handoff recovery docs (#612); the no-action-required carve-out reads as a dispatch-skip permission rather than an in-pass-fixer judgment (#609); implementer dispatch lacks the liveness probe that reviewer/fixer dispatches have (#610); Haiku as the default implementer model fabricates false-completion reports on large batches (#616).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 48,
-      "isolated": false,
-      "slug": "mill-go-nit-gate-and-dispatch-gaps",
-      "status": "done",
-      "title": "Fix nit-enforcement gate marker gaps, NIT-dispatch wording, implementer liveness probe, and Haiku false-completion"
-    },
     "51": {
       "body": "- Sources: #617 -- codeguide-update: default scope resolves to main..HEAD instead of nearest parent on a triple-stacked task branch\nRun 'gh issue view #617' for full detail.\n- Sources: #621 -- codeguide-update: default no-arg parent-branch resolution picks main instead of task's actual parent on stacked branches\nRun 'gh issue view #621' for full detail.\n- Sources: #611 -- mill-merge-in: codeguide-update scope arg (checkpoint branch..HEAD) unsupported by resolve_scope.py, silently produces wrong scope\nRun 'gh issue view #611' for full detail.",
       "brief": "Three bugs sharing the same fix surface (resolve_scope.py + calling skills): codeguide-update default no-arg scope resolution picks main..HEAD instead of the declared parent branch from status.md on stacked task branches (#621, #617); resolve_scope.py does not recognize checkpoint branch names (non-hex tokens), causing mill-merge-in Step 5 scope arg to silently fall through to _explicit_scope() path producing garbage results (#611).",
