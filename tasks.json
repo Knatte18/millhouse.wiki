@@ -90,17 +90,6 @@
       "status": null,
       "title": "Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief"
     },
-    "74": {
-      "body": "- Sources: #686 \u2014 millpy-review-code: holistic prepare ERRORs on batch Context refs to task-relocated paths\n  Run 'gh issue view #686' for full detail.\n- Sources: #689 \u2014 millpy-fix holistic finalize: verify-replay fails on build targets a later batch reverts\n  Run 'gh issue view #689' for full detail.\n- Sources: #698 \u2014 mill-merge-in: verify replay assumes implemented batches; pre-implementation merge-in would dispatch vacuous verify-fix\n  Run 'gh issue view #698' for full detail.\n",
-      "brief": "millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 61,
-      "isolated": false,
-      "slug": "mill-review-verify-pipeline-state-gaps",
-      "status": null,
-      "title": "Batch review/verify pipeline doesn't account for cross-batch state changes"
-    },
     "75": {
       "body": "- Sources: #677 \u2014 wiki daemon: JSONDecodeError logged at ERROR via outer handler despite inner debug-level guard\n  Run 'gh issue view #677' for full detail.\n- Sources: #684 \u2014 wiki daemon: JSONDecodeError spam in _handle_connection during review prepare\n  Run 'gh issue view #684' for full detail.\n- Sources: #687 \u2014 wiki daemon: JSONDecodeError in _handle_connection during millpy-implement --stage finalize\n  Run 'gh issue view #687' for full detail.\n- Sources: #688 \u2014 wiki daemon: repeated JSONDecodeError in _handle_connection during review-discussion prepare\n  Run 'gh issue view #688' for full detail.\n- Sources: #676 \u2014 _config.warn_unknown_keys reads stale cached plugin template, false-positives on new config keys\n  Run 'gh issue view #676' for full detail.\n- Sources: #670 \u2014 _config: unknown-key warning for pipeline.done_gate_baseline_preflight after merge-in baseline recompute\n  Run 'gh issue view #670' for full detail.\n",
       "brief": "The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the same stderr line still leaks through the outer generic except-Exception handler at ERROR severity from several different call paths (review prepare, implement finalize, review-discussion prepare) -- reproduced live repeatedly. Separately, _config.resolve_plugin_template_path still reads the installed plugin cache with no dev-checkout override, so warn_unknown_keys false-positives on config keys that landed in the worktree's own template but not yet in the cached one.",
@@ -111,6 +100,17 @@
       "slug": "mill-background-noise-and-stale-config",
       "status": "active",
       "title": "Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise"
+    },
+    "76": {
+      "body": "- Sources: #686 \u2014 millpy-review-code: holistic prepare ERRORs on batch Context refs to task-relocated paths\n  Run 'gh issue view #686' for full detail.\n- Sources: #689 \u2014 millpy-fix holistic finalize: verify-replay fails on build targets a later batch reverts\n  Run 'gh issue view #689' for full detail.\n- Sources: #698 \u2014 mill-merge-in: verify replay assumes implemented batches; pre-implementation merge-in would dispatch vacuous verify-fix\n  Run 'gh issue view #698' for full detail.\n",
+      "brief": "millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 61,
+      "isolated": false,
+      "slug": "mill-review-verify-pipeline-state-gaps",
+      "status": "active",
+      "title": "Batch review/verify pipeline doesn't account for cross-batch state changes"
     }
   }
 }
