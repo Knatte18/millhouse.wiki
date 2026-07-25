@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise [A]
-[mill-background-noise-and-stale-config](proposal-mill-background-noise-and-stale-config.md) [ready-to-merge]
-
-The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the same stderr line still leaks through the outer generic except-Exception handler at ERROR severity from several different call paths (review prepare, implement finalize, review-discussion prepare) -- reproduced live repeatedly. Separately, _config.resolve_plugin_template_path still reads the installed plugin cache with no dev-checkout override, so warn_unknown_keys false-positives on config keys that landed in the worktree's own template but not yet in the cached one.
-
 ## **#059:** mill-plan review severity counting and validation schema gaps [A]
 [mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md)
 
@@ -63,6 +58,11 @@ Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` 
 Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
 
 # Done
+
+## **#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise
+[mill-background-noise-and-stale-config](proposal-mill-background-noise-and-stale-config.md) [done]
+
+The daemon's top-level empty-payload JSONDecodeError guard is fixed, but the same stderr line still leaks through the outer generic except-Exception handler at ERROR severity from several different call paths (review prepare, implement finalize, review-discussion prepare) -- reproduced live repeatedly. Separately, _config.resolve_plugin_template_path still reads the installed plugin cache with no dev-checkout override, so warn_unknown_keys false-positives on config keys that landed in the worktree's own template but not yet in the cached one.
 
 ## **#060:** Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief
 [mill-skill-docs-and-tooling-accuracy](proposal-mill-skill-docs-and-tooling-accuracy.md) [done]

@@ -1,4 +1,3 @@
-- [**#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise [A]](proposal-mill-background-noise-and-stale-config.md)
 - [**#059:** mill-plan review severity counting and validation schema gaps [A]](proposal-mill-plan-review-validation-gaps.md)
 - [**#061:** Batch review/verify pipeline doesn't account for cross-batch state changes [A]](proposal-mill-review-verify-pipeline-state-gaps.md)
 
@@ -12,4 +11,5 @@
 - [**#003:** Add Ollama as a local LLM provider for Mill implementation](proposal-implementer-ollama.md)
 - [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
 
+- [**#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise](proposal-mill-background-noise-and-stale-config.md)
 - [**#060:** Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief](proposal-mill-skill-docs-and-tooling-accuracy.md)
