@@ -4,6 +4,7 @@
 - [**#061:** Batch review/verify pipeline doesn't account for cross-batch state changes [A]](proposal-mill-review-verify-pipeline-state-gaps.md)
 
 - [**#058:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps [B]](proposal-mill-go-cli-dispatch-and-path-gaps.md)
+- [**#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps [B]](proposal-mill-go-dispatch-path-gaps.md)
 
 - [**#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax) [C]](proposal-mill-agent-effort-gap.md)
 
