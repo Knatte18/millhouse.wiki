@@ -122,7 +122,7 @@
       "id": 60,
       "isolated": false,
       "slug": "mill-skill-docs-and-tooling-accuracy",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief"
     }
   }
