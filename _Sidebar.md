@@ -1,5 +1,3 @@
-- [**#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax) [A]](proposal-mill-agent-effort-gap.md)
-
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
@@ -10,4 +8,5 @@
 - [**#059:** mill-plan review severity counting and validation schema gaps](proposal-mill-plan-review-validation-gaps.md)
 - [**#060:** Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief](proposal-mill-skill-docs-and-tooling-accuracy.md)
 - [**#061:** Batch review/verify pipeline doesn't account for cross-batch state changes](proposal-mill-review-verify-pipeline-state-gaps.md)
+- [**#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)](proposal-mill-agent-effort-gap.md)
 - [**#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps](proposal-mill-go-dispatch-path-gaps.md)
