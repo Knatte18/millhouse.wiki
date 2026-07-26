@@ -124,6 +124,39 @@
       "slug": "mill-agent-effort-gap",
       "status": "done",
       "title": "Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)"
+    },
+    "89": {
+      "body": "- Sources: #714 \u2014 mill-reviewer (plan-review): approves plan based on unverified, wrong claim about Claude Code plugin agent discovery\n  Run 'gh issue view #714' for full detail.\n- Sources: #709 \u2014 _review_plan.py: subprocess/psmux run() path never populates nit_count (always 0)\n  Run 'gh issue view #709' for full detail.\n",
+      "brief": "Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 65,
+      "isolated": false,
+      "slug": "mill-review-verdict-and-counting-gaps",
+      "status": null,
+      "title": "Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch"
+    },
+    "90": {
+      "body": "- Sources: #713 \u2014 merge-conflicts subagent: conflict-marker verification broken, reports success with markers left in place\n  Run 'gh issue view #713' for full detail.\n- Sources: #706 \u2014 mill-merge-in: conflict-resolution subagent crashes with unhandled YAML traceback when mill-config.yaml itself is the conflicted file\n  Run 'gh issue view #706' for full detail.\n- Sources: #705 \u2014 mill-merge Step 5 (Direct squash): no documented handling for a dirty parent worktree blocking git merge --squash\n  Run 'gh issue view #705' for full detail.\n",
+      "brief": "The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 66,
+      "isolated": false,
+      "slug": "mill-merge-conflict-robustness-gaps",
+      "status": null,
+      "title": "Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure"
+    },
+    "91": {
+      "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
+      "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 67,
+      "isolated": false,
+      "slug": "mill-agent-dispatch-guidance-gaps",
+      "status": null,
+      "title": "Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output"
     }
   }
 }

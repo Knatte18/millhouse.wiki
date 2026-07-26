@@ -1,3 +1,7 @@
+- [**#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch [A]](proposal-mill-review-verdict-and-counting-gaps.md)
+- [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure [A]](proposal-mill-merge-conflict-robustness-gaps.md)
+- [**#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output [A]](proposal-mill-agent-dispatch-guidance-gaps.md)
+
 - [**#000:** Autonomous orchestrator pipeline](proposal-mill-orchestrator.md)
 - [**#001:** Autonomous claim-to-merge wrapper (mill-autorun)](proposal-mill-autorun.md)
 - [**#002:** Handler/cluster reviewer](proposal-cluster-reviewer.md)
