@@ -122,7 +122,7 @@
       "id": 63,
       "isolated": false,
       "slug": "mill-agent-effort-gap",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)"
     }
   }
