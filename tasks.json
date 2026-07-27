@@ -8,7 +8,7 @@
       "id": 68,
       "isolated": false,
       "slug": "mill-go-verify-gate-misclassification",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go verify/cleanup gates misclassify build-tag deletions and round-suffixed phases"
     },
     "96": {
