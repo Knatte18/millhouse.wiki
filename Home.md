@@ -19,11 +19,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 
 # Someday
 
-## **#002:** Handler/cluster reviewer
-[cluster-reviewer](proposal-cluster-reviewer.md)
-
-Add `_reviewer_cluster.py`: N parallel single-reviewers share a cached-content upload; a handler aggregates their outputs into one verdict. Builds on `_llm_gemini.py` so Flash can be a worker.
-
 ## **#003:** Add Ollama as a local LLM provider for Mill implementation
 [implementer-ollama](proposal-implementer-ollama.md)
 
