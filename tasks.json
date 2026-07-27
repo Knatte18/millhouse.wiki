@@ -22,17 +22,6 @@
       "status": null,
       "title": "Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure"
     },
-    "91": {
-      "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
-      "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 67,
-      "isolated": false,
-      "slug": "mill-agent-dispatch-guidance-gaps",
-      "status": null,
-      "title": "Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output"
-    },
     "92": {
       "body": "- Sources: #715 -- go-build-tag-retiering finalize gate false-positives on whole-directory deletion\n  Run 'gh issue view #715' for full detail.\n\n- Sources: #716 -- millpy-cleanup: round-suffixed pipeline phases reported as \"unknown phase\"\n  Run 'gh issue view #716' for full detail.\n\n",
       "brief": "go-build-tag-retiering finalize gate false-positives when a whole directory containing a //go:build-tagged file is deleted, running a compile check against a path that no longer exists. Separately, millpy-cleanup's _LIVE_PHASES set doesn't recognize round-suffixed pipeline phases (discussion-fix-rN, plan-review-rN, plan-fix-rN), so live tasks are reported as unknown phase.",
@@ -54,6 +43,17 @@
       "slug": "mill-vscode-spawn-session-leak",
       "status": null,
       "title": "mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows"
+    },
+    "94": {
+      "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
+      "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 67,
+      "isolated": false,
+      "slug": "mill-agent-dispatch-guidance-gaps",
+      "status": "active",
+      "title": "Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output"
     }
   }
 }
