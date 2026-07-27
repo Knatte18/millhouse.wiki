@@ -52,7 +52,7 @@
       "id": 67,
       "isolated": false,
       "slug": "mill-agent-dispatch-guidance-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output"
     }
   }
