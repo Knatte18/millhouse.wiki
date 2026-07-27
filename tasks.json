@@ -43,6 +43,17 @@
       "slug": "mill-go-verify-gate-misclassification",
       "status": null,
       "title": "mill-go verify/cleanup gates misclassify build-tag deletions and round-suffixed phases"
+    },
+    "93": {
+      "body": "- Sources: #719 -- mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows, disabling transcript saving\n  Run 'gh issue view #719' for full detail.\n\n",
+      "brief": "millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 69,
+      "isolated": false,
+      "slug": "mill-vscode-spawn-session-leak",
+      "status": null,
+      "title": "mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows"
     }
   }
 }
