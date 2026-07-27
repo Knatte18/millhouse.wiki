@@ -1,19 +1,5 @@
 {
   "_default": {
-    "87": {
-      "body": "- Sources: #672 \u2014 millpy-implement.py: bare invocation (no --stage) hangs ~2min under dispatch=agent instead of failing fast\n  Run 'gh issue view #672' for full detail.\n- Sources: #680 \u2014 mill-go: Resume section for state=running doesn't detect partial batch progress before choosing dispatch mode\n  Run 'gh issue view #680' for full detail.\n- Sources: #665 \u2014 review-prepare: --stage prepare hangs to 2min tool timeout in foreground\n  Run 'gh issue view #665' for full detail.\n- Sources: #683 \u2014 millpy-review-plan.py: --stage prepare can exceed 2-min tool timeout on cold start (agent-mode)\n  Run 'gh issue view #683' for full detail.\n- Sources: #693 \u2014 review-prepare CLI: --stage prepare hangs ~2min on active-slug discovery when --slug omitted\n  Run 'gh issue view #693' for full detail.\n- Sources: #691 \u2014 review-discussion prepare stage hangs ~2min then succeeds on retry, no diagnostic (suspected stale lock)\n  Run 'gh issue view #691' for full detail.\n- Sources: #675 \u2014 _paths.resolve_hub_path: fallback escapes to main worktree instead of local worktree\n  Run 'gh issue view #675' for full detail.\n",
-      "brief": "millpy-implement.py's default stage still falls through to subprocess/psmux dispatch with no dispatch==agent guard, hanging bare invocations to the Bash tool timeout. mill-go's Resume section for state=running resets to a fresh batch start with no partial-commit check. Every review CLI's prepare() round-trips through the wiki daemon's _dispatch() retry loop (4x30s + backoff, ~134s worst case) via find_active_slug/load_task_title, which is the real root cause behind several independently-diagnosed ~2min hang reports; the daemon's single-threaded accept loop also serializes concurrent callers, which one report misdiagnosed as a stale lock. resolve_hub_path's fallback still escapes to the main worktree instead of the local task worktree at 5 remaining briefs_dir call sites.",
-      "deferred": false,
-      "depends_on": [
-        "mill-background-noise-and-stale-config",
-        "mill-review-verify-pipeline-state-gaps"
-      ],
-      "id": 64,
-      "isolated": false,
-      "slug": "mill-go-dispatch-path-gaps",
-      "status": "done",
-      "title": "mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps"
-    },
     "89": {
       "body": "- Sources: #714 \u2014 mill-reviewer (plan-review): approves plan based on unverified, wrong claim about Claude Code plugin agent discovery\n  Run 'gh issue view #714' for full detail.\n- Sources: #709 \u2014 _review_plan.py: subprocess/psmux run() path never populates nit_count (always 0)\n  Run 'gh issue view #709' for full detail.\n",
       "brief": "Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.",
