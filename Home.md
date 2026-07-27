@@ -19,11 +19,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 
 # Done
 
-## **#061:** Batch review/verify pipeline doesn't account for cross-batch state changes
-[mill-review-verify-pipeline-state-gaps](proposal-mill-review-verify-pipeline-state-gaps.md) [done]
-
-millpy-review-code.py's holistic prepare discards the sources half of compute_moves_union()'s return value instead of merging it into deletes_union as the helper's own docstring requires, so a Context ref pointing at a batch's pre-move path hard-fails resolve_ref_paths once a later batch has moved it away. _plan_dag.iter_batch_verifies() unconditionally walks every batch in topo order with no notion of a later batch reverting an earlier one's target, so millpy-fix.py's holistic finalize replays a now-deleted build target's verify command and fails. mill-merge-in's Step 4 calls that same iter_batch_verifies() with no phase/implementation gate, so invoking merge-in before any batch is implemented dispatches a vacuous verify-fix.
-
 ## **#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)
 [mill-agent-effort-gap](proposal-mill-agent-effort-gap.md) [done]
 Depends on: #064
@@ -34,6 +29,6 @@ Confirmed via Claude Code own sub-agent documentation (code.claude.com/docs/en/s
 
 ## **#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps
 [mill-go-dispatch-path-gaps](proposal-mill-go-dispatch-path-gaps.md) [done]
-Depends on: #???: mill-background-noise-and-stale-config (missing), #061
+Depends on: #???: mill-background-noise-and-stale-config (missing), #???: mill-review-verify-pipeline-state-gaps (missing)
 
 millpy-implement.py's default stage still falls through to subprocess/psmux dispatch with no dispatch==agent guard, hanging bare invocations to the Bash tool timeout. mill-go's Resume section for state=running resets to a fresh batch start with no partial-commit check. Every review CLI's prepare() round-trips through the wiki daemon's _dispatch() retry loop (4x30s + backoff, ~134s worst case) via find_active_slug/load_task_title, which is the real root cause behind several independently-diagnosed ~2min hang reports; the daemon's single-threaded accept loop also serializes concurrent callers, which one report misdiagnosed as a stale lock. resolve_hub_path's fallback still escapes to the main worktree instead of the local task worktree at 5 remaining briefs_dir call sites.
