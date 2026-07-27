@@ -23,6 +23,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 go-build-tag-retiering finalize gate false-positives when a whole directory containing a //go:build-tagged file is deleted, running a compile check against a path that no longer exists. Separately, millpy-cleanup's _LIVE_PHASES set doesn't recognize round-suffixed pipeline phases (discussion-fix-rN, plan-review-rN, plan-fix-rN), so live tasks are reported as unknown phase.
 
 ## **#069:** mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows [A]
-[mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md)
+[mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [active]
 
 millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.
