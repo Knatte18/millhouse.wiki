@@ -19,11 +19,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 
 # Someday
 
-## **#000:** Autonomous orchestrator pipeline
-[mill-orchestrator](proposal-mill-orchestrator.md)
-
-Split the pipeline. Thread A (Opus) writes discussion.md and exits. Thread B (Sonnet) is a pure orchestrator: spawns subagents per phase, reads only JSON verdicts, never reads source files. Planning becomes a separate Opus subagent.
-
 ## **#001:** Autonomous claim-to-merge wrapper (mill-autorun)
 [mill-autorun](proposal-mill-autorun.md)
 
