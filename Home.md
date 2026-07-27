@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch [A]
-[mill-review-verdict-and-counting-gaps](proposal-mill-review-verdict-and-counting-gaps.md)
+[mill-review-verdict-and-counting-gaps](proposal-mill-review-verdict-and-counting-gaps.md) [active]
 
 Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.
 
