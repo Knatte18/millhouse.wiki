@@ -19,11 +19,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 
 # Someday
 
-## **#001:** Autonomous claim-to-merge wrapper (mill-autorun)
-[mill-autorun](proposal-mill-autorun.md)
-
-Operator-facing skill that wires Thread A (mill-start, Opus) to Thread B (orchestrator from #0). One-shot pipeline from claim to merge, ~50 lines of glue. Depends on #0.
-
 ## **#002:** Handler/cluster reviewer
 [cluster-reviewer](proposal-cluster-reviewer.md)
 
