@@ -14,19 +14,6 @@
       "status": "done",
       "title": "mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps"
     },
-    "88": {
-      "body": "- Sources: manual finding -- raised while investigating why Opus effort felt too high after the Opus 5 release; confirmed as a pre-existing documented gap in mill-go/SKILL.md step 3 (Call Agent tool), not something introduced by this investigation.\n",
-      "brief": "Under dispatch: agent, mill-go SKILL.md step 3 explicitly documents that the resolved reviewer/implementer spec effort field (e.g. opushigh -> high, opusmedium -> medium, opusmax -> max, from mill-agents.yaml) has no corresponding Agent-tool call parameter to forward it to -- the Agent tool call only takes subagent_type, model, prompt, and optionally isolation. This is called out as a documented, intentional gap, not a silent one, but it means every dispatch actual reasoning effort is whatever the invoking session default is (or whatever the mill-implementer.md / mill-reviewer.md agent definitions default to), regardless of which alias (opushigh vs opusmedium vs opusmax vs sonnethigh vs sonnetmax) mill-config.yaml roles.*.reviewer / roles.implementer.model actually names.\n\nConfirmed via Claude Code own sub-agent documentation (code.claude.com/docs/en/sub-agents.md): subagent definition frontmatter DOES support an effort key (low/medium/high/xhigh/max) that overrides the session default per subagent-type when spawned via the Agent tool -- this is a real, usable mechanism, just not wired up. Fix direction: either (a) maintain per-effort-tier agent definition files (e.g. mill-reviewer-high.md, mill-reviewer-medium.md, mill-reviewer-max.md, each with a fixed effort: in frontmatter) and have mill-go SKILL.md step 3 pick subagent_type based on the resolved spec effort field instead of always using mill:mill-reviewer, or (b) some other mechanism that actually threads mill-agents.yaml per-alias effort tier through to the spawned subagent instead of silently dropping it. Same gap applies to mill-implementer.md for roles.implementer.model / roles.fixer.model tiers.",
-      "deferred": false,
-      "depends_on": [
-        "mill-go-dispatch-path-gaps"
-      ],
-      "id": 63,
-      "isolated": false,
-      "slug": "mill-agent-effort-gap",
-      "status": "done",
-      "title": "Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)"
-    },
     "89": {
       "body": "- Sources: #714 \u2014 mill-reviewer (plan-review): approves plan based on unverified, wrong claim about Claude Code plugin agent discovery\n  Run 'gh issue view #714' for full detail.\n- Sources: #709 \u2014 _review_plan.py: subprocess/psmux run() path never populates nit_count (always 0)\n  Run 'gh issue view #709' for full detail.\n",
       "brief": "Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.",

@@ -2,5 +2,4 @@
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure [A]](proposal-mill-merge-conflict-robustness-gaps.md)
 - [**#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output [A]](proposal-mill-agent-dispatch-guidance-gaps.md)
 
-- [**#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)](proposal-mill-agent-effort-gap.md)
 - [**#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps](proposal-mill-go-dispatch-path-gaps.md)

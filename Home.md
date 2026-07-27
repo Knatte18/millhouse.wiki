@@ -19,14 +19,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 
 # Done
 
-## **#063:** Agent-tool dispatch discards the effort tier already encoded in mill-agents.yaml (opushigh/opusmedium/opusmax)
-[mill-agent-effort-gap](proposal-mill-agent-effort-gap.md) [done]
-Depends on: #064
-
-Under dispatch: agent, mill-go SKILL.md step 3 explicitly documents that the resolved reviewer/implementer spec effort field (e.g. opushigh -> high, opusmedium -> medium, opusmax -> max, from mill-agents.yaml) has no corresponding Agent-tool call parameter to forward it to -- the Agent tool call only takes subagent_type, model, prompt, and optionally isolation. This is called out as a documented, intentional gap, not a silent one, but it means every dispatch actual reasoning effort is whatever the invoking session default is (or whatever the mill-implementer.md / mill-reviewer.md agent definitions default to), regardless of which alias (opushigh vs opusmedium vs opusmax vs sonnethigh vs sonnetmax) mill-config.yaml roles.*.reviewer / roles.implementer.model actually names.
-
-Confirmed via Claude Code own sub-agent documentation (code.claude.com/docs/en/sub-agents.md): subagent definition frontmatter DOES support an effort key (low/medium/high/xhigh/max) that overrides the session default per subagent-type when spawned via the Agent tool -- this is a real, usable mechanism, just not wired up. Fix direction: either (a) maintain per-effort-tier agent definition files (e.g. mill-reviewer-high.md, mill-reviewer-medium.md, mill-reviewer-max.md, each with a fixed effort: in frontmatter) and have mill-go SKILL.md step 3 pick subagent_type based on the resolved spec effort field instead of always using mill:mill-reviewer, or (b) some other mechanism that actually threads mill-agents.yaml per-alias effort tier through to the spawned subagent instead of silently dropping it. Same gap applies to mill-implementer.md for roles.implementer.model / roles.fixer.model tiers.
-
 ## **#064:** mill-go CLI dispatch robustness, wiki-RPC stalls, and briefs_dir path-resolution gaps
 [mill-go-dispatch-path-gaps](proposal-mill-go-dispatch-path-gaps.md) [done]
 Depends on: #???: mill-background-noise-and-stale-config (missing), #???: mill-review-verify-pipeline-state-gaps (missing)
