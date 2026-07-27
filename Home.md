@@ -13,7 +13,7 @@ Plan-review reviewers accept factual claims about Claude Code platform behavior 
 The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
 
 ## **#068:** mill-go verify/cleanup gates misclassify build-tag deletions and round-suffixed phases [A]
-[mill-go-verify-gate-misclassification](proposal-mill-go-verify-gate-misclassification.md) [active]
+[mill-go-verify-gate-misclassification](proposal-mill-go-verify-gate-misclassification.md) [ready-to-merge]
 
 go-build-tag-retiering finalize gate false-positives when a whole directory containing a //go:build-tagged file is deleted, running a compile check against a path that no longer exists. Separately, millpy-cleanup's _LIVE_PHASES set doesn't recognize round-suffixed pipeline phases (discussion-fix-rN, plan-review-rN, plan-fix-rN), so live tasks are reported as unknown phase.
 

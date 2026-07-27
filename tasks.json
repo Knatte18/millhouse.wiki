@@ -1,6 +1,6 @@
 {
   "_default": {
-    "95": {
+    "100": {
       "body": "- Sources: #715 -- go-build-tag-retiering finalize gate false-positives on whole-directory deletion\n  Run 'gh issue view #715' for full detail.\n\n- Sources: #716 -- millpy-cleanup: round-suffixed pipeline phases reported as \"unknown phase\"\n  Run 'gh issue view #716' for full detail.\n\n",
       "brief": "go-build-tag-retiering finalize gate false-positives when a whole directory containing a //go:build-tagged file is deleted, running a compile check against a path that no longer exists. Separately, millpy-cleanup's _LIVE_PHASES set doesn't recognize round-suffixed pipeline phases (discussion-fix-rN, plan-review-rN, plan-fix-rN), so live tasks are reported as unknown phase.",
       "deferred": false,
@@ -8,7 +8,7 @@
       "id": 68,
       "isolated": false,
       "slug": "mill-go-verify-gate-misclassification",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-go verify/cleanup gates misclassify build-tag deletions and round-suffixed phases"
     },
     "96": {
