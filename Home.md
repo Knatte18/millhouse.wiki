@@ -19,11 +19,6 @@ mill-plan/mill-start give no guidance that source-code reads for plan/discussion
 
 # Someday
 
-## **#003:** Add Ollama as a local LLM provider for Mill implementation
-[implementer-ollama](proposal-implementer-ollama.md)
-
-Add Ollama as a local LLM backend for the implementer. Generic `_llm_ollama.py` + per-machine `base_url` override so GPU-less workstations can point to a shared inference host.
-
 ## **#004:** Route Gemini reviews through subscription quota, not API key
 [gemini-subscription-billing](proposal-gemini-subscription-billing.md)
 
