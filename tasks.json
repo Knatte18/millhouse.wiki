@@ -1,16 +1,5 @@
 {
   "_default": {
-    "90": {
-      "body": "- Sources: #713 \u2014 merge-conflicts subagent: conflict-marker verification broken, reports success with markers left in place\n  Run 'gh issue view #713' for full detail.\n- Sources: #706 \u2014 mill-merge-in: conflict-resolution subagent crashes with unhandled YAML traceback when mill-config.yaml itself is the conflicted file\n  Run 'gh issue view #706' for full detail.\n- Sources: #705 \u2014 mill-merge Step 5 (Direct squash): no documented handling for a dirty parent worktree blocking git merge --squash\n  Run 'gh issue view #705' for full detail.\n- Sources: #718 -- millpy-merge-in-subagent conflict resolution is broken: duplicates content and reports false success\n  Run 'gh issue view #718' for full detail.\n\n",
-      "brief": "The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 66,
-      "isolated": false,
-      "slug": "mill-merge-conflict-robustness-gaps",
-      "status": null,
-      "title": "Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure"
-    },
     "95": {
       "body": "- Sources: #715 -- go-build-tag-retiering finalize gate false-positives on whole-directory deletion\n  Run 'gh issue view #715' for full detail.\n\n- Sources: #716 -- millpy-cleanup: round-suffixed pipeline phases reported as \"unknown phase\"\n  Run 'gh issue view #716' for full detail.\n\n",
       "brief": "go-build-tag-retiering finalize gate false-positives when a whole directory containing a //go:build-tagged file is deleted, running a compile check against a path that no longer exists. Separately, millpy-cleanup's _LIVE_PHASES set doesn't recognize round-suffixed pipeline phases (discussion-fix-rN, plan-review-rN, plan-fix-rN), so live tasks are reported as unknown phase.",
@@ -54,6 +43,17 @@
       "slug": "mill-review-verdict-and-counting-gaps",
       "status": "active",
       "title": "Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch"
+    },
+    "99": {
+      "body": "- Sources: #713 \u2014 merge-conflicts subagent: conflict-marker verification broken, reports success with markers left in place\n  Run 'gh issue view #713' for full detail.\n- Sources: #706 \u2014 mill-merge-in: conflict-resolution subagent crashes with unhandled YAML traceback when mill-config.yaml itself is the conflicted file\n  Run 'gh issue view #706' for full detail.\n- Sources: #705 \u2014 mill-merge Step 5 (Direct squash): no documented handling for a dirty parent worktree blocking git merge --squash\n  Run 'gh issue view #705' for full detail.\n- Sources: #718 -- millpy-merge-in-subagent conflict resolution is broken: duplicates content and reports false success\n  Run 'gh issue view #718' for full detail.\n\n",
+      "brief": "The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 66,
+      "isolated": false,
+      "slug": "mill-merge-conflict-robustness-gaps",
+      "status": "active",
+      "title": "Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure"
     }
   }
 }

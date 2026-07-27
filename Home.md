@@ -8,7 +8,7 @@
 Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.
 
 ## **#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure [A]
-[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md)
+[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [active]
 
 The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
 
