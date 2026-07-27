@@ -17,13 +17,6 @@ The conflict-resolution subagent success report is not verified against residual
 
 mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.
 
-# Someday
-
-## **#004:** Route Gemini reviews through subscription quota, not API key
-[gemini-subscription-billing](proposal-gemini-subscription-billing.md)
-
-Route Gemini reviews through the Google One Premium subscription (via Gemini CLI / OAuth) instead of pay-per-token API key — or document why it can't be done.
-
 # Done
 
 ## **#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise

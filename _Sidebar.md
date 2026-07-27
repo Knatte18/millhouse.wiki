@@ -2,8 +2,6 @@
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure [A]](proposal-mill-merge-conflict-robustness-gaps.md)
 - [**#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output [A]](proposal-mill-agent-dispatch-guidance-gaps.md)
 
-- [**#004:** Route Gemini reviews through subscription quota, not API key](proposal-gemini-subscription-billing.md)
-
 - [**#057:** Wiki daemon error-log leak and stale plugin-cache config validation produce misleading noise](proposal-mill-background-noise-and-stale-config.md)
 - [**#059:** mill-plan review severity counting and validation schema gaps](proposal-mill-plan-review-validation-gaps.md)
 - [**#060:** Skill doc/table accuracy gaps across mill-groom, mill-start/mill-plan, and implementer-brief](proposal-mill-skill-docs-and-tooling-accuracy.md)
