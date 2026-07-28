@@ -19,7 +19,7 @@
       "id": 69,
       "isolated": false,
       "slug": "mill-vscode-spawn-session-leak",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows"
     },
     "97": {
