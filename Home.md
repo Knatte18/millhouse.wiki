@@ -13,7 +13,7 @@ Plan-review reviewers accept factual claims about Claude Code platform behavior 
 The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
 
 ## **#069:** mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows [A]
-[mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [active]
+[mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [ready-to-merge]
 
 millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.
 
