@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons [A]
-[mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md) [ready-to-merge]
-
-plan-batch.md's field-legend prose lives outside the template's strip-before-writing comment boundary and gets misparsed by _plan_validate.py's whole-file field-scanners as real Context/Edits/Creates entries, producing dozens of spurious errors. mill-plan/SKILL.md's non-existent-path fix-table row is ambiguous about whether a plan-declared Creates: target satisfies Context:/Edits: references elsewhere in the plan. _plan_validate has no Go-specific check that a batch's verify: command includes -tags integration when the batch edits a //go:build integration-tagged test file, so a batch's verify can silently skip compiling the very assertions it added. Separately, millpy-review-code.py's resolve_ref_paths hard-fails the entire holistic review with verdict: ERROR when a plan card's Context: reference points at a gitignored .scratch/ file that didn't survive a cross-machine transfer, even though the reference is purely informational. And _implementer_common.py's _run_verify_gate truncates a verify failure's reason to the last 2000 chars with no omitted-content marker, silently dropping an earlier, independent package failure from the stuck_type:verify envelope an operator relies on to make an escalation decision.
-
 ## **#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps [A]
 [mill-cross-machine-resume-and-config-gaps](proposal-mill-cross-machine-resume-and-config-gaps.md) [active]
 
@@ -38,6 +33,11 @@ go-build-tag-retiering finalize gate false-positives when a whole directory cont
 [mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [done]
 
 millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.
+
+## **#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons
+[mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md) [done]
+
+plan-batch.md's field-legend prose lives outside the template's strip-before-writing comment boundary and gets misparsed by _plan_validate.py's whole-file field-scanners as real Context/Edits/Creates entries, producing dozens of spurious errors. mill-plan/SKILL.md's non-existent-path fix-table row is ambiguous about whether a plan-declared Creates: target satisfies Context:/Edits: references elsewhere in the plan. _plan_validate has no Go-specific check that a batch's verify: command includes -tags integration when the batch edits a //go:build integration-tagged test file, so a batch's verify can silently skip compiling the very assertions it added. Separately, millpy-review-code.py's resolve_ref_paths hard-fails the entire holistic review with verdict: ERROR when a plan card's Context: reference points at a gitignored .scratch/ file that didn't survive a cross-machine transfer, even though the reference is purely informational. And _implementer_common.py's _run_verify_gate truncates a verify failure's reason to the last 2000 chars with no omitted-content marker, silently dropping an earlier, independent package failure from the stuck_type:verify envelope an operator relies on to make an escalation decision.
 
 ## **#072:** Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran
 [mill-review-dispatch-attribution-gaps](proposal-mill-review-dispatch-attribution-gaps.md) [done]
