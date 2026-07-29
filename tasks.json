@@ -110,6 +110,17 @@
       "status": "done",
       "title": "mill-plan/review validation false-positives, hard-fails, and truncated failure reasons"
     },
+    "119": {
+      "body": "- Sources: #746 \u2014 _archive_tag.create_or_resolve: force-with-lease tag push failure is silently swallowed, leaving remote archive tag stale\n  Run 'gh issue view #746' for full detail.\n\n- Sources: #740 \u2014 _review_plan.py::run(): holistic rounds==0 gate ignores --max-rounds override\n  Run 'gh issue view #740' for full detail.\n\n- Sources: #745 \u2014 _test_registry.write_to: no-op for named reviewer_override tests when plugin template is non-empty\n  Run 'gh issue view #745' for full detail.\n\n- Sources: #744 \u2014 mill-implementer: card-report JSON sometimes returns abbreviated commit_sha instead of full 40-char SHA\n  Run 'gh issue view #744' for full detail.\n\n",
+      "brief": "Four distinct, file-and-line-level bugs in mill's own dispatch/report/tag machinery, all self-discovered while running mill-go/mill-merge against this repo this session. _archive_tag.create_or_resolve's push calls use check=False and discard the result, so a rejected --force-with-lease push leaves the remote archive tag silently stale with no push_failed signal anywhere. _review_plan.py::run()'s holistic-rounds disablement gate reads the raw config rounds value instead of the already-computed holistic_max_rounds override variable, so --max-rounds N can't force a holistic round when rounds: 0 is configured. _test_registry.write_to only writes to wiki_root/agents.yaml, which _reviewers.load() only reads via its legacy-wiki-fallback path -- dead whenever the plugin template is non-empty (always, in this repo). And 2 of 5 batch implementer agents in one run reported an 8-char abbreviated commit_sha instead of the full 40-char SHA in their final JSON report.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 76,
+      "isolated": false,
+      "slug": "mill-pipeline-silent-failure-and-report-bugs",
+      "status": null,
+      "title": "Self-discovered mill pipeline bugs: silent archive-tag push failure, ignored --max-rounds override, dead test-registry helper, truncated commit_sha in implementer reports"
+    },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
       "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
