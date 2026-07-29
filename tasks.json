@@ -66,6 +66,17 @@
       "status": null,
       "title": "Cross-machine resume and hub-in-subdirectory config resolution gaps"
     },
+    "106": {
+      "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
+      "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 72,
+      "isolated": false,
+      "slug": "mill-review-dispatch-attribution-gaps",
+      "status": null,
+      "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
+    },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
       "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
