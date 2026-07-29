@@ -66,17 +66,6 @@
       "status": null,
       "title": "millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows"
     },
-    "110": {
-      "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
-      "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 72,
-      "isolated": false,
-      "slug": "mill-review-dispatch-attribution-gaps",
-      "status": "active",
-      "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
-    },
     "112": {
       "body": "- Sources: #735 -- _inplace.is_inplace misdetects a real worktree as in-place when it's not at the canonical <wts>/<slug> path\n  Run 'gh issue view #735' for full detail.\n\n- Sources: #736 -- mill-merge: Step 5 task_dir restore checkout errors instead of no-op when parent doesn't track _mill/\n  Run 'gh issue view #736' for full detail.\n\n",
       "brief": "_inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.",
@@ -109,6 +98,17 @@
       "slug": "mill-plan-review-validation-gaps",
       "status": "active",
       "title": "mill-plan/review validation false-positives, hard-fails, and truncated failure reasons"
+    },
+    "115": {
+      "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
+      "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 72,
+      "isolated": false,
+      "slug": "mill-review-dispatch-attribution-gaps",
+      "status": "ready-to-merge",
+      "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
