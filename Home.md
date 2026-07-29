@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure [A]
-[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [active]
+[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [ready-to-merge]
 
 The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
 
