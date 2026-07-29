@@ -66,17 +66,6 @@
       "status": null,
       "title": "Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps"
     },
-    "106": {
-      "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
-      "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 72,
-      "isolated": false,
-      "slug": "mill-review-dispatch-attribution-gaps",
-      "status": null,
-      "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
-    },
     "107": {
       "body": "- Sources: #726 -- mill-start: tracked _mill/ files deleted from working tree mid-review-loop; status safeguard covers only status.md\n  Run 'gh issue view #726' for full detail.\n\n",
       "brief": "During a discussion-review round, every tracked file under _mill/ (discussion.md, status.md, briefs/, reviews/) was deleted from the working tree by something outside the orchestrator's own edits -- recoverable via git checkout HEAD -- _mill/ since everything was committed, but silent until an unrelated Edit happened to fail. mill-start/SKILL.md's existing Status safeguard only checks and restores _mill/status.md before each phase append; it needs widening to the whole _mill/ tree, and the actual deleter is still unidentified.",
@@ -109,6 +98,17 @@
       "slug": "mill-baseline-snapshot-windows-path-gap",
       "status": null,
       "title": "millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows"
+    },
+    "110": {
+      "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
+      "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 72,
+      "isolated": false,
+      "slug": "mill-review-dispatch-attribution-gaps",
+      "status": "active",
+      "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
