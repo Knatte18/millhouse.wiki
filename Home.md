@@ -1,18 +1,16 @@
 # Tasks
 
-# Layer A
-
-## **#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure [A]
-[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [ready-to-merge]
-
-The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
-
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
 [mill-review-verdict-and-counting-gaps](proposal-mill-review-verdict-and-counting-gaps.md) [done]
 
 Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.
+
+## **#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure
+[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [done]
+
+The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
 
 ## **#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output
 [mill-agent-dispatch-guidance-gaps](proposal-mill-agent-dispatch-guidance-gaps.md) [done]
