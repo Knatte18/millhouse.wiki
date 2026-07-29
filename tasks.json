@@ -99,17 +99,6 @@
       "status": "done",
       "title": "mill-plan/review validation false-positives, hard-fails, and truncated failure reasons"
     },
-    "120": {
-      "body": "- Sources: #741 \u2014 forks: research-only directive ignored, wrote competing plan files and config edits\n  Run 'gh issue view #741' for full detail.\n\n- Sources: #742 \u2014 mill-plan: _plan_validate.py has no Context/Edits completeness check\n  Run 'gh issue view #742' for full detail.\n\n- Sources: #743 \u2014 mill-plan: no explicit guidance against pausing (AskUserQuestion) during autonomous plan-review waits\n  Run 'gh issue view #743' for full detail.\n\n",
-      "brief": "Three gaps surfaced from real external usage of mill-plan/mill-go against another repo (loomyard). A scoped Agent(subagent_type: fork) research-only directive was ignored twice in one session -- forks wrote competing plan files, their own task lists, and an out-of-scope config edit instead of just reporting back. mill-plan's autonomous Phase: Plan Review has no explicit rule against AskUserQuestion during a background-reviewer wait, leading to a spurious operator prompt. And _plan_validate.py still has no mechanical check that a card's Requirements prose references are backed by its own Context:/Edits: list -- 5 of 6 holistic review rounds in one planning session re-surfaced the same mechanically-detectable defect class.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 77,
-      "isolated": false,
-      "slug": "mill-plan-autonomy-and-validation-gaps",
-      "status": null,
-      "title": "mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check"
-    },
     "121": {
       "body": "- Sources: #730 -- cross-machine resume: local wiki clone can be silently stale relative to origin, hiding tasks pushed from another machine\n  Run 'gh issue view #730' for full detail.\n\n- Sources: #729 -- mill-resume: no path for a task worktree that already exists at a non-canonical location with missing .millhouse/.wiki scaffolding\n  Run 'gh issue view #729' for full detail.\n\n- Sources: #728 -- load_config(git_root, mill_dir) uses wrong root in 4 scripts, breaks hub-in-subdirectory repos\n  Run 'gh issue view #728' for full detail.\n\n- Sources: #737 -- wiki daemon: git commit/push failures silently swallowed; health_check() misses missing git repo\n  Run 'gh issue view #737' for full detail.\n\n",
       "brief": "No mill skill or the wiki daemon's health_check fetches/fast-forwards the local wiki clone against origin before reading it, so a task pushed from another machine is silently invisible until a manual git fetch + merge. health_check() also only pings daemon reachability, not whether the wiki directory is even a valid git repo -- a session ran an entire mill-go pipeline against a wiki with no .git at all, with every commit+push silently swallowed to a log line, surfacing only at Handoff's set_phase call. mill-resume's Phase 1 only checks for .millhouse/.wiki at cwd and routes to mill-setup on any worktree that already exists off the canonical path with missing scaffolding, instead of running Phase 7/8's copy-and-junction (and a worktree move to the canonical path). Separately, millpy-implement.py, millpy-fix.py, millpy-abandon.py, and millpy-merge-in-subagent.py each call _review_common.load_config(git_root, mill_dir) with the outer git repo root instead of the already-resolved hub/project root, so repo-layer mill-config.yaml is silently missed whenever the hub lives in a subdirectory of the git repo.",
@@ -131,6 +120,17 @@
       "slug": "mill-pipeline-silent-failure-and-report-bugs",
       "status": "active",
       "title": "Self-discovered mill pipeline bugs: silent archive-tag push failure, ignored --max-rounds override, dead test-registry helper, truncated commit_sha in implementer reports"
+    },
+    "123": {
+      "body": "- Sources: #741 \u2014 forks: research-only directive ignored, wrote competing plan files and config edits\n  Run 'gh issue view #741' for full detail.\n\n- Sources: #742 \u2014 mill-plan: _plan_validate.py has no Context/Edits completeness check\n  Run 'gh issue view #742' for full detail.\n\n- Sources: #743 \u2014 mill-plan: no explicit guidance against pausing (AskUserQuestion) during autonomous plan-review waits\n  Run 'gh issue view #743' for full detail.\n\n",
+      "brief": "Three gaps surfaced from real external usage of mill-plan/mill-go against another repo (loomyard). A scoped Agent(subagent_type: fork) research-only directive was ignored twice in one session -- forks wrote competing plan files, their own task lists, and an out-of-scope config edit instead of just reporting back. mill-plan's autonomous Phase: Plan Review has no explicit rule against AskUserQuestion during a background-reviewer wait, leading to a spurious operator prompt. And _plan_validate.py still has no mechanical check that a card's Requirements prose references are backed by its own Context:/Edits: list -- 5 of 6 holistic review rounds in one planning session re-surfaced the same mechanically-detectable defect class.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 77,
+      "isolated": false,
+      "slug": "mill-plan-autonomy-and-validation-gaps",
+      "status": "active",
+      "title": "mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
