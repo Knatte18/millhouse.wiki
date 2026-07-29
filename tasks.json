@@ -66,17 +66,6 @@
       "status": null,
       "title": "Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps"
     },
-    "108": {
-      "body": "- Sources: #735 -- _inplace.is_inplace misdetects a real worktree as in-place when it's not at the canonical <wts>/<slug> path\n  Run 'gh issue view #735' for full detail.\n\n- Sources: #736 -- mill-merge: Step 5 task_dir restore checkout errors instead of no-op when parent doesn't track _mill/\n  Run 'gh issue view #736' for full detail.\n\n",
-      "brief": "_inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 74,
-      "isolated": false,
-      "slug": "mill-merge-topology-and-squash-restore-gaps",
-      "status": null,
-      "title": "mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout"
-    },
     "109": {
       "body": "- Sources: #738 -- millpy-implement.py --stage baseline: WinError 3 during verify-baseline snapshot on Windows\n  Run 'gh issue view #738' for full detail.\n\n",
       "brief": "The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.",
@@ -109,6 +98,17 @@
       "slug": "mill-start-tracked-files-vanish-mid-review",
       "status": "active",
       "title": "mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md"
+    },
+    "112": {
+      "body": "- Sources: #735 -- _inplace.is_inplace misdetects a real worktree as in-place when it's not at the canonical <wts>/<slug> path\n  Run 'gh issue view #735' for full detail.\n\n- Sources: #736 -- mill-merge: Step 5 task_dir restore checkout errors instead of no-op when parent doesn't track _mill/\n  Run 'gh issue view #736' for full detail.\n\n",
+      "brief": "_inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 74,
+      "isolated": false,
+      "slug": "mill-merge-topology-and-squash-restore-gaps",
+      "status": "active",
+      "title": "mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
