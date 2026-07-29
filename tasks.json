@@ -107,7 +107,7 @@
       "id": 75,
       "isolated": false,
       "slug": "mill-baseline-snapshot-windows-path-gap",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows"
     },
     "97": {
