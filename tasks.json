@@ -30,7 +30,7 @@
       "id": 65,
       "isolated": false,
       "slug": "mill-review-verdict-and-counting-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch"
     },
     "97": {
