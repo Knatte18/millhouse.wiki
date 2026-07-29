@@ -1,5 +1,6 @@
 - [**#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps [A]](proposal-mill-cross-machine-resume-and-config-gaps.md)
 - [**#076:** Self-discovered mill pipeline bugs: silent archive-tag push failure, ignored --max-rounds override, dead test-registry helper, truncated commit_sha in implementer reports [A]](proposal-mill-pipeline-silent-failure-and-report-bugs.md)
+- [**#077:** mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check [A]](proposal-mill-plan-autonomy-and-validation-gaps.md)
 
 - [**#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch](proposal-mill-review-verdict-and-counting-gaps.md)
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure](proposal-mill-merge-conflict-robustness-gaps.md)
