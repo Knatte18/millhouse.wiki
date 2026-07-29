@@ -99,6 +99,17 @@
       "status": null,
       "title": "mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout"
     },
+    "109": {
+      "body": "- Sources: #738 -- millpy-implement.py --stage baseline: WinError 3 during verify-baseline snapshot on Windows\n  Run 'gh issue view #738' for full detail.\n\n",
+      "brief": "The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 75,
+      "isolated": false,
+      "slug": "mill-baseline-snapshot-windows-path-gap",
+      "status": null,
+      "title": "millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows"
+    },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
       "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",

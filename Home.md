@@ -27,6 +27,11 @@ During a discussion-review round, every tracked file under _mill/ (discussion.md
 
 _inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.
 
+## **#075:** millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows [A]
+[mill-baseline-snapshot-windows-path-gap](proposal-mill-baseline-snapshot-windows-path-gap.md)
+
+The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.
+
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch

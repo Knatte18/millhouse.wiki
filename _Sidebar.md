@@ -3,6 +3,7 @@
 - [**#072:** Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran [A]](proposal-mill-review-dispatch-attribution-gaps.md)
 - [**#073:** mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md [A]](proposal-mill-start-tracked-files-vanish-mid-review.md)
 - [**#074:** mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout [A]](proposal-mill-merge-topology-and-squash-restore-gaps.md)
+- [**#075:** millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows [A]](proposal-mill-baseline-snapshot-windows-path-gap.md)
 
 - [**#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch](proposal-mill-review-verdict-and-counting-gaps.md)
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure](proposal-mill-merge-conflict-robustness-gaps.md)
