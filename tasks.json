@@ -107,7 +107,7 @@
       "id": 73,
       "isolated": false,
       "slug": "mill-start-tracked-files-vanish-mid-review",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md"
     },
     "97": {
