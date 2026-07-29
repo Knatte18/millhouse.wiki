@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps [A]
-[mill-cross-machine-resume-and-config-gaps](proposal-mill-cross-machine-resume-and-config-gaps.md) [active]
+[mill-cross-machine-resume-and-config-gaps](proposal-mill-cross-machine-resume-and-config-gaps.md) [ready-to-merge]
 
 No mill skill or the wiki daemon's health_check fetches/fast-forwards the local wiki clone against origin before reading it, so a task pushed from another machine is silently invisible until a manual git fetch + merge. health_check() also only pings daemon reachability, not whether the wiki directory is even a valid git repo -- a session ran an entire mill-go pipeline against a wiki with no .git at all, with every commit+push silently swallowed to a log line, surfacing only at Handoff's set_phase call. mill-resume's Phase 1 only checks for .millhouse/.wiki at cwd and routes to mill-setup on any worktree that already exists off the canonical path with missing scaffolding, instead of running Phase 7/8's copy-and-junction (and a worktree move to the canonical path). Separately, millpy-implement.py, millpy-fix.py, millpy-abandon.py, and millpy-merge-in-subagent.py each call _review_common.load_config(git_root, mill_dir) with the outer git repo root instead of the already-resolved hub/project root, so repo-layer mill-config.yaml is silently missed whenever the hub lives in a subdirectory of the git repo.
 

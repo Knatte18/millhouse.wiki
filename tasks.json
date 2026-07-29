@@ -77,17 +77,6 @@
       "status": "done",
       "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
     },
-    "116": {
-      "body": "- Sources: #730 -- cross-machine resume: local wiki clone can be silently stale relative to origin, hiding tasks pushed from another machine\n  Run 'gh issue view #730' for full detail.\n\n- Sources: #729 -- mill-resume: no path for a task worktree that already exists at a non-canonical location with missing .millhouse/.wiki scaffolding\n  Run 'gh issue view #729' for full detail.\n\n- Sources: #728 -- load_config(git_root, mill_dir) uses wrong root in 4 scripts, breaks hub-in-subdirectory repos\n  Run 'gh issue view #728' for full detail.\n\n- Sources: #737 -- wiki daemon: git commit/push failures silently swallowed; health_check() misses missing git repo\n  Run 'gh issue view #737' for full detail.\n\n",
-      "brief": "No mill skill or the wiki daemon's health_check fetches/fast-forwards the local wiki clone against origin before reading it, so a task pushed from another machine is silently invisible until a manual git fetch + merge. health_check() also only pings daemon reachability, not whether the wiki directory is even a valid git repo -- a session ran an entire mill-go pipeline against a wiki with no .git at all, with every commit+push silently swallowed to a log line, surfacing only at Handoff's set_phase call. mill-resume's Phase 1 only checks for .millhouse/.wiki at cwd and routes to mill-setup on any worktree that already exists off the canonical path with missing scaffolding, instead of running Phase 7/8's copy-and-junction (and a worktree move to the canonical path). Separately, millpy-implement.py, millpy-fix.py, millpy-abandon.py, and millpy-merge-in-subagent.py each call _review_common.load_config(git_root, mill_dir) with the outer git repo root instead of the already-resolved hub/project root, so repo-layer mill-config.yaml is silently missed whenever the hub lives in a subdirectory of the git repo.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 71,
-      "isolated": false,
-      "slug": "mill-cross-machine-resume-and-config-gaps",
-      "status": "active",
-      "title": "Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps"
-    },
     "117": {
       "body": "- Sources: #738 -- millpy-implement.py --stage baseline: WinError 3 during verify-baseline snapshot on Windows\n  Run 'gh issue view #738' for full detail.\n\n",
       "brief": "The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.",
@@ -131,6 +120,17 @@
       "slug": "mill-plan-autonomy-and-validation-gaps",
       "status": null,
       "title": "mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check"
+    },
+    "121": {
+      "body": "- Sources: #730 -- cross-machine resume: local wiki clone can be silently stale relative to origin, hiding tasks pushed from another machine\n  Run 'gh issue view #730' for full detail.\n\n- Sources: #729 -- mill-resume: no path for a task worktree that already exists at a non-canonical location with missing .millhouse/.wiki scaffolding\n  Run 'gh issue view #729' for full detail.\n\n- Sources: #728 -- load_config(git_root, mill_dir) uses wrong root in 4 scripts, breaks hub-in-subdirectory repos\n  Run 'gh issue view #728' for full detail.\n\n- Sources: #737 -- wiki daemon: git commit/push failures silently swallowed; health_check() misses missing git repo\n  Run 'gh issue view #737' for full detail.\n\n",
+      "brief": "No mill skill or the wiki daemon's health_check fetches/fast-forwards the local wiki clone against origin before reading it, so a task pushed from another machine is silently invisible until a manual git fetch + merge. health_check() also only pings daemon reachability, not whether the wiki directory is even a valid git repo -- a session ran an entire mill-go pipeline against a wiki with no .git at all, with every commit+push silently swallowed to a log line, surfacing only at Handoff's set_phase call. mill-resume's Phase 1 only checks for .millhouse/.wiki at cwd and routes to mill-setup on any worktree that already exists off the canonical path with missing scaffolding, instead of running Phase 7/8's copy-and-junction (and a worktree move to the canonical path). Separately, millpy-implement.py, millpy-fix.py, millpy-abandon.py, and millpy-merge-in-subagent.py each call _review_common.load_config(git_root, mill_dir) with the outer git repo root instead of the already-resolved hub/project root, so repo-layer mill-config.yaml is silently missed whenever the hub lives in a subdirectory of the git repo.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 71,
+      "isolated": false,
+      "slug": "mill-cross-machine-resume-and-config-gaps",
+      "status": "ready-to-merge",
+      "title": "Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
