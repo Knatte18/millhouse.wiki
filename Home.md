@@ -7,11 +7,6 @@
 
 Four distinct, file-and-line-level bugs in mill's own dispatch/report/tag machinery, all self-discovered while running mill-go/mill-merge against this repo this session. _archive_tag.create_or_resolve's push calls use check=False and discard the result, so a rejected --force-with-lease push leaves the remote archive tag silently stale with no push_failed signal anywhere. _review_plan.py::run()'s holistic-rounds disablement gate reads the raw config rounds value instead of the already-computed holistic_max_rounds override variable, so --max-rounds N can't force a holistic round when rounds: 0 is configured. _test_registry.write_to only writes to wiki_root/agents.yaml, which _reviewers.load() only reads via its legacy-wiki-fallback path -- dead whenever the plugin template is non-empty (always, in this repo). And 2 of 5 batch implementer agents in one run reported an 8-char abbreviated commit_sha instead of the full 40-char SHA in their final JSON report.
 
-## **#077:** mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check [A]
-[mill-plan-autonomy-and-validation-gaps](proposal-mill-plan-autonomy-and-validation-gaps.md) [ready-to-merge]
-
-Three gaps surfaced from real external usage of mill-plan/mill-go against another repo (loomyard). A scoped Agent(subagent_type: fork) research-only directive was ignored twice in one session -- forks wrote competing plan files, their own task lists, and an out-of-scope config edit instead of just reporting back. mill-plan's autonomous Phase: Plan Review has no explicit rule against AskUserQuestion during a background-reviewer wait, leading to a spurious operator prompt. And _plan_validate.py still has no mechanical check that a card's Requirements prose references are backed by its own Context:/Edits: list -- 5 of 6 holistic review rounds in one planning session re-surfaced the same mechanically-detectable defect class.
-
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
@@ -68,3 +63,8 @@ _inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exis
 [mill-baseline-snapshot-windows-path-gap](proposal-mill-baseline-snapshot-windows-path-gap.md) [done]
 
 The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.
+
+## **#077:** mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check
+[mill-plan-autonomy-and-validation-gaps](proposal-mill-plan-autonomy-and-validation-gaps.md) [done]
+
+Three gaps surfaced from real external usage of mill-plan/mill-go against another repo (loomyard). A scoped Agent(subagent_type: fork) research-only directive was ignored twice in one session -- forks wrote competing plan files, their own task lists, and an out-of-scope config edit instead of just reporting back. mill-plan's autonomous Phase: Plan Review has no explicit rule against AskUserQuestion during a background-reviewer wait, leading to a spurious operator prompt. And _plan_validate.py still has no mechanical check that a card's Requirements prose references are backed by its own Context:/Edits: list -- 5 of 6 holistic review rounds in one planning session re-surfaced the same mechanically-detectable defect class.
