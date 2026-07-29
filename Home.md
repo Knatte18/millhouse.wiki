@@ -12,11 +12,6 @@ plan-batch.md's field-legend prose lives outside the template's strip-before-wri
 
 No mill skill or the wiki daemon's health_check fetches/fast-forwards the local wiki clone against origin before reading it, so a task pushed from another machine is silently invisible until a manual git fetch + merge. health_check() also only pings daemon reachability, not whether the wiki directory is even a valid git repo -- a session ran an entire mill-go pipeline against a wiki with no .git at all, with every commit+push silently swallowed to a log line, surfacing only at Handoff's set_phase call. mill-resume's Phase 1 only checks for .millhouse/.wiki at cwd and routes to mill-setup on any worktree that already exists off the canonical path with missing scaffolding, instead of running Phase 7/8's copy-and-junction (and a worktree move to the canonical path). Separately, millpy-implement.py, millpy-fix.py, millpy-abandon.py, and millpy-merge-in-subagent.py each call _review_common.load_config(git_root, mill_dir) with the outer git repo root instead of the already-resolved hub/project root, so repo-layer mill-config.yaml is silently missed whenever the hub lives in a subdirectory of the git repo.
 
-## **#075:** millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows [A]
-[mill-baseline-snapshot-windows-path-gap](proposal-mill-baseline-snapshot-windows-path-gap.md) [ready-to-merge]
-
-The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.
-
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
@@ -58,3 +53,8 @@ During a discussion-review round, every tracked file under _mill/ (discussion.md
 [mill-merge-topology-and-squash-restore-gaps](proposal-mill-merge-topology-and-squash-restore-gaps.md) [done]
 
 _inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.
+
+## **#075:** millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows
+[mill-baseline-snapshot-windows-path-gap](proposal-mill-baseline-snapshot-windows-path-gap.md) [done]
+
+The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.
