@@ -77,6 +77,17 @@
       "status": null,
       "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
     },
+    "107": {
+      "body": "- Sources: #726 -- mill-start: tracked _mill/ files deleted from working tree mid-review-loop; status safeguard covers only status.md\n  Run 'gh issue view #726' for full detail.\n\n",
+      "brief": "During a discussion-review round, every tracked file under _mill/ (discussion.md, status.md, briefs/, reviews/) was deleted from the working tree by something outside the orchestrator's own edits -- recoverable via git checkout HEAD -- _mill/ since everything was committed, but silent until an unrelated Edit happened to fail. mill-start/SKILL.md's existing Status safeguard only checks and restores _mill/status.md before each phase append; it needs widening to the whole _mill/ tree, and the actual deleter is still unidentified.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 73,
+      "isolated": false,
+      "slug": "mill-start-tracked-files-vanish-mid-review",
+      "status": null,
+      "title": "mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md"
+    },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
       "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
