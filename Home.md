@@ -22,11 +22,6 @@ millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so 
 
 During a discussion-review round, every tracked file under _mill/ (discussion.md, status.md, briefs/, reviews/) was deleted from the working tree by something outside the orchestrator's own edits -- recoverable via git checkout HEAD -- _mill/ since everything was committed, but silent until an unrelated Edit happened to fail. mill-start/SKILL.md's existing Status safeguard only checks and restores _mill/status.md before each phase append; it needs widening to the whole _mill/ tree, and the actual deleter is still unidentified.
 
-## **#074:** mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout [A]
-[mill-merge-topology-and-squash-restore-gaps](proposal-mill-merge-topology-and-squash-restore-gaps.md) [ready-to-merge]
-
-_inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.
-
 ## **#075:** millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows [A]
 [mill-baseline-snapshot-windows-path-gap](proposal-mill-baseline-snapshot-windows-path-gap.md)
 
@@ -58,3 +53,8 @@ go-build-tag-retiering finalize gate false-positives when a whole directory cont
 [mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [done]
 
 millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.
+
+## **#074:** mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout
+[mill-merge-topology-and-squash-restore-gaps](proposal-mill-merge-topology-and-squash-restore-gaps.md) [done]
+
+_inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.

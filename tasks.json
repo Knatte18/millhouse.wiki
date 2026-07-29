@@ -107,7 +107,7 @@
       "id": 74,
       "isolated": false,
       "slug": "mill-merge-topology-and-squash-restore-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout"
     },
     "97": {
