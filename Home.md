@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#076:** Self-discovered mill pipeline bugs: silent archive-tag push failure, ignored --max-rounds override, dead test-registry helper, truncated commit_sha in implementer reports [A]
-[mill-pipeline-silent-failure-and-report-bugs](proposal-mill-pipeline-silent-failure-and-report-bugs.md) [active]
+[mill-pipeline-silent-failure-and-report-bugs](proposal-mill-pipeline-silent-failure-and-report-bugs.md) [ready-to-merge]
 
 Four distinct, file-and-line-level bugs in mill's own dispatch/report/tag machinery, all self-discovered while running mill-go/mill-merge against this repo this session. _archive_tag.create_or_resolve's push calls use check=False and discard the result, so a rejected --force-with-lease push leaves the remote archive tag silently stale with no push_failed signal anywhere. _review_plan.py::run()'s holistic-rounds disablement gate reads the raw config rounds value instead of the already-computed holistic_max_rounds override variable, so --max-rounds N can't force a holistic round when rounds: 0 is configured. _test_registry.write_to only writes to wiki_root/agents.yaml, which _reviewers.load() only reads via its legacy-wiki-fallback path -- dead whenever the plugin template is non-empty (always, in this repo). And 2 of 5 batch implementer agents in one run reported an 8-char abbreviated commit_sha instead of the full 40-char SHA in their final JSON report.
 
