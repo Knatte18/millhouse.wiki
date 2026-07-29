@@ -88,17 +88,6 @@
       "status": "active",
       "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
     },
-    "111": {
-      "body": "- Sources: #726 -- mill-start: tracked _mill/ files deleted from working tree mid-review-loop; status safeguard covers only status.md\n  Run 'gh issue view #726' for full detail.\n\n",
-      "brief": "During a discussion-review round, every tracked file under _mill/ (discussion.md, status.md, briefs/, reviews/) was deleted from the working tree by something outside the orchestrator's own edits -- recoverable via git checkout HEAD -- _mill/ since everything was committed, but silent until an unrelated Edit happened to fail. mill-start/SKILL.md's existing Status safeguard only checks and restores _mill/status.md before each phase append; it needs widening to the whole _mill/ tree, and the actual deleter is still unidentified.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 73,
-      "isolated": false,
-      "slug": "mill-start-tracked-files-vanish-mid-review",
-      "status": "active",
-      "title": "mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md"
-    },
     "112": {
       "body": "- Sources: #735 -- _inplace.is_inplace misdetects a real worktree as in-place when it's not at the canonical <wts>/<slug> path\n  Run 'gh issue view #735' for full detail.\n\n- Sources: #736 -- mill-merge: Step 5 task_dir restore checkout errors instead of no-op when parent doesn't track _mill/\n  Run 'gh issue view #736' for full detail.\n\n",
       "brief": "_inplace.is_inplace decides in-place mode purely from whether <wts>/<slug>/ exists on disk -- a real, separate task worktree parked at any non-canonical path is misdetected as in-place, which would route mill-merge down the in-place bypass against a genuinely separate worktree: a branch-checkout conflict at best, a wrong-worktree squash/push straight to main at worst. Separately, mill-merge/SKILL.md's Step 5 (Direct squash) restore sequence's 'git checkout -- ' is documented as a clean no-op when the parent tracks nothing at task_dir, but in the common worktree-mode case it actually exits 1 with a pathspec error -- not a no-op, and unguarded in the documented script block.",
@@ -109,6 +98,17 @@
       "slug": "mill-merge-topology-and-squash-restore-gaps",
       "status": "done",
       "title": "mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout"
+    },
+    "113": {
+      "body": "- Sources: #726 -- mill-start: tracked _mill/ files deleted from working tree mid-review-loop; status safeguard covers only status.md\n  Run 'gh issue view #726' for full detail.\n\n",
+      "brief": "During a discussion-review round, every tracked file under _mill/ (discussion.md, status.md, briefs/, reviews/) was deleted from the working tree by something outside the orchestrator's own edits -- recoverable via git checkout HEAD -- _mill/ since everything was committed, but silent until an unrelated Edit happened to fail. mill-start/SKILL.md's existing Status safeguard only checks and restores _mill/status.md before each phase append; it needs widening to the whole _mill/ tree, and the actual deleter is still unidentified.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 73,
+      "isolated": false,
+      "slug": "mill-start-tracked-files-vanish-mid-review",
+      "status": "ready-to-merge",
+      "title": "mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
