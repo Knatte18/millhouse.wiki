@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons [A]
+[mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md)
+
+plan-batch.md's field-legend prose lives outside the template's strip-before-writing comment boundary and gets misparsed by _plan_validate.py's whole-file field-scanners as real Context/Edits/Creates entries, producing dozens of spurious errors. mill-plan/SKILL.md's non-existent-path fix-table row is ambiguous about whether a plan-declared Creates: target satisfies Context:/Edits: references elsewhere in the plan. _plan_validate has no Go-specific check that a batch's verify: command includes -tags integration when the batch edits a //go:build integration-tagged test file, so a batch's verify can silently skip compiling the very assertions it added. Separately, millpy-review-code.py's resolve_ref_paths hard-fails the entire holistic review with verdict: ERROR when a plan card's Context: reference points at a gitignored .scratch/ file that didn't survive a cross-machine transfer, even though the reference is purely informational. And _implementer_common.py's _run_verify_gate truncates a verify failure's reason to the last 2000 chars with no omitted-content marker, silently dropping an earlier, independent package failure from the stuck_type:verify envelope an operator relies on to make an escalation decision.
+
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
