@@ -129,7 +129,7 @@
       "id": 77,
       "isolated": false,
       "slug": "mill-plan-autonomy-and-validation-gaps",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check"
     },
     "97": {
