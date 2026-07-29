@@ -140,7 +140,7 @@
       "id": 78,
       "isolated": false,
       "slug": "mill-plan-skill-doc-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-plan/SKILL.md doc gaps: missing mill:conversation load, Phase: Plan commit step omits push"
     },
     "97": {

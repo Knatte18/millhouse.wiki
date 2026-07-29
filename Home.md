@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#078:** mill-plan/SKILL.md doc gaps: missing mill:conversation load, Phase: Plan commit step omits push [A]
-[mill-plan-skill-doc-gaps](proposal-mill-plan-skill-doc-gaps.md) [ready-to-merge]
-
-Two small, mechanical SKILL.md gaps in mill-plan's own documentation, both self-discovered during an autonomous mill-plan run this session. Neither mill-plan/SKILL.md nor mill-go/SKILL.md loads the mill:conversation skill (unlike mill-start/SKILL.md, which loads it unconditionally at Step 0 because its operator-facing prompts depend on the skill's numbered-options/no-AskUserQuestion convention being active) -- mill-plan presents structurally identical prompts (e.g. Phase: Plan Review's max-rounds escape) without ever loading the skill that documents and enforces that convention. Separately, Phase: Plan's Commit on the task branch step text has no explicit Push. instruction, unlike every other commit-producing step in the same file (4a/4b/4c/4d, Handoff) -- an executor following the literal step text could leave the initial plan commit unpushed, a window where local and remote silently diverge.
-
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
@@ -73,3 +66,8 @@ Four distinct, file-and-line-level bugs in mill's own dispatch/report/tag machin
 [mill-plan-autonomy-and-validation-gaps](proposal-mill-plan-autonomy-and-validation-gaps.md) [done]
 
 Three gaps surfaced from real external usage of mill-plan/mill-go against another repo (loomyard). A scoped Agent(subagent_type: fork) research-only directive was ignored twice in one session -- forks wrote competing plan files, their own task lists, and an out-of-scope config edit instead of just reporting back. mill-plan's autonomous Phase: Plan Review has no explicit rule against AskUserQuestion during a background-reviewer wait, leading to a spurious operator prompt. And _plan_validate.py still has no mechanical check that a card's Requirements prose references are backed by its own Context:/Edits: list -- 5 of 6 holistic review rounds in one planning session re-surfaced the same mechanically-detectable defect class.
+
+## **#078:** mill-plan/SKILL.md doc gaps: missing mill:conversation load, Phase: Plan commit step omits push
+[mill-plan-skill-doc-gaps](proposal-mill-plan-skill-doc-gaps.md) [done]
+
+Two small, mechanical SKILL.md gaps in mill-plan's own documentation, both self-discovered during an autonomous mill-plan run this session. Neither mill-plan/SKILL.md nor mill-go/SKILL.md loads the mill:conversation skill (unlike mill-start/SKILL.md, which loads it unconditionally at Step 0 because its operator-facing prompts depend on the skill's numbered-options/no-AskUserQuestion convention being active) -- mill-plan presents structurally identical prompts (e.g. Phase: Plan Review's max-rounds escape) without ever loading the skill that documents and enforces that convention. Separately, Phase: Plan's Commit on the task branch step text has no explicit Push. instruction, unlike every other commit-producing step in the same file (4a/4b/4c/4d, Handoff) -- an executor following the literal step text could leave the initial plan commit unpushed, a window where local and remote silently diverge.
