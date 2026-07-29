@@ -18,7 +18,7 @@ No mill skill or the wiki daemon's health_check fetches/fast-forwards the local 
 millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.
 
 ## **#073:** mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md [A]
-[mill-start-tracked-files-vanish-mid-review](proposal-mill-start-tracked-files-vanish-mid-review.md)
+[mill-start-tracked-files-vanish-mid-review](proposal-mill-start-tracked-files-vanish-mid-review.md) [active]
 
 During a discussion-review round, every tracked file under _mill/ (discussion.md, status.md, briefs/, reviews/) was deleted from the working tree by something outside the orchestrator's own edits -- recoverable via git checkout HEAD -- _mill/ since everything was committed, but silent until an unrelated Edit happened to fail. mill-start/SKILL.md's existing Status safeguard only checks and restores _mill/status.md before each phase append; it needs widening to the whole _mill/ tree, and the actual deleter is still unidentified.
 
