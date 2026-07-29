@@ -12,11 +12,6 @@ plan-batch.md's field-legend prose lives outside the template's strip-before-wri
 
 No mill skill or the wiki daemon's health_check fetches/fast-forwards the local wiki clone against origin before reading it, so a task pushed from another machine is silently invisible until a manual git fetch + merge. health_check() also only pings daemon reachability, not whether the wiki directory is even a valid git repo -- a session ran an entire mill-go pipeline against a wiki with no .git at all, with every commit+push silently swallowed to a log line, surfacing only at Handoff's set_phase call. mill-resume's Phase 1 only checks for .millhouse/.wiki at cwd and routes to mill-setup on any worktree that already exists off the canonical path with missing scaffolding, instead of running Phase 7/8's copy-and-junction (and a worktree move to the canonical path). Separately, millpy-implement.py, millpy-fix.py, millpy-abandon.py, and millpy-merge-in-subagent.py each call _review_common.load_config(git_root, mill_dir) with the outer git repo root instead of the already-resolved hub/project root, so repo-layer mill-config.yaml is silently missed whenever the hub lives in a subdirectory of the git repo.
 
-## **#072:** Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran [A]
-[mill-review-dispatch-attribution-gaps](proposal-mill-review-dispatch-attribution-gaps.md) [ready-to-merge]
-
-millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.
-
 ## **#075:** millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows [A]
 [mill-baseline-snapshot-windows-path-gap](proposal-mill-baseline-snapshot-windows-path-gap.md)
 
@@ -48,6 +43,11 @@ go-build-tag-retiering finalize gate false-positives when a whole directory cont
 [mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [done]
 
 millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.
+
+## **#072:** Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran
+[mill-review-dispatch-attribution-gaps](proposal-mill-review-dispatch-attribution-gaps.md) [done]
+
+millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.
 
 ## **#073:** mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md
 [mill-start-tracked-files-vanish-mid-review](proposal-mill-start-tracked-files-vanish-mid-review.md) [done]

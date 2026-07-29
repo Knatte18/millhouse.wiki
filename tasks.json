@@ -107,7 +107,7 @@
       "id": 72,
       "isolated": false,
       "slug": "mill-review-dispatch-attribution-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
     },
     "97": {
