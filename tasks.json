@@ -66,17 +66,6 @@
       "status": "done",
       "title": "mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md"
     },
-    "114": {
-      "body": "- Sources: #734 -- plan-batch.md template: field-legend prose misparsed as real Context/Edits/Creates, causing wrong _plan_validate.py errors\n  Run 'gh issue view #734' for full detail.\n\n- Sources: #727 -- mill-plan: non-existent-path fix-table row is ambiguous about plan-declared Creates: targets\n  Run 'gh issue view #727' for full detail.\n\n- Sources: #724 -- plan-validate: Go batch verify can omit -tags integration for an integration-tagged test file it edits\n  Run 'gh issue view #724' for full detail.\n\n- Sources: #733 -- review-code holistic ref-resolution hard-fails on gitignored .scratch/ Context refs after cross-machine transfer\n  Run 'gh issue view #733' for full detail.\n\n- Sources: #731 -- millpy-implement.py/_run_verify_gate: verify-failure reason truncates to last 2000 chars, can silently drop earlier package failures in a multi-package run\n  Run 'gh issue view #731' for full detail.\n\n",
-      "brief": "plan-batch.md's field-legend prose lives outside the template's strip-before-writing comment boundary and gets misparsed by _plan_validate.py's whole-file field-scanners as real Context/Edits/Creates entries, producing dozens of spurious errors. mill-plan/SKILL.md's non-existent-path fix-table row is ambiguous about whether a plan-declared Creates: target satisfies Context:/Edits: references elsewhere in the plan. _plan_validate has no Go-specific check that a batch's verify: command includes -tags integration when the batch edits a //go:build integration-tagged test file, so a batch's verify can silently skip compiling the very assertions it added. Separately, millpy-review-code.py's resolve_ref_paths hard-fails the entire holistic review with verdict: ERROR when a plan card's Context: reference points at a gitignored .scratch/ file that didn't survive a cross-machine transfer, even though the reference is purely informational. And _implementer_common.py's _run_verify_gate truncates a verify failure's reason to the last 2000 chars with no omitted-content marker, silently dropping an earlier, independent package failure from the stuck_type:verify envelope an operator relies on to make an escalation decision.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 70,
-      "isolated": false,
-      "slug": "mill-plan-review-validation-gaps",
-      "status": "active",
-      "title": "mill-plan/review validation false-positives, hard-fails, and truncated failure reasons"
-    },
     "115": {
       "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
       "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
@@ -109,6 +98,17 @@
       "slug": "mill-baseline-snapshot-windows-path-gap",
       "status": "done",
       "title": "millpy-implement.py --stage baseline: WinError 3 snapshotting a transient/generated file on Windows"
+    },
+    "118": {
+      "body": "- Sources: #734 -- plan-batch.md template: field-legend prose misparsed as real Context/Edits/Creates, causing wrong _plan_validate.py errors\n  Run 'gh issue view #734' for full detail.\n\n- Sources: #727 -- mill-plan: non-existent-path fix-table row is ambiguous about plan-declared Creates: targets\n  Run 'gh issue view #727' for full detail.\n\n- Sources: #724 -- plan-validate: Go batch verify can omit -tags integration for an integration-tagged test file it edits\n  Run 'gh issue view #724' for full detail.\n\n- Sources: #733 -- review-code holistic ref-resolution hard-fails on gitignored .scratch/ Context refs after cross-machine transfer\n  Run 'gh issue view #733' for full detail.\n\n- Sources: #731 -- millpy-implement.py/_run_verify_gate: verify-failure reason truncates to last 2000 chars, can silently drop earlier package failures in a multi-package run\n  Run 'gh issue view #731' for full detail.\n\n",
+      "brief": "plan-batch.md's field-legend prose lives outside the template's strip-before-writing comment boundary and gets misparsed by _plan_validate.py's whole-file field-scanners as real Context/Edits/Creates entries, producing dozens of spurious errors. mill-plan/SKILL.md's non-existent-path fix-table row is ambiguous about whether a plan-declared Creates: target satisfies Context:/Edits: references elsewhere in the plan. _plan_validate has no Go-specific check that a batch's verify: command includes -tags integration when the batch edits a //go:build integration-tagged test file, so a batch's verify can silently skip compiling the very assertions it added. Separately, millpy-review-code.py's resolve_ref_paths hard-fails the entire holistic review with verdict: ERROR when a plan card's Context: reference points at a gitignored .scratch/ file that didn't survive a cross-machine transfer, even though the reference is purely informational. And _implementer_common.py's _run_verify_gate truncates a verify failure's reason to the last 2000 chars with no omitted-content marker, silently dropping an earlier, independent package failure from the stuck_type:verify envelope an operator relies on to make an escalation decision.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 70,
+      "isolated": false,
+      "slug": "mill-plan-review-validation-gaps",
+      "status": "ready-to-merge",
+      "title": "mill-plan/review validation false-positives, hard-fails, and truncated failure reasons"
     },
     "97": {
       "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
