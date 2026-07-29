@@ -1,4 +1,3 @@
-- [**#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps [A]](proposal-mill-cross-machine-resume-and-config-gaps.md)
 - [**#076:** Self-discovered mill pipeline bugs: silent archive-tag push failure, ignored --max-rounds override, dead test-registry helper, truncated commit_sha in implementer reports [A]](proposal-mill-pipeline-silent-failure-and-report-bugs.md)
 - [**#077:** mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check [A]](proposal-mill-plan-autonomy-and-validation-gaps.md)
 
@@ -8,6 +7,7 @@
 - [**#068:** mill-go verify/cleanup gates misclassify build-tag deletions and round-suffixed phases](proposal-mill-go-verify-gate-misclassification.md)
 - [**#069:** mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows](proposal-mill-vscode-spawn-session-leak.md)
 - [**#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons](proposal-mill-plan-review-validation-gaps.md)
+- [**#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps](proposal-mill-cross-machine-resume-and-config-gaps.md)
 - [**#072:** Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran](proposal-mill-review-dispatch-attribution-gaps.md)
 - [**#073:** mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md](proposal-mill-start-tracked-files-vanish-mid-review.md)
 - [**#074:** mill-merge misjudges worktree topology and mishandles Step 5 squash-restore checkout](proposal-mill-merge-topology-and-squash-restore-gaps.md)
