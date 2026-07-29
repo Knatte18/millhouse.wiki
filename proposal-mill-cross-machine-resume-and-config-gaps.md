@@ -7,3 +7,6 @@
 - Sources: #728 -- load_config(git_root, mill_dir) uses wrong root in 4 scripts, breaks hub-in-subdirectory repos
   Run 'gh issue view #728' for full detail.
 
+- Sources: #737 -- wiki daemon: git commit/push failures silently swallowed; health_check() misses missing git repo
+  Run 'gh issue view #737' for full detail.
+

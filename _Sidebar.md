@@ -1,5 +1,5 @@
 - [**#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons [A]](proposal-mill-plan-review-validation-gaps.md)
-- [**#071:** Cross-machine resume and hub-in-subdirectory config resolution gaps [A]](proposal-mill-cross-machine-resume-and-config-gaps.md)
+- [**#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps [A]](proposal-mill-cross-machine-resume-and-config-gaps.md)
 - [**#072:** Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran [A]](proposal-mill-review-dispatch-attribution-gaps.md)
 - [**#073:** mill-start: tracked _mill/ files disappear from the working tree mid-review-loop; existing safeguard covers only status.md [A]](proposal-mill-start-tracked-files-vanish-mid-review.md)
 
