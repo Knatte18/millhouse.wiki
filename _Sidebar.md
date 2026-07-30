@@ -1,5 +1,3 @@
-- [**#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation [A]](proposal-mill-plan-requirements-byte-exactness-gap.md)
-
 - [**#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch](proposal-mill-review-verdict-and-counting-gaps.md)
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure](proposal-mill-merge-conflict-robustness-gaps.md)
 - [**#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output](proposal-mill-agent-dispatch-guidance-gaps.md)
@@ -14,3 +12,4 @@
 - [**#076:** Self-discovered mill pipeline bugs: silent archive-tag push failure, ignored --max-rounds override, dead test-registry helper, truncated commit_sha in implementer reports](proposal-mill-pipeline-silent-failure-and-report-bugs.md)
 - [**#077:** mill-plan autonomy guidance and validation gaps: fork scope violations, missing anti-pause guidance, no mechanical Context/Edits completeness check](proposal-mill-plan-autonomy-and-validation-gaps.md)
 - [**#078:** mill-plan/SKILL.md doc gaps: missing mill:conversation load, Phase: Plan commit step omits push](proposal-mill-plan-skill-doc-gaps.md)
+- [**#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation](proposal-mill-plan-requirements-byte-exactness-gap.md)

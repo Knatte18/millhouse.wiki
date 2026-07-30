@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation [A]
-[mill-plan-requirements-byte-exactness-gap](proposal-mill-plan-requirements-byte-exactness-gap.md) [ready-to-merge]
-
-Self-discovered during a mill-plan run: when a docs-editing card's Requirements quotes exact source text in a fenced code block nested under a - **Requirements:** list item, natural Markdown list-continuation indentation gets baked into the fence's literal byte content, so the Find: text no longer byte-matches the source file and silently breaks any literal old_string Edit-tool match an implementer would use. _plan_validate.run's self-run gate has no check that catches this -- it was caught only by an independent holistic plan reviewer diffing quoted text against actual source. Two possible fixes: (a) mill-plan/SKILL.md's Phase: Plan guidance explicitly warns that source-verbatim fences in Requirements must be dedented to column 0 regardless of surrounding list nesting, or (b) _plan_validate gains a check flagging a card's quoted Find:-style fence as suspicious when it isn't a literal substring of the file(s) named in that card's Edits:.
-
 # Done
 
 ## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
@@ -78,3 +71,8 @@ Three gaps surfaced from real external usage of mill-plan/mill-go against anothe
 [mill-plan-skill-doc-gaps](proposal-mill-plan-skill-doc-gaps.md) [done]
 
 Two small, mechanical SKILL.md gaps in mill-plan's own documentation, both self-discovered during an autonomous mill-plan run this session. Neither mill-plan/SKILL.md nor mill-go/SKILL.md loads the mill:conversation skill (unlike mill-start/SKILL.md, which loads it unconditionally at Step 0 because its operator-facing prompts depend on the skill's numbered-options/no-AskUserQuestion convention being active) -- mill-plan presents structurally identical prompts (e.g. Phase: Plan Review's max-rounds escape) without ever loading the skill that documents and enforces that convention. Separately, Phase: Plan's Commit on the task branch step text has no explicit Push. instruction, unlike every other commit-producing step in the same file (4a/4b/4c/4d, Handoff) -- an executor following the literal step text could leave the initial plan commit unpushed, a window where local and remote silently diverge.
+
+## **#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation
+[mill-plan-requirements-byte-exactness-gap](proposal-mill-plan-requirements-byte-exactness-gap.md) [done]
+
+Self-discovered during a mill-plan run: when a docs-editing card's Requirements quotes exact source text in a fenced code block nested under a - **Requirements:** list item, natural Markdown list-continuation indentation gets baked into the fence's literal byte content, so the Find: text no longer byte-matches the source file and silently breaks any literal old_string Edit-tool match an implementer would use. _plan_validate.run's self-run gate has no check that catches this -- it was caught only by an independent holistic plan reviewer diffing quoted text against actual source. Two possible fixes: (a) mill-plan/SKILL.md's Phase: Plan guidance explicitly warns that source-verbatim fences in Requirements must be dedented to column 0 regardless of surrounding list nesting, or (b) _plan_validate gains a check flagging a card's quoted Find:-style fence as suspicious when it isn't a literal substring of the file(s) named in that card's Edits:.

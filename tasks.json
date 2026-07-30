@@ -151,7 +151,7 @@
       "id": 79,
       "isolated": false,
       "slug": "mill-plan-requirements-byte-exactness-gap",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation"
     },
     "97": {
