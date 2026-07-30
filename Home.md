@@ -14,11 +14,6 @@ Starting mill-go in an empty thread while mill-plan still runs in another curren
 
 mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.
 
-## **#078:** mill-plan/SKILL.md doc gaps: missing mill:conversation load, Phase: Plan commit step omits push
-[mill-plan-skill-doc-gaps](proposal-mill-plan-skill-doc-gaps.md) [done]
-
-Two small, mechanical SKILL.md gaps in mill-plan's own documentation, both self-discovered during an autonomous mill-plan run this session. Neither mill-plan/SKILL.md nor mill-go/SKILL.md loads the mill:conversation skill (unlike mill-start/SKILL.md, which loads it unconditionally at Step 0 because its operator-facing prompts depend on the skill's numbered-options/no-AskUserQuestion convention being active) -- mill-plan presents structurally identical prompts (e.g. Phase: Plan Review's max-rounds escape) without ever loading the skill that documents and enforces that convention. Separately, Phase: Plan's Commit on the task branch step text has no explicit Push. instruction, unlike every other commit-producing step in the same file (4a/4b/4c/4d, Handoff) -- an executor following the literal step text could leave the initial plan commit unpushed, a window where local and remote silently diverge.
-
 ## **#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation
 [mill-plan-requirements-byte-exactness-gap](proposal-mill-plan-requirements-byte-exactness-gap.md) [done]
 
