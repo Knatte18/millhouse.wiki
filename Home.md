@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation [A]
-[mill-plan-requirements-byte-exactness-gap](proposal-mill-plan-requirements-byte-exactness-gap.md)
+[mill-plan-requirements-byte-exactness-gap](proposal-mill-plan-requirements-byte-exactness-gap.md) [active]
 
 Self-discovered during a mill-plan run: when a docs-editing card's Requirements quotes exact source text in a fenced code block nested under a - **Requirements:** list item, natural Markdown list-continuation indentation gets baked into the fence's literal byte content, so the Find: text no longer byte-matches the source file and silently breaks any literal old_string Edit-tool match an implementer would use. _plan_validate.run's self-run gate has no check that catches this -- it was caught only by an independent holistic plan reviewer diffing quoted text against actual source. Two possible fixes: (a) mill-plan/SKILL.md's Phase: Plan guidance explicitly warns that source-verbatim fences in Requirements must be dedented to column 0 regardless of surrounding list nesting, or (b) _plan_validate gains a check flagging a card's quoted Find:-style fence as suspicious when it isn't a literal substring of the file(s) named in that card's Edits:.
 
