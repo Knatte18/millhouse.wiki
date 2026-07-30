@@ -1,3 +1,5 @@
+- [**#079:** mill-plan: Requirements find/replace fences lose byte-exactness under list-nested indentation [A]](proposal-mill-plan-requirements-byte-exactness-gap.md)
+
 - [**#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch](proposal-mill-review-verdict-and-counting-gaps.md)
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure](proposal-mill-merge-conflict-robustness-gaps.md)
 - [**#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output](proposal-mill-agent-dispatch-guidance-gaps.md)
