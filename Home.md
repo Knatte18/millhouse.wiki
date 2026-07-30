@@ -14,11 +14,6 @@ Starting mill-go in an empty thread while mill-plan still runs in another curren
 
 mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.
 
-## **#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons
-[mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md) [done]
-
-plan-batch.md's field-legend prose lives outside the template's strip-before-writing comment boundary and gets misparsed by _plan_validate.py's whole-file field-scanners as real Context/Edits/Creates entries, producing dozens of spurious errors. mill-plan/SKILL.md's non-existent-path fix-table row is ambiguous about whether a plan-declared Creates: target satisfies Context:/Edits: references elsewhere in the plan. _plan_validate has no Go-specific check that a batch's verify: command includes -tags integration when the batch edits a //go:build integration-tagged test file, so a batch's verify can silently skip compiling the very assertions it added. Separately, millpy-review-code.py's resolve_ref_paths hard-fails the entire holistic review with verdict: ERROR when a plan card's Context: reference points at a gitignored .scratch/ file that didn't survive a cross-machine transfer, even though the reference is purely informational. And _implementer_common.py's _run_verify_gate truncates a verify failure's reason to the last 2000 chars with no omitted-content marker, silently dropping an earlier, independent package failure from the stuck_type:verify envelope an operator relies on to make an escalation decision.
-
 ## **#071:** Cross-machine resume, wiki-daemon health-check, and hub-in-subdirectory config resolution gaps
 [mill-cross-machine-resume-and-config-gaps](proposal-mill-cross-machine-resume-and-config-gaps.md) [done]
 
