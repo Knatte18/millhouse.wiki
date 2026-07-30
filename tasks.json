@@ -1,16 +1,5 @@
 {
   "_default": {
-    "101": {
-      "body": "- Sources: #719 -- mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows, disabling transcript saving\n  Run 'gh issue view #719' for full detail.\n\n",
-      "brief": "millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 69,
-      "isolated": false,
-      "slug": "mill-vscode-spawn-session-leak",
-      "status": "done",
-      "title": "mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows"
-    },
     "102": {
       "body": "- Sources: #714 \u2014 mill-reviewer (plan-review): approves plan based on unverified, wrong claim about Claude Code plugin agent discovery\n  Run 'gh issue view #714' for full detail.\n- Sources: #709 \u2014 _review_plan.py: subprocess/psmux run() path never populates nit_count (always 0)\n  Run 'gh issue view #709' for full detail.\n- Sources: #720 -- millpy-review-plan: MEDIUM findings counted as neither blocking_count nor nit_count\n  Run 'gh issue view #720' for full detail.\n\n- Sources: #717 -- review-plan-holistic: brief omits the All Files Touched Deletes-exclusion rule\n  Run 'gh issue view #717' for full detail.\n\n",
       "brief": "Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.",

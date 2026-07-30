@@ -24,11 +24,6 @@ The conflict-resolution subagent success report is not verified against residual
 
 mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.
 
-## **#069:** mill-vscode/mill-spawn leak CLAUDE_CODE_CHILD_SESSION into spawned VS Code windows
-[mill-vscode-spawn-session-leak](proposal-mill-vscode-spawn-session-leak.md) [done]
-
-millpy-vscode.py and millpy-spawn.py's vscode-open path launch 'code' as a subprocess without scrubbing CLAUDE_CODE_CHILD_SESSION/CLAUDE_CODE_SESSION_ID/CLAUDE_CODE_ENTRYPOINT from the child env, so any Claude session opened in the spawned window inherits the child-session marker, disabling transcript saving and forcing manual mode.
-
 ## **#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons
 [mill-plan-review-validation-gaps](proposal-mill-plan-review-validation-gaps.md) [done]
 
