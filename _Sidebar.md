@@ -1,6 +1,5 @@
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining [A]](proposal-phase-wait-gate.md)
 
-- [**#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch](proposal-mill-review-verdict-and-counting-gaps.md)
 - [**#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure](proposal-mill-merge-conflict-robustness-gaps.md)
 - [**#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output](proposal-mill-agent-dispatch-guidance-gaps.md)
 - [**#070:** mill-plan/review validation false-positives, hard-fails, and truncated failure reasons](proposal-mill-plan-review-validation-gaps.md)

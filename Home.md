@@ -9,11 +9,6 @@ Starting mill-go in an empty thread while mill-plan still runs in another curren
 
 # Done
 
-## **#065:** Plan review verdict correctness: unverified platform claims and missing nit_count in subprocess dispatch
-[mill-review-verdict-and-counting-gaps](proposal-mill-review-verdict-and-counting-gaps.md) [done]
-
-Plan-review reviewers accept factual claims about Claude Code platform behavior at face value instead of cross-checking plugin.json/harness docs. Separately, _review_plan.py subprocess/psmux dispatch run() path never computes nit_count at its 5 call sites, always reporting 0 regardless of actual [NIT] findings.
-
 ## **#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure
 [mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [done]
 
