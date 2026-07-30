@@ -1,1 +1,1 @@
-- [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining [A]](proposal-phase-wait-gate.md)
+- [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
