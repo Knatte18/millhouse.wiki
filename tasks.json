@@ -162,7 +162,7 @@
       "id": 80,
       "isolated": false,
       "slug": "phase-wait-gate",
-      "status": null,
+      "status": "active",
       "title": "Blocking phase-wait gate for mill-plan/mill-go chaining"
     },
     "97": {
