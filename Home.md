@@ -9,11 +9,6 @@ Starting mill-go in an empty thread while mill-plan still runs in another curren
 
 # Done
 
-## **#066:** Merge-in conflict handling: silent marker-verification gaps, mill-config.yaml chicken-and-egg crash, and undocumented dirty-worktree squash failure
-[mill-merge-conflict-robustness-gaps](proposal-mill-merge-conflict-robustness-gaps.md) [done]
-
-The conflict-resolution subagent success report is not verified against residual conflict markers. millpy-merge-in-subagent.py prepare stage crashes with a raw YAML ScannerError when the conflicted file is mill-config.yaml itself. mill-merge/SKILL.md Step 5 Direct-squash has no documented handling for a dirty parent worktree blocking git merge --squash.
-
 ## **#067:** Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output
 [mill-agent-dispatch-guidance-gaps](proposal-mill-agent-dispatch-guidance-gaps.md) [done]
 
