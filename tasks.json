@@ -10,17 +10,6 @@
       "slug": "phase-wait-gate",
       "status": "active",
       "title": "Blocking phase-wait gate for mill-plan/mill-go chaining"
-    },
-    "97": {
-      "body": "- Sources: #711 \u2014 mill-plan/mill-start: no guidance distinguishing CLAUDE_PLUGIN_ROOT cache from task-worktree source for read/verify\n  Run 'gh issue view #711' for full detail.\n- Sources: #710 \u2014 Fork agent (mill-start Explore phase): first response echoed prior context instead of executing the assigned investigation directive\n  Run 'gh issue view #710' for full detail.\n- Sources: #704 \u2014 millpy-fix.py --stage finalize: raw FileNotFoundError instead of clean error when --agent-output file missing\n  Run 'gh issue view #704' for full detail.\n",
-      "brief": "mill-plan/mill-start give no guidance that source-code reads for plan/discussion accuracy must target the task worktree rather than CLAUDE_PLUGIN_ROOT cache, which can silently diverge in this self-hosted repo. A fork dispatched via Agent(subagent_type: fork) echoed prior conversation context instead of executing its assigned directive. millpy-fix.py --stage finalize crashes with a raw FileNotFoundError instead of a clean message when --agent-output file is missing.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 67,
-      "isolated": false,
-      "slug": "mill-agent-dispatch-guidance-gaps",
-      "status": "done",
-      "title": "Agent-dispatch boundary gaps: source-read guidance, fork directive-echo, and raw FileNotFoundError on missing agent-output"
     }
   }
 }
