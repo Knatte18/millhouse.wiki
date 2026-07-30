@@ -1,16 +1,5 @@
 {
   "_default": {
-    "115": {
-      "body": "- Sources: #725 -- review CLIs: no per-round --reviewer override; workaround requires contradicting the prepare envelope\n  Run 'gh issue view #725' for full detail.\n\n- Sources: #722 -- review-plan/review-discussion: reviewer_model echoes --actual-model, not the model that ran\n  Run 'gh issue view #722' for full detail.\n\n",
-      "brief": "millpy-review-discussion.py/millpy-review-plan.py expose no --reviewer flag, so switching reviewers for a single round (e.g. to break a stalled review loop) requires manually dispatching the Agent with a subagent_type/model that contradicts the prepare envelope, then passing --actual-model to repair the resulting attribution. Separately, the reviewer_model: field written to review files is populated from --actual-model (the orchestrator's own intent) rather than any self-report from the model that actually ran, making cross-model reviewer comparison unfalsifiable.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 72,
-      "isolated": false,
-      "slug": "mill-review-dispatch-attribution-gaps",
-      "status": "done",
-      "title": "Review dispatch: no per-round reviewer override, and reviewer_model echoes the dispatch flag instead of the model that ran"
-    },
     "117": {
       "body": "- Sources: #738 -- millpy-implement.py --stage baseline: WinError 3 during verify-baseline snapshot on Windows\n  Run 'gh issue view #738' for full detail.\n\n",
       "brief": "The module-wide verify-baseline pre-flight's snapshot-copy step hard-fails with WinError 3 (path not found) when a file present at directory-listing time is gone by the time it's opened/ copied -- observed on a JsonCodeGen-generated file with a hash-like suffix. Non-fatal today (mill-go logs and continues to batch 1 per SKILL.md), but it silently disables the module-wide verify gate for that task. Needs the snapshot-copy step to skip-and-log a file that disappears mid-copy instead of hard-failing, and/or investigation into whether this generated-file naming pattern is a recurring Windows path issue.",
