@@ -30,7 +30,7 @@
       "id": 82,
       "isolated": false,
       "slug": "pipeline-walkaway-mode",
-      "status": null,
+      "status": "active",
       "title": "Non-interactive pipeline: only mill-start's interview may prompt the operator"
     }
   }
