@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#081:** Add mill-fast-forward: skip-review pipeline for simple tasks [A]
-[mill-fast-forward](proposal-mill-fast-forward.md)
-
-Full mill pipeline pays discuss+plan+implement review costs even for trivial mechanical tasks. Proposed: a new skill invoked in an already-spawned worktree that reads the task like mill-start does, skips all review rounds, fixes directly itself, runs the task's verify: command, and on success sets status.md phase: done directly -- reusing mill-go's existing done-gate concept so a failing verify never gets marked done.
-
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
