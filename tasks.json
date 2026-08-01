@@ -19,7 +19,7 @@
       "id": 81,
       "isolated": false,
       "slug": "mill-quick",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Add mill-quick: skip-review pipeline for simple tasks"
     }
   }
