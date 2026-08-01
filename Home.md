@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator [A]
-[pipeline-walkaway-mode](proposal-pipeline-walkaway-mode.md) [ready-to-merge]
-
-Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
-
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
@@ -18,3 +11,8 @@ Starting mill-go in an empty thread while mill-plan still runs in another curren
 [mill-quick](proposal-mill-quick.md) [done]
 
 Full mill pipeline pays discuss+plan+implement review costs even for trivial mechanical tasks. Proposed: a new skill invoked in an already-spawned worktree that reads the task like mill-start does, skips all review rounds, fixes directly itself, runs the task's verify: command, and on success sets status.md phase: done directly -- reusing mill-go's existing done-gate concept so a failing verify never gets marked done.
+
+## **#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator
+[pipeline-walkaway-mode](proposal-pipeline-walkaway-mode.md) [done]
+
+Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.

@@ -30,7 +30,7 @@
       "id": 82,
       "isolated": false,
       "slug": "pipeline-walkaway-mode",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Non-interactive pipeline: only mill-start's interview may prompt the operator"
     }
   }
