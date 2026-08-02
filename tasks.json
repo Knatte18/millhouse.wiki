@@ -41,7 +41,7 @@
       "id": 85,
       "isolated": false,
       "slug": "mill-merge-in-plan-dag-signature-docs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines"
     },
     "2": {

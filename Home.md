@@ -12,11 +12,6 @@ Several _plan_validate.py checks (context-completeness, requirements-quote-inden
 
 mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.
 
-## **#085:** mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines [A]
-[mill-merge-in-plan-dag-signature-docs](proposal-mill-merge-in-plan-dag-signature-docs.md) [ready-to-merge]
-
-mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.
-
 ## **#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps [A]
 [mill-pipeline-skill-doc-gaps](proposal-mill-pipeline-skill-doc-gaps.md)
 
@@ -43,3 +38,8 @@ Full mill pipeline pays discuss+plan+implement review costs even for trivial mec
 [pipeline-walkaway-mode](proposal-pipeline-walkaway-mode.md) [done]
 
 Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
+
+## **#085:** mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines
+[mill-merge-in-plan-dag-signature-docs](proposal-mill-merge-in-plan-dag-signature-docs.md) [done]
+
+mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.
