@@ -8,7 +8,7 @@
 Several _plan_validate.py checks (context-completeness, requirements-quote-indent-drift) fire false positives during mill-plan authoring: bare directory/package tokens in Requirements prose misread as missing Context entries, verdicts drifting based on incidental on-disk state (e.g. a .scratch/ dir created by a parallel run), and quote-indent-drift misfiring on mid-line quotes and on unrelated trailing whitespace from the closing fence. Needs a pass over both checks' heuristics.
 
 ## **#084:** pipeline.autonomous_mode warns as unknown config key on every mill invocation [A]
-[mill-config-autonomous-mode-unknown-key](proposal-mill-config-autonomous-mode-unknown-key.md) [active]
+[mill-config-autonomous-mode-unknown-key](proposal-mill-config-autonomous-mode-unknown-key.md)
 
 mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.
 

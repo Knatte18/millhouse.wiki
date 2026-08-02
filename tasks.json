@@ -11,17 +11,6 @@
       "status": "done",
       "title": "Blocking phase-wait gate for mill-plan/mill-go chaining"
     },
-    "10": {
-      "body": "- Sources: #767 \u2014 config loader: pipeline.autonomous_mode warns as unknown key on every invocation despite being a documented template key that no script reads\nRun 'gh issue view #767' for full detail.\n\n- Sources: #765 \u2014 _config: pipeline.autonomous_mode warned as \"unknown key\" on every load despite surviving into merged config\nRun 'gh issue view #765' for full detail.\n",
-      "brief": "mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 84,
-      "isolated": false,
-      "slug": "mill-config-autonomous-mode-unknown-key",
-      "status": "active",
-      "title": "pipeline.autonomous_mode warns as unknown config key on every mill invocation"
-    },
     "11": {
       "body": "- Sources: #752 \u2014 Holistic verify join leaks cd across batch verify commands (_resolve_holistic_verify)\nRun 'gh issue view #752' for full detail.\n\n- Sources: #751 \u2014 go-build-tag-retiering gate (#642) not nested-Go-module-aware\nRun 'gh issue view #751' for full detail.\n",
       "brief": "_resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify: command with plain &&, so an unscoped cd in one batch's command leaks into every subsequent batch's command in the same joined shell invocation. Separately, the go-build-tag-retiering gate (_implementer_common.py) always runs its compile check from project_root, with no awareness of nested Go modules (their own go.mod), producing false 'stuck' verdicts when a legitimately separate nested module gains a build-tagged file.",
@@ -43,6 +32,16 @@
       "slug": "mill-merge-in-plan-dag-signature-docs",
       "status": "done",
       "title": "mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines"
+    },
+    "13": {
+      "body": "- Sources: #767 \u2014 config loader: pipeline.autonomous_mode warns as unknown key on every invocation despite being a documented template key that no script reads\nRun 'gh issue view #767' for full detail.\n\n- Sources: #765 \u2014 _config: pipeline.autonomous_mode warned as \"unknown key\" on every load despite surviving into merged config\nRun 'gh issue view #765' for full detail.\n",
+      "brief": "mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 84,
+      "isolated": false,
+      "slug": "mill-config-autonomous-mode-unknown-key",
+      "title": "pipeline.autonomous_mode warns as unknown config key on every mill invocation"
     },
     "2": {
       "body": "# mill-quick: skip-review pipeline for simple/mechanical tasks \u2014 background\n\n## Why\n\nThe full pipeline (mill-start discussion + review, mill-plan + plan-review,\nmill-go implement + code-review, per-round fixer loops) is overkill for\ngenuinely simple or mechanical tasks \u2014 small doc fixes, one-line config\nchanges, renames, anything where the \"review\" step would just be reading the\nsame three lines back. Today there's no shortcut: every task pays the full\ndiscuss/plan/review/implement/review cost regardless of size.\n\n## What needs to happen\n\nA new skill (`mill-quick`, invoked in an already-spawned worktree, same\nentry shape as `mill-start`/`mill-plan`/`mill-go`) that:\n\n1. Reads the task the same way `mill-start` does \u2014 `00-overview.md`,\n   `_mill/status.md`, any existing discussion/plan content if present.\n2. Skips discussion rounds, plan-review rounds, and code-review rounds\n   entirely \u2014 no reviewer dispatch at all.\n3. Makes the fix directly itself (single agent, no implementer/reviewer\n   split), commits, and runs the task's `verify:` command before declaring\n   done \u2014 reusing mill-go's existing \"done gate\" concept\n   (mill-go/SKILL.md ~L877-937: don't set `phase: done` if verify fails;\n   leave phase where it was so the operator can inspect).\n4. On verify success, calls `_status.append_phase(status_path, \"done\",\n   timestamp)` directly \u2014 confirmed `done` is the correct terminal value\n   (mill-go's phase table treats `phase: done` as \"task complete, suggest\n   `/mill-finalize`\"; mill-merge's Step reads `phase: done` to decide\n   whether to proceed with squash).\n\n## Dependencies / open questions\n\n- **Eligibility gate**: who decides a task qualifies as \"simple enough\" to\n  fast-forward? Leaning toward: the operator's choice to invoke this skill\n  *is* the gate (no automatic heuristic inside the skill) \u2014 same trust\n  model as `mill-start` not second-guessing why the operator started a\n  task. Needs a decision during planning.\n- **Discussion/plan artifacts**: does `mill-quick` still write anything to\n  `00-discussion.md` / `plan/` (even a one-line \"skipped, fast-forwarded\"\n  note), or jump straight from `00-overview.md` to a commit with no\n  intermediate artifacts at all? Affects what `mill-merge`/`mill-finalize`\n  expect to find later.\n- **Entry phase**: should this be callable from any starting phase (fresh\n  `discussed`-less task, already-`discussed`, already-`planned`), or only\n  from one specific starting point? Affects how much of mill-start's\n  overview-reading logic needs to be duplicated vs. reused.\n- **Failure handling**: if the direct fix doesn't actually satisfy `verify:`,\n  does the skill retry itself N times, or immediately halt and hand back to\n  the operator (no fixer-review loop since there's no reviewer to generate\n  fix instructions)? Leaning toward immediate halt \u2014 matches \"no review\n  loop\" being the whole point of this skill.\n\n## Related\n\nSelf-discovered during a live session, direct feature request from the\noperator (no GitHub issue). Sibling in spirit to `phase-wait-gate`\n(already implemented) but orthogonal \u2014 that one collapses *waiting* between\npipeline stages; this one collapses the *stages* themselves for\nlow-risk tasks.\n",
