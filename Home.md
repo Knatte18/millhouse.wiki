@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps [A]
-[mill-pipeline-skill-doc-gaps](proposal-mill-pipeline-skill-doc-gaps.md) [active]
+[mill-pipeline-skill-doc-gaps](proposal-mill-pipeline-skill-doc-gaps.md) [ready-to-merge]
 
 A cluster of gaps found via live dry-runs: mill-go's stuck_type:verify 'retry fresh' recovery path doesn't propagate the stuck JSON's failure reason into the re-dispatched implementer's brief, so a retry can silently no-op without ever seeing the real failure; the Entry phase gate doesn't recognize batch-scoped phase values (approved-*, reviewing-*, fixing-*, holistic-reviewing) as resumable and can wrongly halt instead of routing to Resume; mill-plan/SKILL.md's Step 1.5 self-validate call omits the import for _load_root_from_overview; the same Phase: Plan self-validate step has no documented wiki-config-mutation skip-check override (unlike the CLI-driven gate); and harness tool contracts (Monitor's task-id/notification shape vs Agent's) are undocumented in-repo, forcing empirical re-discovery each time.
 
