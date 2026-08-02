@@ -54,6 +54,17 @@
       "slug": "mill-config-autonomous-mode-unknown-key",
       "status": null,
       "title": "pipeline.autonomous_mode warns as unknown config key on every mill invocation"
+    },
+    "6": {
+      "body": "- Sources: #768 \u2014 mill-merge-in SKILL.md: _plan_dag.parse_verify_field() call missing its signature, causes AttributeError when followed literally\nRun 'gh issue view #768' for full detail.\n\n- Sources: #762 \u2014 mill-merge-in: verify-attribution step calls _plan_dag helpers with signatures that don't match the actual functions\nRun 'gh issue view #762' for full detail.\n",
+      "brief": "mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 85,
+      "isolated": false,
+      "slug": "mill-merge-in-plan-dag-signature-docs",
+      "status": null,
+      "title": "mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines"
     }
   }
 }
