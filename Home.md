@@ -13,7 +13,7 @@ Several _plan_validate.py checks (context-completeness, requirements-quote-inden
 mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.
 
 ## **#085:** mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines [A]
-[mill-merge-in-plan-dag-signature-docs](proposal-mill-merge-in-plan-dag-signature-docs.md)
+[mill-merge-in-plan-dag-signature-docs](proposal-mill-merge-in-plan-dag-signature-docs.md) [active]
 
 mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.
 
