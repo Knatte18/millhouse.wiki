@@ -32,6 +32,17 @@
       "slug": "pipeline-walkaway-mode",
       "status": "done",
       "title": "Non-interactive pipeline: only mill-start's interview may prompt the operator"
+    },
+    "4": {
+      "body": "- Sources: #766 \u2014 _plan_validate: context-completeness flags backticked bare-directory tokens in Requirements as missing Context\nRun 'gh issue view #766' for full detail.\n\n- Sources: #760 \u2014 plan-validate context-completeness: false-positives on non-file path tokens in Requirements prose\nRun 'gh issue view #760' for full detail.\n\n- Sources: #756 \u2014 _plan_validate: context-completeness fires on backticked directory tokens\nRun 'gh issue view #756' for full detail.\n\n- Sources: #750 \u2014 plan-validate: context-completeness result depends on incidental on-disk state\nRun 'gh issue view #750' for full detail.\n\n- Sources: #761 \u2014 _plan_validate: requirements-quote-indent-drift false-positives on mid-line source quotes\nRun 'gh issue view #761' for full detail.\n\n- Sources: #754 \u2014 _plan_validate: requirements-quote-indent-drift's substring match ignores line boundaries\nRun 'gh issue view #754' for full detail.\n",
+      "brief": "Several _plan_validate.py checks (context-completeness, requirements-quote-indent-drift) fire false positives during mill-plan authoring: bare directory/package tokens in Requirements prose misread as missing Context entries, verdicts drifting based on incidental on-disk state (e.g. a .scratch/ dir created by a parallel run), and quote-indent-drift misfiring on mid-line quotes and on unrelated trailing whitespace from the closing fence. Needs a pass over both checks' heuristics.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 83,
+      "isolated": false,
+      "slug": "mill-plan-validate-false-positives",
+      "status": null,
+      "title": "_plan_validate false positives block plan authoring"
     }
   }
 }

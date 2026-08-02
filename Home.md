@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#083:** _plan_validate false positives block plan authoring [A]
+[mill-plan-validate-false-positives](proposal-mill-plan-validate-false-positives.md)
+
+Several _plan_validate.py checks (context-completeness, requirements-quote-indent-drift) fire false positives during mill-plan authoring: bare directory/package tokens in Requirements prose misread as missing Context entries, verdicts drifting based on incidental on-disk state (e.g. a .scratch/ dir created by a parallel run), and quote-indent-drift misfiring on mid-line quotes and on unrelated trailing whitespace from the closing fence. Needs a pass over both checks' heuristics.
+
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
