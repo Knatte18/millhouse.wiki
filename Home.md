@@ -17,6 +17,11 @@ mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-g
 
 mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.
 
+## **#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps [A]
+[mill-pipeline-skill-doc-gaps](proposal-mill-pipeline-skill-doc-gaps.md)
+
+A cluster of gaps found via live dry-runs: mill-go's stuck_type:verify 'retry fresh' recovery path doesn't propagate the stuck JSON's failure reason into the re-dispatched implementer's brief, so a retry can silently no-op without ever seeing the real failure; the Entry phase gate doesn't recognize batch-scoped phase values (approved-*, reviewing-*, fixing-*, holistic-reviewing) as resumable and can wrongly halt instead of routing to Resume; mill-plan/SKILL.md's Step 1.5 self-validate call omits the import for _load_root_from_overview; the same Phase: Plan self-validate step has no documented wiki-config-mutation skip-check override (unlike the CLI-driven gate); and harness tool contracts (Monitor's task-id/notification shape vs Agent's) are undocumented in-repo, forcing empirical re-discovery each time.
+
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
