@@ -1,5 +1,3 @@
-- [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures [A]](proposal-mill-validate-verify-diagnostics-gaps.md)
-
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)
 - [**#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator](proposal-pipeline-walkaway-mode.md)
@@ -8,3 +6,4 @@
 - [**#085:** mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines](proposal-mill-merge-in-plan-dag-signature-docs.md)
 - [**#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps](proposal-mill-pipeline-skill-doc-gaps.md)
 - [**#087:** Verify/build gates leak shell state and ignore nested Go modules](proposal-mill-verify-gate-scoping-bugs.md)
+- [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures](proposal-mill-validate-verify-diagnostics-gaps.md)
