@@ -62,7 +62,7 @@
       "id": 87,
       "isolated": false,
       "slug": "mill-verify-gate-scoping-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Verify/build gates leak shell state and ignore nested Go modules"
     },
     "2": {

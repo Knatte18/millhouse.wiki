@@ -17,11 +17,6 @@ mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-g
 
 A cluster of gaps found via live dry-runs: mill-go's stuck_type:verify 'retry fresh' recovery path doesn't propagate the stuck JSON's failure reason into the re-dispatched implementer's brief, so a retry can silently no-op without ever seeing the real failure; the Entry phase gate doesn't recognize batch-scoped phase values (approved-*, reviewing-*, fixing-*, holistic-reviewing) as resumable and can wrongly halt instead of routing to Resume; mill-plan/SKILL.md's Step 1.5 self-validate call omits the import for _load_root_from_overview; the same Phase: Plan self-validate step has no documented wiki-config-mutation skip-check override (unlike the CLI-driven gate); and harness tool contracts (Monitor's task-id/notification shape vs Agent's) are undocumented in-repo, forcing empirical re-discovery each time.
 
-## **#087:** Verify/build gates leak shell state and ignore nested Go modules [A]
-[mill-verify-gate-scoping-bugs](proposal-mill-verify-gate-scoping-bugs.md) [ready-to-merge]
-
-_resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify: command with plain &&, so an unscoped cd in one batch's command leaks into every subsequent batch's command in the same joined shell invocation. Separately, the go-build-tag-retiering gate (_implementer_common.py) always runs its compile check from project_root, with no awareness of nested Go modules (their own go.mod), producing false 'stuck' verdicts when a legitimately separate nested module gains a build-tagged file.
-
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
@@ -43,3 +38,8 @@ Only mill-start's initial interview should require the operator's presence. Toda
 [mill-merge-in-plan-dag-signature-docs](proposal-mill-merge-in-plan-dag-signature-docs.md) [done]
 
 mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.
+
+## **#087:** Verify/build gates leak shell state and ignore nested Go modules
+[mill-verify-gate-scoping-bugs](proposal-mill-verify-gate-scoping-bugs.md) [done]
+
+_resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify: command with plain &&, so an unscoped cd in one batch's command leaks into every subsequent batch's command in the same joined shell invocation. Separately, the go-build-tag-retiering gate (_implementer_common.py) always runs its compile check from project_root, with no awareness of nested Go modules (their own go.mod), producing false 'stuck' verdicts when a legitimately separate nested module gains a build-tagged file.
