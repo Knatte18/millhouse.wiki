@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#084:** pipeline.autonomous_mode warns as unknown config key on every mill invocation [A]
-[mill-config-autonomous-mode-unknown-key](proposal-mill-config-autonomous-mode-unknown-key.md)
+[mill-config-autonomous-mode-unknown-key](proposal-mill-config-autonomous-mode-unknown-key.md) [active]
 
 mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.
 
