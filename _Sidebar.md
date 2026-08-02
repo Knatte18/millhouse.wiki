@@ -1,4 +1,5 @@
 - [**#083:** _plan_validate false positives block plan authoring [A]](proposal-mill-plan-validate-false-positives.md)
+- [**#084:** pipeline.autonomous_mode warns as unknown config key on every mill invocation [A]](proposal-mill-config-autonomous-mode-unknown-key.md)
 
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)

@@ -43,6 +43,17 @@
       "slug": "mill-plan-validate-false-positives",
       "status": null,
       "title": "_plan_validate false positives block plan authoring"
+    },
+    "5": {
+      "body": "- Sources: #767 \u2014 config loader: pipeline.autonomous_mode warns as unknown key on every invocation despite being a documented template key that no script reads\nRun 'gh issue view #767' for full detail.\n\n- Sources: #765 \u2014 _config: pipeline.autonomous_mode warned as \"unknown key\" on every load despite surviving into merged config\nRun 'gh issue view #765' for full detail.\n",
+      "brief": "mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 84,
+      "isolated": false,
+      "slug": "mill-config-autonomous-mode-unknown-key",
+      "status": null,
+      "title": "pipeline.autonomous_mode warns as unknown config key on every mill invocation"
     }
   }
 }
