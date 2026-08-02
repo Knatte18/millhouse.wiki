@@ -85,7 +85,7 @@
       "id": 88,
       "isolated": false,
       "slug": "mill-validate-verify-diagnostics-gaps",
-      "status": null,
+      "status": "active",
       "title": "Improve diagnosability of plan-validate errors and finalize verify-replay failures"
     },
     "3": {

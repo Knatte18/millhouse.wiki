@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures [A]
-[mill-validate-verify-diagnostics-gaps](proposal-mill-validate-verify-diagnostics-gaps.md)
+[mill-validate-verify-diagnostics-gaps](proposal-mill-validate-verify-diagnostics-gaps.md) [active]
 
 Two related diagnosability gaps in mill's validation/verify error reporting. _check_context_completeness's error dicts ({check, batch, card, path, message}) omit the source line, making malformed/split-backtick false positives (e.g. a bare / token produced by a backtick-wrapped phrase split across two lines) untraceable from the validator's own JSON output alone -- add a line number or the offending raw line text. Separately, millpy-implement.py --stage finalize's verify-replay has no way to distinguish a batch's own regressions from pre-existing, unrelated failures in the same verify: command -- it unconditionally classifies any failure as stuck_type: verify/logic, false-blocking correctly-implemented batches; extend the existing module_verify_baseline mechanism to also snapshot each batch's verify-command failure set before batch 1 starts, and diff finalize's verify-replay failures against that baseline.
 
