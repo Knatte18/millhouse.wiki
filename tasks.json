@@ -63,7 +63,7 @@
       "id": 84,
       "isolated": false,
       "slug": "mill-config-autonomous-mode-unknown-key",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "pipeline.autonomous_mode warns as unknown config key on every mill invocation"
     },
     "2": {
