@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#083:** _plan_validate false positives block plan authoring [A]
-[mill-plan-validate-false-positives](proposal-mill-plan-validate-false-positives.md) [ready-to-merge]
-
-Several _plan_validate.py checks (context-completeness, requirements-quote-indent-drift) fire false positives during mill-plan authoring: bare directory/package tokens in Requirements prose misread as missing Context entries, verdicts drifting based on incidental on-disk state (e.g. a .scratch/ dir created by a parallel run), and quote-indent-drift misfiring on mid-line quotes and on unrelated trailing whitespace from the closing fence. Needs a pass over both checks' heuristics.
-
 ## **#084:** pipeline.autonomous_mode warns as unknown config key on every mill invocation [A]
 [mill-config-autonomous-mode-unknown-key](proposal-mill-config-autonomous-mode-unknown-key.md)
 
@@ -33,6 +28,11 @@ Full mill pipeline pays discuss+plan+implement review costs even for trivial mec
 [pipeline-walkaway-mode](proposal-pipeline-walkaway-mode.md) [done]
 
 Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
+
+## **#083:** _plan_validate false positives block plan authoring
+[mill-plan-validate-false-positives](proposal-mill-plan-validate-false-positives.md) [done]
+
+Several _plan_validate.py checks (context-completeness, requirements-quote-indent-drift) fire false positives during mill-plan authoring: bare directory/package tokens in Requirements prose misread as missing Context entries, verdicts drifting based on incidental on-disk state (e.g. a .scratch/ dir created by a parallel run), and quote-indent-drift misfiring on mid-line quotes and on unrelated trailing whitespace from the closing fence. Needs a pass over both checks' heuristics.
 
 ## **#085:** mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines
 [mill-merge-in-plan-dag-signature-docs](proposal-mill-merge-in-plan-dag-signature-docs.md) [done]
