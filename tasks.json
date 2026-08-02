@@ -63,7 +63,7 @@
       "id": 86,
       "isolated": false,
       "slug": "mill-pipeline-skill-doc-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Self-discovered mill-go/mill-plan skill-doc and behavior gaps"
     },
     "2": {
