@@ -7,6 +7,11 @@
 
 The markdown skill's "No fixed-column hard-wrapping" rule correctly bans fixed-column wrapping but lands on "single unbroken line each" per paragraph, which has two costs in LLM-driven runs: line numbers become useless as addresses (a reviewer citing file.md:47 points at a 300-word paragraph instead of a sentence), and git diff shows the whole paragraph as removed+re-added for a single-word edit, wasting tokens every time an orchestrator verifies an agent's work. Proposed: adopt semantic line breaks (one line break per sentence) instead -- gives precise addressing and localized diffs, still soft-wraps correctly in a viewer, and never breaks mid-phrase since each line is a whole sentence. Update plugins/mill/skills/markdown/SKILL.md's "No fixed-column hard-wrapping" section (lines 24-26).
 
+## **#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability [A]
+[mill-go-per-batch-baseline-preflight-gap](proposal-mill-go-per-batch-baseline-preflight-gap.md)
+
+mill-go's "0.5. Baseline pre-flight" step (plugins/mill/skills/mill-go/SKILL.md) runs exactly once, before batch 1, against whatever baseline-computation code exists in the worktree at that moment. When a task's own plan introduces new baseline/waiver machinery in an early-to-middle batch (observed live on mill-validate-verify-diagnostics-gaps batch 6), no baseline is ever captured for that batch's own verify command, so genuinely pre-existing failures unrelated to the batch's cards can't be waived and instead force a full self-resolve/retry/block cycle. Needs some way to opportunistically (re)capture a per-batch baseline for a batch whose own commits change the baseline-computation code itself, rather than relying solely on the single pre-batch-1 snapshot.
+
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining

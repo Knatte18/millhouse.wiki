@@ -1,4 +1,5 @@
 - [**#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph [A]](proposal-markdown-semantic-line-breaks.md)
+- [**#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability [A]](proposal-mill-go-per-batch-baseline-preflight-gap.md)
 
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)
