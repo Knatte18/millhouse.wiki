@@ -1,5 +1,4 @@
 - [**#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph [A]](proposal-markdown-semantic-line-breaks.md)
-- [**#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability [A]](proposal-mill-go-per-batch-baseline-preflight-gap.md)
 
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)
@@ -10,3 +9,4 @@
 - [**#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps](proposal-mill-pipeline-skill-doc-gaps.md)
 - [**#087:** Verify/build gates leak shell state and ignore nested Go modules](proposal-mill-verify-gate-scoping-bugs.md)
 - [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures](proposal-mill-validate-verify-diagnostics-gaps.md)
+- [**#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability](proposal-mill-go-per-batch-baseline-preflight-gap.md)
