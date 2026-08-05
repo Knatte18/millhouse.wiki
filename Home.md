@@ -3,7 +3,7 @@
 # Layer Z
 
 ## **#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill) [Z]
-[markdown-semantic-linebreaks](proposal-markdown-semantic-linebreaks.md) [active]
+[markdown-semantic-linebreaks](proposal-markdown-semantic-linebreaks.md) [ready-to-merge]
 
 Pure mechanical sweep: write and run a script that reflows repo markdown prose/list items to semantic line breaks (one sentence per line + clause-boundary breaks) per the revised mill:markdown skill, replacing the old one-line-per-paragraph rule. Line breaks only, never reword -- verified by whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script is kept in-repo as reference for future skill-revision sweeps. Isolated; may run parallel to python-comments-linebreak-sweep specifically (disjoint file types).
 
