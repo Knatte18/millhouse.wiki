@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph [A]
-[markdown-semantic-line-breaks](proposal-markdown-semantic-line-breaks.md) [ready-to-merge]
-
-The markdown skill's "No fixed-column hard-wrapping" rule correctly bans fixed-column wrapping but lands on "single unbroken line each" per paragraph, which has two costs in LLM-driven runs: line numbers become useless as addresses (a reviewer citing file.md:47 points at a 300-word paragraph instead of a sentence), and git diff shows the whole paragraph as removed+re-added for a single-word edit, wasting tokens every time an orchestrator verifies an agent's work. Proposed: adopt semantic line breaks (one line break per sentence) instead -- gives precise addressing and localized diffs, still soft-wraps correctly in a viewer, and never breaks mid-phrase since each line is a whole sentence. Update plugins/mill/skills/markdown/SKILL.md's "No fixed-column hard-wrapping" section (lines 24-26).
-
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
@@ -53,6 +46,11 @@ _resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify
 [mill-validate-verify-diagnostics-gaps](proposal-mill-validate-verify-diagnostics-gaps.md) [done]
 
 Two related diagnosability gaps in mill's validation/verify error reporting. _check_context_completeness's error dicts ({check, batch, card, path, message}) omit the source line, making malformed/split-backtick false positives (e.g. a bare / token produced by a backtick-wrapped phrase split across two lines) untraceable from the validator's own JSON output alone -- add a line number or the offending raw line text. Separately, millpy-implement.py --stage finalize's verify-replay has no way to distinguish a batch's own regressions from pre-existing, unrelated failures in the same verify: command -- it unconditionally classifies any failure as stuck_type: verify/logic, false-blocking correctly-implemented batches; extend the existing module_verify_baseline mechanism to also snapshot each batch's verify-command failure set before batch 1 starts, and diff finalize's verify-replay failures against that baseline.
+
+## **#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph
+[markdown-semantic-line-breaks](proposal-markdown-semantic-line-breaks.md) [done]
+
+The markdown skill's "No fixed-column hard-wrapping" rule correctly bans fixed-column wrapping but lands on "single unbroken line each" per paragraph, which has two costs in LLM-driven runs: line numbers become useless as addresses (a reviewer citing file.md:47 points at a 300-word paragraph instead of a sentence), and git diff shows the whole paragraph as removed+re-added for a single-word edit, wasting tokens every time an orchestrator verifies an agent's work. Proposed: adopt semantic line breaks (one line break per sentence) instead -- gives precise addressing and localized diffs, still soft-wraps correctly in a viewer, and never breaks mid-phrase since each line is a whole sentence. Update plugins/mill/skills/markdown/SKILL.md's "No fixed-column hard-wrapping" section (lines 24-26).
 
 ## **#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability
 [mill-go-per-batch-baseline-preflight-gap](proposal-mill-go-per-batch-baseline-preflight-gap.md) [done]
