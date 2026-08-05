@@ -107,7 +107,7 @@
       "id": 90,
       "isolated": false,
       "slug": "mill-go-per-batch-baseline-preflight-gap",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability"
     },
     "3": {
