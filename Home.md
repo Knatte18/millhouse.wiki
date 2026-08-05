@@ -1,5 +1,17 @@
 # Tasks
 
+# Layer Z
+
+## **#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill) [Z]
+[markdown-semantic-linebreaks](proposal-markdown-semantic-linebreaks.md)
+
+Pure mechanical sweep: write and run a script that reflows repo markdown prose/list items to semantic line breaks (one sentence per line + clause-boundary breaks) per the revised mill:markdown skill, replacing the old one-line-per-paragraph rule. Line breaks only, never reword -- verified by whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script is kept in-repo as reference for future skill-revision sweeps. Isolated; may run parallel to python-comments-linebreak-sweep specifically (disjoint file types).
+
+## **#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill) [Z]
+[python-comments-linebreak-sweep](proposal-python-comments-linebreak-sweep.md)
+
+Pure mechanical sweep: write and run a script that reflows Python docstrings/comments to semantic line breaks per the revised python-comments skill's Line-wrap style section. Leaves single-line docstrings/comments, section-divider docstrings, and embedded code/doctest examples untouched. Verified by py_compile/ast-parse success + whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script kept in-repo as reference. Isolated; may run parallel to markdown-semantic-linebreaks specifically (disjoint file types).
+
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining

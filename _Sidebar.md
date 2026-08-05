@@ -1,3 +1,6 @@
+- [**#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill) [Z]](proposal-markdown-semantic-linebreaks.md)
+- [**#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill) [Z]](proposal-python-comments-linebreak-sweep.md)
+
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)
 - [**#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator](proposal-pipeline-walkaway-mode.md)
