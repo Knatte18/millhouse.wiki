@@ -151,7 +151,7 @@
       "id": 93,
       "isolated": true,
       "slug": "pydocreflow-longline-fallback-wrap",
-      "status": null,
+      "status": "active",
       "title": "pydocreflow: last-resort width fallback for clause-boundary-free long lines"
     }
   }
