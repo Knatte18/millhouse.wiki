@@ -1,4 +1,3 @@
-- [**#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill) [Z]](proposal-markdown-semantic-linebreaks.md)
 - [**#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill) [Z]](proposal-python-comments-linebreak-sweep.md)
 
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
@@ -12,3 +11,4 @@
 - [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures](proposal-mill-validate-verify-diagnostics-gaps.md)
 - [**#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph](proposal-markdown-semantic-line-breaks.md)
 - [**#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability](proposal-mill-go-per-batch-baseline-preflight-gap.md)
+- [**#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill)](proposal-markdown-semantic-linebreaks.md)

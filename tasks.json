@@ -140,7 +140,7 @@
       "id": 91,
       "isolated": true,
       "slug": "markdown-semantic-linebreaks",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill)"
     }
   }

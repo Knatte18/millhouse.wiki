@@ -2,11 +2,6 @@
 
 # Layer Z
 
-## **#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill) [Z]
-[markdown-semantic-linebreaks](proposal-markdown-semantic-linebreaks.md) [ready-to-merge]
-
-Pure mechanical sweep: write and run a script that reflows repo markdown prose/list items to semantic line breaks (one sentence per line + clause-boundary breaks) per the revised mill:markdown skill, replacing the old one-line-per-paragraph rule. Line breaks only, never reword -- verified by whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script is kept in-repo as reference for future skill-revision sweeps. Isolated; may run parallel to python-comments-linebreak-sweep specifically (disjoint file types).
-
 ## **#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill) [Z]
 [python-comments-linebreak-sweep](proposal-python-comments-linebreak-sweep.md) [active]
 
@@ -68,3 +63,8 @@ The markdown skill's "No fixed-column hard-wrapping" rule correctly bans fixed-c
 [mill-go-per-batch-baseline-preflight-gap](proposal-mill-go-per-batch-baseline-preflight-gap.md) [done]
 
 mill-go's "0.5. Baseline pre-flight" step (plugins/mill/skills/mill-go/SKILL.md) runs exactly once, before batch 1, against whatever baseline-computation code exists in the worktree at that moment. When a task's own plan introduces new baseline/waiver machinery in an early-to-middle batch (observed live on mill-validate-verify-diagnostics-gaps batch 6), no baseline is ever captured for that batch's own verify command, so genuinely pre-existing failures unrelated to the batch's cards can't be waived and instead force a full self-resolve/retry/block cycle. Needs some way to opportunistically (re)capture a per-batch baseline for a batch whose own commits change the baseline-computation code itself, rather than relying solely on the single pre-batch-1 snapshot.
+
+## **#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill)
+[markdown-semantic-linebreaks](proposal-markdown-semantic-linebreaks.md) [done]
+
+Pure mechanical sweep: write and run a script that reflows repo markdown prose/list items to semantic line breaks (one sentence per line + clause-boundary breaks) per the revised mill:markdown skill, replacing the old one-line-per-paragraph rule. Line breaks only, never reword -- verified by whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script is kept in-repo as reference for future skill-revision sweeps. Isolated; may run parallel to python-comments-linebreak-sweep specifically (disjoint file types).
