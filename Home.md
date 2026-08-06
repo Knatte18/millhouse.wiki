@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer Z
-
-## **#093:** pydocreflow: last-resort width fallback for clause-boundary-free long lines [Z]
-[pydocreflow-longline-fallback-wrap](proposal-pydocreflow-longline-fallback-wrap.md) [active]
-
-Add a rare last-resort fallback to pydocreflow.py: after semantic + clause splitting, a resulting line that still exceeds a configurable --max-width (default 100) with no clause boundary left to break on gets word-boundary-wrapped as a targeted exception, not a return to fixed-column wrapping. Logs how often it triggers. Threshold is a CLI flag, not a hardcoded constant. Scripted, LLM-orchestrated, not mill-go/mill-quick (mill-quick is structurally blocked here anyway -- pipeline.done_gate is null). Verified via verify.py + ruff. Isolated.
-
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
@@ -73,3 +66,8 @@ Pure mechanical sweep: write and run a script that reflows repo markdown prose/l
 [python-comments-linebreak-sweep](proposal-python-comments-linebreak-sweep.md) [done]
 
 Pure mechanical sweep: write and run a script that reflows Python docstrings/comments to semantic line breaks per the revised python-comments skill's Line-wrap style section. Leaves single-line docstrings/comments, section-divider docstrings, and embedded code/doctest examples untouched. Verified by py_compile/ast-parse success + whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script kept in-repo as reference. Isolated; may run parallel to markdown-semantic-linebreaks specifically (disjoint file types).
+
+## **#093:** pydocreflow: last-resort width fallback for clause-boundary-free long lines
+[pydocreflow-longline-fallback-wrap](proposal-pydocreflow-longline-fallback-wrap.md) [done]
+
+Add a rare last-resort fallback to pydocreflow.py: after semantic + clause splitting, a resulting line that still exceeds a configurable --max-width (default 100) with no clause boundary left to break on gets word-boundary-wrapped as a targeted exception, not a return to fixed-column wrapping. Logs how often it triggers. Threshold is a CLI flag, not a hardcoded constant. Scripted, LLM-orchestrated, not mill-go/mill-quick (mill-quick is structurally blocked here anyway -- pipeline.done_gate is null). Verified via verify.py + ruff. Isolated.
