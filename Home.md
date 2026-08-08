@@ -8,7 +8,7 @@
 [GAP] is currently flat -- every gap counts the same toward blocking_count, gates the round loop, and is surfaced to the operator as a numbered question, even though scope-type gaps (missed call sites) are cheaper and more reliably caught by go build/plan review/code review than by a discussion reviewer's own enumeration. Proposal: add a class dimension (design/scope/decision/consistency) so only design gates the loop and reaches the operator, with per-class counts in the envelope and explicit reviewer guidance on what not to look for -- generalizing to plan-review and code-review's shared envelope, not discussion-only.
 
 ## **#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep [A]
-[mill-unit-test-suite-breakage](proposal-mill-unit-test-suite-breakage.md) [active]
+[mill-unit-test-suite-breakage](proposal-mill-unit-test-suite-breakage.md) [ready-to-merge]
 
 A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.
 
