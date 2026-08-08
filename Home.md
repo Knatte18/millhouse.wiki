@@ -17,6 +17,11 @@ A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/ent
 
 Two more _plan_validate.py heuristic bugs found live (continuing the theme of the already-done mill-plan-validate-false-positives task): verify-excludes-edited-tagged-test hardcodes the Go build-tag name "integration" and misses other tags like scout/smoke used in the same repo's own CONSTRAINTS.md; and _parse_cards treats any "### " line as a card boundary with no fenced-code-block-depth tracking, producing spurious card-missing-field errors when Requirements text quotes a heading inside a fenced block.
 
+## **#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep [A]
+[mill-unit-test-suite-breakage](proposal-mill-unit-test-suite-breakage.md)
+
+A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.
+
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining

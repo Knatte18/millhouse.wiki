@@ -1,6 +1,7 @@
 - [**#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch [A]](proposal-review-gap-classification-by-kind.md)
 - [**#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [A]](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
 - [**#096:** _plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing [A]](proposal-mill-plan-validate-heuristic-gaps-2.md)
+- [**#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep [A]](proposal-mill-unit-test-suite-breakage.md)
 
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)

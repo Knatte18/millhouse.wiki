@@ -186,6 +186,17 @@
       "slug": "mill-plan-validate-heuristic-gaps-2",
       "status": null,
       "title": "_plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing"
+    },
+    "36": {
+      "body": "- Sources: #779 \u2014 Unit tests hang indefinitely and broken: test-claude-sub.py, test-millpy-claim.py\n  Run 'gh issue view #779' for full detail.\n\n- Sources: #778 \u2014 test-millpy-spawn.py: ERROR from unmocked /fake/wiki/tasks.json path (9 cases)\n  Run 'gh issue view #778' for full detail.\n\n- Sources: #777 \u2014 Unit tests fail: stuck status instead of success in agent-dispatch/finalize envelope (3 files)\n  Run 'gh issue view #777' for full detail.\n",
+      "brief": "A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 97,
+      "isolated": false,
+      "slug": "mill-unit-test-suite-breakage",
+      "status": null,
+      "title": "Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep"
     }
   }
 }
