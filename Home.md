@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch [A]
-[review-gap-classification-by-kind](proposal-review-gap-classification-by-kind.md) [ready-to-merge]
-
-[GAP] is currently flat -- every gap counts the same toward blocking_count, gates the round loop, and is surfaced to the operator as a numbered question, even though scope-type gaps (missed call sites) are cheaper and more reliably caught by go build/plan review/code review than by a discussion reviewer's own enumeration. Proposal: add a class dimension (design/scope/decision/consistency) so only design gates the loop and reaches the operator, with per-class counts in the envelope and explicit reviewer guidance on what not to look for -- generalizing to plan-review and code-review's shared envelope, not discussion-only.
-
 ## **#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [A]
 [mill-pipeline-dispatch-entrygate-gaps](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
 Depends on: #097
@@ -89,6 +84,11 @@ Pure mechanical sweep: write and run a script that reflows Python docstrings/com
 [pydocreflow-longline-fallback-wrap](proposal-pydocreflow-longline-fallback-wrap.md) [done]
 
 Add a rare last-resort fallback to pydocreflow.py: after semantic + clause splitting, a resulting line that still exceeds a configurable --max-width (default 100) with no clause boundary left to break on gets word-boundary-wrapped as a targeted exception, not a return to fixed-column wrapping. Logs how often it triggers. Threshold is a CLI flag, not a hardcoded constant. Scripted, LLM-orchestrated, not mill-go/mill-quick (mill-quick is structurally blocked here anyway -- pipeline.done_gate is null). Verified via verify.py + ruff. Isolated.
+
+## **#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch
+[review-gap-classification-by-kind](proposal-review-gap-classification-by-kind.md) [done]
+
+[GAP] is currently flat -- every gap counts the same toward blocking_count, gates the round loop, and is surfaced to the operator as a numbered question, even though scope-type gaps (missed call sites) are cheaper and more reliably caught by go build/plan review/code review than by a discussion reviewer's own enumeration. Proposal: add a class dimension (design/scope/decision/consistency) so only design gates the loop and reaches the operator, with per-class counts in the envelope and explicit reviewer guidance on what not to look for -- generalizing to plan-review and code-review's shared envelope, not discussion-only.
 
 ## **#096:** _plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing
 [mill-plan-validate-heuristic-gaps-2](proposal-mill-plan-validate-heuristic-gaps-2.md) [done]

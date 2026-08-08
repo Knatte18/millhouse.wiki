@@ -208,7 +208,7 @@
       "id": 94,
       "isolated": false,
       "slug": "review-gap-classification-by-kind",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch"
     }
   }
