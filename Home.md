@@ -7,23 +7,16 @@
 
 [GAP] is currently flat -- every gap counts the same toward blocking_count, gates the round loop, and is surfaced to the operator as a numbered question, even though scope-type gaps (missed call sites) are cheaper and more reliably caught by go build/plan review/code review than by a discussion reviewer's own enumeration. Proposal: add a class dimension (design/scope/decision/consistency) so only design gates the loop and reaches the operator, with per-class counts in the envelope and explicit reviewer guidance on what not to look for -- generalizing to plan-review and code-review's shared envelope, not discussion-only.
 
-## **#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep [A]
-[mill-unit-test-suite-breakage](proposal-mill-unit-test-suite-breakage.md) [ready-to-merge]
+## **#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [A]
+[mill-pipeline-dispatch-entrygate-gaps](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
+Depends on: #097
 
-A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.
+A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result["triggered"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.
 
 ## **#098:** _verify_baseline.py transient worktrees can be orphaned when the task worktree is force-removed mid-computation [A]
 [verify-baseline-nested-worktree-orphan-risk](proposal-verify-baseline-nested-worktree-orphan-risk.md)
 
 _verify_baseline.py:106 creates a transient git worktree via `git worktree add` nested inside the task worktree itself (<task_worktree>/.scratch/verify-baseline-<uuid>), torn down only via its own finally block (line 217-224). If the process computing the baseline is killed before that finally runs -- e.g. the exact 600s stall-watchdog kill scenario in the sibling mill-pipeline-dispatch-entrygate-gaps task -- the nested worktree is left on disk. _worktree.remove_safe (called by mill-cleanup at millpy-cleanup.py:572) only strips known junctions (.wiki/.active/.portals) before calling `git worktree remove --force <path>` (_worktree.py:270-274); it has no awareness of nested git worktrees and never calls `git worktree prune` on that success path. The force-remove silently deletes the nested worktree's files but leaves the hub repo's .git/worktrees/verify-baseline-<uuid>/ administrative entry orphaned, which can cause confusing "already exists"/lock errors on later `git worktree add` calls until someone runs `git worktree prune` manually. Needs either: _worktree.remove_safe detecting and pruning nested worktrees before/after removing a task worktree, or _verify_baseline.py registering its transient worktree somewhere mill-cleanup can find and prune it even after an abnormal exit.
-
-# Layer B
-
-## **#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [B]
-[mill-pipeline-dispatch-entrygate-gaps](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
-Depends on: #097
-
-A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result["triggered"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.
 
 # Done
 
@@ -101,3 +94,8 @@ Add a rare last-resort fallback to pydocreflow.py: after semantic + clause split
 [mill-plan-validate-heuristic-gaps-2](proposal-mill-plan-validate-heuristic-gaps-2.md) [done]
 
 Two more _plan_validate.py heuristic bugs found live (continuing the theme of the already-done mill-plan-validate-false-positives task): verify-excludes-edited-tagged-test hardcodes the Go build-tag name "integration" and misses other tags like scout/smoke used in the same repo's own CONSTRAINTS.md; and _parse_cards treats any "### " line as a card boundary with no fenced-code-block-depth tracking, producing spurious card-missing-field errors when Requirements text quotes a heading inside a fenced block.
+
+## **#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep
+[mill-unit-test-suite-breakage](proposal-mill-unit-test-suite-breakage.md) [done]
+
+A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.

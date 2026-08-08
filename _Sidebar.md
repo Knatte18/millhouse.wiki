@@ -1,8 +1,6 @@
 - [**#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch [A]](proposal-review-gap-classification-by-kind.md)
-- [**#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep [A]](proposal-mill-unit-test-suite-breakage.md)
+- [**#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [A]](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
 - [**#098:** _verify_baseline.py transient worktrees can be orphaned when the task worktree is force-removed mid-computation [A]](proposal-verify-baseline-nested-worktree-orphan-risk.md)
-
-- [**#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [B]](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
 
 - [**#080:** Blocking phase-wait gate for mill-plan/mill-go chaining](proposal-phase-wait-gate.md)
 - [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)
@@ -19,3 +17,4 @@
 - [**#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill)](proposal-python-comments-linebreak-sweep.md)
 - [**#093:** pydocreflow: last-resort width fallback for clause-boundary-free long lines](proposal-pydocreflow-longline-fallback-wrap.md)
 - [**#096:** _plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing](proposal-mill-plan-validate-heuristic-gaps-2.md)
+- [**#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep](proposal-mill-unit-test-suite-breakage.md)
