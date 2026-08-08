@@ -12,6 +12,11 @@
 
 A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.
 
+## **#098:** _verify_baseline.py transient worktrees can be orphaned when the task worktree is force-removed mid-computation [A]
+[verify-baseline-nested-worktree-orphan-risk](proposal-verify-baseline-nested-worktree-orphan-risk.md)
+
+_verify_baseline.py:106 creates a transient git worktree via `git worktree add` nested inside the task worktree itself (<task_worktree>/.scratch/verify-baseline-<uuid>), torn down only via its own finally block (line 217-224). If the process computing the baseline is killed before that finally runs -- e.g. the exact 600s stall-watchdog kill scenario in the sibling mill-pipeline-dispatch-entrygate-gaps task -- the nested worktree is left on disk. _worktree.remove_safe (called by mill-cleanup at millpy-cleanup.py:572) only strips known junctions (.wiki/.active/.portals) before calling `git worktree remove --force <path>` (_worktree.py:270-274); it has no awareness of nested git worktrees and never calls `git worktree prune` on that success path. The force-remove silently deletes the nested worktree's files but leaves the hub repo's .git/worktrees/verify-baseline-<uuid>/ administrative entry orphaned, which can cause confusing "already exists"/lock errors on later `git worktree add` calls until someone runs `git worktree prune` manually. Needs either: _worktree.remove_safe detecting and pruning nested worktrees before/after removing a task worktree, or _verify_baseline.py registering its transient worktree somewhere mill-cleanup can find and prune it even after an abnormal exit.
+
 # Layer B
 
 ## **#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [B]

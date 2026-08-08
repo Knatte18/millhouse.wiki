@@ -1,5 +1,6 @@
 - [**#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch [A]](proposal-review-gap-classification-by-kind.md)
 - [**#097:** Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep [A]](proposal-mill-unit-test-suite-breakage.md)
+- [**#098:** _verify_baseline.py transient worktrees can be orphaned when the task worktree is force-removed mid-computation [A]](proposal-verify-baseline-nested-worktree-orphan-risk.md)
 
 - [**#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [B]](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
 
