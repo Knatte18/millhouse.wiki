@@ -7,11 +7,6 @@
 
 [GAP] is currently flat -- every gap counts the same toward blocking_count, gates the round loop, and is surfaced to the operator as a numbered question, even though scope-type gaps (missed call sites) are cheaper and more reliably caught by go build/plan review/code review than by a discussion reviewer's own enumeration. Proposal: add a class dimension (design/scope/decision/consistency) so only design gates the loop and reaches the operator, with per-class counts in the envelope and explicit reviewer guidance on what not to look for -- generalizing to plan-review and code-review's shared envelope, not discussion-only.
 
-## **#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [A]
-[mill-pipeline-dispatch-entrygate-gaps](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
-
-A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result["triggered"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.
-
 ## **#096:** _plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing [A]
 [mill-plan-validate-heuristic-gaps-2](proposal-mill-plan-validate-heuristic-gaps-2.md)
 
@@ -21,6 +16,14 @@ Two more _plan_validate.py heuristic bugs found live (continuing the theme of th
 [mill-unit-test-suite-breakage](proposal-mill-unit-test-suite-breakage.md)
 
 A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.
+
+# Layer B
+
+## **#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2) [B]
+[mill-pipeline-dispatch-entrygate-gaps](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
+Depends on: #097
+
+A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result["triggered"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.
 
 # Done
 
