@@ -197,7 +197,7 @@
       "id": 96,
       "isolated": false,
       "slug": "mill-plan-validate-heuristic-gaps-2",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing"
     }
   }
