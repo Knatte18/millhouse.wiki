@@ -175,6 +175,17 @@
       "slug": "mill-pipeline-dispatch-entrygate-gaps",
       "status": null,
       "title": "mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2)"
+    },
+    "35": {
+      "body": "- Sources: #780 \u2014 _plan_validate: tagged-test check fails to flag scout/smoke Go build tags\n  Run 'gh issue view #780' for full detail.\n\n- Sources: #776 \u2014 _plan_validate: _parse_cards ends a card at any \"### \" line, including ones inside fenced Requirements text\n  Run 'gh issue view #776' for full detail.\n",
+      "brief": "Two more _plan_validate.py heuristic bugs found live (continuing the theme of the already-done mill-plan-validate-false-positives task): verify-excludes-edited-tagged-test hardcodes the Go build-tag name \"integration\" and misses other tags like scout/smoke used in the same repo's own CONSTRAINTS.md; and _parse_cards treats any \"### \" line as a card boundary with no fenced-code-block-depth tracking, producing spurious card-missing-field errors when Requirements text quotes a heading inside a fenced block.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 96,
+      "isolated": false,
+      "slug": "mill-plan-validate-heuristic-gaps-2",
+      "status": null,
+      "title": "_plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing"
     }
   }
 }

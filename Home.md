@@ -12,6 +12,11 @@
 
 A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result["triggered"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.
 
+## **#096:** _plan_validate.py: hardcoded tag-name check and fenced-code-block-unaware card parsing [A]
+[mill-plan-validate-heuristic-gaps-2](proposal-mill-plan-validate-heuristic-gaps-2.md)
+
+Two more _plan_validate.py heuristic bugs found live (continuing the theme of the already-done mill-plan-validate-false-positives task): verify-excludes-edited-tagged-test hardcodes the Go build-tag name "integration" and misses other tags like scout/smoke used in the same repo's own CONSTRAINTS.md; and _parse_cards treats any "### " line as a card boundary with no fenced-code-block-depth tracking, producing spurious card-missing-field errors when Requirements text quotes a heading inside a fenced block.
+
 # Done
 
 ## **#080:** Blocking phase-wait gate for mill-plan/mill-go chaining
