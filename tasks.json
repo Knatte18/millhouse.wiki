@@ -154,19 +154,6 @@
       "status": "done",
       "title": "pydocreflow: last-resort width fallback for clause-boundary-free long lines"
     },
-    "34": {
-      "body": "- Sources: #787 \u2014 mill-go: implementer agent stalled 600s mid-batch on a batch with long -tags integration verify (webster-builder-loom-scratch-seam)\n  Run 'gh issue view #787' for full detail.\n\n- Sources: #786 \u2014 mill-plan: no re-entry path for revising an already-approved plan\n  Run 'gh issue view #786' for full detail.\n\n- Sources: #785 \u2014 mill-go SKILL: agent-stall notification matches no classification branch in step 4\n  Run 'gh issue view #785' for full detail.\n\n- Sources: #784 \u2014 mill-go SKILL: TaskOutput liveness probe floods orchestrator context with subagent transcript\n  Run 'gh issue view #784' for full detail.\n\n- Sources: #783 \u2014 mill-go: tree-guard checkpoint snippet omits _treeguard.check_and_restore's return signature, causing a TypeError\n  Run 'gh issue view #783' for full detail.\n\n- Sources: #782 \u2014 mill-merge: Entry Step 4 parent-branch resolution crashes on documented closed-PR re-entry\n  Run 'gh issue view #782' for full detail.\n\n- Sources: #781 \u2014 mill-implementer: agent completed all work but omitted required trailing JSON status line\n  Run 'gh issue view #781' for full detail.\n",
-      "brief": "A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result[\"triggered\"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.",
-      "deferred": false,
-      "depends_on": [
-        "mill-unit-test-suite-breakage"
-      ],
-      "id": 95,
-      "isolated": false,
-      "slug": "mill-pipeline-dispatch-entrygate-gaps",
-      "status": null,
-      "title": "mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2)"
-    },
     "40": {
       "body": "- Sources: #780 \u2014 _plan_validate: tagged-test check fails to flag scout/smoke Go build tags\n  Run 'gh issue view #780' for full detail.\n\n- Sources: #776 \u2014 _plan_validate: _parse_cards ends a card at any \"### \" line, including ones inside fenced Requirements text\n  Run 'gh issue view #776' for full detail.\n",
       "brief": "Two more _plan_validate.py heuristic bugs found live (continuing the theme of the already-done mill-plan-validate-false-positives task): verify-excludes-edited-tagged-test hardcodes the Go build-tag name \"integration\" and misses other tags like scout/smoke used in the same repo's own CONSTRAINTS.md; and _parse_cards treats any \"### \" line as a card boundary with no fenced-code-block-depth tracking, producing spurious card-missing-field errors when Requirements text quotes a heading inside a fenced block.",
@@ -210,6 +197,19 @@
       "slug": "review-gap-classification-by-kind",
       "status": "done",
       "title": "Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch"
+    },
+    "44": {
+      "body": "- Sources: #787 \u2014 mill-go: implementer agent stalled 600s mid-batch on a batch with long -tags integration verify (webster-builder-loom-scratch-seam)\n  Run 'gh issue view #787' for full detail.\n\n- Sources: #786 \u2014 mill-plan: no re-entry path for revising an already-approved plan\n  Run 'gh issue view #786' for full detail.\n\n- Sources: #785 \u2014 mill-go SKILL: agent-stall notification matches no classification branch in step 4\n  Run 'gh issue view #785' for full detail.\n\n- Sources: #784 \u2014 mill-go SKILL: TaskOutput liveness probe floods orchestrator context with subagent transcript\n  Run 'gh issue view #784' for full detail.\n\n- Sources: #783 \u2014 mill-go: tree-guard checkpoint snippet omits _treeguard.check_and_restore's return signature, causing a TypeError\n  Run 'gh issue view #783' for full detail.\n\n- Sources: #782 \u2014 mill-merge: Entry Step 4 parent-branch resolution crashes on documented closed-PR re-entry\n  Run 'gh issue view #782' for full detail.\n\n- Sources: #781 \u2014 mill-implementer: agent completed all work but omitted required trailing JSON status line\n  Run 'gh issue view #781' for full detail.\n",
+      "brief": "A second cluster of live-dry-run-discovered gaps across the Execute/dispatch/entry-gate surface (same shape as the already-done mill-pipeline-skill-doc-gaps task): stall/watchdog notifications don't fit mill-go step 4's classification branches, and the 600s stall watchdog doesn't tolerate long silent verify runs; step 4(c)'s TaskOutput liveness probe floods orchestrator context and should prefer a cheap file-existence check; tree-guard checkpoint snippets omit check_and_restore's return signature and the required if result[\"triggered\"]: guard; mill-plan has no sanctioned re-entry path for revising an already-approved plan; mill-merge's Entry Step 4 parent-branch resolution runs before Step 5's phase gate and crashes on documented closed-PR re-entry; and mill-implementer intermittently omits its required trailing JSON status line despite completing all work cleanly.",
+      "deferred": false,
+      "depends_on": [
+        "mill-unit-test-suite-breakage"
+      ],
+      "id": 95,
+      "isolated": false,
+      "slug": "mill-pipeline-dispatch-entrygate-gaps",
+      "status": "active",
+      "title": "mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2)"
     }
   }
 }
