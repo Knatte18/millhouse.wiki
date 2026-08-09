@@ -208,7 +208,7 @@
       "id": 95,
       "isolated": false,
       "slug": "mill-pipeline-dispatch-entrygate-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2)"
     }
   }
