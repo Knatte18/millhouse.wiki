@@ -208,7 +208,7 @@
       "id": 98,
       "isolated": false,
       "slug": "verify-baseline-nested-worktree-orphan-risk",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "_verify_baseline.py transient worktrees can be orphaned when the task worktree is force-removed mid-computation"
     }
   }
