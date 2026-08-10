@@ -1,3 +1,2 @@
-- [**#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch](proposal-review-gap-classification-by-kind.md)
 - [**#095:** mill-go/mill-plan/mill-merge: dispatch-classification, watchdog, entry-gate, and implementer-compliance gaps (round 2)](proposal-mill-pipeline-dispatch-entrygate-gaps.md)
 - [**#098:** _verify_baseline.py transient worktrees can be orphaned when the task worktree is force-removed mid-computation](proposal-verify-baseline-nested-worktree-orphan-risk.md)
