@@ -55,7 +55,7 @@
       "id": 0,
       "isolated": false,
       "slug": "mill-plan-validate-heuristic-gaps-3",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift"
     }
   }
