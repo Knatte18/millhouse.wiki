@@ -2,11 +2,6 @@
 
 # Done
 
-## **#093:** pydocreflow: last-resort width fallback for clause-boundary-free long lines
-[pydocreflow-longline-fallback-wrap](proposal-pydocreflow-longline-fallback-wrap.md) [done]
-
-Add a rare last-resort fallback to pydocreflow.py: after semantic + clause splitting, a resulting line that still exceeds a configurable --max-width (default 100) with no clause boundary left to break on gets word-boundary-wrapped as a targeted exception, not a return to fixed-column wrapping. Logs how often it triggers. Threshold is a CLI flag, not a hardcoded constant. Scripted, LLM-orchestrated, not mill-go/mill-quick (mill-quick is structurally blocked here anyway -- pipeline.done_gate is null). Verified via verify.py + ruff. Isolated.
-
 ## **#094:** Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch
 [review-gap-classification-by-kind](proposal-review-gap-classification-by-kind.md) [done]
 
