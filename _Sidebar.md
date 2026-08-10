@@ -1,4 +1,3 @@
-- [**#081:** Add mill-quick: skip-review pipeline for simple tasks](proposal-mill-quick.md)
 - [**#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator](proposal-pipeline-walkaway-mode.md)
 - [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures](proposal-mill-validate-verify-diagnostics-gaps.md)
 - [**#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph](proposal-markdown-semantic-line-breaks.md)

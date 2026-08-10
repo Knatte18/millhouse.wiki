@@ -2,11 +2,6 @@
 
 # Done
 
-## **#081:** Add mill-quick: skip-review pipeline for simple tasks
-[mill-quick](proposal-mill-quick.md) [done]
-
-Full mill pipeline pays discuss+plan+implement review costs even for trivial mechanical tasks. Proposed: a new skill invoked in an already-spawned worktree that reads the task like mill-start does, skips all review rounds, fixes directly itself, runs the task's verify: command, and on success sets status.md phase: done directly -- reusing mill-go's existing done-gate concept so a failing verify never gets marked done.
-
 ## **#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator
 [pipeline-walkaway-mode](proposal-pipeline-walkaway-mode.md) [done]
 
