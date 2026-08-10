@@ -1,5 +1,4 @@
 - [**#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator](proposal-pipeline-walkaway-mode.md)
-- [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures](proposal-mill-validate-verify-diagnostics-gaps.md)
 - [**#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph](proposal-markdown-semantic-line-breaks.md)
 - [**#090:** mill-go's one-shot pre-batch-1 baseline can't cover a task's own later per-batch-baseline capability](proposal-mill-go-per-batch-baseline-preflight-gap.md)
 - [**#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill)](proposal-markdown-semantic-linebreaks.md)

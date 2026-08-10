@@ -7,11 +7,6 @@
 
 Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
 
-## **#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures
-[mill-validate-verify-diagnostics-gaps](proposal-mill-validate-verify-diagnostics-gaps.md) [done]
-
-Two related diagnosability gaps in mill's validation/verify error reporting. _check_context_completeness's error dicts ({check, batch, card, path, message}) omit the source line, making malformed/split-backtick false positives (e.g. a bare / token produced by a backtick-wrapped phrase split across two lines) untraceable from the validator's own JSON output alone -- add a line number or the offending raw line text. Separately, millpy-implement.py --stage finalize's verify-replay has no way to distinguish a batch's own regressions from pre-existing, unrelated failures in the same verify: command -- it unconditionally classifies any failure as stuck_type: verify/logic, false-blocking correctly-implemented batches; extend the existing module_verify_baseline mechanism to also snapshot each batch's verify-command failure set before batch 1 starts, and diff finalize's verify-replay failures against that baseline.
-
 ## **#089:** markdown skill: use semantic line breaks instead of one unbroken line per paragraph
 [markdown-semantic-line-breaks](proposal-markdown-semantic-line-breaks.md) [done]
 

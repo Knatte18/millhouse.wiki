@@ -1,16 +1,5 @@
 {
   "_default": {
-    "20": {
-      "body": "- Sources: #772 \u2014 _plan_validate: context-completeness errors omit source line number, making malformed-backtick false positives hard to trace\nRun 'gh issue view #772' for full detail.\n\n- Sources: #770 \u2014 mill-go finalize: verify-replay has no pre-batch baseline, blocks batches on pre-existing unrelated test failures\nRun 'gh issue view #770' for full detail.\n",
-      "brief": "Two related diagnosability gaps in mill's validation/verify error reporting. _check_context_completeness's error dicts ({check, batch, card, path, message}) omit the source line, making malformed/split-backtick false positives (e.g. a bare / token produced by a backtick-wrapped phrase split across two lines) untraceable from the validator's own JSON output alone -- add a line number or the offending raw line text. Separately, millpy-implement.py --stage finalize's verify-replay has no way to distinguish a batch's own regressions from pre-existing, unrelated failures in the same verify: command -- it unconditionally classifies any failure as stuck_type: verify/logic, false-blocking correctly-implemented batches; extend the existing module_verify_baseline mechanism to also snapshot each batch's verify-command failure set before batch 1 starts, and diff finalize's verify-replay failures against that baseline.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 88,
-      "isolated": false,
-      "slug": "mill-validate-verify-diagnostics-gaps",
-      "status": "done",
-      "title": "Improve diagnosability of plan-validate errors and finalize verify-replay failures"
-    },
     "24": {
       "body": "- Sources: #774 \u2014 mill-go: batch-1-only baseline pre-flight can't cover a task's own later per-batch-baseline capability\nRun 'gh issue view #774' for full detail.\n",
       "brief": "mill-go's \"0.5. Baseline pre-flight\" step (plugins/mill/skills/mill-go/SKILL.md) runs exactly once, before batch 1, against whatever baseline-computation code exists in the worktree at that moment. When a task's own plan introduces new baseline/waiver machinery in an early-to-middle batch (observed live on mill-validate-verify-diagnostics-gaps batch 6), no baseline is ever captured for that batch's own verify command, so genuinely pre-existing failures unrelated to the batch's cards can't be waived and instead force a full self-resolve/retry/block cycle. Needs some way to opportunistically (re)capture a per-batch baseline for a batch whose own commits change the baseline-computation code itself, rather than relying solely on the single pre-batch-1 snapshot.",
