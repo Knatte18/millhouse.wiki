@@ -1,5 +1,16 @@
 {
   "_default": {
+    "10": {
+      "body": "- Sources: #810 \u2014 holistic ERROR-only-aggregate-retry halt does not document blocked-state mutation steps\nRun 'gh issue view #810' for full detail.\n- Sources: #809 \u2014 _status.update_field cannot set blocked_reason on a fresh yaml block\nRun 'gh issue view #809' for full detail.\n- Sources: #792 \u2014 0.5 Baseline pre-flight lacks the extended-timeout note\nRun 'gh issue view #792' for full detail.\n- Sources: #806 \u2014 cross-skill references use repo-relative paths that do not exist in a consuming repo\nRun 'gh issue view #806' for full detail.\n",
+      "brief": "A cluster of SKILL.md accuracy gaps, all confirmed still present: the holistic ERROR-only-aggregate halt (step 3.5) and its rate-limit-fallback sibling (3.6) still just say 'halt with BLOCKED: ...' with no mutation-sequence detail, unlike sibling escalation branches; holistic step 7 still calls _status.update_field(status_path, \"blocked_reason\", ...), which still raises ValueError on a task blocked for the first time (the upserting _status.set_blocked helper exists but step 7 was never switched to call it); '0.5. Baseline pre-flight' still has no extended 600000ms Bash-timeout note, unlike its sibling '0.55. Done-gate baseline pre-flight' immediately above it which carries the note verbatim; and mill-plan/SKILL.md still uses literal plugins/mill/skills/mill-go/SKILL.md / plugins/mill/docs/harness-tool-contracts.md cross-references that don't resolve in a consuming repo.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 4,
+      "isolated": false,
+      "slug": "mill-go-skilldoc-accuracy-gaps",
+      "status": "ready-to-merge",
+      "title": "mill-go/mill-plan SKILL.md: undocumented mutation sequences, precondition bugs, and non-portable cross-references"
+    },
     "3": {
       "body": "- Sources: #803 \u2014 mill-merge-in --recompute-baseline still crashes uncaught on absent status.md (narrowed)\nRun 'gh issue view #803' for full detail.\n",
       "brief": "Narrowed scope of the original 3-part issue after verification: 2 of 3 crash sites are already fixed (mill-merge Entry Step 4 now checks status_path.exists() first; _plan_dag.iter_batch_verifies already returns [] gracefully when the plan directory is gone). Only mill-merge-in --recompute-baseline still crashes: _run_recompute_baseline() in millpy-merge-in-subagent.py calls _paths.require_status_path(project_root, cfg) with no surrounding try/except, and _paths.require_status_path raises TaskHubError when status.md is entirely absent -- this propagates uncaught instead of the documented fail-safe ({\"status\":\"success\",\"baseline\":\"error\",...}, exit 0, no Rollback trigger). Reproduces on the standard closed-PR re-entry path (git.require_pr_to_base: true -> mill-finalize deletes _mill/ -> PR closed without merge -> /mill-merge re-invoked).",
@@ -35,17 +46,6 @@
       "slug": "mill-review-backend-consistency-gaps",
       "status": "active",
       "title": "_review_common/_review_plan: verdict/count consistency and path-suppression gaps"
-    },
-    "8": {
-      "body": "- Sources: #810 \u2014 holistic ERROR-only-aggregate-retry halt does not document blocked-state mutation steps\nRun 'gh issue view #810' for full detail.\n- Sources: #809 \u2014 _status.update_field cannot set blocked_reason on a fresh yaml block\nRun 'gh issue view #809' for full detail.\n- Sources: #792 \u2014 0.5 Baseline pre-flight lacks the extended-timeout note\nRun 'gh issue view #792' for full detail.\n- Sources: #806 \u2014 cross-skill references use repo-relative paths that do not exist in a consuming repo\nRun 'gh issue view #806' for full detail.\n",
-      "brief": "A cluster of SKILL.md accuracy gaps, all confirmed still present: the holistic ERROR-only-aggregate halt (step 3.5) and its rate-limit-fallback sibling (3.6) still just say 'halt with BLOCKED: ...' with no mutation-sequence detail, unlike sibling escalation branches; holistic step 7 still calls _status.update_field(status_path, \"blocked_reason\", ...), which still raises ValueError on a task blocked for the first time (the upserting _status.set_blocked helper exists but step 7 was never switched to call it); '0.5. Baseline pre-flight' still has no extended 600000ms Bash-timeout note, unlike its sibling '0.55. Done-gate baseline pre-flight' immediately above it which carries the note verbatim; and mill-plan/SKILL.md still uses literal plugins/mill/skills/mill-go/SKILL.md / plugins/mill/docs/harness-tool-contracts.md cross-references that don't resolve in a consuming repo.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 4,
-      "isolated": false,
-      "slug": "mill-go-skilldoc-accuracy-gaps",
-      "status": "active",
-      "title": "mill-go/mill-plan SKILL.md: undocumented mutation sequences, precondition bugs, and non-portable cross-references"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
