@@ -43,6 +43,17 @@
       "slug": "mill-go-quality-gate-gaps",
       "status": null,
       "title": "mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)"
+    },
+    "5": {
+      "body": "- Sources: #810 \u2014 holistic ERROR-only-aggregate-retry halt does not document blocked-state mutation steps\nRun 'gh issue view #810' for full detail.\n- Sources: #809 \u2014 _status.update_field cannot set blocked_reason on a fresh yaml block\nRun 'gh issue view #809' for full detail.\n- Sources: #792 \u2014 0.5 Baseline pre-flight lacks the extended-timeout note\nRun 'gh issue view #792' for full detail.\n- Sources: #806 \u2014 cross-skill references use repo-relative paths that do not exist in a consuming repo\nRun 'gh issue view #806' for full detail.\n",
+      "brief": "A cluster of SKILL.md accuracy gaps, all confirmed still present: the holistic ERROR-only-aggregate halt (step 3.5) and its rate-limit-fallback sibling (3.6) still just say 'halt with BLOCKED: ...' with no mutation-sequence detail, unlike sibling escalation branches; holistic step 7 still calls _status.update_field(status_path, \"blocked_reason\", ...), which still raises ValueError on a task blocked for the first time (the upserting _status.set_blocked helper exists but step 7 was never switched to call it); '0.5. Baseline pre-flight' still has no extended 600000ms Bash-timeout note, unlike its sibling '0.55. Done-gate baseline pre-flight' immediately above it which carries the note verbatim; and mill-plan/SKILL.md still uses literal plugins/mill/skills/mill-go/SKILL.md / plugins/mill/docs/harness-tool-contracts.md cross-references that don't resolve in a consuming repo.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 4,
+      "isolated": false,
+      "slug": "mill-go-skilldoc-accuracy-gaps",
+      "status": null,
+      "title": "mill-go/mill-plan SKILL.md: undocumented mutation sequences, precondition bugs, and non-portable cross-references"
     }
   }
 }
