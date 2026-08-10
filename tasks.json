@@ -1,16 +1,5 @@
 {
   "_default": {
-    "42": {
-      "body": "- Sources: #779 \u2014 Unit tests hang indefinitely and broken: test-claude-sub.py, test-millpy-claim.py\n  Run 'gh issue view #779' for full detail.\n\n- Sources: #778 \u2014 test-millpy-spawn.py: ERROR from unmocked /fake/wiki/tasks.json path (9 cases)\n  Run 'gh issue view #778' for full detail.\n\n- Sources: #777 \u2014 Unit tests fail: stuck status instead of success in agent-dispatch/finalize envelope (3 files)\n  Run 'gh issue view #777' for full detail.\n",
-      "brief": "A piecewise run of plugins/mill/unit_tests/ (forced after the default parallel run silently stalled) surfaced three independent breakages, none caused by the triggering markdown-only task: test-claude-sub.py and test-millpy-claim.py hang indefinitely with zero output; 9 of 16 cases in test-millpy-spawn.py ERROR on an unmocked /fake/wiki/tasks.json path; and test-agent-mode-dispatch.py, test-bg-json-contract.py, and test-millpy-merge-in-subagent.py all fail because a shared envelope-classification path returns stuck instead of success. All three re-reproduced live before this proposal.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 97,
-      "isolated": false,
-      "slug": "mill-unit-test-suite-breakage",
-      "status": "done",
-      "title": "Unit test suite: hangs, unmocked-path errors, and stuck/success envelope bug found in piecewise sweep"
-    },
     "43": {
       "body": "- Sources: #788 \u2014 Classify review GAPs by kind (design/scope/decision/consistency); scope discussion review to what downstream stages cannot catch\n  Run 'gh issue view #788' for full detail.\n",
       "brief": "[GAP] is currently flat -- every gap counts the same toward blocking_count, gates the round loop, and is surfaced to the operator as a numbered question, even though scope-type gaps (missed call sites) are cheaper and more reliably caught by go build/plan review/code review than by a discussion reviewer's own enumeration. Proposal: add a class dimension (design/scope/decision/consistency) so only design gates the loop and reaches the operator, with per-class counts in the envelope and explicit reviewer guidance on what not to look for -- generalizing to plan-review and code-review's shared envelope, not discussion-only.",
