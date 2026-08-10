@@ -2,11 +2,6 @@
 
 # Done
 
-## **#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator
-[pipeline-walkaway-mode](proposal-pipeline-walkaway-mode.md) [done]
-
-Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
-
 ## **#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill)
 [markdown-semantic-linebreaks](proposal-markdown-semantic-linebreaks.md) [done]
 

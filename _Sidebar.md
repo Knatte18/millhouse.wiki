@@ -1,4 +1,3 @@
-- [**#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator](proposal-pipeline-walkaway-mode.md)
 - [**#091:** Script a semantic-line-break reflow for repo markdown (revised mill:markdown skill)](proposal-markdown-semantic-linebreaks.md)
 - [**#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill)](proposal-python-comments-linebreak-sweep.md)
 - [**#093:** pydocreflow: last-resort width fallback for clause-boundary-free long lines](proposal-pydocreflow-longline-fallback-wrap.md)
