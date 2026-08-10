@@ -2,11 +2,6 @@
 
 # Done
 
-## **#092:** Script a semantic-line-break reflow for Python docstrings/comments (revised python-comments skill)
-[python-comments-linebreak-sweep](proposal-python-comments-linebreak-sweep.md) [done]
-
-Pure mechanical sweep: write and run a script that reflows Python docstrings/comments to semantic line breaks per the revised python-comments skill's Line-wrap style section. Leaves single-line docstrings/comments, section-divider docstrings, and embedded code/doctest examples untouched. Verified by py_compile/ast-parse success + whitespace-collapsed diff equality. Scripted, LLM-orchestrated, not mill-go/mill-quick. Script kept in-repo as reference. Isolated; may run parallel to markdown-semantic-linebreaks specifically (disjoint file types).
-
 ## **#093:** pydocreflow: last-resort width fallback for clause-boundary-free long lines
 [pydocreflow-longline-fallback-wrap](proposal-pydocreflow-longline-fallback-wrap.md) [done]
 
