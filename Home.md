@@ -27,11 +27,6 @@ mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-g
 
 A cluster of gaps found via live dry-runs: mill-go's stuck_type:verify 'retry fresh' recovery path doesn't propagate the stuck JSON's failure reason into the re-dispatched implementer's brief, so a retry can silently no-op without ever seeing the real failure; the Entry phase gate doesn't recognize batch-scoped phase values (approved-*, reviewing-*, fixing-*, holistic-reviewing) as resumable and can wrongly halt instead of routing to Resume; mill-plan/SKILL.md's Step 1.5 self-validate call omits the import for _load_root_from_overview; the same Phase: Plan self-validate step has no documented wiki-config-mutation skip-check override (unlike the CLI-driven gate); and harness tool contracts (Monitor's task-id/notification shape vs Agent's) are undocumented in-repo, forcing empirical re-discovery each time.
 
-## **#087:** Verify/build gates leak shell state and ignore nested Go modules
-[mill-verify-gate-scoping-bugs](proposal-mill-verify-gate-scoping-bugs.md) [done]
-
-_resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify: command with plain &&, so an unscoped cd in one batch's command leaks into every subsequent batch's command in the same joined shell invocation. Separately, the go-build-tag-retiering gate (_implementer_common.py) always runs its compile check from project_root, with no awareness of nested Go modules (their own go.mod), producing false 'stuck' verdicts when a legitimately separate nested module gains a build-tagged file.
-
 ## **#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures
 [mill-validate-verify-diagnostics-gaps](proposal-mill-validate-verify-diagnostics-gaps.md) [done]
 

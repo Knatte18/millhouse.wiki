@@ -1,16 +1,5 @@
 {
   "_default": {
-    "16": {
-      "body": "- Sources: #752 \u2014 Holistic verify join leaks cd across batch verify commands (_resolve_holistic_verify)\nRun 'gh issue view #752' for full detail.\n\n- Sources: #751 \u2014 go-build-tag-retiering gate (#642) not nested-Go-module-aware\nRun 'gh issue view #751' for full detail.\n",
-      "brief": "_resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify: command with plain &&, so an unscoped cd in one batch's command leaks into every subsequent batch's command in the same joined shell invocation. Separately, the go-build-tag-retiering gate (_implementer_common.py) always runs its compile check from project_root, with no awareness of nested Go modules (their own go.mod), producing false 'stuck' verdicts when a legitimately separate nested module gains a build-tagged file.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 87,
-      "isolated": false,
-      "slug": "mill-verify-gate-scoping-bugs",
-      "status": "done",
-      "title": "Verify/build gates leak shell state and ignore nested Go modules"
-    },
     "17": {
       "body": "- Sources: #766 \u2014 _plan_validate: context-completeness flags backticked bare-directory tokens in Requirements as missing Context\nRun 'gh issue view #766' for full detail.\n\n- Sources: #760 \u2014 plan-validate context-completeness: false-positives on non-file path tokens in Requirements prose\nRun 'gh issue view #760' for full detail.\n\n- Sources: #756 \u2014 _plan_validate: context-completeness fires on backticked directory tokens\nRun 'gh issue view #756' for full detail.\n\n- Sources: #750 \u2014 plan-validate: context-completeness result depends on incidental on-disk state\nRun 'gh issue view #750' for full detail.\n\n- Sources: #761 \u2014 _plan_validate: requirements-quote-indent-drift false-positives on mid-line source quotes\nRun 'gh issue view #761' for full detail.\n\n- Sources: #754 \u2014 _plan_validate: requirements-quote-indent-drift's substring match ignores line boundaries\nRun 'gh issue view #754' for full detail.\n",
       "brief": "Several _plan_validate.py checks (context-completeness, requirements-quote-indent-drift) fire false positives during mill-plan authoring: bare directory/package tokens in Requirements prose misread as missing Context entries, verdicts drifting based on incidental on-disk state (e.g. a .scratch/ dir created by a parallel run), and quote-indent-drift misfiring on mid-line quotes and on unrelated trailing whitespace from the closing fence. Needs a pass over both checks' heuristics.",
