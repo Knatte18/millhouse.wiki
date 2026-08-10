@@ -12,11 +12,6 @@ Full mill pipeline pays discuss+plan+implement review costs even for trivial mec
 
 Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
 
-## **#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps
-[mill-pipeline-skill-doc-gaps](proposal-mill-pipeline-skill-doc-gaps.md) [done]
-
-A cluster of gaps found via live dry-runs: mill-go's stuck_type:verify 'retry fresh' recovery path doesn't propagate the stuck JSON's failure reason into the re-dispatched implementer's brief, so a retry can silently no-op without ever seeing the real failure; the Entry phase gate doesn't recognize batch-scoped phase values (approved-*, reviewing-*, fixing-*, holistic-reviewing) as resumable and can wrongly halt instead of routing to Resume; mill-plan/SKILL.md's Step 1.5 self-validate call omits the import for _load_root_from_overview; the same Phase: Plan self-validate step has no documented wiki-config-mutation skip-check override (unlike the CLI-driven gate); and harness tool contracts (Monitor's task-id/notification shape vs Agent's) are undocumented in-repo, forcing empirical re-discovery each time.
-
 ## **#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures
 [mill-validate-verify-diagnostics-gaps](proposal-mill-validate-verify-diagnostics-gaps.md) [done]
 
