@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#001:** _review_common/_review_plan: verdict/count consistency and path-suppression gaps [A]
-[mill-review-backend-consistency-gaps](proposal-mill-review-backend-consistency-gaps.md) [active]
+[mill-review-backend-consistency-gaps](proposal-mill-review-backend-consistency-gaps.md) [ready-to-merge]
 
 Several independent consistency bugs in the review backend, confirmed still present against current source: resolve_ref_paths hard-fails on a legitimately-deleted Edits:-only path -- the soft_fail_gitignored mitigation exists but _review_plan.py never passes it (only _review_code.py does); finalize's envelope can report APPROVE while the persisted review file's own verdict field/## Verdict section still say REQUEST_CHANGES (finalize_scope rewrites demoted findings' headings/YAML but never the file's own top-level verdict -- confirmed as the same root cause reported twice, #799 and #797); the review loop has no min_rounds floor or demoted-not-converged predicate anywhere, so a single lucky demotion can end the loop; and _review_plan's mid-round-resume builds _disk_reviews but never merges it into the returned envelope's reviews[] (falls through, only used for a stderr count).
 

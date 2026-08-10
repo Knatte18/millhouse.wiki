@@ -22,6 +22,17 @@
       "status": "active",
       "title": "mill-merge-in --recompute-baseline crashes uncaught on absent status.md"
     },
+    "12": {
+      "body": "- Sources: #808 \u2014 resolve_ref_paths hard-fails on legitimately-deleted Edits: paths\nRun 'gh issue view #808' for full detail.\n- Sources: #799 \u2014 finalize envelope reports APPROVE while written review file still says REQUEST_CHANGES\nRun 'gh issue view #799' for full detail.\n- Sources: #798 \u2014 Review loop can terminate after one round: add min_rounds floor + demoted-not-converged\nRun 'gh issue view #798' for full detail.\n- Sources: #797 \u2014 finalize_scope rewrites demoted findings but not the review file own verdict\nRun 'gh issue view #797' for full detail.\n- Sources: #790 \u2014 mid-round-resume discards _disk_reviews, recovered entries never reach envelope\nRun 'gh issue view #790' for full detail.\n",
+      "brief": "Several independent consistency bugs in the review backend, confirmed still present against current source: resolve_ref_paths hard-fails on a legitimately-deleted Edits:-only path -- the soft_fail_gitignored mitigation exists but _review_plan.py never passes it (only _review_code.py does); finalize's envelope can report APPROVE while the persisted review file's own verdict field/## Verdict section still say REQUEST_CHANGES (finalize_scope rewrites demoted findings' headings/YAML but never the file's own top-level verdict -- confirmed as the same root cause reported twice, #799 and #797); the review loop has no min_rounds floor or demoted-not-converged predicate anywhere, so a single lucky demotion can end the loop; and _review_plan's mid-round-resume builds _disk_reviews but never merges it into the returned envelope's reviews[] (falls through, only used for a stderr count).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 1,
+      "isolated": false,
+      "slug": "mill-review-backend-consistency-gaps",
+      "status": "ready-to-merge",
+      "title": "_review_common/_review_plan: verdict/count consistency and path-suppression gaps"
+    },
     "4": {
       "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
       "brief": "Narrowed after verification -- 2 of the original 4 issues in this cluster are already fixed (zero-commit completeness false-positive and stray </content> leakage were both closed directly). Two gaps remain confirmed present: a NIT-only fix pass still has zero visibility into prior-round BLOCKING rationale and is never re-reviewed (mill-go/SKILL.md still says 'Do NOT re-review -- the NIT fix is trusted' at both the batch and holistic NIT-fix steps; the prior-notes digest added since only feeds prior-round NIT findings to the next reviewer, not BLOCKING context to the fixer), so it can still silently reintroduce a just-fixed BLOCKING defect; and batch verify: commands still don't run the project's lint tool by default, and code-review's blocking_classes/RECOGNIZED_CLASSES still has no lint/static-analysis class, so lint findings can still slip past every gate to PR-time.",
@@ -35,17 +46,6 @@
       "slug": "mill-go-quality-gate-gaps",
       "status": null,
       "title": "mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)"
-    },
-    "7": {
-      "body": "- Sources: #808 \u2014 resolve_ref_paths hard-fails on legitimately-deleted Edits: paths\nRun 'gh issue view #808' for full detail.\n- Sources: #799 \u2014 finalize envelope reports APPROVE while written review file still says REQUEST_CHANGES\nRun 'gh issue view #799' for full detail.\n- Sources: #798 \u2014 Review loop can terminate after one round: add min_rounds floor + demoted-not-converged\nRun 'gh issue view #798' for full detail.\n- Sources: #797 \u2014 finalize_scope rewrites demoted findings but not the review file own verdict\nRun 'gh issue view #797' for full detail.\n- Sources: #790 \u2014 mid-round-resume discards _disk_reviews, recovered entries never reach envelope\nRun 'gh issue view #790' for full detail.\n",
-      "brief": "Several independent consistency bugs in the review backend, confirmed still present against current source: resolve_ref_paths hard-fails on a legitimately-deleted Edits:-only path -- the soft_fail_gitignored mitigation exists but _review_plan.py never passes it (only _review_code.py does); finalize's envelope can report APPROVE while the persisted review file's own verdict field/## Verdict section still say REQUEST_CHANGES (finalize_scope rewrites demoted findings' headings/YAML but never the file's own top-level verdict -- confirmed as the same root cause reported twice, #799 and #797); the review loop has no min_rounds floor or demoted-not-converged predicate anywhere, so a single lucky demotion can end the loop; and _review_plan's mid-round-resume builds _disk_reviews but never merges it into the returned envelope's reviews[] (falls through, only used for a stderr count).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 1,
-      "isolated": false,
-      "slug": "mill-review-backend-consistency-gaps",
-      "status": "active",
-      "title": "_review_common/_review_plan: verdict/count consistency and path-suppression gaps"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
