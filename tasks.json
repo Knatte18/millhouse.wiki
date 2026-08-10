@@ -10,6 +10,17 @@
       "slug": "mill-plan-validate-heuristic-gaps-3",
       "status": null,
       "title": "_plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift"
+    },
+    "2": {
+      "body": "- Sources: #808 \u2014 resolve_ref_paths hard-fails on legitimately-deleted Edits: paths\nRun 'gh issue view #808' for full detail.\n- Sources: #799 \u2014 finalize envelope reports APPROVE while written review file still says REQUEST_CHANGES\nRun 'gh issue view #799' for full detail.\n- Sources: #798 \u2014 Review loop can terminate after one round: add min_rounds floor + demoted-not-converged\nRun 'gh issue view #798' for full detail.\n- Sources: #797 \u2014 finalize_scope rewrites demoted findings but not the review file own verdict\nRun 'gh issue view #797' for full detail.\n- Sources: #790 \u2014 mid-round-resume discards _disk_reviews, recovered entries never reach envelope\nRun 'gh issue view #790' for full detail.\n",
+      "brief": "Several independent consistency bugs in the review backend, confirmed still present against current source: resolve_ref_paths hard-fails on a legitimately-deleted Edits:-only path -- the soft_fail_gitignored mitigation exists but _review_plan.py never passes it (only _review_code.py does); finalize's envelope can report APPROVE while the persisted review file's own verdict field/## Verdict section still say REQUEST_CHANGES (finalize_scope rewrites demoted findings' headings/YAML but never the file's own top-level verdict -- confirmed as the same root cause reported twice, #799 and #797); the review loop has no min_rounds floor or demoted-not-converged predicate anywhere, so a single lucky demotion can end the loop; and _review_plan's mid-round-resume builds _disk_reviews but never merges it into the returned envelope's reviews[] (falls through, only used for a stderr count).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 1,
+      "isolated": false,
+      "slug": "mill-review-backend-consistency-gaps",
+      "status": null,
+      "title": "_review_common/_review_plan: verdict/count consistency and path-suppression gaps"
     }
   }
 }
