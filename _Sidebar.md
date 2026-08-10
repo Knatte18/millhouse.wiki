@@ -2,7 +2,6 @@
 - [**#082:** Non-interactive pipeline: only mill-start's interview may prompt the operator](proposal-pipeline-walkaway-mode.md)
 - [**#083:** _plan_validate false positives block plan authoring](proposal-mill-plan-validate-false-positives.md)
 - [**#084:** pipeline.autonomous_mode warns as unknown config key on every mill invocation](proposal-mill-config-autonomous-mode-unknown-key.md)
-- [**#085:** mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines](proposal-mill-merge-in-plan-dag-signature-docs.md)
 - [**#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps](proposal-mill-pipeline-skill-doc-gaps.md)
 - [**#087:** Verify/build gates leak shell state and ignore nested Go modules](proposal-mill-verify-gate-scoping-bugs.md)
 - [**#088:** Improve diagnosability of plan-validate errors and finalize verify-replay failures](proposal-mill-validate-verify-diagnostics-gaps.md)

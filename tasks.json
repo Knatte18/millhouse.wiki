@@ -1,16 +1,5 @@
 {
   "_default": {
-    "12": {
-      "body": "- Sources: #768 \u2014 mill-merge-in SKILL.md: _plan_dag.parse_verify_field() call missing its signature, causes AttributeError when followed literally\nRun 'gh issue view #768' for full detail.\n\n- Sources: #762 \u2014 mill-merge-in: verify-attribution step calls _plan_dag helpers with signatures that don't match the actual functions\nRun 'gh issue view #762' for full detail.\n",
-      "brief": "mill-merge-in/SKILL.md step 4 (Verify) calls _plan_dag._read_batch_frontmatter() and _plan_dag.parse_verify_field() without the inline signature: line used everywhere else in mill-go/mill-merge-in/mill-finalize, so following the prose literally raises AttributeError/TypeError against the real signatures. Add the missing signature: annotations at both call sites.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 85,
-      "isolated": false,
-      "slug": "mill-merge-in-plan-dag-signature-docs",
-      "status": "done",
-      "title": "mill-merge-in SKILL.md: _plan_dag helper calls missing signature lines"
-    },
     "16": {
       "body": "- Sources: #752 \u2014 Holistic verify join leaks cd across batch verify commands (_resolve_holistic_verify)\nRun 'gh issue view #752' for full detail.\n\n- Sources: #751 \u2014 go-build-tag-retiering gate (#642) not nested-Go-module-aware\nRun 'gh issue view #751' for full detail.\n",
       "brief": "_resolve_holistic_verify (millpy-fix.py) joins every contributing batch's verify: command with plain &&, so an unscoped cd in one batch's command leaks into every subsequent batch's command in the same joined shell invocation. Separately, the go-build-tag-retiering gate (_implementer_common.py) always runs its compile check from project_root, with no awareness of nested Go modules (their own go.mod), producing false 'stuck' verdicts when a legitimately separate nested module gains a build-tagged file.",
