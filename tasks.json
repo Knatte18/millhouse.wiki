@@ -1,16 +1,5 @@
 {
   "_default": {
-    "18": {
-      "body": "- Sources: #767 \u2014 config loader: pipeline.autonomous_mode warns as unknown key on every invocation despite being a documented template key that no script reads\nRun 'gh issue view #767' for full detail.\n\n- Sources: #765 \u2014 _config: pipeline.autonomous_mode warned as \"unknown key\" on every load despite surviving into merged config\nRun 'gh issue view #765' for full detail.\n",
-      "brief": "mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 84,
-      "isolated": false,
-      "slug": "mill-config-autonomous-mode-unknown-key",
-      "status": "done",
-      "title": "pipeline.autonomous_mode warns as unknown config key on every mill invocation"
-    },
     "19": {
       "body": "- Sources: #759 \u2014 mill-plan: SKILL.md Step 1.5 self-validate call omits import for _load_root_from_overview\nRun 'gh issue view #759' for full detail.\n\n- Sources: #758 \u2014 mill-go: stuck_type:verify \"retry fresh\" doesn't propagate the failure reason to the implementer brief\nRun 'gh issue view #758' for full detail.\n\n- Sources: #757 \u2014 mill-go: Entry phase gate doesn't recognize batch-approval phase values as resumable\nRun 'gh issue view #757' for full detail.\n\n- Sources: #755 \u2014 mill: harness tool contracts (Monitor task-id/notification shape) undocumented in-repo\nRun 'gh issue view #755' for full detail.\n\n- Sources: #753 \u2014 mill-plan: Phase: Plan self-validate has no wiki-config-mutation override\nRun 'gh issue view #753' for full detail.\n",
       "brief": "A cluster of gaps found via live dry-runs: mill-go's stuck_type:verify 'retry fresh' recovery path doesn't propagate the stuck JSON's failure reason into the re-dispatched implementer's brief, so a retry can silently no-op without ever seeing the real failure; the Entry phase gate doesn't recognize batch-scoped phase values (approved-*, reviewing-*, fixing-*, holistic-reviewing) as resumable and can wrongly halt instead of routing to Resume; mill-plan/SKILL.md's Step 1.5 self-validate call omits the import for _load_root_from_overview; the same Phase: Plan self-validate step has no documented wiki-config-mutation skip-check override (unlike the CLI-driven gate); and harness tool contracts (Monitor's task-id/notification shape vs Agent's) are undocumented in-repo, forcing empirical re-discovery each time.",

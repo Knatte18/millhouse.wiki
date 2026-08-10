@@ -12,11 +12,6 @@ Full mill pipeline pays discuss+plan+implement review costs even for trivial mec
 
 Only mill-start's initial interview should require the operator's presence. Today every named escape hatch across mill-plan/mill-go/mill-merge (and mill-start's own post-interview discussion-review round) still stops and waits for a text reply even though mill:conversation already bans the AskUserQuestion tool -- it just changed the prompt's shape, not whether it blocks. Proposed: classify every such prompt as auto-continue (pick the numbered Recommended option, log the decision) or still-halts (genuine blocking failures: BLOCKED verdict, failed done-gate, exhausted stuck-escalation retries), so the operator can start the pipeline and walk away. Builds on but is narrower in scope than the existing _autonomous.py flag, which today only covers stuck-handling escalation, not ordinary decision prompts.
 
-## **#084:** pipeline.autonomous_mode warns as unknown config key on every mill invocation
-[mill-config-autonomous-mode-unknown-key](proposal-mill-config-autonomous-mode-unknown-key.md) [done]
-
-mill-config.yaml's template documents pipeline.autonomous_mode as read by mill-go/mill-plan for autonomous stuck-handling, but _config.py's known-keys validator doesn't recognize it (warns on essentially every millpy-*.py invocation) and grepping the scripts turns up zero readers. Either wire up the described feature and allowlist the key, or remove the stale template key/comment.
-
 ## **#086:** Self-discovered mill-go/mill-plan skill-doc and behavior gaps
 [mill-pipeline-skill-doc-gaps](proposal-mill-pipeline-skill-doc-gaps.md) [done]
 
