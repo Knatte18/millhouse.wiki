@@ -11,17 +11,6 @@
       "status": "done",
       "title": "mill-go/mill-plan SKILL.md: undocumented mutation sequences, precondition bugs, and non-portable cross-references"
     },
-    "11": {
-      "body": "- Sources: #803 \u2014 mill-merge-in --recompute-baseline still crashes uncaught on absent status.md (narrowed)\nRun 'gh issue view #803' for full detail.\n",
-      "brief": "Narrowed scope of the original 3-part issue after verification: 2 of 3 crash sites are already fixed (mill-merge Entry Step 4 now checks status_path.exists() first; _plan_dag.iter_batch_verifies already returns [] gracefully when the plan directory is gone). Only mill-merge-in --recompute-baseline still crashes: _run_recompute_baseline() in millpy-merge-in-subagent.py calls _paths.require_status_path(project_root, cfg) with no surrounding try/except, and _paths.require_status_path raises TaskHubError when status.md is entirely absent -- this propagates uncaught instead of the documented fail-safe ({\"status\":\"success\",\"baseline\":\"error\",...}, exit 0, no Rollback trigger). Reproduces on the standard closed-PR re-entry path (git.require_pr_to_base: true -> mill-finalize deletes _mill/ -> PR closed without merge -> /mill-merge re-invoked).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 2,
-      "isolated": false,
-      "slug": "mill-merge-in-recompute-baseline-crash",
-      "status": "active",
-      "title": "mill-merge-in --recompute-baseline crashes uncaught on absent status.md"
-    },
     "12": {
       "body": "- Sources: #808 \u2014 resolve_ref_paths hard-fails on legitimately-deleted Edits: paths\nRun 'gh issue view #808' for full detail.\n- Sources: #799 \u2014 finalize envelope reports APPROVE while written review file still says REQUEST_CHANGES\nRun 'gh issue view #799' for full detail.\n- Sources: #798 \u2014 Review loop can terminate after one round: add min_rounds floor + demoted-not-converged\nRun 'gh issue view #798' for full detail.\n- Sources: #797 \u2014 finalize_scope rewrites demoted findings but not the review file own verdict\nRun 'gh issue view #797' for full detail.\n- Sources: #790 \u2014 mid-round-resume discards _disk_reviews, recovered entries never reach envelope\nRun 'gh issue view #790' for full detail.\n",
       "brief": "Several independent consistency bugs in the review backend, confirmed still present against current source: resolve_ref_paths hard-fails on a legitimately-deleted Edits:-only path -- the soft_fail_gitignored mitigation exists but _review_plan.py never passes it (only _review_code.py does); finalize's envelope can report APPROVE while the persisted review file's own verdict field/## Verdict section still say REQUEST_CHANGES (finalize_scope rewrites demoted findings' headings/YAML but never the file's own top-level verdict -- confirmed as the same root cause reported twice, #799 and #797); the review loop has no min_rounds floor or demoted-not-converged predicate anywhere, so a single lucky demotion can end the loop; and _review_plan's mid-round-resume builds _disk_reviews but never merges it into the returned envelope's reviews[] (falls through, only used for a stderr count).",
@@ -46,6 +35,17 @@
       "slug": "mill-go-quality-gate-gaps",
       "status": "active",
       "title": "mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)"
+    },
+    "14": {
+      "body": "- Sources: #803 \u2014 mill-merge-in --recompute-baseline still crashes uncaught on absent status.md (narrowed)\nRun 'gh issue view #803' for full detail.\n",
+      "brief": "Narrowed scope of the original 3-part issue after verification: 2 of 3 crash sites are already fixed (mill-merge Entry Step 4 now checks status_path.exists() first; _plan_dag.iter_batch_verifies already returns [] gracefully when the plan directory is gone). Only mill-merge-in --recompute-baseline still crashes: _run_recompute_baseline() in millpy-merge-in-subagent.py calls _paths.require_status_path(project_root, cfg) with no surrounding try/except, and _paths.require_status_path raises TaskHubError when status.md is entirely absent -- this propagates uncaught instead of the documented fail-safe ({\"status\":\"success\",\"baseline\":\"error\",...}, exit 0, no Rollback trigger). Reproduces on the standard closed-PR re-entry path (git.require_pr_to_base: true -> mill-finalize deletes _mill/ -> PR closed without merge -> /mill-merge re-invoked).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 2,
+      "isolated": false,
+      "slug": "mill-merge-in-recompute-baseline-crash",
+      "status": "ready-to-merge",
+      "title": "mill-merge-in --recompute-baseline crashes uncaught on absent status.md"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
