@@ -78,7 +78,7 @@
       "id": 7,
       "isolated": false,
       "slug": "mill-go2-scaffold",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-go2: opt-in skill scaffold cloned from mill-go (no fork yet)"
     },
     "4": {
