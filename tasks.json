@@ -78,7 +78,7 @@
       "id": 6,
       "isolated": false,
       "slug": "mill-go2-fork-implementer",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go2: fork-based implementer dispatch"
     },
     "4": {
