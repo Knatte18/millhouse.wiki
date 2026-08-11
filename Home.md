@@ -7,10 +7,24 @@
 
 Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
 
-## **#006:** mill-go2: experimental fork-based implementer/fixer dispatch [A]
-[mill-go2-fork-implementer](proposal-mill-go2-fork-implementer.md)
+## **#007:** mill-go2: opt-in skill scaffold cloned from mill-go (no fork yet) [A]
+[mill-go2-scaffold](proposal-mill-go2-scaffold.md)
 
-Webster (Loomyard's implementer) uses Claude Code's Agent(fork) so each batch inherits the driver's already-loaded plan/codebase context instead of re-reading it cold. mill-go deliberately avoids fork today (loses per-role model tiers, tool restrictions, and on-disk-brief resumability). Scope agreed for a future mill-go2 experiment: fork both implementer and fixer (not reviewer, to preserve its read-only tool grant); mill-go2's own driver model becomes the effective model for both forked roles, so the driver must run on a solid model tier; on fork failure, fall back to mill-go's existing cold non-forked dispatch with the same on-disk brief; stays strictly sequential, one fork in flight, matching both Webster's real behavior and mill-go's existing batch loop. Opt-in only -- not wired into mill-plan's default handoff.
+First step of the mill-go2 experiment (see mill-go2-fork-implementer / mill-go2-fork-fixer): clone mill-go's entry/prepare/status.md/phase-gate/DAG-order/handoff machinery verbatim into a new, distinctly-named opt-in skill (/mill-go2), with dispatch behavior unchanged -- still cold, non-forked Agent() calls for every role. Functionally identical to mill-go under a new name; de-risks the reused scaffolding before either fork experiment lands on top of it. Not wired into mill-plan's default handoff.
+
+# Layer B
+
+## **#006:** mill-go2: fork-based implementer dispatch [B]
+[mill-go2-fork-implementer](proposal-mill-go2-fork-implementer.md)
+Depends on: #007
+
+Narrowed 2026-08-11 from the original combined implementer+fixer proposal (now split into mill-go2-scaffold, this task, and mill-go2-fork-fixer). Swaps mill-go2's implementer dispatch to Agent(fork) so each batch inherits the driver's already-loaded plan/codebase context, per Webster's (Loomyard) fork model. mill-go2's own driver model becomes the effective model for the forked implementer, so the driver must run on a solid model tier. Falls back to mill-go2's existing cold, non-forked implementer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking, to preserve its read-only tool grant.
+
+## **#008:** mill-go2: fork-based fixer (NIT-fix) dispatch [B]
+[mill-go2-fork-fixer](proposal-mill-go2-fork-fixer.md)
+Depends on: #007
+
+Second of two independent experiments layered on mill-go2-scaffold: swap mill-go2's fixer (NIT-fix) dispatch to Agent(fork), mirroring mill-go2-fork-implementer's pattern for the implementer role. Fixer's normal cheap haiku model tier is lost when forked -- it inherits mill-go2's own driver model instead, which the driver must therefore run on a solid tier. Falls back to mill-go2's existing cold, non-forked fixer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking in both tasks, to preserve its read-only tool grant.
 
 # Done
 
