@@ -44,7 +44,7 @@
       "id": 2,
       "isolated": false,
       "slug": "mill-merge-in-recompute-baseline-crash",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge-in --recompute-baseline crashes uncaught on absent status.md"
     },
     "9": {
