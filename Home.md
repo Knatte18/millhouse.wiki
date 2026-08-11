@@ -7,12 +7,6 @@
 
 Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
 
-## **#008:** mill-go2: fork-based fixer (NIT-fix) dispatch [A]
-[mill-go2-fork-fixer](proposal-mill-go2-fork-fixer.md) [ready-to-merge]
-Depends on: #007
-
-Second of two independent experiments layered on mill-go2-scaffold: swap mill-go2's fixer (NIT-fix) dispatch to Agent(fork), mirroring mill-go2-fork-implementer's pattern for the implementer role. Fixer's normal cheap haiku model tier is lost when forked -- it inherits mill-go2's own driver model instead, which the driver must therefore run on a solid tier. Falls back to mill-go2's existing cold, non-forked fixer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking in both tasks, to preserve its read-only tool grant.
-
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift
@@ -51,3 +45,9 @@ Narrowed 2026-08-11 from the original combined implementer+fixer proposal (now s
 [mill-go2-scaffold](proposal-mill-go2-scaffold.md) [done]
 
 First step of the mill-go2 experiment (see mill-go2-fork-implementer / mill-go2-fork-fixer): clone mill-go's entry/prepare/status.md/phase-gate/DAG-order/handoff machinery verbatim into a new, distinctly-named opt-in skill (/mill-go2), with dispatch behavior unchanged -- still cold, non-forked Agent() calls for every role. Functionally identical to mill-go under a new name; de-risks the reused scaffolding before either fork experiment lands on top of it. Not wired into mill-plan's default handoff.
+
+## **#008:** mill-go2: fork-based fixer (NIT-fix) dispatch
+[mill-go2-fork-fixer](proposal-mill-go2-fork-fixer.md) [done]
+Depends on: #007
+
+Second of two independent experiments layered on mill-go2-scaffold: swap mill-go2's fixer (NIT-fix) dispatch to Agent(fork), mirroring mill-go2-fork-implementer's pattern for the implementer role. Fixer's normal cheap haiku model tier is lost when forked -- it inherits mill-go2's own driver model instead, which the driver must therefore run on a solid tier. Falls back to mill-go2's existing cold, non-forked fixer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking in both tasks, to preserve its read-only tool grant.

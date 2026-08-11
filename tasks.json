@@ -78,7 +78,7 @@
       "id": 8,
       "isolated": false,
       "slug": "mill-go2-fork-fixer",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go2: fork-based fixer (NIT-fix) dispatch"
     },
     "4": {

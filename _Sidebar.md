@@ -1,5 +1,4 @@
 - [**#005:** Surface reviewer time/tool-call cost + a review-summary command [A]](proposal-reviewer-cost-summary.md)
-- [**#008:** mill-go2: fork-based fixer (NIT-fix) dispatch [A]](proposal-mill-go2-fork-fixer.md)
 
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#001:** _review_common/_review_plan: verdict/count consistency and path-suppression gaps](proposal-mill-review-backend-consistency-gaps.md)
@@ -8,3 +7,4 @@
 - [**#004:** mill-go/mill-plan SKILL.md: undocumented mutation sequences, precondition bugs, and non-portable cross-references](proposal-mill-go-skilldoc-accuracy-gaps.md)
 - [**#006:** mill-go2: fork-based implementer dispatch](proposal-mill-go2-fork-implementer.md)
 - [**#007:** mill-go2: opt-in skill scaffold cloned from mill-go (no fork yet)](proposal-mill-go2-scaffold.md)
+- [**#008:** mill-go2: fork-based fixer (NIT-fix) dispatch](proposal-mill-go2-fork-fixer.md)
