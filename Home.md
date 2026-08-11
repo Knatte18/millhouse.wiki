@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#005:** Surface reviewer time/tool-call cost + a review-summary command [A]
+[reviewer-cost-summary](proposal-reviewer-cost-summary.md)
+
+Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
+
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift
