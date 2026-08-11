@@ -14,7 +14,7 @@ Depends on: #007
 Narrowed 2026-08-11 from the original combined implementer+fixer proposal (now split into mill-go2-scaffold, this task, and mill-go2-fork-fixer). Swaps mill-go2's implementer dispatch to Agent(fork) so each batch inherits the driver's already-loaded plan/codebase context, per Webster's (Loomyard) fork model. mill-go2's own driver model becomes the effective model for the forked implementer, so the driver must run on a solid model tier. Falls back to mill-go2's existing cold, non-forked implementer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking, to preserve its read-only tool grant.
 
 ## **#008:** mill-go2: fork-based fixer (NIT-fix) dispatch [A]
-[mill-go2-fork-fixer](proposal-mill-go2-fork-fixer.md)
+[mill-go2-fork-fixer](proposal-mill-go2-fork-fixer.md) [active]
 Depends on: #007
 
 Second of two independent experiments layered on mill-go2-scaffold: swap mill-go2's fixer (NIT-fix) dispatch to Agent(fork), mirroring mill-go2-fork-implementer's pattern for the implementer role. Fixer's normal cheap haiku model tier is lost when forked -- it inherits mill-go2's own driver model instead, which the driver must therefore run on a solid tier. Falls back to mill-go2's existing cold, non-forked fixer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking in both tasks, to preserve its read-only tool grant.
