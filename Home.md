@@ -7,6 +7,11 @@
 
 Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
 
+## **#006:** mill-go2: experimental fork-based implementer/fixer dispatch [A]
+[mill-go2-fork-implementer](proposal-mill-go2-fork-implementer.md)
+
+Webster (Loomyard's implementer) uses Claude Code's Agent(fork) so each batch inherits the driver's already-loaded plan/codebase context instead of re-reading it cold. mill-go deliberately avoids fork today (loses per-role model tiers, tool restrictions, and on-disk-brief resumability). Scope agreed for a future mill-go2 experiment: fork both implementer and fixer (not reviewer, to preserve its read-only tool grant); mill-go2's own driver model becomes the effective model for both forked roles, so the driver must run on a solid model tier; on fork failure, fall back to mill-go's existing cold non-forked dispatch with the same on-disk brief; stays strictly sequential, one fork in flight, matching both Webster's real behavior and mill-go's existing batch loop. Opt-in only -- not wired into mill-plan's default handoff.
+
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift
