@@ -44,7 +44,7 @@
       "id": 3,
       "isolated": false,
       "slug": "mill-go-quality-gate-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)"
     },
     "9": {
