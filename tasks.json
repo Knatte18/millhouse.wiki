@@ -30,7 +30,7 @@
       "id": 1,
       "isolated": false,
       "slug": "mill-review-backend-consistency-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_review_common/_review_plan: verdict/count consistency and path-suppression gaps"
     },
     "4": {
