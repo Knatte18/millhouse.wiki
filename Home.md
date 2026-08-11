@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#003:** mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate) [A]
-[mill-go-quality-gate-gaps](proposal-mill-go-quality-gate-gaps.md) [active]
+[mill-go-quality-gate-gaps](proposal-mill-go-quality-gate-gaps.md) [ready-to-merge]
 Depends on: #004, #001
 
 Narrowed after verification -- 2 of the original 4 issues in this cluster are already fixed (zero-commit completeness false-positive and stray </content> leakage were both closed directly). Two gaps remain confirmed present: a NIT-only fix pass still has zero visibility into prior-round BLOCKING rationale and is never re-reviewed (mill-go/SKILL.md still says 'Do NOT re-review -- the NIT fix is trusted' at both the batch and holistic NIT-fix steps; the prior-notes digest added since only feeds prior-round NIT findings to the next reviewer, not BLOCKING context to the fixer), so it can still silently reintroduce a just-fixed BLOCKING defect; and batch verify: commands still don't run the project's lint tool by default, and code-review's blocking_classes/RECOGNIZED_CLASSES still has no lint/static-analysis class, so lint findings can still slip past every gate to PR-time.
