@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool [A]
-[claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md)
+[claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md) [active]
 
 CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
 
