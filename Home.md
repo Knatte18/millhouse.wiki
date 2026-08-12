@@ -8,19 +8,12 @@ Depends on: #011
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
-## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]
-[review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [ready-to-merge]
-
-Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.
-
 ## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]
 [mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [active]
 
 mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
 
-# Layer B
-
-## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies [B]
+## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies [A]
 [misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
 Depends on: #014
 
@@ -95,3 +88,8 @@ _plan_validate context-completeness treats every backticked path in Requirements
 [mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [done]
 
 mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.
+
+## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale
+[review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [done]
+
+Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.

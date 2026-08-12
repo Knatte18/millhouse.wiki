@@ -184,7 +184,7 @@
       "id": 14,
       "isolated": false,
       "slug": "review-pipeline-consistency-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale"
     },
     "9": {
