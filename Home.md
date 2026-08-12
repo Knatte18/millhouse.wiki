@@ -7,6 +7,11 @@
 
 Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
 
+## **#009:** mill-go-base: remove dead subprocess/psmux dispatch branches
+[mill-go-base-rip-subprocess-psmux](proposal-mill-go-base-rip-subprocess-psmux.md) [unclaimed]
+
+mill-go-base is 1483 linjer og inneholder extensive documentasjon og branching logic for både Agent dispatch (brukt av mill-go og mill-go2) og subprocess/psmux dispatch (dødkode). Rip out hele subprocess/psmux-seksjonen fra mill-go-base SKILL.md: fjern "Subprocess/psmux poll-loop max-wait" (lines 395–432), sllett alle "If dispatch == subprocess/psmux: background via millpy-bg" branches fra hver dispatch-point, og forenkle Agent-mode-intro'en som nå ikke trenger "If the mode is not agent, skip..."-forklaringer. Mål: få filen ned fra 1483 til ~500–600 linjer, fjerne duplisering, og gjøre Agent dispatch som den eneste kodeveien.
+
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift
