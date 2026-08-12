@@ -164,7 +164,9 @@
       "body": "- Sources: #834 \u2014 mill-spawn: task worktree missing .millhouse/config.local.yaml bootstrap\n- Sources: #833 \u2014 millpy-review-*: active-slug detection fails in a task worktree with no prior review\n- Sources: #825 \u2014 millpy-implement.py: finalize can false-block on stray post-commit drift in .gitignore\n- Sources: #818 \u2014 _cleanliness.py: revert_out_of_scope_drift/compute_terminal_dirt silently drop diff markers on merge revert\n- Sources: #812 \u2014 discussion-review: false \"no PYTHONPATH= needed for grep-only verify:\" hint in fixture",
       "brief": "Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.",
       "deferred": false,
-      "depends_on": [],
+      "depends_on": [
+        "review-pipeline-consistency-bugs"
+      ],
       "id": 16,
       "isolated": false,
       "slug": "misc-small-bugs-spawn-implement-cleanliness",
