@@ -1,0 +1,7 @@
+- Sources: #839 — mill-plan SKILL.md: Entry never binds hub_root, so its own load_config call fails
+- Sources: #832 — mill-plan: max-rounds block leaves no working re-entry path; --revise implies --recompute-baseline
+- Sources: #831 — mill-plan: undocumented --agent-output makes the first finalize call fail
+- Sources: #827 — mill-plan: Step 1.5 fix table is missing rows for verify-full-suite and verify-batch
+- Sources: #826 — mill-plan: Entry step 2 names no helper that returns hub_root; resolve_hub_path resolves to task, not hub
+- Sources: #821 — mill-plan: entry-gate wait misses phase discussion-fix-r{N}, halts instead of waiting
+- Sources: #815 — mill-plan: card 11's ResetHard hardening broke an untouched existing task's finalize step

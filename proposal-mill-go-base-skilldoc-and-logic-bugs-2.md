@@ -1,0 +1,4 @@
+- Sources: #840 — mill-go-base/resume.md: Resume step 1 has no branch for phase=implementation
+- Sources: #837 — mill-go-base: entry phase-gate approved-{batch} routing wrongly assumes plan exists
+- Sources: #836 — mill-go-base: --prior-blocking flag documented in SKILL.md is absent from fix CLI
+- Sources: #835 — mill-go-base: per-batch cleanup block resolves status.md via resolve_hub_path instead of resolve_task_path

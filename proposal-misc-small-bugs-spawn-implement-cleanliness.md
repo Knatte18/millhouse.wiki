@@ -1,0 +1,5 @@
+- Sources: #834 — mill-spawn: task worktree missing .millhouse/config.local.yaml bootstrap
+- Sources: #833 — millpy-review-*: active-slug detection fails in a task worktree with no prior review
+- Sources: #825 — millpy-implement.py: finalize can false-block on stray post-commit drift in .gitignore
+- Sources: #818 — _cleanliness.py: revert_out_of_scope_drift/compute_terminal_dirt silently drop diff markers on merge revert
+- Sources: #812 — discussion-review: false "no PYTHONPATH= needed for grep-only verify:" hint in fixture

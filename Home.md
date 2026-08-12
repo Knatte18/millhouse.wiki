@@ -1,5 +1,42 @@
 # Tasks
 
+# Layer A
+
+## **#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool [A]
+[claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md)
+
+CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
+
+## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]
+[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md)
+
+_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
+
+## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [A]
+[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md)
+
+mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
+
+## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags [A]
+[mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
+
+mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.
+
+## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]
+[review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md)
+
+Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.
+
+## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]
+[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md)
+
+mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
+
+## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies [A]
+[misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
+
+Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.
+
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift

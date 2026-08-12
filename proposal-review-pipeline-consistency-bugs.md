@@ -1,0 +1,5 @@
+- Sources: #838 — millpy-review-plan: --stage finalize rejects --duration-s that mill-plan passes
+- Sources: #830 — millpy-review-plan: finalize usage error emits verdict ERROR, indistinguishable from success
+- Sources: #829 — review-plan: rendered Verdict paragraph overstates BLOCKING count after demotion
+- Sources: #822 — _review_common: rewrite_demoted_findings leaves the review file's Verdict section stale
+- Sources: #820 — millpy-review-plan: missing --agent-output emits verdict ERROR, indistinguishable from success

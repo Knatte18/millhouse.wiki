@@ -1,0 +1,2 @@
+- Sources: #813 — CLAUDE_PLUGIN_ROOT env var empty in Bash tool this session, breaking cache-form script invocation
+- Sources: #811 — CLAUDE_PLUGIN_ROOT not exported into Bash tool env (contradicts CLAUDE.md script invariants)

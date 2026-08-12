@@ -1,0 +1,4 @@
+- Sources: #824 — mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear
+- Sources: #819 — mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)
+- Sources: #817 — mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin
+- Sources: #816 — mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix
