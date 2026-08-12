@@ -89,7 +89,7 @@
       "id": 5,
       "isolated": false,
       "slug": "reviewer-cost-summary",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Surface reviewer time/tool-call cost + a review-summary command"
     },
     "4": {

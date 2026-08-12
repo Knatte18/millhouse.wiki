@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#005:** Surface reviewer time/tool-call cost + a review-summary command [A]
-[reviewer-cost-summary](proposal-reviewer-cost-summary.md) [ready-to-merge]
-
-Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
-
 ## **#009:** mill-go-base: remove subprocess/psmux dispatch branches [A]
 [mill-go-base-agent-dispatch-only] [active]
 
@@ -39,6 +34,11 @@ Narrowed after verification -- 2 of the original 4 issues in this cluster are al
 [mill-go-skilldoc-accuracy-gaps](proposal-mill-go-skilldoc-accuracy-gaps.md) [done]
 
 A cluster of SKILL.md accuracy gaps, all confirmed still present: the holistic ERROR-only-aggregate halt (step 3.5) and its rate-limit-fallback sibling (3.6) still just say 'halt with BLOCKED: ...' with no mutation-sequence detail, unlike sibling escalation branches; holistic step 7 still calls _status.update_field(status_path, "blocked_reason", ...), which still raises ValueError on a task blocked for the first time (the upserting _status.set_blocked helper exists but step 7 was never switched to call it); '0.5. Baseline pre-flight' still has no extended 600000ms Bash-timeout note, unlike its sibling '0.55. Done-gate baseline pre-flight' immediately above it which carries the note verbatim; and mill-plan/SKILL.md still uses literal plugins/mill/skills/mill-go/SKILL.md / plugins/mill/docs/harness-tool-contracts.md cross-references that don't resolve in a consuming repo.
+
+## **#005:** Surface reviewer time/tool-call cost + a review-summary command
+[reviewer-cost-summary](proposal-reviewer-cost-summary.md) [done]
+
+Reviewer rounds currently return a verdict/findings report with no visibility into cost: wall-clock time, tool-call count, model, or effort. Add that metadata to each round (either baked into the report or printed by the orchestrator right after the round finishes), and add a quick orchestrator command that prints a summary table across all of a task's reviews -- tool-calls, model, effort, time-spent, and top-level verdict per round -- so review cost/outcome is visible at a glance without opening every report.
 
 ## **#006:** mill-go2: fork-based implementer dispatch
 [mill-go2-fork-implementer](proposal-mill-go2-fork-implementer.md) [done]

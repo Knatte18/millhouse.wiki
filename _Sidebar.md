@@ -1,4 +1,3 @@
-- [**#005:** Surface reviewer time/tool-call cost + a review-summary command [A]](proposal-reviewer-cost-summary.md)
 - **#009:** mill-go-base: remove subprocess/psmux dispatch branches [A]
 
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
@@ -6,6 +5,7 @@
 - [**#002:** mill-merge-in --recompute-baseline crashes uncaught on absent status.md](proposal-mill-merge-in-recompute-baseline-crash.md)
 - [**#003:** mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)](proposal-mill-go-quality-gate-gaps.md)
 - [**#004:** mill-go/mill-plan SKILL.md: undocumented mutation sequences, precondition bugs, and non-portable cross-references](proposal-mill-go-skilldoc-accuracy-gaps.md)
+- [**#005:** Surface reviewer time/tool-call cost + a review-summary command](proposal-reviewer-cost-summary.md)
 - [**#006:** mill-go2: fork-based implementer dispatch](proposal-mill-go2-fork-implementer.md)
 - [**#007:** mill-go2: opt-in skill scaffold cloned from mill-go (no fork yet)](proposal-mill-go2-scaffold.md)
 - [**#008:** mill-go2: fork-based fixer (NIT-fix) dispatch](proposal-mill-go2-fork-fixer.md)
