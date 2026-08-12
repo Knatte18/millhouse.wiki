@@ -151,17 +151,6 @@
       "status": "active",
       "title": "millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale"
     },
-    "38": {
-      "body": "- Sources: #840 \u2014 mill-go-base/resume.md: Resume step 1 has no branch for phase=implementation\n- Sources: #837 \u2014 mill-go-base: entry phase-gate approved-{batch} routing wrongly assumes plan exists\n- Sources: #836 \u2014 mill-go-base: --prior-blocking flag documented in SKILL.md is absent from fix CLI\n- Sources: #835 \u2014 mill-go-base: per-batch cleanup block resolves status.md via resolve_hub_path instead of resolve_task_path",
-      "brief": "mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "mill-go-base-skilldoc-and-logic-bugs-2",
-      "status": "active",
-      "title": "mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags"
-    },
     "39": {
       "body": "- Sources: #824 \u2014 mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear\n- Sources: #819 \u2014 mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)\n- Sources: #817 \u2014 mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin\n- Sources: #816 \u2014 mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix",
       "brief": "mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.",
@@ -186,6 +175,17 @@
       "slug": "mill-go-quality-gate-gaps",
       "status": "done",
       "title": "mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)"
+    },
+    "40": {
+      "body": "- Sources: #840 \u2014 mill-go-base/resume.md: Resume step 1 has no branch for phase=implementation\n- Sources: #837 \u2014 mill-go-base: entry phase-gate approved-{batch} routing wrongly assumes plan exists\n- Sources: #836 \u2014 mill-go-base: --prior-blocking flag documented in SKILL.md is absent from fix CLI\n- Sources: #835 \u2014 mill-go-base: per-batch cleanup block resolves status.md via resolve_hub_path instead of resolve_task_path",
+      "brief": "mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 13,
+      "isolated": false,
+      "slug": "mill-go-base-skilldoc-and-logic-bugs-2",
+      "status": "ready-to-merge",
+      "title": "mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
