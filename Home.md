@@ -13,7 +13,7 @@ CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the 
 _plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
 
 ## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags [A]
-[mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
+[mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [active]
 
 mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.
 
