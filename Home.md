@@ -8,7 +8,7 @@
 CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
 
 ## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]
-[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md)
+[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [active]
 
 _plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
 

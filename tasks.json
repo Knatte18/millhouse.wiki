@@ -92,17 +92,6 @@
       "status": "done",
       "title": "mill-go-base: remove subprocess/psmux dispatch branches"
     },
-    "29": {
-      "body": "- Sources: #841 \u2014 _plan_validate context-completeness fires on files a card's Requirements names only to forbid touching\n- Sources: #828 \u2014 _plan_validate: context-completeness exemptions key on prose keywords, still misses common phrasing\n- Sources: #814 \u2014 _plan_validate context-completeness: prohibition-marker list misses \"do not\" variants\n- Sources: #823 \u2014 _plan_validate: verify-full-suite check contradicts mill-plan SKILL.md; PR-time breakage vs. entry gate",
-      "brief": "_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 11,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-gaps",
-      "status": null,
-      "title": "_plan_validate: context-completeness fires on forbidding/explanatory file mentions"
-    },
     "30": {
       "body": "- Sources: #839 \u2014 mill-plan SKILL.md: Entry never binds hub_root, so its own load_config call fails\n- Sources: #832 \u2014 mill-plan: max-rounds block leaves no working re-entry path; --revise implies --recompute-baseline\n- Sources: #831 \u2014 mill-plan: undocumented --agent-output makes the first finalize call fail\n- Sources: #827 \u2014 mill-plan: Step 1.5 fix table is missing rows for verify-full-suite and verify-batch\n- Sources: #826 \u2014 mill-plan: Entry step 2 names no helper that returns hub_root; resolve_hub_path resolves to task, not hub\n- Sources: #821 \u2014 mill-plan: entry-gate wait misses phase discussion-fix-r{N}, halts instead of waiting\n- Sources: #815 \u2014 mill-plan: card 11's ResetHard hardening broke an untouched existing task's finalize step",
       "brief": "mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).",
@@ -172,6 +161,17 @@
       "slug": "claude-plugin-root-env-setup",
       "status": "active",
       "title": "CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool"
+    },
+    "36": {
+      "body": "- Sources: #841 \u2014 _plan_validate context-completeness fires on files a card's Requirements names only to forbid touching\n- Sources: #828 \u2014 _plan_validate: context-completeness exemptions key on prose keywords, still misses common phrasing\n- Sources: #814 \u2014 _plan_validate context-completeness: prohibition-marker list misses \"do not\" variants\n- Sources: #823 \u2014 _plan_validate: verify-full-suite check contradicts mill-plan SKILL.md; PR-time breakage vs. entry gate",
+      "brief": "_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 11,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-gaps",
+      "status": "active",
+      "title": "_plan_validate: context-completeness fires on forbidding/explanatory file mentions"
     },
     "4": {
       "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
