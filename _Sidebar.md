@@ -1,4 +1,5 @@
 - [**#005:** Surface reviewer time/tool-call cost + a review-summary command [A]](proposal-reviewer-cost-summary.md)
+- **#009:** mill-go-base: remove subprocess/psmux dispatch branches [A]
 
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#001:** _review_common/_review_plan: verdict/count consistency and path-suppression gaps](proposal-mill-review-backend-consistency-gaps.md)
