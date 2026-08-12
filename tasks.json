@@ -118,17 +118,6 @@
       "status": null,
       "title": "mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies"
     },
-    "36": {
-      "body": "- Sources: #841 \u2014 _plan_validate context-completeness fires on files a card's Requirements names only to forbid touching\n- Sources: #828 \u2014 _plan_validate: context-completeness exemptions key on prose keywords, still misses common phrasing\n- Sources: #814 \u2014 _plan_validate context-completeness: prohibition-marker list misses \"do not\" variants\n- Sources: #823 \u2014 _plan_validate: verify-full-suite check contradicts mill-plan SKILL.md; PR-time breakage vs. entry gate",
-      "brief": "_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 11,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-gaps",
-      "status": "active",
-      "title": "_plan_validate: context-completeness fires on forbidding/explanatory file mentions"
-    },
     "37": {
       "body": "- Sources: #838 \u2014 millpy-review-plan: --stage finalize rejects --duration-s that mill-plan passes\n- Sources: #830 \u2014 millpy-review-plan: finalize usage error emits verdict ERROR, indistinguishable from success\n- Sources: #829 \u2014 review-plan: rendered Verdict paragraph overstates BLOCKING count after demotion\n- Sources: #822 \u2014 _review_common: rewrite_demoted_findings leaves the review file's Verdict section stale\n- Sources: #820 \u2014 millpy-review-plan: missing --agent-output emits verdict ERROR, indistinguishable from success",
       "brief": "Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.",
@@ -186,6 +175,17 @@
       "slug": "claude-plugin-root-env-setup",
       "status": "done",
       "title": "CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool"
+    },
+    "42": {
+      "body": "- Sources: #841 \u2014 _plan_validate context-completeness fires on files a card's Requirements names only to forbid touching\n- Sources: #828 \u2014 _plan_validate: context-completeness exemptions key on prose keywords, still misses common phrasing\n- Sources: #814 \u2014 _plan_validate context-completeness: prohibition-marker list misses \"do not\" variants\n- Sources: #823 \u2014 _plan_validate: verify-full-suite check contradicts mill-plan SKILL.md; PR-time breakage vs. entry gate",
+      "brief": "_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 11,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-gaps",
+      "status": "ready-to-merge",
+      "title": "_plan_validate: context-completeness fires on forbidding/explanatory file mentions"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",

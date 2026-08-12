@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]
-[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [active]
+[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [ready-to-merge]
 
 _plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
 
