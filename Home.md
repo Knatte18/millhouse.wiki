@@ -2,10 +2,11 @@
 
 # Layer A
 
-## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]
-[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [ready-to-merge]
+## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [A]
+[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md)
+Depends on: #011
 
-_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
+mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
 ## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]
 [review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [active]
@@ -18,12 +19,6 @@ Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan 
 mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
 
 # Layer B
-
-## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [B]
-[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md)
-Depends on: #011
-
-mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
 ## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies [B]
 [misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
@@ -90,6 +85,11 @@ mill-go-base is 1483 lines with extensive documentation and branching for both A
 [claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md) [done]
 
 CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
+
+## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions
+[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [done]
+
+_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
 
 ## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags
 [mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [done]

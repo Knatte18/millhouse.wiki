@@ -1,8 +1,7 @@
-- [**#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]](proposal-plan-validate-context-completeness-gaps.md)
+- [**#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [A]](proposal-mill-plan-skilldoc-and-logic-bugs.md)
 - [**#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]](proposal-review-pipeline-consistency-bugs.md)
 - [**#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]](proposal-mill-merge-and-merge-in-bugs.md)
 
-- [**#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [B]](proposal-mill-plan-skilldoc-and-logic-bugs.md)
 - [**#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies [B]](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
 
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
@@ -16,4 +15,5 @@
 - [**#008:** mill-go2: fork-based fixer (NIT-fix) dispatch](proposal-mill-go2-fork-fixer.md)
 - **#009:** mill-go-base: remove subprocess/psmux dispatch branches
 - [**#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool](proposal-claude-plugin-root-env-setup.md)
+- [**#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions](proposal-plan-validate-context-completeness-gaps.md)
 - [**#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)

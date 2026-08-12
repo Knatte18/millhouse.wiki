@@ -184,7 +184,7 @@
       "id": 11,
       "isolated": false,
       "slug": "plan-validate-context-completeness-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate: context-completeness fires on forbidding/explanatory file mentions"
     },
     "9": {
