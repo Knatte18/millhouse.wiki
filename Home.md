@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool [A]
-[claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md) [ready-to-merge]
-
-CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
-
 ## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]
 [plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [active]
 
@@ -90,6 +85,11 @@ Second of two independent experiments layered on mill-go2-scaffold: swap mill-go
 [mill-go-base-agent-dispatch-only] [done]
 
 mill-go-base is 1483 lines with extensive documentation and branching for both Agent dispatch (used by mill-go and mill-go2) and subprocess/psmux dispatch (dead code). Rip out the entire subprocess/psmux section: remove 'Subprocess/psmux poll-loop max-wait' (lines 395–432), delete all 'If dispatch == subprocess/psmux' branches from each dispatch point, and simplify Agent-mode intro. Goal: reduce from 1483 to ~500–600 lines, eliminate duplication, make Agent dispatch the sole code path.
+
+## **#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool
+[claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md) [done]
+
+CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
 
 ## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags
 [mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [done]

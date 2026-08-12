@@ -184,7 +184,7 @@
       "id": 10,
       "isolated": false,
       "slug": "claude-plugin-root-env-setup",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool"
     },
     "9": {
