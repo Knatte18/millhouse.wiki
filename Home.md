@@ -9,7 +9,7 @@ Depends on: #011
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
 ## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]
-[review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [active]
+[review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [ready-to-merge]
 
 Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.
 
