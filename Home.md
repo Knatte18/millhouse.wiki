@@ -1,12 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#009:** mill-go-base: remove subprocess/psmux dispatch branches [A]
-[mill-go-base-agent-dispatch-only] [ready-to-merge]
-
-mill-go-base is 1483 lines with extensive documentation and branching for both Agent dispatch (used by mill-go and mill-go2) and subprocess/psmux dispatch (dead code). Rip out the entire subprocess/psmux section: remove 'Subprocess/psmux poll-loop max-wait' (lines 395–432), delete all 'If dispatch == subprocess/psmux' branches from each dispatch point, and simplify Agent-mode intro. Goal: reduce from 1483 to ~500–600 lines, eliminate duplication, make Agent dispatch the sole code path.
-
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift
@@ -56,3 +49,8 @@ First step of the mill-go2 experiment (see mill-go2-fork-implementer / mill-go2-
 Depends on: #007
 
 Second of two independent experiments layered on mill-go2-scaffold: swap mill-go2's fixer (NIT-fix) dispatch to Agent(fork), mirroring mill-go2-fork-implementer's pattern for the implementer role. Fixer's normal cheap haiku model tier is lost when forked -- it inherits mill-go2's own driver model instead, which the driver must therefore run on a solid tier. Falls back to mill-go2's existing cold, non-forked fixer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking in both tasks, to preserve its read-only tool grant.
+
+## **#009:** mill-go-base: remove subprocess/psmux dispatch branches
+[mill-go-base-agent-dispatch-only] [done]
+
+mill-go-base is 1483 lines with extensive documentation and branching for both Agent dispatch (used by mill-go and mill-go2) and subprocess/psmux dispatch (dead code). Rip out the entire subprocess/psmux section: remove 'Subprocess/psmux poll-loop max-wait' (lines 395–432), delete all 'If dispatch == subprocess/psmux' branches from each dispatch point, and simplify Agent-mode intro. Goal: reduce from 1483 to ~500–600 lines, eliminate duplication, make Agent dispatch the sole code path.
