@@ -12,11 +12,6 @@ CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the 
 
 _plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
 
-## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags [A]
-[mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [ready-to-merge]
-
-mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.
-
 ## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]
 [review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [active]
 
@@ -95,3 +90,8 @@ Second of two independent experiments layered on mill-go2-scaffold: swap mill-go
 [mill-go-base-agent-dispatch-only] [done]
 
 mill-go-base is 1483 lines with extensive documentation and branching for both Agent dispatch (used by mill-go and mill-go2) and subprocess/psmux dispatch (dead code). Rip out the entire subprocess/psmux section: remove 'Subprocess/psmux poll-loop max-wait' (lines 395–432), delete all 'If dispatch == subprocess/psmux' branches from each dispatch point, and simplify Agent-mode intro. Goal: reduce from 1483 to ~500–600 lines, eliminate duplication, make Agent dispatch the sole code path.
+
+## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags
+[mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [done]
+
+mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.

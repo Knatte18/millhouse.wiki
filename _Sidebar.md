@@ -1,6 +1,5 @@
 - [**#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool [A]](proposal-claude-plugin-root-env-setup.md)
 - [**#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions [A]](proposal-plan-validate-context-completeness-gaps.md)
-- [**#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags [A]](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
 - [**#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale [A]](proposal-review-pipeline-consistency-bugs.md)
 - [**#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]](proposal-mill-merge-and-merge-in-bugs.md)
 
@@ -17,3 +16,4 @@
 - [**#007:** mill-go2: opt-in skill scaffold cloned from mill-go (no fork yet)](proposal-mill-go2-scaffold.md)
 - [**#008:** mill-go2: fork-based fixer (NIT-fix) dispatch](proposal-mill-go2-fork-fixer.md)
 - **#009:** mill-go-base: remove subprocess/psmux dispatch branches
+- [**#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
