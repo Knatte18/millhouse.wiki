@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#009:** mill-go-base: remove subprocess/psmux dispatch branches [A]
-[mill-go-base-agent-dispatch-only] [active]
+[mill-go-base-agent-dispatch-only] [ready-to-merge]
 
 mill-go-base is 1483 lines with extensive documentation and branching for both Agent dispatch (used by mill-go and mill-go2) and subprocess/psmux dispatch (dead code). Rip out the entire subprocess/psmux section: remove 'Subprocess/psmux poll-loop max-wait' (lines 395–432), delete all 'If dispatch == subprocess/psmux' branches from each dispatch point, and simplify Agent-mode intro. Goal: reduce from 1483 to ~500–600 lines, eliminate duplication, make Agent dispatch the sole code path.
 
