@@ -23,7 +23,7 @@ mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, e
 Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.
 
 ## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]
-[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md)
+[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [active]
 
 mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
 

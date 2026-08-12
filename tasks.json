@@ -105,17 +105,6 @@
       "status": null,
       "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
     },
-    "33": {
-      "body": "- Sources: #824 \u2014 mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear\n- Sources: #819 \u2014 mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)\n- Sources: #817 \u2014 mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin\n- Sources: #816 \u2014 mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix",
-      "brief": "mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 15,
-      "isolated": false,
-      "slug": "mill-merge-and-merge-in-bugs",
-      "status": null,
-      "title": "mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution"
-    },
     "34": {
       "body": "- Sources: #834 \u2014 mill-spawn: task worktree missing .millhouse/config.local.yaml bootstrap\n- Sources: #833 \u2014 millpy-review-*: active-slug detection fails in a task worktree with no prior review\n- Sources: #825 \u2014 millpy-implement.py: finalize can false-block on stray post-commit drift in .gitignore\n- Sources: #818 \u2014 _cleanliness.py: revert_out_of_scope_drift/compute_terminal_dirt silently drop diff markers on merge revert\n- Sources: #812 \u2014 discussion-review: false \"no PYTHONPATH= needed for grep-only verify:\" hint in fixture",
       "brief": "Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.",
@@ -172,6 +161,17 @@
       "slug": "mill-go-base-skilldoc-and-logic-bugs-2",
       "status": "active",
       "title": "mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags"
+    },
+    "39": {
+      "body": "- Sources: #824 \u2014 mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear\n- Sources: #819 \u2014 mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)\n- Sources: #817 \u2014 mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin\n- Sources: #816 \u2014 mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix",
+      "brief": "mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 15,
+      "isolated": false,
+      "slug": "mill-merge-and-merge-in-bugs",
+      "status": "active",
+      "title": "mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution"
     },
     "4": {
       "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
