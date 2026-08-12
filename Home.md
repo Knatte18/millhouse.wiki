@@ -12,11 +12,6 @@ CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the 
 
 _plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
 
-## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [A]
-[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md)
-
-mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
-
 ## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags [A]
 [mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
 
@@ -36,6 +31,14 @@ mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-line
 [misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
 
 Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.
+
+# Layer B
+
+## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [B]
+[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md)
+Depends on: #011
+
+mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
 # Done
 
