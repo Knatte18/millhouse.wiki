@@ -92,19 +92,6 @@
       "status": "done",
       "title": "mill-go-base: remove subprocess/psmux dispatch branches"
     },
-    "30": {
-      "body": "- Sources: #839 \u2014 mill-plan SKILL.md: Entry never binds hub_root, so its own load_config call fails\n- Sources: #832 \u2014 mill-plan: max-rounds block leaves no working re-entry path; --revise implies --recompute-baseline\n- Sources: #831 \u2014 mill-plan: undocumented --agent-output makes the first finalize call fail\n- Sources: #827 \u2014 mill-plan: Step 1.5 fix table is missing rows for verify-full-suite and verify-batch\n- Sources: #826 \u2014 mill-plan: Entry step 2 names no helper that returns hub_root; resolve_hub_path resolves to task, not hub\n- Sources: #821 \u2014 mill-plan: entry-gate wait misses phase discussion-fix-r{N}, halts instead of waiting\n- Sources: #815 \u2014 mill-plan: card 11's ResetHard hardening broke an untouched existing task's finalize step",
-      "brief": "mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).",
-      "deferred": false,
-      "depends_on": [
-        "plan-validate-context-completeness-gaps"
-      ],
-      "id": 12,
-      "isolated": false,
-      "slug": "mill-plan-skilldoc-and-logic-bugs",
-      "status": null,
-      "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
-    },
     "34": {
       "body": "- Sources: #834 \u2014 mill-spawn: task worktree missing .millhouse/config.local.yaml bootstrap\n- Sources: #833 \u2014 millpy-review-*: active-slug detection fails in a task worktree with no prior review\n- Sources: #825 \u2014 millpy-implement.py: finalize can false-block on stray post-commit drift in .gitignore\n- Sources: #818 \u2014 _cleanliness.py: revert_out_of_scope_drift/compute_terminal_dirt silently drop diff markers on merge revert\n- Sources: #812 \u2014 discussion-review: false \"no PYTHONPATH= needed for grep-only verify:\" hint in fixture",
       "brief": "Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.",
@@ -186,6 +173,19 @@
       "slug": "mill-merge-and-merge-in-bugs",
       "status": "done",
       "title": "mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution"
+    },
+    "45": {
+      "body": "- Sources: #839 \u2014 mill-plan SKILL.md: Entry never binds hub_root, so its own load_config call fails\n- Sources: #832 \u2014 mill-plan: max-rounds block leaves no working re-entry path; --revise implies --recompute-baseline\n- Sources: #831 \u2014 mill-plan: undocumented --agent-output makes the first finalize call fail\n- Sources: #827 \u2014 mill-plan: Step 1.5 fix table is missing rows for verify-full-suite and verify-batch\n- Sources: #826 \u2014 mill-plan: Entry step 2 names no helper that returns hub_root; resolve_hub_path resolves to task, not hub\n- Sources: #821 \u2014 mill-plan: entry-gate wait misses phase discussion-fix-r{N}, halts instead of waiting\n- Sources: #815 \u2014 mill-plan: card 11's ResetHard hardening broke an untouched existing task's finalize step",
+      "brief": "mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).",
+      "deferred": false,
+      "depends_on": [
+        "plan-validate-context-completeness-gaps"
+      ],
+      "id": 12,
+      "isolated": false,
+      "slug": "mill-plan-skilldoc-and-logic-bugs",
+      "status": "active",
+      "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",

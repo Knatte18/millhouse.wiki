@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [A]
-[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md)
+[mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md) [active]
 Depends on: #011
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
