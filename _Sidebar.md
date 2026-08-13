@@ -1,5 +1,3 @@
-- [**#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps [A]](proposal-mill-plan-skilldoc-and-logic-bugs.md)
-
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#001:** _review_common/_review_plan: verdict/count consistency and path-suppression gaps](proposal-mill-review-backend-consistency-gaps.md)
 - [**#002:** mill-merge-in --recompute-baseline crashes uncaught on absent status.md](proposal-mill-merge-in-recompute-baseline-crash.md)
@@ -12,6 +10,7 @@
 - **#009:** mill-go-base: remove subprocess/psmux dispatch branches
 - [**#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool](proposal-claude-plugin-root-env-setup.md)
 - [**#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions](proposal-plan-validate-context-completeness-gaps.md)
+- [**#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps](proposal-mill-plan-skilldoc-and-logic-bugs.md)
 - [**#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
 - [**#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale](proposal-review-pipeline-consistency-bugs.md)
 - [**#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution](proposal-mill-merge-and-merge-in-bugs.md)
