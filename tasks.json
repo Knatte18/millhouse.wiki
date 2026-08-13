@@ -118,17 +118,6 @@
       "status": null,
       "title": "mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies"
     },
-    "39": {
-      "body": "- Sources: #824 \u2014 mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear\n- Sources: #819 \u2014 mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)\n- Sources: #817 \u2014 mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin\n- Sources: #816 \u2014 mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix",
-      "brief": "mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 15,
-      "isolated": false,
-      "slug": "mill-merge-and-merge-in-bugs",
-      "status": "active",
-      "title": "mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution"
-    },
     "4": {
       "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
       "brief": "Narrowed after verification -- 2 of the original 4 issues in this cluster are already fixed (zero-commit completeness false-positive and stray </content> leakage were both closed directly). Two gaps remain confirmed present: a NIT-only fix pass still has zero visibility into prior-round BLOCKING rationale and is never re-reviewed (mill-go/SKILL.md still says 'Do NOT re-review -- the NIT fix is trusted' at both the batch and holistic NIT-fix steps; the prior-notes digest added since only feeds prior-round NIT findings to the next reviewer, not BLOCKING context to the fixer), so it can still silently reintroduce a just-fixed BLOCKING defect; and batch verify: commands still don't run the project's lint tool by default, and code-review's blocking_classes/RECOGNIZED_CLASSES still has no lint/static-analysis class, so lint findings can still slip past every gate to PR-time.",
@@ -186,6 +175,17 @@
       "slug": "review-pipeline-consistency-bugs",
       "status": "done",
       "title": "millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale"
+    },
+    "44": {
+      "body": "- Sources: #824 \u2014 mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear\n- Sources: #819 \u2014 mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)\n- Sources: #817 \u2014 mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin\n- Sources: #816 \u2014 mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix",
+      "brief": "mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 15,
+      "isolated": false,
+      "slug": "mill-merge-and-merge-in-bugs",
+      "status": "ready-to-merge",
+      "title": "mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",

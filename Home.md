@@ -9,7 +9,7 @@ Depends on: #011
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
 ## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]
-[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [active]
+[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [ready-to-merge]
 
 mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
 
