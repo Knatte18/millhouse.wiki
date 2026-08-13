@@ -92,19 +92,6 @@
       "status": "done",
       "title": "mill-go-base: remove subprocess/psmux dispatch branches"
     },
-    "34": {
-      "body": "- Sources: #834 \u2014 mill-spawn: task worktree missing .millhouse/config.local.yaml bootstrap\n- Sources: #833 \u2014 millpy-review-*: active-slug detection fails in a task worktree with no prior review\n- Sources: #825 \u2014 millpy-implement.py: finalize can false-block on stray post-commit drift in .gitignore\n- Sources: #818 \u2014 _cleanliness.py: revert_out_of_scope_drift/compute_terminal_dirt silently drop diff markers on merge revert\n- Sources: #812 \u2014 discussion-review: false \"no PYTHONPATH= needed for grep-only verify:\" hint in fixture",
-      "brief": "Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.",
-      "deferred": false,
-      "depends_on": [
-        "review-pipeline-consistency-bugs"
-      ],
-      "id": 16,
-      "isolated": false,
-      "slug": "misc-small-bugs-spawn-implement-cleanliness",
-      "status": null,
-      "title": "mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies"
-    },
     "4": {
       "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
       "brief": "Narrowed after verification -- 2 of the original 4 issues in this cluster are already fixed (zero-commit completeness false-positive and stray </content> leakage were both closed directly). Two gaps remain confirmed present: a NIT-only fix pass still has zero visibility into prior-round BLOCKING rationale and is never re-reviewed (mill-go/SKILL.md still says 'Do NOT re-review -- the NIT fix is trusted' at both the batch and holistic NIT-fix steps; the prior-notes digest added since only feeds prior-round NIT findings to the next reviewer, not BLOCKING context to the fixer), so it can still silently reintroduce a just-fixed BLOCKING defect; and batch verify: commands still don't run the project's lint tool by default, and code-review's blocking_classes/RECOGNIZED_CLASSES still has no lint/static-analysis class, so lint findings can still slip past every gate to PR-time.",
@@ -186,6 +173,19 @@
       "slug": "mill-plan-skilldoc-and-logic-bugs",
       "status": "active",
       "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
+    },
+    "46": {
+      "body": "- Sources: #834 \u2014 mill-spawn: task worktree missing .millhouse/config.local.yaml bootstrap\n- Sources: #833 \u2014 millpy-review-*: active-slug detection fails in a task worktree with no prior review\n- Sources: #825 \u2014 millpy-implement.py: finalize can false-block on stray post-commit drift in .gitignore\n- Sources: #818 \u2014 _cleanliness.py: revert_out_of_scope_drift/compute_terminal_dirt silently drop diff markers on merge revert\n- Sources: #812 \u2014 discussion-review: false \"no PYTHONPATH= needed for grep-only verify:\" hint in fixture",
+      "brief": "Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.",
+      "deferred": false,
+      "depends_on": [
+        "review-pipeline-consistency-bugs"
+      ],
+      "id": 16,
+      "isolated": false,
+      "slug": "misc-small-bugs-spawn-implement-cleanliness",
+      "status": "active",
+      "title": "mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
