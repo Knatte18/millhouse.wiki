@@ -184,7 +184,7 @@
       "id": 16,
       "isolated": false,
       "slug": "misc-small-bugs-spawn-implement-cleanliness",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies"
     },
     "9": {
