@@ -184,7 +184,7 @@
       "id": 15,
       "isolated": false,
       "slug": "mill-merge-and-merge-in-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution"
     },
     "9": {

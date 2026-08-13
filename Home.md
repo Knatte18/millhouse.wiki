@@ -8,11 +8,6 @@ Depends on: #011
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
-## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution [A]
-[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [ready-to-merge]
-
-mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
-
 ## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies [A]
 [misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
 Depends on: #014
@@ -93,3 +88,8 @@ mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, e
 [review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [done]
 
 Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.
+
+## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution
+[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [done]
+
+mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
