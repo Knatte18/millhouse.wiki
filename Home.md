@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages [A]
-[mill-go-windows-buildserver-lock-hygiene](proposal-mill-go-windows-buildserver-lock-hygiene.md) [active]
+[mill-go-windows-buildserver-lock-hygiene](proposal-mill-go-windows-buildserver-lock-hygiene.md) [ready-to-merge]
 
 On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.
 
