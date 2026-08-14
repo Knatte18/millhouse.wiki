@@ -198,17 +198,6 @@
       "status": null,
       "title": "mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy"
     },
-    "50": {
-      "body": "- Sources: #854 \u2014 mill-plan: plan-validate self-run cites unbound wiki_root and undefined helper\nRun 'gh issue view #854' for full detail.\n- Sources: #853 \u2014 verify-excludes-edited-tagged-test fix-table remedy is wrong for Go: comma-joined -tags is an AND\nRun 'gh issue view #853' for full detail.\n- Sources: #852 \u2014 mill-plan: max-rounds block leaves phase: blocked with no supported resume path\nRun 'gh issue view #852' for full detail.\n- Sources: #845 \u2014 mill-plan step 6: missing 'Otherwise' runs the autonomous_mode branch into the operator prompt\nRun 'gh issue view #845' for full detail.\n- Sources: #844 \u2014 mill-plan step 6: max-rounds escape prescribes a bare CLI call that bypasses agent-mode dispatch\nRun 'gh issue view #844' for full detail.\n- Sources: #843 \u2014 _plan_validate context-completeness: directory tokens in Requirements: demand a Context: entry\nRun 'gh issue view #843' for full detail.\n",
-      "brief": "Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 19,
-      "isolated": false,
-      "slug": "mill-plan-step6-and-fixtable-bugs",
-      "status": null,
-      "title": "mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies"
-    },
     "51": {
       "body": "- Sources: #856 \u2014 mill-merge Entry Step 4 liveness check has no preflight guard for stale plugin cache\nRun 'gh issue view #856' for full detail.\n- Sources: #850 \u2014 mill-go-base: Entry Step 1 MarkerError halt doesn't distinguish detached-HEAD-with-valid-branch from a truly unspawned worktree\nRun 'gh issue view #850' for full detail.\n- Sources: #847 \u2014 _status.update_field raises ValueError when key not already present in status.md yaml, contradicting mill-go SKILL.md's documented usage\nRun 'gh issue view #847' for full detail.\n- Sources: #842 \u2014 millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch\nRun 'gh issue view #842' for full detail.\n",
       "brief": "Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.",
@@ -241,6 +230,17 @@
       "slug": "mill-go-windows-buildserver-lock-hygiene",
       "status": "active",
       "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
+    },
+    "54": {
+      "body": "- Sources: #854 \u2014 mill-plan: plan-validate self-run cites unbound wiki_root and undefined helper\nRun 'gh issue view #854' for full detail.\n- Sources: #853 \u2014 verify-excludes-edited-tagged-test fix-table remedy is wrong for Go: comma-joined -tags is an AND\nRun 'gh issue view #853' for full detail.\n- Sources: #852 \u2014 mill-plan: max-rounds block leaves phase: blocked with no supported resume path\nRun 'gh issue view #852' for full detail.\n- Sources: #845 \u2014 mill-plan step 6: missing 'Otherwise' runs the autonomous_mode branch into the operator prompt\nRun 'gh issue view #845' for full detail.\n- Sources: #844 \u2014 mill-plan step 6: max-rounds escape prescribes a bare CLI call that bypasses agent-mode dispatch\nRun 'gh issue view #844' for full detail.\n- Sources: #843 \u2014 _plan_validate context-completeness: directory tokens in Requirements: demand a Context: entry\nRun 'gh issue view #843' for full detail.\n",
+      "brief": "Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 19,
+      "isolated": false,
+      "slug": "mill-plan-step6-and-fixtable-bugs",
+      "status": "active",
+      "title": "mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
