@@ -187,6 +187,61 @@
       "status": "done",
       "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
     },
+    "48": {
+      "body": "- Sources: #860 \u2014 millpy-implement.py --stage finalize: verify replay races a lingering testhost.exe file lock on Windows\nRun 'gh issue view #860' for full detail.\n- Sources: #859 \u2014 millpy-implement.py --stage baseline: transient worktree cleanup fails with WinError 145 on Windows\nRun 'gh issue view #859' for full detail.\n- Sources: #848 \u2014 mill-go finalize-stage verify replay doesn't shut down dotnet build-server, causing spurious stuck_type:verify halts on Windows\nRun 'gh issue view #848' for full detail.\n- Sources: #846 \u2014 millpy-implement.py --stage baseline: disposable worktree cleanup fails with WinError 145 (directory not empty), leaving orphaned .scratch/verify-baseline-* dirs\nRun 'gh issue view #846' for full detail.\n",
+      "brief": "On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 17,
+      "isolated": false,
+      "slug": "mill-go-windows-buildserver-lock-hygiene",
+      "status": null,
+      "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
+    },
+    "49": {
+      "body": "- Sources: #857 \u2014 mill-go2: forked implementer produces no work and refuses warm-resume, misidentifying itself as driver\nRun 'gh issue view #857' for full detail.\n- Sources: #855 \u2014 mill-go2: implementer fork echoed launch prompt instead of executing brief (0 tool calls)\nRun 'gh issue view #855' for full detail.\n- Sources: #851 \u2014 mill-go2: skill catalog description undersells scope -- says 'forks the fixer role' but also forks implementer\nRun 'gh issue view #851' for full detail.\n- Sources: #849 \u2014 Mill-go2 orchestrato should load also skills that are used by all forks\nRun 'gh issue view #849' for full detail.\n",
+      "brief": "mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 18,
+      "isolated": false,
+      "slug": "mill-go2-fork-dispatch-reliability",
+      "status": null,
+      "title": "mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy"
+    },
+    "50": {
+      "body": "- Sources: #854 \u2014 mill-plan: plan-validate self-run cites unbound wiki_root and undefined helper\nRun 'gh issue view #854' for full detail.\n- Sources: #853 \u2014 verify-excludes-edited-tagged-test fix-table remedy is wrong for Go: comma-joined -tags is an AND\nRun 'gh issue view #853' for full detail.\n- Sources: #852 \u2014 mill-plan: max-rounds block leaves phase: blocked with no supported resume path\nRun 'gh issue view #852' for full detail.\n- Sources: #845 \u2014 mill-plan step 6: missing 'Otherwise' runs the autonomous_mode branch into the operator prompt\nRun 'gh issue view #845' for full detail.\n- Sources: #844 \u2014 mill-plan step 6: max-rounds escape prescribes a bare CLI call that bypasses agent-mode dispatch\nRun 'gh issue view #844' for full detail.\n- Sources: #843 \u2014 _plan_validate context-completeness: directory tokens in Requirements: demand a Context: entry\nRun 'gh issue view #843' for full detail.\n",
+      "brief": "Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 19,
+      "isolated": false,
+      "slug": "mill-plan-step6-and-fixtable-bugs",
+      "status": null,
+      "title": "mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies"
+    },
+    "51": {
+      "body": "- Sources: #856 \u2014 mill-merge Entry Step 4 liveness check has no preflight guard for stale plugin cache\nRun 'gh issue view #856' for full detail.\n- Sources: #850 \u2014 mill-go-base: Entry Step 1 MarkerError halt doesn't distinguish detached-HEAD-with-valid-branch from a truly unspawned worktree\nRun 'gh issue view #850' for full detail.\n- Sources: #847 \u2014 _status.update_field raises ValueError when key not already present in status.md yaml, contradicting mill-go SKILL.md's documented usage\nRun 'gh issue view #847' for full detail.\n- Sources: #842 \u2014 millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch\nRun 'gh issue view #842' for full detail.\n",
+      "brief": "Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 20,
+      "isolated": false,
+      "slug": "mill-go-base-documented-behavior-gaps",
+      "status": null,
+      "title": "mill-go-base/mill-merge: documented step behavior diverges from underlying script capability"
+    },
+    "52": {
+      "body": "- Sources: #858 \u2014 csharp-comments: explicitly prohibit measured-result/design-rationale narrative in XML doc comments\nRun 'gh issue view #858' for full detail.\n",
+      "brief": "csharp-comments' current wording only implies a closed set of allowed XML-doc content, which has let doc comments balloon to 40-55+ lines of debugging/measurement trails. Broadened substantially per operator feedback during triage discussion, informed by a direct comparison of all three current per-language skills (golang-comments, csharp-comments, python-comments): (1) extract the shared, near-identical content already duplicated verbatim across all three (semantic line-wrap style, never comment out code, no edit-history comments) into a new language-agnostic code-comments skill, mirroring how code-quality already covers all languages -- each per-language skill is kept, not removed, but slimmed to only its genuinely language-specific syntax/conventions, and must open with an explicit 'Load the code-comments skill first' instruction (precedent: mill-plan/SKILL.md's 'Load the mill:conversation skill... unconditionally, immediately'); (2) add the purpose-not-mechanism principle -- a doc comment must convey what+why understandable from signature+doc alone and must never describe HOW it works internally, with the corollary that implementation needing many detailed comments to explain is a refactoring signal, not a comments need -- plus a general length ceiling and the existing measured-deltas/rejected-alternatives/incident-narrative prohibition, all language-wide; (3) add a mandatory file/module header requirement (what the file contains and why, so a reader can tell 'right file?' from the header alone) -- Go already has this, Python has it in form but its content must be corrected since it currently mandates step-by-step HOW narration in violation of (2), and C# currently has no file-level requirement at all and needs one added. The existing build/comments/testing three-way split per language is correct as-is and out of scope: each triggers at a genuinely different workflow moment.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 21,
+      "isolated": false,
+      "slug": "code-comments-skill-extraction",
+      "status": null,
+      "title": "Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative"
+    },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
       "brief": "Continuing the false-positive theme from mill-plan-validate-false-positives and -heuristic-gaps-2: context-completeness misreads prose citations (README/CLAUDE.md named as write targets, not read deps) with no exemption for that case; a Moves: source path referenced by a later card still has no exemption (run() computes moves_sources via compute_moves_union but never passes it into the check); the error message still says unqualified 'Moves:' even though the docstring/fix-table were already corrected to 'Moves:-source'; the _PROHIBITION_MARKERS exemption added since is narrow substring matching ('forbid', 'never touch', etc.) and still misses 'do not change X'/'must not modify X' phrasing; and run()'s module docstring is still out of sync with its real signature (missing max_cards_per_batch/max_batch_context_tokens/parent_branch).",
