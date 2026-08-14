@@ -187,17 +187,6 @@
       "status": "done",
       "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
     },
-    "48": {
-      "body": "- Sources: #860 \u2014 millpy-implement.py --stage finalize: verify replay races a lingering testhost.exe file lock on Windows\nRun 'gh issue view #860' for full detail.\n- Sources: #859 \u2014 millpy-implement.py --stage baseline: transient worktree cleanup fails with WinError 145 on Windows\nRun 'gh issue view #859' for full detail.\n- Sources: #848 \u2014 mill-go finalize-stage verify replay doesn't shut down dotnet build-server, causing spurious stuck_type:verify halts on Windows\nRun 'gh issue view #848' for full detail.\n- Sources: #846 \u2014 millpy-implement.py --stage baseline: disposable worktree cleanup fails with WinError 145 (directory not empty), leaving orphaned .scratch/verify-baseline-* dirs\nRun 'gh issue view #846' for full detail.\n",
-      "brief": "On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 17,
-      "isolated": false,
-      "slug": "mill-go-windows-buildserver-lock-hygiene",
-      "status": null,
-      "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
-    },
     "49": {
       "body": "- Sources: #857 \u2014 mill-go2: forked implementer produces no work and refuses warm-resume, misidentifying itself as driver\nRun 'gh issue view #857' for full detail.\n- Sources: #855 \u2014 mill-go2: implementer fork echoed launch prompt instead of executing brief (0 tool calls)\nRun 'gh issue view #855' for full detail.\n- Sources: #851 \u2014 mill-go2: skill catalog description undersells scope -- says 'forks the fixer role' but also forks implementer\nRun 'gh issue view #851' for full detail.\n- Sources: #849 \u2014 Mill-go2 orchestrato should load also skills that are used by all forks\nRun 'gh issue view #849' for full detail.\n",
       "brief": "mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.",
@@ -241,6 +230,17 @@
       "slug": "code-comments-skill-extraction",
       "status": "active",
       "title": "Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative"
+    },
+    "53": {
+      "body": "- Sources: #860 \u2014 millpy-implement.py --stage finalize: verify replay races a lingering testhost.exe file lock on Windows\nRun 'gh issue view #860' for full detail.\n- Sources: #859 \u2014 millpy-implement.py --stage baseline: transient worktree cleanup fails with WinError 145 on Windows\nRun 'gh issue view #859' for full detail.\n- Sources: #848 \u2014 mill-go finalize-stage verify replay doesn't shut down dotnet build-server, causing spurious stuck_type:verify halts on Windows\nRun 'gh issue view #848' for full detail.\n- Sources: #846 \u2014 millpy-implement.py --stage baseline: disposable worktree cleanup fails with WinError 145 (directory not empty), leaving orphaned .scratch/verify-baseline-* dirs\nRun 'gh issue view #846' for full detail.\n",
+      "brief": "On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 17,
+      "isolated": false,
+      "slug": "mill-go-windows-buildserver-lock-hygiene",
+      "status": "active",
+      "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
