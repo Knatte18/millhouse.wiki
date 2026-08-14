@@ -239,7 +239,7 @@
       "id": 21,
       "isolated": false,
       "slug": "code-comments-skill-extraction",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative"
     },
     "9": {
