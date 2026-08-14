@@ -13,7 +13,7 @@ On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable
 mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
 
 ## **#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies [A]
-[mill-plan-step6-and-fixtable-bugs](proposal-mill-plan-step6-and-fixtable-bugs.md) [active]
+[mill-plan-step6-and-fixtable-bugs](proposal-mill-plan-step6-and-fixtable-bugs.md) [ready-to-merge]
 
 Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).
 
