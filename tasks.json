@@ -328,7 +328,7 @@
       "id": 22,
       "isolated": false,
       "slug": "mill-go-windows-baseline-teardown-winerror145",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
     },
     "9": {

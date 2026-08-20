@@ -1,11 +1,9 @@
+- [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]](proposal-mill-go-base-documented-behavior-gaps.md)
-- [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts [A]](proposal-mill-go-windows-baseline-teardown-winerror145.md)
+- [**#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [A]](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
 - [**#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict [A]](proposal-millpy-review-plan-verdict-envelope-bugs.md)
 - [**#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs [A]](proposal-mill-plan-review-round-and-gate-bugs.md)
 - [**#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs [A]](proposal-mill-merge-nested-layout-and-lock-bugs.md)
-
-- [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [B]](proposal-mill-go2-fork-dispatch-reliability.md)
-- [**#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [B]](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
 
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#001:** _review_common/_review_plan: verdict/count consistency and path-suppression gaps](proposal-mill-review-backend-consistency-gaps.md)
@@ -27,5 +25,6 @@
 - [**#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages](proposal-mill-go-windows-buildserver-lock-hygiene.md)
 - [**#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies](proposal-mill-plan-step6-and-fixtable-bugs.md)
 - [**#021:** Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative](proposal-code-comments-skill-extraction.md)
+- [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts](proposal-mill-go-windows-baseline-teardown-winerror145.md)
 - [**#025:** mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature](proposal-mill-plan-entry-config-load-args-swapped.md)
 - [**#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented](proposal-git-pr-graphql-5xx-fallback.md)
