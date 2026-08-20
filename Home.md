@@ -17,11 +17,6 @@ Several SKILL.md-documented actions don't match what the underlying code actuall
 
 A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 "directory not empty", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).
 
-## **#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [A]
-[mill-go-finalize-and-baseline-stage-bugs](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
-
---stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.
-
 ## **#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict [A]
 [millpy-review-plan-verdict-envelope-bugs](proposal-millpy-review-plan-verdict-envelope-bugs.md)
 
@@ -46,6 +41,14 @@ mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non
 [git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md)
 
 When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.
+
+# Layer B
+
+## **#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [B]
+[mill-go-finalize-and-baseline-stage-bugs](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
+Depends on: #022
+
+--stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.
 
 # Done
 

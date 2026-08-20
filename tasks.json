@@ -257,7 +257,9 @@
       "body": "- Sources: #897 \u2014 millpy-implement.py --stage baseline: per-batch baseline computation exceeds documented 10-min Bash timeout\nRun 'gh issue view #897' for full detail.\n- Sources: #894 \u2014 --stage baseline pays a cold full .NET build in its throwaway checkout, and never builds once up front\nRun 'gh issue view #894' for full detail.\n- Sources: #875 \u2014 mill-go SKILL.md: --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout\nRun 'gh issue view #875' for full detail.\n- Sources: #885 \u2014 mill-go finalize dirty-tree check: false-positive stuck_type:logic when a blocked batch is resumed at the same round number\nRun 'gh issue view #885' for full detail.\n",
       "brief": "--stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.",
       "deferred": false,
-      "depends_on": [],
+      "depends_on": [
+        "mill-go-windows-baseline-teardown-winerror145"
+      ],
       "id": 23,
       "isolated": false,
       "slug": "mill-go-finalize-and-baseline-stage-bugs",
