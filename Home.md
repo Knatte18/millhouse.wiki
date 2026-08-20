@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]
-[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md)
-
-mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
-
 ## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]
 [mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md)
 
@@ -43,6 +38,12 @@ mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non
 When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.
 
 # Layer B
+
+## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [B]
+[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md)
+Depends on: #022
+
+mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
 
 ## **#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [B]
 [mill-go-finalize-and-baseline-stage-bugs](proposal-mill-go-finalize-and-baseline-stage-bugs.md)

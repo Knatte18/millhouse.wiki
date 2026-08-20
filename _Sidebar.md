@@ -1,4 +1,3 @@
-- [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]](proposal-mill-go-base-documented-behavior-gaps.md)
 - [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts [A]](proposal-mill-go-windows-baseline-teardown-winerror145.md)
 - [**#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict [A]](proposal-millpy-review-plan-verdict-envelope-bugs.md)
@@ -7,6 +6,7 @@
 - [**#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs [A]](proposal-mill-merge-nested-layout-and-lock-bugs.md)
 - [**#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented [A]](proposal-git-pr-graphql-5xx-fallback.md)
 
+- [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [B]](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [B]](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
 
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
