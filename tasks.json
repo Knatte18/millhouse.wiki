@@ -309,17 +309,6 @@
       "status": "active",
       "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
     },
-    "67": {
-      "body": "- Sources: #882 \u2014 mill-plan: Entry step 2 calls _config.load_config with hub_root/worktree_root swapped\nRun 'gh issue view #882' for full detail.\n- Sources: #871 \u2014 mill-plan: Entry step 2 call and the adjacent _config.load_config signature line disagree on argument order\nRun 'gh issue view #871' for full detail.\n- Sources: #866 \u2014 mill-plan: Entry step 2 calls _config.load_config with swapped/wrong args vs its signature\nRun 'gh issue view #866' for full detail.\n",
-      "brief": "Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 25,
-      "isolated": false,
-      "slug": "mill-plan-entry-config-load-args-swapped",
-      "status": "active",
-      "title": "mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature"
-    },
     "68": {
       "body": "- Sources: #872 \u2014 git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented\nRun 'gh issue view #872' for full detail.\n",
       "brief": "When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.",
@@ -330,6 +319,17 @@
       "slug": "git-pr-graphql-5xx-fallback",
       "status": "active",
       "title": "git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented"
+    },
+    "69": {
+      "body": "- Sources: #882 \u2014 mill-plan: Entry step 2 calls _config.load_config with hub_root/worktree_root swapped\nRun 'gh issue view #882' for full detail.\n- Sources: #871 \u2014 mill-plan: Entry step 2 call and the adjacent _config.load_config signature line disagree on argument order\nRun 'gh issue view #871' for full detail.\n- Sources: #866 \u2014 mill-plan: Entry step 2 calls _config.load_config with swapped/wrong args vs its signature\nRun 'gh issue view #866' for full detail.\n",
+      "brief": "Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 25,
+      "isolated": false,
+      "slug": "mill-plan-entry-config-load-args-swapped",
+      "status": "ready-to-merge",
+      "title": "mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
