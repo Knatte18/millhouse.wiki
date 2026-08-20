@@ -272,7 +272,9 @@
       "body": "- Sources: #891 \u2014 millpy-review-plan finalize: reviewer's REQUEST_CHANGES verdict silently rewritten to APPROVE in the emitted envelope\nRun 'gh issue view #891' for full detail.\n- Sources: #876 \u2014 millpy-review-plan: finalized review file keeps verdict REQUEST_CHANGES while envelope reports APPROVE\nRun 'gh issue view #876' for full detail.\n- Sources: #865 \u2014 millpy-review-plan: finalize envelope verdict contradicts the review file's own written verdict\nRun 'gh issue view #865' for full detail.\n- Sources: #864 \u2014 millpy-review-plan: usage error on --stage finalize emits verdict:ERROR envelope, consuming a non-reviewable round\nRun 'gh issue view #864' for full detail.\n- Sources: #867 \u2014 millpy-review-plan finalize: reviewer_model records the config alias, not the dispatched tier\nRun 'gh issue view #867' for full detail.\n",
       "brief": "Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict is silently rewritten to APPROVE in the emitted finalize envelope (or the reverse -- file says one thing, envelope says another). Also: a --stage finalize usage error emits a verdict:ERROR envelope that consumes a real review round, and reviewer_model records the config alias instead of the actually-dispatched tier.",
       "deferred": false,
-      "depends_on": [],
+      "depends_on": [
+        "mill-plan-entry-config-load-args-swapped"
+      ],
       "id": 24,
       "isolated": false,
       "slug": "millpy-review-plan-verdict-envelope-bugs",
