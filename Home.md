@@ -17,11 +17,6 @@ A recurring wave of near-duplicate reports: on Windows, the disposable verify-ba
 
 Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.
 
-## **#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs [A]
-[mill-merge-nested-layout-and-lock-bugs](proposal-mill-merge-nested-layout-and-lock-bugs.md)
-
-mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non-fast-forward push rejection; a stale merge.lock can be left on the parent worktree after an apparently-successful merge; Step 5's non-branch-protection push-failure rollback resets the parent to an unrelated child-branch checkpoint SHA; _parent_branch.check_liveness reports a false "dead parent" for a local-only parent branch; and in nested-hub layouts, git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others, merge-in's verify-replay cwd=None default resolves to hub_root when it needs git_root, and codeguide/resolve.py returns found:false at git root, breaking merge-in step 5.
-
 ## **#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented [A]
 [git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md)
 
@@ -52,6 +47,12 @@ Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict 
 Depends on: #025
 
 A broad cluster of mill-plan correctness bugs around the review-round machinery: skip_checks not threaded from Phase Plan into Phase Plan Review; status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds; entry-gate wait halts permanently on a transient upstream blocked; _plan_dag.validate's signature is undocumented causing TypeErrors; agent-mode review dispatch has no recovery clause when a reviewer stops without writing its output file; _plan_validate misses a cross-batch Creates:-without-depends-on case and has no unbounded-verify guard for non-Python projects; convergence gate + blocking_classes ceiling can deadlock and burn every remaining round; a batch card requirement conflicts with the no-amend git-safety rule; no way to declare a Context: read of a gitignored runtime artefact; the "Done-gate reminder" guidance ignores pre-existing lint/test failures; and out-of-worktree-target has no sanctioned skip for authorized two-repo tasks.
+
+## **#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs [B]
+[mill-merge-nested-layout-and-lock-bugs](proposal-mill-merge-nested-layout-and-lock-bugs.md)
+Depends on: #025
+
+mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non-fast-forward push rejection; a stale merge.lock can be left on the parent worktree after an apparently-successful merge; Step 5's non-branch-protection push-failure rollback resets the parent to an unrelated child-branch checkpoint SHA; _parent_branch.check_liveness reports a false "dead parent" for a local-only parent branch; and in nested-hub layouts, git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others, merge-in's verify-replay cwd=None default resolves to hub_root when it needs git_root, and codeguide/resolve.py returns found:false at git root, breaking merge-in step 5.
 
 # Done
 
