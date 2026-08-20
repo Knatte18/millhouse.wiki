@@ -298,17 +298,6 @@
       "status": null,
       "title": "mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs"
     },
-    "66": {
-      "body": "- Sources: #898 \u2014 millpy-implement.py --stage baseline: Windows worktree teardown fails and leaves stray verify-baseline artifacts blocking later benchmark runs\nRun 'gh issue view #898' for full detail.\n- Sources: #892 \u2014 millpy-implement --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145)\nRun 'gh issue view #892' for full detail.\n- Sources: #889 \u2014 millpy-implement --stage baseline: verify-baseline worktree teardown fails on Windows (long paths / vanished junction entries)\nRun 'gh issue view #889' for full detail.\n- Sources: #884 \u2014 millpy-implement --stage baseline: transient verify worktree teardown fails on Windows (long path), leaves orphaned .scratch dirs\nRun 'gh issue view #884' for full detail.\n- Sources: #883 \u2014 millpy-implement baseline teardown: WinError 145 leaves orphaned locked .scratch verify-baseline worktree on Windows\nRun 'gh issue view #883' for full detail.\n- Sources: #878 \u2014 merge-in: --recompute-baseline fails on Windows removing temp worktree with build artefacts\nRun 'gh issue view #878' for full detail.\n- Sources: #874 \u2014 millpy-implement.py --stage baseline: temp verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned registered worktree\nRun 'gh issue view #874' for full detail.\n- Sources: #870 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails with WinError 145 (dir not empty)\nRun 'gh issue view #870' for full detail.\n",
-      "brief": "A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 \"directory not empty\", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 22,
-      "isolated": false,
-      "slug": "mill-go-windows-baseline-teardown-winerror145",
-      "status": "active",
-      "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
-    },
     "70": {
       "body": "- Sources: #872 \u2014 git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented\nRun 'gh issue view #872' for full detail.\n",
       "brief": "When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.",
@@ -330,6 +319,17 @@
       "slug": "mill-plan-entry-config-load-args-swapped",
       "status": "done",
       "title": "mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature"
+    },
+    "72": {
+      "body": "- Sources: #898 \u2014 millpy-implement.py --stage baseline: Windows worktree teardown fails and leaves stray verify-baseline artifacts blocking later benchmark runs\nRun 'gh issue view #898' for full detail.\n- Sources: #892 \u2014 millpy-implement --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145)\nRun 'gh issue view #892' for full detail.\n- Sources: #889 \u2014 millpy-implement --stage baseline: verify-baseline worktree teardown fails on Windows (long paths / vanished junction entries)\nRun 'gh issue view #889' for full detail.\n- Sources: #884 \u2014 millpy-implement --stage baseline: transient verify worktree teardown fails on Windows (long path), leaves orphaned .scratch dirs\nRun 'gh issue view #884' for full detail.\n- Sources: #883 \u2014 millpy-implement baseline teardown: WinError 145 leaves orphaned locked .scratch verify-baseline worktree on Windows\nRun 'gh issue view #883' for full detail.\n- Sources: #878 \u2014 merge-in: --recompute-baseline fails on Windows removing temp worktree with build artefacts\nRun 'gh issue view #878' for full detail.\n- Sources: #874 \u2014 millpy-implement.py --stage baseline: temp verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned registered worktree\nRun 'gh issue view #874' for full detail.\n- Sources: #870 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails with WinError 145 (dir not empty)\nRun 'gh issue view #870' for full detail.\n",
+      "brief": "A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 \"directory not empty\", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 22,
+      "isolated": false,
+      "slug": "mill-go-windows-baseline-teardown-winerror145",
+      "status": "ready-to-merge",
+      "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
