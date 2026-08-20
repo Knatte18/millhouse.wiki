@@ -22,11 +22,6 @@ Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict 
 
 Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.
 
-## **#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs [A]
-[mill-plan-review-round-and-gate-bugs](proposal-mill-plan-review-round-and-gate-bugs.md)
-
-A broad cluster of mill-plan correctness bugs around the review-round machinery: skip_checks not threaded from Phase Plan into Phase Plan Review; status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds; entry-gate wait halts permanently on a transient upstream blocked; _plan_dag.validate's signature is undocumented causing TypeErrors; agent-mode review dispatch has no recovery clause when a reviewer stops without writing its output file; _plan_validate misses a cross-batch Creates:-without-depends-on case and has no unbounded-verify guard for non-Python projects; convergence gate + blocking_classes ceiling can deadlock and burn every remaining round; a batch card requirement conflicts with the no-amend git-safety rule; no way to declare a Context: read of a gitignored runtime artefact; the "Done-gate reminder" guidance ignores pre-existing lint/test failures; and out-of-worktree-target has no sanctioned skip for authorized two-repo tasks.
-
 ## **#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs [A]
 [mill-merge-nested-layout-and-lock-bugs](proposal-mill-merge-nested-layout-and-lock-bugs.md)
 
@@ -50,6 +45,12 @@ mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability 
 Depends on: #022
 
 --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.
+
+## **#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs [B]
+[mill-plan-review-round-and-gate-bugs](proposal-mill-plan-review-round-and-gate-bugs.md)
+Depends on: #025
+
+A broad cluster of mill-plan correctness bugs around the review-round machinery: skip_checks not threaded from Phase Plan into Phase Plan Review; status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds; entry-gate wait halts permanently on a transient upstream blocked; _plan_dag.validate's signature is undocumented causing TypeErrors; agent-mode review dispatch has no recovery clause when a reviewer stops without writing its output file; _plan_validate misses a cross-batch Creates:-without-depends-on case and has no unbounded-verify guard for non-Python projects; convergence gate + blocking_classes ceiling can deadlock and burn every remaining round; a batch card requirement conflicts with the no-amend git-safety rule; no way to declare a Context: read of a gitignored runtime artefact; the "Done-gate reminder" guidance ignores pre-existing lint/test failures; and out-of-worktree-target has no sanctioned skip for authorized two-repo tasks.
 
 # Done
 
