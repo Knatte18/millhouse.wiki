@@ -6,3 +6,5 @@ Run 'gh issue view #850' for full detail.
 Run 'gh issue view #847' for full detail.
 - Sources: #842 — millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch
 Run 'gh issue view #842' for full detail.
+- Sources: #873 — mill-go-base: entry-gate wait doesn't cover mill-start's discussion-fix-rN/discussion-gap-fix-rN phases
+Run 'gh issue view #873' for full detail.
