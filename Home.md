@@ -13,7 +13,7 @@ A recurring wave of near-duplicate reports: on Windows, the disposable verify-ba
 Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.
 
 ## **#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented [A]
-[git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md)
+[git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md) [active]
 
 When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.
 
