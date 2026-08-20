@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts [A]
-[mill-go-windows-baseline-teardown-winerror145](proposal-mill-go-windows-baseline-teardown-winerror145.md)
+[mill-go-windows-baseline-teardown-winerror145](proposal-mill-go-windows-baseline-teardown-winerror145.md) [active]
 
 A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 "directory not empty", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).
 
