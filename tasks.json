@@ -209,17 +209,6 @@
       "status": null,
       "title": "mill-go-base/mill-merge: documented step behavior diverges from underlying script capability"
     },
-    "55": {
-      "body": "- Sources: #860 \u2014 millpy-implement.py --stage finalize: verify replay races a lingering testhost.exe file lock on Windows\nRun 'gh issue view #860' for full detail.\n- Sources: #859 \u2014 millpy-implement.py --stage baseline: transient worktree cleanup fails with WinError 145 on Windows\nRun 'gh issue view #859' for full detail.\n- Sources: #848 \u2014 mill-go finalize-stage verify replay doesn't shut down dotnet build-server, causing spurious stuck_type:verify halts on Windows\nRun 'gh issue view #848' for full detail.\n- Sources: #846 \u2014 millpy-implement.py --stage baseline: disposable worktree cleanup fails with WinError 145 (directory not empty), leaving orphaned .scratch/verify-baseline-* dirs\nRun 'gh issue view #846' for full detail.\n",
-      "brief": "On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 17,
-      "isolated": false,
-      "slug": "mill-go-windows-buildserver-lock-hygiene",
-      "status": "ready-to-merge",
-      "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
-    },
     "56": {
       "body": "- Sources: #854 \u2014 mill-plan: plan-validate self-run cites unbound wiki_root and undefined helper\nRun 'gh issue view #854' for full detail.\n- Sources: #853 \u2014 verify-excludes-edited-tagged-test fix-table remedy is wrong for Go: comma-joined -tags is an AND\nRun 'gh issue view #853' for full detail.\n- Sources: #852 \u2014 mill-plan: max-rounds block leaves phase: blocked with no supported resume path\nRun 'gh issue view #852' for full detail.\n- Sources: #845 \u2014 mill-plan step 6: missing 'Otherwise' runs the autonomous_mode branch into the operator prompt\nRun 'gh issue view #845' for full detail.\n- Sources: #844 \u2014 mill-plan step 6: max-rounds escape prescribes a bare CLI call that bypasses agent-mode dispatch\nRun 'gh issue view #844' for full detail.\n- Sources: #843 \u2014 _plan_validate context-completeness: directory tokens in Requirements: demand a Context: entry\nRun 'gh issue view #843' for full detail.\n",
       "brief": "Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).",
@@ -241,6 +230,17 @@
       "slug": "code-comments-skill-extraction",
       "status": "done",
       "title": "Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative"
+    },
+    "58": {
+      "body": "- Sources: #860 \u2014 millpy-implement.py --stage finalize: verify replay races a lingering testhost.exe file lock on Windows\nRun 'gh issue view #860' for full detail.\n- Sources: #859 \u2014 millpy-implement.py --stage baseline: transient worktree cleanup fails with WinError 145 on Windows\nRun 'gh issue view #859' for full detail.\n- Sources: #848 \u2014 mill-go finalize-stage verify replay doesn't shut down dotnet build-server, causing spurious stuck_type:verify halts on Windows\nRun 'gh issue view #848' for full detail.\n- Sources: #846 \u2014 millpy-implement.py --stage baseline: disposable worktree cleanup fails with WinError 145 (directory not empty), leaving orphaned .scratch/verify-baseline-* dirs\nRun 'gh issue view #846' for full detail.\n",
+      "brief": "On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 17,
+      "isolated": false,
+      "slug": "mill-go-windows-buildserver-lock-hygiene",
+      "status": "done",
+      "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",

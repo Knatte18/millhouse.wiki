@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages [A]
-[mill-go-windows-buildserver-lock-hygiene](proposal-mill-go-windows-buildserver-lock-hygiene.md) [ready-to-merge]
-
-On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.
-
 ## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]
 [mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md)
 
@@ -108,6 +103,11 @@ mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-line
 Depends on: #014
 
 Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.
+
+## **#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages
+[mill-go-windows-buildserver-lock-hygiene](proposal-mill-go-windows-buildserver-lock-hygiene.md) [done]
+
+On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.
 
 ## **#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies
 [mill-plan-step6-and-fixtable-bugs](proposal-mill-plan-step6-and-fixtable-bugs.md) [done]
