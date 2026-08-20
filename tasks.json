@@ -272,17 +272,6 @@
       "status": null,
       "title": "millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict"
     },
-    "62": {
-      "body": "- Sources: #882 \u2014 mill-plan: Entry step 2 calls _config.load_config with hub_root/worktree_root swapped\nRun 'gh issue view #882' for full detail.\n- Sources: #871 \u2014 mill-plan: Entry step 2 call and the adjacent _config.load_config signature line disagree on argument order\nRun 'gh issue view #871' for full detail.\n- Sources: #866 \u2014 mill-plan: Entry step 2 calls _config.load_config with swapped/wrong args vs its signature\nRun 'gh issue view #866' for full detail.\n",
-      "brief": "Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 25,
-      "isolated": false,
-      "slug": "mill-plan-entry-config-load-args-swapped",
-      "status": null,
-      "title": "mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature"
-    },
     "63": {
       "body": "- Sources: #902 \u2014 mill-plan: Phase Plan skip_checks are not threaded into Phase Plan Review, so the plan commit lands then the CLI gate fails\nRun 'gh issue view #902' for full detail.\n- Sources: #896 \u2014 mill-plan: status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds\nRun 'gh issue view #896' for full detail.\n- Sources: #895 \u2014 mill-plan: entry-gate wait halts permanently on a transient upstream blocked\nRun 'gh issue view #895' for full detail.\n- Sources: #890 \u2014 mill-plan: _plan_dag.validate signature undocumented in SKILL, first call TypeErrors\nRun 'gh issue view #890' for full detail.\n- Sources: #888 \u2014 mill-plan: Agent-mode review dispatch has no recovery clause for a reviewer that stops without writing its output file\nRun 'gh issue view #888' for full detail.\n- Sources: #887 \u2014 _plan_validate: cross-batch Creates: dependency with no depends-on edge passes every check\nRun 'gh issue view #887' for full detail.\n- Sources: #886 \u2014 mill-plan: convergence gate and blocking_classes ceiling can deadlock, burning every remaining review round\nRun 'gh issue view #886' for full detail.\n- Sources: #881 \u2014 _plan_validate: no unbounded-verify guard for non-Python projects (verify-full-suite is run-all.py-specific)\nRun 'gh issue view #881' for full detail.\n- Sources: #877 \u2014 mill-plan: batch card required same-commit landing, conflicting with no-amend git-safety rule\nRun 'gh issue view #877' for full detail.\n- Sources: #868 \u2014 _plan_validate: no way to declare a Context: read of a gitignored runtime artefact\nRun 'gh issue view #868' for full detail.\n- Sources: #861 \u2014 mill-plan: \"Done-gate reminder\" guidance ignores pre-existing lint/test failures\nRun 'gh issue view #861' for full detail.\n- Sources: #901 \u2014 mill-plan: out-of-worktree-target has no sanctioned skip for authorized two-repo tasks\nRun 'gh issue view #901' for full detail.\n",
       "brief": "A broad cluster of mill-plan correctness bugs around the review-round machinery: skip_checks not threaded from Phase Plan into Phase Plan Review; status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds; entry-gate wait halts permanently on a transient upstream blocked; _plan_dag.validate's signature is undocumented causing TypeErrors; agent-mode review dispatch has no recovery clause when a reviewer stops without writing its output file; _plan_validate misses a cross-batch Creates:-without-depends-on case and has no unbounded-verify guard for non-Python projects; convergence gate + blocking_classes ceiling can deadlock and burn every remaining round; a batch card requirement conflicts with the no-amend git-safety rule; no way to declare a Context: read of a gitignored runtime artefact; the \"Done-gate reminder\" guidance ignores pre-existing lint/test failures; and out-of-worktree-target has no sanctioned skip for authorized two-repo tasks.",
@@ -330,6 +319,17 @@
       "slug": "mill-go-windows-baseline-teardown-winerror145",
       "status": "active",
       "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
+    },
+    "67": {
+      "body": "- Sources: #882 \u2014 mill-plan: Entry step 2 calls _config.load_config with hub_root/worktree_root swapped\nRun 'gh issue view #882' for full detail.\n- Sources: #871 \u2014 mill-plan: Entry step 2 call and the adjacent _config.load_config signature line disagree on argument order\nRun 'gh issue view #871' for full detail.\n- Sources: #866 \u2014 mill-plan: Entry step 2 calls _config.load_config with swapped/wrong args vs its signature\nRun 'gh issue view #866' for full detail.\n",
+      "brief": "Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 25,
+      "isolated": false,
+      "slug": "mill-plan-entry-config-load-args-swapped",
+      "status": "active",
+      "title": "mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",

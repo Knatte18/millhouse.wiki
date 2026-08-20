@@ -8,7 +8,7 @@
 A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 "directory not empty", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).
 
 ## **#025:** mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature [A]
-[mill-plan-entry-config-load-args-swapped](proposal-mill-plan-entry-config-load-args-swapped.md)
+[mill-plan-entry-config-load-args-swapped](proposal-mill-plan-entry-config-load-args-swapped.md) [active]
 
 Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.
 
