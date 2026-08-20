@@ -1,6 +1,5 @@
 - [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts [A]](proposal-mill-go-windows-baseline-teardown-winerror145.md)
 - [**#025:** mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature [A]](proposal-mill-plan-entry-config-load-args-swapped.md)
-- [**#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented [A]](proposal-git-pr-graphql-5xx-fallback.md)
 
 - [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [B]](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [B]](proposal-mill-go-base-documented-behavior-gaps.md)
@@ -29,3 +28,4 @@
 - [**#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages](proposal-mill-go-windows-buildserver-lock-hygiene.md)
 - [**#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies](proposal-mill-plan-step6-and-fixtable-bugs.md)
 - [**#021:** Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative](proposal-code-comments-skill-extraction.md)
+- [**#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented](proposal-git-pr-graphql-5xx-fallback.md)

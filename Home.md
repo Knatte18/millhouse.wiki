@@ -12,11 +12,6 @@ A recurring wave of near-duplicate reports: on Windows, the disposable verify-ba
 
 Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.
 
-## **#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented [A]
-[git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md) [ready-to-merge]
-
-When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.
-
 # Layer B
 
 ## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [B]
@@ -161,3 +156,8 @@ Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonom
 [code-comments-skill-extraction](proposal-code-comments-skill-extraction.md) [done]
 
 csharp-comments' current wording only implies a closed set of allowed XML-doc content, which has let doc comments balloon to 40-55+ lines of debugging/measurement trails. Broadened substantially per operator feedback during triage discussion, informed by a direct comparison of all three current per-language skills (golang-comments, csharp-comments, python-comments): (1) extract the shared, near-identical content already duplicated verbatim across all three (semantic line-wrap style, never comment out code, no edit-history comments) into a new language-agnostic code-comments skill, mirroring how code-quality already covers all languages -- each per-language skill is kept, not removed, but slimmed to only its genuinely language-specific syntax/conventions, and must open with an explicit 'Load the code-comments skill first' instruction (precedent: mill-plan/SKILL.md's 'Load the mill:conversation skill... unconditionally, immediately'); (2) add the purpose-not-mechanism principle -- a doc comment must convey what+why understandable from signature+doc alone and must never describe HOW it works internally, with the corollary that implementation needing many detailed comments to explain is a refactoring signal, not a comments need -- plus a general length ceiling and the existing measured-deltas/rejected-alternatives/incident-narrative prohibition, all language-wide; (3) add a mandatory file/module header requirement (what the file contains and why, so a reader can tell 'right file?' from the header alone) -- Go already has this, Python has it in form but its content must be corrected since it currently mandates step-by-step HOW narration in violation of (2), and C# currently has no file-level requirement at all and needs one added. The existing build/comments/testing three-way split per language is correct as-is and out of scope: each triggers at a genuinely different workflow moment.
+
+## **#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented
+[git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md) [done]
+
+When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.
