@@ -328,7 +328,7 @@
       "id": 26,
       "isolated": false,
       "slug": "mill-plan-review-round-and-gate-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs"
     },
     "9": {
