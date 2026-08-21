@@ -9,7 +9,7 @@ Depends on: #022
 mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
 
 ## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]
-[mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md)
+[mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md) [active]
 Depends on: #025
 
 Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.
