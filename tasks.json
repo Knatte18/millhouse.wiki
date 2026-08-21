@@ -266,19 +266,6 @@
       "status": "active",
       "title": "mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs"
     },
-    "77": {
-      "body": "- Sources: #904 \u2014 mill-merge: pre-squash parent fast-forward guard didn't prevent non-fast-forward push rejection\nRun 'gh issue view #904' for full detail.\n- Sources: #900 \u2014 Nested layout: git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others\nRun 'gh issue view #900' for full detail.\n- Sources: #899 \u2014 mill-merge-in SKILL.md: verify-replay cwd=None default resolves to hub_root, but nested-hub repos need git_root\nRun 'gh issue view #899' for full detail.\n- Sources: #880 \u2014 codeguide resolve.py returns found:false at git root in nested layouts, breaking mill-merge-in step 5\nRun 'gh issue view #880' for full detail.\n- Sources: #879 \u2014 _parent_branch.check_liveness: false 'dead parent' for a local-only parent branch\nRun 'gh issue view #879' for full detail.\n- Sources: #863 \u2014 mill-merge: stale merge.lock left on parent worktree after apparently-successful merge from another task\nRun 'gh issue view #863' for full detail.\n- Sources: #862 \u2014 mill-merge: Step 5 non-branch-protection push-failure rollback resets parent to unrelated child-branch checkpoint SHA\nRun 'gh issue view #862' for full detail.\n",
-      "brief": "mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non-fast-forward push rejection; a stale merge.lock can be left on the parent worktree after an apparently-successful merge; Step 5's non-branch-protection push-failure rollback resets the parent to an unrelated child-branch checkpoint SHA; _parent_branch.check_liveness reports a false \"dead parent\" for a local-only parent branch; and in nested-hub layouts, git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others, merge-in's verify-replay cwd=None default resolves to hub_root when it needs git_root, and codeguide/resolve.py returns found:false at git root, breaking merge-in step 5.",
-      "deferred": false,
-      "depends_on": [
-        "mill-plan-entry-config-load-args-swapped"
-      ],
-      "id": 27,
-      "isolated": false,
-      "slug": "mill-merge-nested-layout-and-lock-bugs",
-      "status": "active",
-      "title": "mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs"
-    },
     "80": {
       "body": "- Sources: #856 \u2014 mill-merge Entry Step 4 liveness check has no preflight guard for stale plugin cache\nRun 'gh issue view #856' for full detail.\n- Sources: #850 \u2014 mill-go-base: Entry Step 1 MarkerError halt doesn't distinguish detached-HEAD-with-valid-branch from a truly unspawned worktree\nRun 'gh issue view #850' for full detail.\n- Sources: #847 \u2014 _status.update_field raises ValueError when key not already present in status.md yaml, contradicting mill-go SKILL.md's documented usage\nRun 'gh issue view #847' for full detail.\n- Sources: #842 \u2014 millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch\nRun 'gh issue view #842' for full detail.\n- Sources: #873 \u2014 mill-go-base: entry-gate wait doesn't cover mill-start's discussion-fix-rN/discussion-gap-fix-rN phases\nRun 'gh issue view #873' for full detail.\n",
       "brief": "Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.",
@@ -330,6 +317,19 @@
       "slug": "mill-go2-fork-dispatch-reliability",
       "status": "done",
       "title": "mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy"
+    },
+    "85": {
+      "body": "- Sources: #904 \u2014 mill-merge: pre-squash parent fast-forward guard didn't prevent non-fast-forward push rejection\nRun 'gh issue view #904' for full detail.\n- Sources: #900 \u2014 Nested layout: git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others\nRun 'gh issue view #900' for full detail.\n- Sources: #899 \u2014 mill-merge-in SKILL.md: verify-replay cwd=None default resolves to hub_root, but nested-hub repos need git_root\nRun 'gh issue view #899' for full detail.\n- Sources: #880 \u2014 codeguide resolve.py returns found:false at git root in nested layouts, breaking mill-merge-in step 5\nRun 'gh issue view #880' for full detail.\n- Sources: #879 \u2014 _parent_branch.check_liveness: false 'dead parent' for a local-only parent branch\nRun 'gh issue view #879' for full detail.\n- Sources: #863 \u2014 mill-merge: stale merge.lock left on parent worktree after apparently-successful merge from another task\nRun 'gh issue view #863' for full detail.\n- Sources: #862 \u2014 mill-merge: Step 5 non-branch-protection push-failure rollback resets parent to unrelated child-branch checkpoint SHA\nRun 'gh issue view #862' for full detail.\n",
+      "brief": "mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non-fast-forward push rejection; a stale merge.lock can be left on the parent worktree after an apparently-successful merge; Step 5's non-branch-protection push-failure rollback resets the parent to an unrelated child-branch checkpoint SHA; _parent_branch.check_liveness reports a false \"dead parent\" for a local-only parent branch; and in nested-hub layouts, git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others, merge-in's verify-replay cwd=None default resolves to hub_root when it needs git_root, and codeguide/resolve.py returns found:false at git root, breaking merge-in step 5.",
+      "deferred": false,
+      "depends_on": [
+        "mill-plan-entry-config-load-args-swapped"
+      ],
+      "id": 27,
+      "isolated": false,
+      "slug": "mill-merge-nested-layout-and-lock-bugs",
+      "status": "ready-to-merge",
+      "title": "mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
