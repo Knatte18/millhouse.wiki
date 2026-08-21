@@ -328,7 +328,7 @@
       "id": 27,
       "isolated": false,
       "slug": "mill-merge-nested-layout-and-lock-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs"
     },
     "9": {
