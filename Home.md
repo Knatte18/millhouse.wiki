@@ -1,13 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]
-[mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md) [ready-to-merge]
-Depends on: #025
-
-Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.
-
 # Done
 
 ## **#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift
@@ -115,6 +107,12 @@ mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability 
 [mill-plan-step6-and-fixtable-bugs](proposal-mill-plan-step6-and-fixtable-bugs.md) [done]
 
 Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).
+
+## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability
+[mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md) [done]
+Depends on: #025
+
+Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.
 
 ## **#021:** Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative
 [code-comments-skill-extraction](proposal-code-comments-skill-extraction.md) [done]

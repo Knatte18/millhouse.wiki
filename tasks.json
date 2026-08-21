@@ -253,19 +253,6 @@
       "status": "done",
       "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
     },
-    "80": {
-      "body": "- Sources: #856 \u2014 mill-merge Entry Step 4 liveness check has no preflight guard for stale plugin cache\nRun 'gh issue view #856' for full detail.\n- Sources: #850 \u2014 mill-go-base: Entry Step 1 MarkerError halt doesn't distinguish detached-HEAD-with-valid-branch from a truly unspawned worktree\nRun 'gh issue view #850' for full detail.\n- Sources: #847 \u2014 _status.update_field raises ValueError when key not already present in status.md yaml, contradicting mill-go SKILL.md's documented usage\nRun 'gh issue view #847' for full detail.\n- Sources: #842 \u2014 millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch\nRun 'gh issue view #842' for full detail.\n- Sources: #873 \u2014 mill-go-base: entry-gate wait doesn't cover mill-start's discussion-fix-rN/discussion-gap-fix-rN phases\nRun 'gh issue view #873' for full detail.\n",
-      "brief": "Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.",
-      "deferred": false,
-      "depends_on": [
-        "mill-plan-entry-config-load-args-swapped"
-      ],
-      "id": 20,
-      "isolated": false,
-      "slug": "mill-go-base-documented-behavior-gaps",
-      "status": "ready-to-merge",
-      "title": "mill-go-base/mill-merge: documented step behavior diverges from underlying script capability"
-    },
     "81": {
       "body": "- Sources: #891 \u2014 millpy-review-plan finalize: reviewer's REQUEST_CHANGES verdict silently rewritten to APPROVE in the emitted envelope\nRun 'gh issue view #891' for full detail.\n- Sources: #876 \u2014 millpy-review-plan: finalized review file keeps verdict REQUEST_CHANGES while envelope reports APPROVE\nRun 'gh issue view #876' for full detail.\n- Sources: #865 \u2014 millpy-review-plan: finalize envelope verdict contradicts the review file's own written verdict\nRun 'gh issue view #865' for full detail.\n- Sources: #864 \u2014 millpy-review-plan: usage error on --stage finalize emits verdict:ERROR envelope, consuming a non-reviewable round\nRun 'gh issue view #864' for full detail.\n- Sources: #867 \u2014 millpy-review-plan finalize: reviewer_model records the config alias, not the dispatched tier\nRun 'gh issue view #867' for full detail.\n",
       "brief": "Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict is silently rewritten to APPROVE in the emitted finalize envelope (or the reverse -- file says one thing, envelope says another). Also: a --stage finalize usage error emits a verdict:ERROR envelope that consumes a real review round, and reviewer_model records the config alias instead of the actually-dispatched tier.",
@@ -330,6 +317,19 @@
       "slug": "mill-plan-review-round-and-gate-bugs",
       "status": "done",
       "title": "mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs"
+    },
+    "87": {
+      "body": "- Sources: #856 \u2014 mill-merge Entry Step 4 liveness check has no preflight guard for stale plugin cache\nRun 'gh issue view #856' for full detail.\n- Sources: #850 \u2014 mill-go-base: Entry Step 1 MarkerError halt doesn't distinguish detached-HEAD-with-valid-branch from a truly unspawned worktree\nRun 'gh issue view #850' for full detail.\n- Sources: #847 \u2014 _status.update_field raises ValueError when key not already present in status.md yaml, contradicting mill-go SKILL.md's documented usage\nRun 'gh issue view #847' for full detail.\n- Sources: #842 \u2014 millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch\nRun 'gh issue view #842' for full detail.\n- Sources: #873 \u2014 mill-go-base: entry-gate wait doesn't cover mill-start's discussion-fix-rN/discussion-gap-fix-rN phases\nRun 'gh issue view #873' for full detail.\n",
+      "brief": "Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.",
+      "deferred": false,
+      "depends_on": [
+        "mill-plan-entry-config-load-args-swapped"
+      ],
+      "id": 20,
+      "isolated": false,
+      "slug": "mill-go-base-documented-behavior-gaps",
+      "status": "done",
+      "title": "mill-go-base/mill-merge: documented step behavior diverges from underlying script capability"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
