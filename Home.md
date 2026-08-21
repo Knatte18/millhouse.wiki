@@ -27,7 +27,7 @@ Depends on: #025
 Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict is silently rewritten to APPROVE in the emitted finalize envelope (or the reverse -- file says one thing, envelope says another). Also: a --stage finalize usage error emits a verdict:ERROR envelope that consumes a real review round, and reviewer_model records the config alias instead of the actually-dispatched tier.
 
 ## **#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs [A]
-[mill-plan-review-round-and-gate-bugs](proposal-mill-plan-review-round-and-gate-bugs.md)
+[mill-plan-review-round-and-gate-bugs](proposal-mill-plan-review-round-and-gate-bugs.md) [active]
 Depends on: #025
 
 A broad cluster of mill-plan correctness bugs around the review-round machinery: skip_checks not threaded from Phase Plan into Phase Plan Review; status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds; entry-gate wait halts permanently on a transient upstream blocked; _plan_dag.validate's signature is undocumented causing TypeErrors; agent-mode review dispatch has no recovery clause when a reviewer stops without writing its output file; _plan_validate misses a cross-batch Creates:-without-depends-on case and has no unbounded-verify guard for non-Python projects; convergence gate + blocking_classes ceiling can deadlock and burn every remaining round; a batch card requirement conflicts with the no-amend git-safety rule; no way to declare a Context: read of a gitignored runtime artefact; the "Done-gate reminder" guidance ignores pre-existing lint/test failures; and out-of-worktree-target has no sanctioned skip for authorized two-repo tasks.
