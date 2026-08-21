@@ -246,19 +246,6 @@
       "status": "done",
       "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
     },
-    "60": {
-      "body": "- Sources: #897 \u2014 millpy-implement.py --stage baseline: per-batch baseline computation exceeds documented 10-min Bash timeout\nRun 'gh issue view #897' for full detail.\n- Sources: #894 \u2014 --stage baseline pays a cold full .NET build in its throwaway checkout, and never builds once up front\nRun 'gh issue view #894' for full detail.\n- Sources: #875 \u2014 mill-go SKILL.md: --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout\nRun 'gh issue view #875' for full detail.\n- Sources: #885 \u2014 mill-go finalize dirty-tree check: false-positive stuck_type:logic when a blocked batch is resumed at the same round number\nRun 'gh issue view #885' for full detail.\n",
-      "brief": "--stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.",
-      "deferred": false,
-      "depends_on": [
-        "mill-go-windows-baseline-teardown-winerror145"
-      ],
-      "id": 23,
-      "isolated": false,
-      "slug": "mill-go-finalize-and-baseline-stage-bugs",
-      "status": null,
-      "title": "mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive"
-    },
     "61": {
       "body": "- Sources: #891 \u2014 millpy-review-plan finalize: reviewer's REQUEST_CHANGES verdict silently rewritten to APPROVE in the emitted envelope\nRun 'gh issue view #891' for full detail.\n- Sources: #876 \u2014 millpy-review-plan: finalized review file keeps verdict REQUEST_CHANGES while envelope reports APPROVE\nRun 'gh issue view #876' for full detail.\n- Sources: #865 \u2014 millpy-review-plan: finalize envelope verdict contradicts the review file's own written verdict\nRun 'gh issue view #865' for full detail.\n- Sources: #864 \u2014 millpy-review-plan: usage error on --stage finalize emits verdict:ERROR envelope, consuming a non-reviewable round\nRun 'gh issue view #864' for full detail.\n- Sources: #867 \u2014 millpy-review-plan finalize: reviewer_model records the config alias, not the dispatched tier\nRun 'gh issue view #867' for full detail.\n",
       "brief": "Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict is silently rewritten to APPROVE in the emitted finalize envelope (or the reverse -- file says one thing, envelope says another). Also: a --stage finalize usage error emits a verdict:ERROR envelope that consumes a real review round, and reviewer_model records the config alias instead of the actually-dispatched tier.",
@@ -330,6 +317,19 @@
       "slug": "mill-go-windows-baseline-teardown-winerror145",
       "status": "done",
       "title": "millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts"
+    },
+    "73": {
+      "body": "- Sources: #897 \u2014 millpy-implement.py --stage baseline: per-batch baseline computation exceeds documented 10-min Bash timeout\nRun 'gh issue view #897' for full detail.\n- Sources: #894 \u2014 --stage baseline pays a cold full .NET build in its throwaway checkout, and never builds once up front\nRun 'gh issue view #894' for full detail.\n- Sources: #875 \u2014 mill-go SKILL.md: --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout\nRun 'gh issue view #875' for full detail.\n- Sources: #885 \u2014 mill-go finalize dirty-tree check: false-positive stuck_type:logic when a blocked batch is resumed at the same round number\nRun 'gh issue view #885' for full detail.\n",
+      "brief": "--stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.",
+      "deferred": false,
+      "depends_on": [
+        "mill-go-windows-baseline-teardown-winerror145"
+      ],
+      "id": 23,
+      "isolated": false,
+      "slug": "mill-go-finalize-and-baseline-stage-bugs",
+      "status": "active",
+      "title": "mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",
