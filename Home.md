@@ -2,12 +2,6 @@
 
 # Layer A
 
-## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]
-[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md) [ready-to-merge]
-Depends on: #022
-
-mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
-
 ## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]
 [mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md) [ready-to-merge]
 Depends on: #025
@@ -122,6 +116,12 @@ Small single-item bugs across spawn (config.local.yaml bootstrap), implement (fa
 [mill-go-windows-buildserver-lock-hygiene](proposal-mill-go-windows-buildserver-lock-hygiene.md) [done]
 
 On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.
+
+## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy
+[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md) [done]
+Depends on: #022
+
+mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
 
 ## **#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies
 [mill-plan-step6-and-fixtable-bugs](proposal-mill-plan-step6-and-fixtable-bugs.md) [done]

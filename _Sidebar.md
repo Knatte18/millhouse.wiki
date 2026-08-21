@@ -1,4 +1,3 @@
-- [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability [A]](proposal-mill-go-base-documented-behavior-gaps.md)
 - [**#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs [A]](proposal-mill-plan-review-round-and-gate-bugs.md)
 - [**#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs [A]](proposal-mill-merge-nested-layout-and-lock-bugs.md)
@@ -21,6 +20,7 @@
 - [**#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution](proposal-mill-merge-and-merge-in-bugs.md)
 - [**#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
 - [**#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages](proposal-mill-go-windows-buildserver-lock-hygiene.md)
+- [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies](proposal-mill-plan-step6-and-fixtable-bugs.md)
 - [**#021:** Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative](proposal-code-comments-skill-extraction.md)
 - [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts](proposal-mill-go-windows-baseline-teardown-winerror145.md)
