@@ -187,19 +187,6 @@
       "status": "done",
       "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
     },
-    "49": {
-      "body": "- Sources: #857 \u2014 mill-go2: forked implementer produces no work and refuses warm-resume, misidentifying itself as driver\nRun 'gh issue view #857' for full detail.\n- Sources: #855 \u2014 mill-go2: implementer fork echoed launch prompt instead of executing brief (0 tool calls)\nRun 'gh issue view #855' for full detail.\n- Sources: #851 \u2014 mill-go2: skill catalog description undersells scope -- says 'forks the fixer role' but also forks implementer\nRun 'gh issue view #851' for full detail.\n- Sources: #849 \u2014 Mill-go2 orchestrato should load also skills that are used by all forks\nRun 'gh issue view #849' for full detail.\n- Sources: #903 \u2014 mill-go2: forked implementer agent misidentifies itself as orchestrator instead of implementer\nRun 'gh issue view #903' for full detail.\n- Sources: #893 \u2014 mill-go2: forked implementer dispatch mistook itself for the orchestrator on first fresh fork of the session\nRun 'gh issue view #893' for full detail.\n- Sources: #869 \u2014 mill-go2: forked implementer stops after 1 tool call, reports completed with no JSON, 0 commits\nRun 'gh issue view #869' for full detail.\n",
-      "brief": "mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.",
-      "deferred": false,
-      "depends_on": [
-        "mill-go-windows-baseline-teardown-winerror145"
-      ],
-      "id": 18,
-      "isolated": false,
-      "slug": "mill-go2-fork-dispatch-reliability",
-      "status": null,
-      "title": "mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy"
-    },
     "51": {
       "body": "- Sources: #856 \u2014 mill-merge Entry Step 4 liveness check has no preflight guard for stale plugin cache\nRun 'gh issue view #856' for full detail.\n- Sources: #850 \u2014 mill-go-base: Entry Step 1 MarkerError halt doesn't distinguish detached-HEAD-with-valid-branch from a truly unspawned worktree\nRun 'gh issue view #850' for full detail.\n- Sources: #847 \u2014 _status.update_field raises ValueError when key not already present in status.md yaml, contradicting mill-go SKILL.md's documented usage\nRun 'gh issue view #847' for full detail.\n- Sources: #842 \u2014 millpy-review-code.py --stage finalize fails: rejects --duration-s from agent-mode dispatch\nRun 'gh issue view #842' for full detail.\n- Sources: #873 \u2014 mill-go-base: entry-gate wait doesn't cover mill-start's discussion-fix-rN/discussion-gap-fix-rN phases\nRun 'gh issue view #873' for full detail.\n",
       "brief": "Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.",
@@ -330,6 +317,19 @@
       "slug": "mill-go-finalize-and-baseline-stage-bugs",
       "status": "active",
       "title": "mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive"
+    },
+    "74": {
+      "body": "- Sources: #857 \u2014 mill-go2: forked implementer produces no work and refuses warm-resume, misidentifying itself as driver\nRun 'gh issue view #857' for full detail.\n- Sources: #855 \u2014 mill-go2: implementer fork echoed launch prompt instead of executing brief (0 tool calls)\nRun 'gh issue view #855' for full detail.\n- Sources: #851 \u2014 mill-go2: skill catalog description undersells scope -- says 'forks the fixer role' but also forks implementer\nRun 'gh issue view #851' for full detail.\n- Sources: #849 \u2014 Mill-go2 orchestrato should load also skills that are used by all forks\nRun 'gh issue view #849' for full detail.\n- Sources: #903 \u2014 mill-go2: forked implementer agent misidentifies itself as orchestrator instead of implementer\nRun 'gh issue view #903' for full detail.\n- Sources: #893 \u2014 mill-go2: forked implementer dispatch mistook itself for the orchestrator on first fresh fork of the session\nRun 'gh issue view #893' for full detail.\n- Sources: #869 \u2014 mill-go2: forked implementer stops after 1 tool call, reports completed with no JSON, 0 commits\nRun 'gh issue view #869' for full detail.\n",
+      "brief": "mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.",
+      "deferred": false,
+      "depends_on": [
+        "mill-go-windows-baseline-teardown-winerror145"
+      ],
+      "id": 18,
+      "isolated": false,
+      "slug": "mill-go2-fork-dispatch-reliability",
+      "status": "active",
+      "title": "mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy"
     },
     "9": {
       "body": "- Sources: #807 \u2014 context-completeness false positives on filenames appearing in write-target prose\nRun 'gh issue view #807' for full detail.\n- Sources: #805 \u2014 context-completeness: a Moves: source path mentioned later has no valid fix\nRun 'gh issue view #805' for full detail.\n- Sources: #793 \u2014 context-completeness error message still says unqualified \"Moves:\" (narrowed)\nRun 'gh issue view #793' for full detail.\n- Sources: #789 \u2014 context-completeness: prohibition-marker exemption too narrow (narrowed)\nRun 'gh issue view #789' for full detail.\n- Sources: #796 \u2014 run() docstring out of sync with actual signature\nRun 'gh issue view #796' for full detail.\n",

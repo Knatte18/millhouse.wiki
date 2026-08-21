@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy [A]
-[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md)
+[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md) [active]
 Depends on: #022
 
 mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
