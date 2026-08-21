@@ -15,7 +15,7 @@ Depends on: #025
 Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.
 
 ## **#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive [A]
-[mill-go-finalize-and-baseline-stage-bugs](proposal-mill-go-finalize-and-baseline-stage-bugs.md) [active]
+[mill-go-finalize-and-baseline-stage-bugs](proposal-mill-go-finalize-and-baseline-stage-bugs.md) [ready-to-merge]
 Depends on: #022
 
 --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.
