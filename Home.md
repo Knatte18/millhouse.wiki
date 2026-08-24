@@ -7,14 +7,9 @@
 
 Continuing the false-positive theme from mill-plan-validate-false-positives and -heuristic-gaps-2: context-completeness misreads prose citations (README/CLAUDE.md named as write targets, not read deps) with no exemption for that case; a Moves: source path referenced by a later card still has no exemption (run() computes moves_sources via compute_moves_union but never passes it into the check); the error message still says unqualified 'Moves:' even though the docstring/fix-table were already corrected to 'Moves:-source'; the _PROHIBITION_MARKERS exemption added since is narrow substring matching ('forbid', 'never touch', etc.) and still misses 'do not change X'/'must not modify X' phrasing; and run()'s module docstring is still out of sync with its real signature (missing max_cards_per_batch/max_batch_context_tokens/parent_branch).
 
-## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions
-[plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [done]
-
-_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.
-
 ## **#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps
 [mill-plan-skilldoc-and-logic-bugs](proposal-mill-plan-skilldoc-and-logic-bugs.md) [done]
-Depends on: #011
+Depends on: #???: plan-validate-context-completeness-gaps (missing)
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 

@@ -1,4 +1,0 @@
-- Sources: #841 — _plan_validate context-completeness fires on files a card's Requirements names only to forbid touching
-- Sources: #828 — _plan_validate: context-completeness exemptions key on prose keywords, still misses common phrasing
-- Sources: #814 — _plan_validate context-completeness: prohibition-marker list misses "do not" variants
-- Sources: #823 — _plan_validate: verify-full-suite check contradicts mill-plan SKILL.md; PR-time breakage vs. entry gate
