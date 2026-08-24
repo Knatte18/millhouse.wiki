@@ -2,7 +2,6 @@
 - [**#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages](proposal-mill-go-windows-buildserver-lock-hygiene.md)
 - [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability](proposal-mill-go-base-documented-behavior-gaps.md)
-- [**#021:** Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative](proposal-code-comments-skill-extraction.md)
 - [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts](proposal-mill-go-windows-baseline-teardown-winerror145.md)
 - [**#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
 - [**#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict](proposal-millpy-review-plan-verdict-envelope-bugs.md)
