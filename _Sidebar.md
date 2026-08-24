@@ -1,7 +1,6 @@
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#003:** mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)](proposal-mill-go-quality-gate-gaps.md)
 - [**#005:** Surface reviewer time/tool-call cost + a review-summary command](proposal-reviewer-cost-summary.md)
-- [**#006:** mill-go2: fork-based implementer dispatch](proposal-mill-go2-fork-implementer.md)
 - [**#008:** mill-go2: fork-based fixer (NIT-fix) dispatch](proposal-mill-go2-fork-fixer.md)
 - **#009:** mill-go-base: remove subprocess/psmux dispatch branches
 - [**#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool](proposal-claude-plugin-root-env-setup.md)
