@@ -20,18 +20,13 @@ Reviewer rounds currently return a verdict/findings report with no visibility in
 
 ## **#006:** mill-go2: fork-based implementer dispatch
 [mill-go2-fork-implementer](proposal-mill-go2-fork-implementer.md) [done]
-Depends on: #007
+Depends on: #???: mill-go2-scaffold (missing)
 
 Narrowed 2026-08-11 from the original combined implementer+fixer proposal (now split into mill-go2-scaffold, this task, and mill-go2-fork-fixer). Swaps mill-go2's implementer dispatch to Agent(fork) so each batch inherits the driver's already-loaded plan/codebase context, per Webster's (Loomyard) fork model. mill-go2's own driver model becomes the effective model for the forked implementer, so the driver must run on a solid model tier. Falls back to mill-go2's existing cold, non-forked implementer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking, to preserve its read-only tool grant.
 
-## **#007:** mill-go2: opt-in skill scaffold cloned from mill-go (no fork yet)
-[mill-go2-scaffold](proposal-mill-go2-scaffold.md) [done]
-
-First step of the mill-go2 experiment (see mill-go2-fork-implementer / mill-go2-fork-fixer): clone mill-go's entry/prepare/status.md/phase-gate/DAG-order/handoff machinery verbatim into a new, distinctly-named opt-in skill (/mill-go2), with dispatch behavior unchanged -- still cold, non-forked Agent() calls for every role. Functionally identical to mill-go under a new name; de-risks the reused scaffolding before either fork experiment lands on top of it. Not wired into mill-plan's default handoff.
-
 ## **#008:** mill-go2: fork-based fixer (NIT-fix) dispatch
 [mill-go2-fork-fixer](proposal-mill-go2-fork-fixer.md) [done]
-Depends on: #007
+Depends on: #???: mill-go2-scaffold (missing)
 
 Second of two independent experiments layered on mill-go2-scaffold: swap mill-go2's fixer (NIT-fix) dispatch to Agent(fork), mirroring mill-go2-fork-implementer's pattern for the implementer role. Fixer's normal cheap haiku model tier is lost when forked -- it inherits mill-go2's own driver model instead, which the driver must therefore run on a solid tier. Falls back to mill-go2's existing cold, non-forked fixer dispatch on a dead/stalled fork. Reviewer stays out of scope for forking in both tasks, to preserve its read-only tool grant.
 
