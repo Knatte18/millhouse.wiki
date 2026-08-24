@@ -1,1 +1,0 @@
-- [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
