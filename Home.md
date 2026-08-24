@@ -25,12 +25,6 @@ Depends on: #???: mill-go-windows-baseline-teardown-winerror145 (missing)
 
 --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.
 
-## **#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict
-[millpy-review-plan-verdict-envelope-bugs](proposal-millpy-review-plan-verdict-envelope-bugs.md) [done]
-Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
-
-Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict is silently rewritten to APPROVE in the emitted finalize envelope (or the reverse -- file says one thing, envelope says another). Also: a --stage finalize usage error emits a verdict:ERROR envelope that consumes a real review round, and reviewer_model records the config alias instead of the actually-dispatched tier.
-
 ## **#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs
 [mill-plan-review-round-and-gate-bugs](proposal-mill-plan-review-round-and-gate-bugs.md) [done]
 Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
