@@ -7,12 +7,6 @@
 
 Continuing the false-positive theme from mill-plan-validate-false-positives and -heuristic-gaps-2: context-completeness misreads prose citations (README/CLAUDE.md named as write targets, not read deps) with no exemption for that case; a Moves: source path referenced by a later card still has no exemption (run() computes moves_sources via compute_moves_union but never passes it into the check); the error message still says unqualified 'Moves:' even though the docstring/fix-table were already corrected to 'Moves:-source'; the _PROHIBITION_MARKERS exemption added since is narrow substring matching ('forbid', 'never touch', etc.) and still misses 'do not change X'/'must not modify X' phrasing; and run()'s module docstring is still out of sync with its real signature (missing max_cards_per_batch/max_batch_context_tokens/parent_branch).
 
-## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy
-[mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md) [done]
-Depends on: #???: mill-go-windows-baseline-teardown-winerror145 (missing)
-
-mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
-
 ## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability
 [mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md) [done]
 Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
