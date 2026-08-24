@@ -13,12 +13,6 @@ Depends on: #???: plan-validate-context-completeness-gaps (missing)
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
-## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies
-[misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md) [done]
-Depends on: #???: review-pipeline-consistency-bugs (missing)
-
-Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.
-
 ## **#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages
 [mill-go-windows-buildserver-lock-hygiene](proposal-mill-go-windows-buildserver-lock-hygiene.md) [done]
 
