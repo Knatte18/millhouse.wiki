@@ -1,7 +1,6 @@
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages](proposal-mill-go-windows-buildserver-lock-hygiene.md)
 - [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy](proposal-mill-go2-fork-dispatch-reliability.md)
-- [**#019:** mill-plan SKILL.md: step 6 max-rounds escape bugs, self-run validator citation errors, and Step 1.5 fix-table wrong remedies](proposal-mill-plan-step6-and-fixtable-bugs.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability](proposal-mill-go-base-documented-behavior-gaps.md)
 - [**#021:** Extract a language-agnostic code-comments skill; add a general docstring-length ceiling, purpose-not-mechanism rule, mandatory file/module header, and prohibit measured-result/design-rationale narrative](proposal-code-comments-skill-extraction.md)
 - [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts](proposal-mill-go-windows-baseline-teardown-winerror145.md)
