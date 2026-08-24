@@ -1,19 +1,5 @@
 {
   "_default": {
-    "4": {
-      "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
-      "brief": "Narrowed after verification -- 2 of the original 4 issues in this cluster are already fixed (zero-commit completeness false-positive and stray </content> leakage were both closed directly). Two gaps remain confirmed present: a NIT-only fix pass still has zero visibility into prior-round BLOCKING rationale and is never re-reviewed (mill-go/SKILL.md still says 'Do NOT re-review -- the NIT fix is trusted' at both the batch and holistic NIT-fix steps; the prior-notes digest added since only feeds prior-round NIT findings to the next reviewer, not BLOCKING context to the fixer), so it can still silently reintroduce a just-fixed BLOCKING defect; and batch verify: commands still don't run the project's lint tool by default, and code-review's blocking_classes/RECOGNIZED_CLASSES still has no lint/static-analysis class, so lint findings can still slip past every gate to PR-time.",
-      "deferred": false,
-      "depends_on": [
-        "mill-go-skilldoc-accuracy-gaps",
-        "mill-review-backend-consistency-gaps"
-      ],
-      "id": 3,
-      "isolated": false,
-      "slug": "mill-go-quality-gate-gaps",
-      "status": "done",
-      "title": "mill-go: quality-gate coverage gaps (NIT-fix regressions, missing lint gate)"
-    },
     "40": {
       "body": "- Sources: #840 \u2014 mill-go-base/resume.md: Resume step 1 has no branch for phase=implementation\n- Sources: #837 \u2014 mill-go-base: entry phase-gate approved-{batch} routing wrongly assumes plan exists\n- Sources: #836 \u2014 mill-go-base: --prior-blocking flag documented in SKILL.md is absent from fix CLI\n- Sources: #835 \u2014 mill-go-base: per-batch cleanup block resolves status.md via resolve_hub_path instead of resolve_task_path",
       "brief": "mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.",
