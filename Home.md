@@ -13,11 +13,6 @@ Depends on: #???: plan-validate-context-completeness-gaps (missing)
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
-## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution
-[mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [done]
-
-mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.
-
 ## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies
 [misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md) [done]
 Depends on: #???: review-pipeline-consistency-bugs (missing)

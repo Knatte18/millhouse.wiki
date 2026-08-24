@@ -1,6 +1,5 @@
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps](proposal-mill-plan-skilldoc-and-logic-bugs.md)
-- [**#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution](proposal-mill-merge-and-merge-in-bugs.md)
 - [**#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies](proposal-misc-small-bugs-spawn-implement-cleanliness.md)
 - [**#017:** mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages](proposal-mill-go-windows-buildserver-lock-hygiene.md)
 - [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy](proposal-mill-go2-fork-dispatch-reliability.md)
