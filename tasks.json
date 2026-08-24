@@ -1,16 +1,5 @@
 {
   "_default": {
-    "58": {
-      "body": "- Sources: #860 \u2014 millpy-implement.py --stage finalize: verify replay races a lingering testhost.exe file lock on Windows\nRun 'gh issue view #860' for full detail.\n- Sources: #859 \u2014 millpy-implement.py --stage baseline: transient worktree cleanup fails with WinError 145 on Windows\nRun 'gh issue view #859' for full detail.\n- Sources: #848 \u2014 mill-go finalize-stage verify replay doesn't shut down dotnet build-server, causing spurious stuck_type:verify halts on Windows\nRun 'gh issue view #848' for full detail.\n- Sources: #846 \u2014 millpy-implement.py --stage baseline: disposable worktree cleanup fails with WinError 145 (directory not empty), leaving orphaned .scratch/verify-baseline-* dirs\nRun 'gh issue view #846' for full detail.\n",
-      "brief": "On Windows, mill-go's finalize-stage verify replay and baseline-stage disposable-worktree cleanup both race lingering dotnet/MSBuild file locks (testhost.exe, obj/ trees), causing spurious stuck_type:verify halts and orphaned .scratch/verify-baseline-* directories. Needs dotnet build-server shutdown hygiene and/or retry logic mirroring the existing Handoff done-gate pattern.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 17,
-      "isolated": false,
-      "slug": "mill-go-windows-buildserver-lock-hygiene",
-      "status": "done",
-      "title": "mill-go/millpy-implement: Windows dotnet build-server file-lock races in verify/baseline stages"
-    },
     "70": {
       "body": "- Sources: #872 \u2014 git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented\nRun 'gh issue view #872' for full detail.\n",
       "brief": "When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.",
