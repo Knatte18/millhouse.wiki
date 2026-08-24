@@ -15,7 +15,7 @@ mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability 
 
 ## **#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability
 [mill-go-base-documented-behavior-gaps](proposal-mill-go-base-documented-behavior-gaps.md) [done]
-Depends on: #025
+Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
 
 Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.
 
@@ -32,23 +32,18 @@ Depends on: #022
 
 ## **#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict
 [millpy-review-plan-verdict-envelope-bugs](proposal-millpy-review-plan-verdict-envelope-bugs.md) [done]
-Depends on: #025
+Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
 
 Multiple reports of the same class of bug: a reviewer's REQUEST_CHANGES verdict is silently rewritten to APPROVE in the emitted finalize envelope (or the reverse -- file says one thing, envelope says another). Also: a --stage finalize usage error emits a verdict:ERROR envelope that consumes a real review round, and reviewer_model records the config alias instead of the actually-dispatched tier.
 
-## **#025:** mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature
-[mill-plan-entry-config-load-args-swapped](proposal-mill-plan-entry-config-load-args-swapped.md) [done]
-
-Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.
-
 ## **#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs
 [mill-plan-review-round-and-gate-bugs](proposal-mill-plan-review-round-and-gate-bugs.md) [done]
-Depends on: #025
+Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
 
 A broad cluster of mill-plan correctness bugs around the review-round machinery: skip_checks not threaded from Phase Plan into Phase Plan Review; status.md Timeline omits plan-review-rN rows for APPROVE-with-NITs rounds; entry-gate wait halts permanently on a transient upstream blocked; _plan_dag.validate's signature is undocumented causing TypeErrors; agent-mode review dispatch has no recovery clause when a reviewer stops without writing its output file; _plan_validate misses a cross-batch Creates:-without-depends-on case and has no unbounded-verify guard for non-Python projects; convergence gate + blocking_classes ceiling can deadlock and burn every remaining round; a batch card requirement conflicts with the no-amend git-safety rule; no way to declare a Context: read of a gitignored runtime artefact; the "Done-gate reminder" guidance ignores pre-existing lint/test failures; and out-of-worktree-target has no sanctioned skip for authorized two-repo tasks.
 
 ## **#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs
 [mill-merge-nested-layout-and-lock-bugs](proposal-mill-merge-nested-layout-and-lock-bugs.md) [done]
-Depends on: #025
+Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
 
 mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non-fast-forward push rejection; a stale merge.lock can be left on the parent worktree after an apparently-successful merge; Step 5's non-branch-protection push-failure rollback resets the parent to an unrelated child-branch checkpoint SHA; _parent_branch.check_liveness reports a false "dead parent" for a local-only parent branch; and in nested-hub layouts, git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others, merge-in's verify-replay cwd=None default resolves to hub_root when it needs git_root, and codeguide/resolve.py returns found:false at git root, breaking merge-in step 5.

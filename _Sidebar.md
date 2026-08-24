@@ -4,6 +4,5 @@
 - [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts](proposal-mill-go-windows-baseline-teardown-winerror145.md)
 - [**#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
 - [**#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict](proposal-millpy-review-plan-verdict-envelope-bugs.md)
-- [**#025:** mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature](proposal-mill-plan-entry-config-load-args-swapped.md)
 - [**#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs](proposal-mill-plan-review-round-and-gate-bugs.md)
 - [**#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs](proposal-mill-merge-nested-layout-and-lock-bugs.md)

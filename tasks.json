@@ -1,16 +1,5 @@
 {
   "_default": {
-    "71": {
-      "body": "- Sources: #882 \u2014 mill-plan: Entry step 2 calls _config.load_config with hub_root/worktree_root swapped\nRun 'gh issue view #882' for full detail.\n- Sources: #871 \u2014 mill-plan: Entry step 2 call and the adjacent _config.load_config signature line disagree on argument order\nRun 'gh issue view #871' for full detail.\n- Sources: #866 \u2014 mill-plan: Entry step 2 calls _config.load_config with swapped/wrong args vs its signature\nRun 'gh issue view #866' for full detail.\n",
-      "brief": "Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 25,
-      "isolated": false,
-      "slug": "mill-plan-entry-config-load-args-swapped",
-      "status": "done",
-      "title": "mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature"
-    },
     "72": {
       "body": "- Sources: #898 \u2014 millpy-implement.py --stage baseline: Windows worktree teardown fails and leaves stray verify-baseline artifacts blocking later benchmark runs\nRun 'gh issue view #898' for full detail.\n- Sources: #892 \u2014 millpy-implement --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145)\nRun 'gh issue view #892' for full detail.\n- Sources: #889 \u2014 millpy-implement --stage baseline: verify-baseline worktree teardown fails on Windows (long paths / vanished junction entries)\nRun 'gh issue view #889' for full detail.\n- Sources: #884 \u2014 millpy-implement --stage baseline: transient verify worktree teardown fails on Windows (long path), leaves orphaned .scratch dirs\nRun 'gh issue view #884' for full detail.\n- Sources: #883 \u2014 millpy-implement baseline teardown: WinError 145 leaves orphaned locked .scratch verify-baseline worktree on Windows\nRun 'gh issue view #883' for full detail.\n- Sources: #878 \u2014 merge-in: --recompute-baseline fails on Windows removing temp worktree with build artefacts\nRun 'gh issue view #878' for full detail.\n- Sources: #874 \u2014 millpy-implement.py --stage baseline: temp verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned registered worktree\nRun 'gh issue view #874' for full detail.\n- Sources: #870 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails with WinError 145 (dir not empty)\nRun 'gh issue view #870' for full detail.\n",
       "brief": "A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 \"directory not empty\", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).",
