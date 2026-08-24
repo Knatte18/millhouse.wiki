@@ -1,3 +1,2 @@
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability](proposal-mill-go-base-documented-behavior-gaps.md)
-- [**#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs](proposal-mill-plan-review-round-and-gate-bugs.md)
