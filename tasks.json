@@ -1,16 +1,5 @@
 {
   "_default": {
-    "40": {
-      "body": "- Sources: #840 \u2014 mill-go-base/resume.md: Resume step 1 has no branch for phase=implementation\n- Sources: #837 \u2014 mill-go-base: entry phase-gate approved-{batch} routing wrongly assumes plan exists\n- Sources: #836 \u2014 mill-go-base: --prior-blocking flag documented in SKILL.md is absent from fix CLI\n- Sources: #835 \u2014 mill-go-base: per-batch cleanup block resolves status.md via resolve_hub_path instead of resolve_task_path",
-      "brief": "mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "mill-go-base-skilldoc-and-logic-bugs-2",
-      "status": "done",
-      "title": "mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags"
-    },
     "41": {
       "body": "- Sources: #813 \u2014 CLAUDE_PLUGIN_ROOT env var empty in Bash tool this session, breaking cache-form script invocation\n- Sources: #811 \u2014 CLAUDE_PLUGIN_ROOT not exported into Bash tool env (contradicts CLAUDE.md script invariants)",
       "brief": "CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.",

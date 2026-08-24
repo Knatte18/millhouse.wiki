@@ -2,7 +2,6 @@
 - [**#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool](proposal-claude-plugin-root-env-setup.md)
 - [**#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions](proposal-plan-validate-context-completeness-gaps.md)
 - [**#012:** mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps](proposal-mill-plan-skilldoc-and-logic-bugs.md)
-- [**#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md)
 - [**#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale](proposal-review-pipeline-consistency-bugs.md)
 - [**#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution](proposal-mill-merge-and-merge-in-bugs.md)
 - [**#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies](proposal-misc-small-bugs-spawn-implement-cleanliness.md)

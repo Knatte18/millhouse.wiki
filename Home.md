@@ -23,11 +23,6 @@ Depends on: #011
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
-## **#013:** mill-go-base SKILL.md: resume phase branch, entry routing, and undocumented flags
-[mill-go-base-skilldoc-and-logic-bugs-2](proposal-mill-go-base-skilldoc-and-logic-bugs-2.md) [done]
-
-mill-go-base SKILL.md gaps: Resume step 1 missing implementation phase branch, entry phase-gate assumes plan exists when it may not, --prior-blocking flag documented but absent from CLI, per-batch cleanup resolves path incorrectly.
-
 ## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale
 [review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [done]
 
