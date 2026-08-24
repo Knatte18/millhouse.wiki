@@ -1,18 +1,5 @@
 {
   "_default": {
-    "47": {
-      "body": "- Sources: #839 \u2014 mill-plan SKILL.md: Entry never binds hub_root, so its own load_config call fails\n- Sources: #832 \u2014 mill-plan: max-rounds block leaves no working re-entry path; --revise implies --recompute-baseline\n- Sources: #831 \u2014 mill-plan: undocumented --agent-output makes the first finalize call fail\n- Sources: #827 \u2014 mill-plan: Step 1.5 fix table is missing rows for verify-full-suite and verify-batch\n- Sources: #826 \u2014 mill-plan: Entry step 2 names no helper that returns hub_root; resolve_hub_path resolves to task, not hub\n- Sources: #821 \u2014 mill-plan: entry-gate wait misses phase discussion-fix-r{N}, halts instead of waiting\n- Sources: #815 \u2014 mill-plan: card 11's ResetHard hardening broke an untouched existing task's finalize step",
-      "brief": "mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).",
-      "deferred": false,
-      "depends_on": [
-        "plan-validate-context-completeness-gaps"
-      ],
-      "id": 12,
-      "isolated": false,
-      "slug": "mill-plan-skilldoc-and-logic-bugs",
-      "status": "done",
-      "title": "mill-plan SKILL.md: entry, phase-gate, finalize, and re-entry path gaps"
-    },
     "56": {
       "body": "- Sources: #854 \u2014 mill-plan: plan-validate self-run cites unbound wiki_root and undefined helper\nRun 'gh issue view #854' for full detail.\n- Sources: #853 \u2014 verify-excludes-edited-tagged-test fix-table remedy is wrong for Go: comma-joined -tags is an AND\nRun 'gh issue view #853' for full detail.\n- Sources: #852 \u2014 mill-plan: max-rounds block leaves phase: blocked with no supported resume path\nRun 'gh issue view #852' for full detail.\n- Sources: #845 \u2014 mill-plan step 6: missing 'Otherwise' runs the autonomous_mode branch into the operator prompt\nRun 'gh issue view #845' for full detail.\n- Sources: #844 \u2014 mill-plan step 6: max-rounds escape prescribes a bare CLI call that bypasses agent-mode dispatch\nRun 'gh issue view #844' for full detail.\n- Sources: #843 \u2014 _plan_validate context-completeness: directory tokens in Requirements: demand a Context: entry\nRun 'gh issue view #843' for full detail.\n",
       "brief": "Multiple mill-plan/SKILL.md correctness bugs: Phase Plan Review step 6's autonomous-mode branch is missing an 'Otherwise' so it both halts and prompts the operator; step 6's shallow-round CLI invocation bypasses agent-mode dispatch; step 6's blocked state has no supported resume path in Entry or --revise; the self-run validator-gate call cites an unbound wiki_root and an undefined helper; and two Step 1.5 fix-table remedies are wrong for their target case (context-completeness directory tokens have no legal Context: fix; the Go -tags remedy comma-joins tags into an AND instead of adding a separate invocation).",
