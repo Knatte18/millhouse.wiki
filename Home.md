@@ -7,11 +7,6 @@
 
 Continuing the false-positive theme from mill-plan-validate-false-positives and -heuristic-gaps-2: context-completeness misreads prose citations (README/CLAUDE.md named as write targets, not read deps) with no exemption for that case; a Moves: source path referenced by a later card still has no exemption (run() computes moves_sources via compute_moves_union but never passes it into the check); the error message still says unqualified 'Moves:' even though the docstring/fix-table were already corrected to 'Moves:-source'; the _PROHIBITION_MARKERS exemption added since is narrow substring matching ('forbid', 'never touch', etc.) and still misses 'do not change X'/'must not modify X' phrasing; and run()'s module docstring is still out of sync with its real signature (missing max_cards_per_batch/max_batch_context_tokens/parent_branch).
 
-## **#010:** CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool
-[claude-plugin-root-env-setup](proposal-claude-plugin-root-env-setup.md) [done]
-
-CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.
-
 ## **#011:** _plan_validate: context-completeness fires on forbidding/explanatory file mentions
 [plan-validate-context-completeness-gaps](proposal-plan-validate-context-completeness-gaps.md) [done]
 

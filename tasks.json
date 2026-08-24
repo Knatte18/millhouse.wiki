@@ -1,16 +1,5 @@
 {
   "_default": {
-    "41": {
-      "body": "- Sources: #813 \u2014 CLAUDE_PLUGIN_ROOT env var empty in Bash tool this session, breaking cache-form script invocation\n- Sources: #811 \u2014 CLAUDE_PLUGIN_ROOT not exported into Bash tool env (contradicts CLAUDE.md script invariants)",
-      "brief": "CLAUDE_PLUGIN_ROOT is not exported into the Bash tool environment, breaking the prescribed cache-form script invocation pattern. This breaks every `millpy-*.py` invocation in any automation that relies on the env-var being present.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 10,
-      "isolated": false,
-      "slug": "claude-plugin-root-env-setup",
-      "status": "done",
-      "title": "CLAUDE_PLUGIN_ROOT environment variable not exported to Bash tool"
-    },
     "42": {
       "body": "- Sources: #841 \u2014 _plan_validate context-completeness fires on files a card's Requirements names only to forbid touching\n- Sources: #828 \u2014 _plan_validate: context-completeness exemptions key on prose keywords, still misses common phrasing\n- Sources: #814 \u2014 _plan_validate context-completeness: prohibition-marker list misses \"do not\" variants\n- Sources: #823 \u2014 _plan_validate: verify-full-suite check contradicts mill-plan SKILL.md; PR-time breakage vs. entry gate",
       "brief": "_plan_validate context-completeness treats every backticked path in Requirements as a read dependency, including paths named only to forbid touching. The fix (add to Context) inverts the card intent.",
