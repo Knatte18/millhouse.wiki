@@ -1,16 +1,5 @@
 {
   "_default": {
-    "43": {
-      "body": "- Sources: #838 \u2014 millpy-review-plan: --stage finalize rejects --duration-s that mill-plan passes\n- Sources: #830 \u2014 millpy-review-plan: finalize usage error emits verdict ERROR, indistinguishable from success\n- Sources: #829 \u2014 review-plan: rendered Verdict paragraph overstates BLOCKING count after demotion\n- Sources: #822 \u2014 _review_common: rewrite_demoted_findings leaves the review file's Verdict section stale\n- Sources: #820 \u2014 millpy-review-plan: missing --agent-output emits verdict ERROR, indistinguishable from success",
-      "brief": "Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 14,
-      "isolated": false,
-      "slug": "review-pipeline-consistency-bugs",
-      "status": "done",
-      "title": "millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale"
-    },
     "44": {
       "body": "- Sources: #824 \u2014 mill-merge: Step 5 squash push rejected non-fast-forward when parent's merge was non-linear\n- Sources: #819 \u2014 mill-merge/SKILL.md: 'stale-worktree edge' entry logic reads as unconditional re-fetch (it isn't)\n- Sources: #817 \u2014 mill-merge: no detection/fallback when a stacked task's parent branch was never pushed to origin\n- Sources: #816 \u2014 mill-merge-in: conflict-resolution sub-agent produced a self-contradicting plan fix",
       "brief": "mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-linear parent merges, stale-worktree entry logic misleading, stacked tasks with unpushed parent branches undetected, conflict-resolution subagent self-contradicting.",

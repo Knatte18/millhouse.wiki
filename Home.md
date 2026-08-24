@@ -13,11 +13,6 @@ Depends on: #???: plan-validate-context-completeness-gaps (missing)
 
 mill-plan SKILL.md has multiple unresolved bugs across entry (hub_root binding), phase-gate wait, finalize flag handling, and re-entry paths (max-rounds, --revise/--recompute-baseline interaction).
 
-## **#014:** millpy-review-plan finalize: usage-error indistinguishability, flag issues, verdict rendering stale
-[review-pipeline-consistency-bugs](proposal-review-pipeline-consistency-bugs.md) [done]
-
-Review finalize has multiple consistency bugs: --duration-s rejected (mill-plan passes it), missing --agent-output and usage errors emit verdict:ERROR indistinguishable from success, demoted findings leave Verdict section stale.
-
 ## **#015:** mill-merge/merge-in: squash non-ff rejection, stale-worktree logic, parent-branch detection, conflict resolution
 [mill-merge-and-merge-in-bugs](proposal-mill-merge-and-merge-in-bugs.md) [done]
 
@@ -25,7 +20,7 @@ mill-merge/merge-in has unresolved bugs: squash push rejected non-ff on non-line
 
 ## **#016:** mill-spawn, millpy-implement, _cleanliness, discussion-review: small bugs and inconsistencies
 [misc-small-bugs-spawn-implement-cleanliness](proposal-misc-small-bugs-spawn-implement-cleanliness.md) [done]
-Depends on: #014
+Depends on: #???: review-pipeline-consistency-bugs (missing)
 
 Small single-item bugs across spawn (config.local.yaml bootstrap), implement (false-block on post-commit drift), cleanliness (silent marker drop), review slug detection, and fixture hints.
 
