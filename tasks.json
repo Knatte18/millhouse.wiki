@@ -1,16 +1,5 @@
 {
   "_default": {
-    "70": {
-      "body": "- Sources: #872 \u2014 git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented\nRun 'gh issue view #872' for full detail.\n",
-      "brief": "When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 28,
-      "isolated": false,
-      "slug": "git-pr-graphql-5xx-fallback",
-      "status": "done",
-      "title": "git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented"
-    },
     "71": {
       "body": "- Sources: #882 \u2014 mill-plan: Entry step 2 calls _config.load_config with hub_root/worktree_root swapped\nRun 'gh issue view #882' for full detail.\n- Sources: #871 \u2014 mill-plan: Entry step 2 call and the adjacent _config.load_config signature line disagree on argument order\nRun 'gh issue view #871' for full detail.\n- Sources: #866 \u2014 mill-plan: Entry step 2 calls _config.load_config with swapped/wrong args vs its signature\nRun 'gh issue view #866' for full detail.\n",
       "brief": "Three reports of the same underlying bug: mill-plan's Entry step 2 calls _config.load_config with arguments in the wrong order (hub_root/worktree_root swapped), disagreeing with the adjacent documented signature line, causing first-call TypeErrors.",

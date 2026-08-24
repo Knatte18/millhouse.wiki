@@ -7,4 +7,3 @@
 - [**#025:** mill-plan Entry step 2: _config.load_config called with hub_root/worktree_root swapped vs its own signature](proposal-mill-plan-entry-config-load-args-swapped.md)
 - [**#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs](proposal-mill-plan-review-round-and-gate-bugs.md)
 - [**#027:** mill-merge/merge-in: nested-layout config resolution, stale locks, and rollback-target bugs](proposal-mill-merge-nested-layout-and-lock-bugs.md)
-- [**#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented](proposal-git-pr-graphql-5xx-fallback.md)

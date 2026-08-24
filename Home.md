@@ -52,8 +52,3 @@ A broad cluster of mill-plan correctness bugs around the review-round machinery:
 Depends on: #025
 
 mill-merge's pre-squash parent fast-forward guard doesn't actually prevent a non-fast-forward push rejection; a stale merge.lock can be left on the parent worktree after an apparently-successful merge; Step 5's non-branch-protection push-failure rollback resets the parent to an unrelated child-branch checkpoint SHA; _parent_branch.check_liveness reports a false "dead parent" for a local-only parent branch; and in nested-hub layouts, git-root .millhouse/config.local.yaml overrides are silently honored by some entry points and ignored by others, merge-in's verify-replay cwd=None default resolves to hub_root when it needs git_root, and codeguide/resolve.py returns found:false at git root, breaking merge-in step 5.
-
-## **#028:** git-pr: gh pr create fails on GraphQL 5xx with no REST fallback documented
-[git-pr-graphql-5xx-fallback](proposal-git-pr-graphql-5xx-fallback.md) [done]
-
-When GitHub's GraphQL API returns a 5xx, gh pr create fails outright inside /git-pr with no documented REST-API fallback path.
