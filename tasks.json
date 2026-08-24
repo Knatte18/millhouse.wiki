@@ -1,16 +1,5 @@
 {
   "_default": {
-    "27": {
-      "body": "",
-      "brief": "mill-go-base is 1483 lines with extensive documentation and branching for both Agent dispatch (used by mill-go and mill-go2) and subprocess/psmux dispatch (dead code). Rip out the entire subprocess/psmux section: remove 'Subprocess/psmux poll-loop max-wait' (lines 395\u2013432), delete all 'If dispatch == subprocess/psmux' branches from each dispatch point, and simplify Agent-mode intro. Goal: reduce from 1483 to ~500\u2013600 lines, eliminate duplication, make Agent dispatch the sole code path.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 9,
-      "isolated": false,
-      "slug": "mill-go-base-agent-dispatch-only",
-      "status": "done",
-      "title": "mill-go-base: remove subprocess/psmux dispatch branches"
-    },
     "4": {
       "body": "- Sources: #801 \u2014 holistic NIT-fix pass can silently reintroduce a previously-fixed BLOCKING finding\nRun 'gh issue view #801' for full detail.\n- Sources: #800 \u2014 batch verify commands do not run golangci-lint\nRun 'gh issue view #800' for full detail.\n",
       "brief": "Narrowed after verification -- 2 of the original 4 issues in this cluster are already fixed (zero-commit completeness false-positive and stray </content> leakage were both closed directly). Two gaps remain confirmed present: a NIT-only fix pass still has zero visibility into prior-round BLOCKING rationale and is never re-reviewed (mill-go/SKILL.md still says 'Do NOT re-review -- the NIT fix is trusted' at both the batch and holistic NIT-fix steps; the prior-notes digest added since only feeds prior-round NIT findings to the next reviewer, not BLOCKING context to the fixer), so it can still silently reintroduce a just-fixed BLOCKING defect; and batch verify: commands still don't run the project's lint tool by default, and code-review's blocking_classes/RECOGNIZED_CLASSES still has no lint/static-analysis class, so lint findings can still slip past every gate to PR-time.",
