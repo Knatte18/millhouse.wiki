@@ -1,7 +1,6 @@
 - [**#000:** _plan_validate.py: path-reference heuristic false positives (round 3) + run() docstring drift](proposal-mill-plan-validate-heuristic-gaps-3.md)
 - [**#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy](proposal-mill-go2-fork-dispatch-reliability.md)
 - [**#020:** mill-go-base/mill-merge: documented step behavior diverges from underlying script capability](proposal-mill-go-base-documented-behavior-gaps.md)
-- [**#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts](proposal-mill-go-windows-baseline-teardown-winerror145.md)
 - [**#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive](proposal-mill-go-finalize-and-baseline-stage-bugs.md)
 - [**#024:** millpy-review-plan: finalize envelope verdict silently diverges from the review file's own written verdict](proposal-millpy-review-plan-verdict-envelope-bugs.md)
 - [**#026:** mill-plan SKILL.md: Phase Plan Review gate, convergence, and DAG-validation correctness bugs](proposal-mill-plan-review-round-and-gate-bugs.md)

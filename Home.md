@@ -9,7 +9,7 @@ Continuing the false-positive theme from mill-plan-validate-false-positives and 
 
 ## **#018:** mill-go2: fork-based dispatch reliability, shared-skill preloading, and catalog accuracy
 [mill-go2-fork-dispatch-reliability](proposal-mill-go2-fork-dispatch-reliability.md) [done]
-Depends on: #022
+Depends on: #???: mill-go-windows-baseline-teardown-winerror145 (missing)
 
 mill-go2's fork-based implementer/fixer dispatch has shown repeated reliability failures -- forks producing zero tool calls, echoing the orchestrator's own status line, and in one case refusing a warm-resume by misidentifying itself as the driver. Separately, the skill catalog description undersells the dispatch-overrides scope (implementer is forked too, not just fixer), and shared skills each fork loads independently should instead be preloaded once by the orchestrator before forking to save time.
 
@@ -19,14 +19,9 @@ Depends on: #???: mill-plan-entry-config-load-args-swapped (missing)
 
 Several SKILL.md-documented actions don't match what the underlying code actually supports, discovered live: _status.update_field raises ValueError instead of setting a fresh blocked_reason key as mill-go's own examples assume; millpy-review-code.py --stage finalize rejects the --duration-s flag that mill-go-base's agent-mode dispatch step documents passing; mill-go-base's Entry Step 1 MarkerError halt message doesn't distinguish a genuinely unspawned worktree from a detached-HEAD-with-valid-branch case; and mill-merge/mill-merge-in's newer parent-branch liveness checks have no preflight guard for a stale plugin cache, unlike the existing Step 5.5 precedent.
 
-## **#022:** millpy-implement --stage baseline: Windows verify-baseline worktree teardown fails (WinError 145 / long paths), leaves orphaned artifacts
-[mill-go-windows-baseline-teardown-winerror145](proposal-mill-go-windows-baseline-teardown-winerror145.md) [done]
-
-A recurring wave of near-duplicate reports: on Windows, the disposable verify-baseline worktree created for baseline-stage benchmarking fails to tear down cleanly (WinError 145 "directory not empty", long-path/vanished-junction issues), leaving orphaned .scratch/verify-baseline-* dirs and registered worktrees behind. Same failure family as the already-completed mill-go-windows-buildserver-lock-hygiene task -- this is a fresh wave of reports, so it needs its own task rather than a fold (that target is done).
-
 ## **#023:** mill-go: baseline-stage timeout/cold-build cost and finalize dirty-tree false positive
 [mill-go-finalize-and-baseline-stage-bugs](proposal-mill-go-finalize-and-baseline-stage-bugs.md) [done]
-Depends on: #022
+Depends on: #???: mill-go-windows-baseline-teardown-winerror145 (missing)
 
 --stage baseline per-batch substage can exceed its own documented 10-minute Bash timeout, partly because it pays a cold full build in its throwaway checkout instead of building once up front. Separately, mill-go's finalize-stage dirty-tree check produces a false-positive stuck_type:logic when a blocked batch is resumed at the same round number.
 
