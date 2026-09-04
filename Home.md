@@ -14,7 +14,7 @@ Eight reports of the check firing on Requirements: prose that names a path witho
 Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.
 
 ## **#007:** mill-plan: entry-gate, timeline, and script-portability bugs [A]
-[mill-plan-entry-gate-and-misc-bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md) [active]
+[mill-plan-entry-gate-and-misc-bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md) [ready-to-merge]
 
 Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.
 

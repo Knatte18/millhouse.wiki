@@ -101,17 +101,6 @@
       "status": "active",
       "title": "_plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps"
     },
-    "33": {
-      "body": "- Sources: #914 \u2014 mill-plan: step 4b/4c omit plan-review-r{N} from the timeline, under-recording review rounds\n  Run 'gh issue view #914' for full detail.\n- Sources: #938 \u2014 mill-plan: entry gate accepts `phase: discussed` while mill-start is still writing discussion.md\n  Run 'gh issue view #938' for full detail.\n- Sources: #919 \u2014 mill-start: Explore-phase fork dispatch lacks mill-plan's scope guardrail\n  Run 'gh issue view #919' for full detail.\n- Sources: #939 \u2014 mill-plan: the self-run _plan_validate snippet fails under plain python3 (pygit2 missing)\n  Run 'gh issue view #939' for full detail.",
-      "brief": "Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 7,
-      "isolated": false,
-      "slug": "mill-plan-entry-gate-and-misc-bugs",
-      "status": "active",
-      "title": "mill-plan: entry-gate, timeline, and script-portability bugs"
-    },
     "36": {
       "body": "- Sources: #927 \u2014 mill-go: fork dispatched for a read-only file read executed live Handoff mutations concurrently\n  Run 'gh issue view #927' for full detail.\n- Sources: #936 \u2014 mill-go: per-batch implement finalize's scope_violations field is silently ignored\n  Run 'gh issue view #936' for full detail.\n- Sources: #973 \u2014 mill-go: no supported mechanism to descope approved-plan batches mid-execution\n  Run 'gh issue view #973' for full detail.\n- Sources: #906 \u2014 mill-go stuck_type:verify self-resolve card numbering can collide across batch files\n  Run 'gh issue view #906' for full detail.\n- Sources: #905 \u2014 mill-go finalize verify replay uses orchestrator PATH, not implementer's, causing spurious stuck_type:verify\n  Run 'gh issue view #905' for full detail.\n- Sources: #980 \u2014 mill-go-base: Entry section step 1 references cfg/wiki_path before they're defined in steps 2-3\n  Run 'gh issue view #980' for full detail.\n- Sources: #941 \u2014 mill-go-base SKILL.md: ${CLAUDE_PLUGIN_ROOT} pre-resolved to a stale literal path, inconsistent with companion .md files and the real env var\n  Run 'gh issue view #941' for full detail.",
       "brief": "A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.",
@@ -180,6 +169,17 @@
       "slug": "implementer-commit-sha-and-status-line-reliability",
       "status": "ready-to-merge",
       "title": "mill-implementer: commit_sha transcription/truncation and final-status-line reliability"
+    },
+    "42": {
+      "body": "- Sources: #914 \u2014 mill-plan: step 4b/4c omit plan-review-r{N} from the timeline, under-recording review rounds\n  Run 'gh issue view #914' for full detail.\n- Sources: #938 \u2014 mill-plan: entry gate accepts `phase: discussed` while mill-start is still writing discussion.md\n  Run 'gh issue view #938' for full detail.\n- Sources: #919 \u2014 mill-start: Explore-phase fork dispatch lacks mill-plan's scope guardrail\n  Run 'gh issue view #919' for full detail.\n- Sources: #939 \u2014 mill-plan: the self-run _plan_validate snippet fails under plain python3 (pygit2 missing)\n  Run 'gh issue view #939' for full detail.",
+      "brief": "Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 7,
+      "isolated": false,
+      "slug": "mill-plan-entry-gate-and-misc-bugs",
+      "status": "ready-to-merge",
+      "title": "mill-plan: entry-gate, timeline, and script-portability bugs"
     }
   }
 }
