@@ -178,7 +178,7 @@
       "id": 1,
       "isolated": false,
       "slug": "plan-validate-context-completeness-false-positive-exemptions",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose"
     }
   }

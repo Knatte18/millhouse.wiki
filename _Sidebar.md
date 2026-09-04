@@ -1,6 +1,5 @@
-- [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose [A]](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
-
 - [**#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens](proposal-plan-validate-context-completeness-missing-symbol-refs.md)
+- [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
 - [**#002:** _plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch](proposal-plan-validate-verify-command-validation-bugs.md)
 - [**#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps](proposal-plan-validate-batch-index-drift-and-misc-checks.md)
 - [**#004:** mill-go: done-gate halt path and cleanliness-gate recovery are under-documented](proposal-mill-go-done-gate-halt-and-cleanliness-recovery.md)
