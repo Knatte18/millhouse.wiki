@@ -20,7 +20,7 @@ millpy-implement finalize's dirt-check flags its own just-written .out.md as stu
 A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.
 
 ## **#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource [A]
-[code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md)
+[code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md) [active]
 
 A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing "the current task/fix/callers."
 
