@@ -32,45 +32,10 @@ A fork dispatched for a read-only file read executed live Handoff mutations conc
 
 Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.
 
-## **#007:** mill-plan: entry-gate, timeline, and script-portability bugs [A]
-[mill-plan-entry-gate-and-misc-bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)
-
-Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.
-
-## **#008:** millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording [A]
-[review-plan-verdict-envelope-model-bugs](proposal-review-plan-verdict-envelope-model-bugs.md)
-
-Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.
-
-## **#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs [A]
-[mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
-
-mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.
-
-## **#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability [A]
-[implementer-commit-sha-and-status-line-reliability](proposal-implementer-commit-sha-and-status-line-reliability.md)
-
-The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.
-
 ## **#011:** millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting [A]
 [mill-go-windows-baseline-teardown-and-bg-liveness](proposal-mill-go-windows-baseline-teardown-and-bg-liveness.md)
 
 The exact same Windows teardown failure reported four times: the disposable verify-baseline worktree fails to tear down (WinError 145, locked obj/ dir), leaving orphaned .scratch directories behind. A fifth, related report says the per-batch temp-checkout baseline undercounts vs. a live worktree. The remaining two reports are also a duplicate pair: _bg.check_bg_status reports a live millpy-bg worker as dead (worker PID reported dead while its subprocess.run child is still running on Windows).
-
-## **#013:** mill-start: discussion-review timeline gaps and stray orch-review.md scratch file [A]
-[mill-start-discussion-review-timeline-and-orch-review-hygiene](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md)
-
-A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.
-
-## **#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource [A]
-[code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md)
-
-A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing "the current task/fix/callers."
-
-## **#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative [A]
-[review-manifest-listings-full-path-clutter](proposal-review-manifest-listings-full-path-clutter.md)
-
-Plan cards already declare `Context:`/`Edits:`/`Creates:` as relative paths (`plan-batch.md`'s own template: `path/a`, `path/b`) -- there is no plan-format change needed here. The leak is entirely in the review backend: `_review_common.py`'s `resolve_ref_paths()` joins each relative token onto `project_root`/`git_root` to actually read the file, and that resolved absolute `Path` is what then flows straight into `build_manifest_section()` (`## Files included (N=...)`), the `--- FILE: {p} ---` bulk-dump delimiters, and the `## Intentionally deleted` section -- nobody re-relativizes it before display. The same pattern repeats in `_review_plan.py`'s tool-use `read_list`/`batch_list` (4 call sites), `_review_code.py`'s equivalent lists, and `millpy-merge-in-subagent.py`'s `conflicting_files` list (which already threads `PROJECT_ROOT` as a separate template field, but still repeats the full path per file). Across a 24-file manifest this is pure repeated-prefix clutter in both the LLM prompt and the persisted review artefact. Expected: state the root once, then list every file relative to it -- reusing the exact relative form the plan card already wrote.
 
 # Layer B
 
@@ -80,8 +45,52 @@ Depends on: #000
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
+## **#007:** mill-plan: entry-gate, timeline, and script-portability bugs [B]
+[mill-plan-entry-gate-and-misc-bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)
+Depends on: #000, #005, #011, #002, #003, #004, #006
+
+Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.
+
+## **#008:** millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording [B]
+[review-plan-verdict-envelope-model-bugs](proposal-review-plan-verdict-envelope-model-bugs.md)
+Depends on: #000, #005, #011, #002, #003, #004, #006
+
+Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.
+
+## **#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs [B]
+[mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
+Depends on: #000, #005, #011, #002, #003, #004, #006
+
+mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.
+
+## **#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability [B]
+[implementer-commit-sha-and-status-line-reliability](proposal-implementer-commit-sha-and-status-line-reliability.md)
+Depends on: #000, #005, #011, #002, #003, #004, #006
+
+The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.
+
 ## **#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps [B]
 [millpy-implement-fix-stuck-type-false-positives](proposal-millpy-implement-fix-stuck-type-false-positives.md)
 Depends on: #005, #011
 
 millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.
+
+## **#013:** mill-start: discussion-review timeline gaps and stray orch-review.md scratch file [B]
+[mill-start-discussion-review-timeline-and-orch-review-hygiene](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md)
+Depends on: #000, #005, #011, #002, #003, #004, #006
+
+A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.
+
+# Layer C
+
+## **#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource [C]
+[code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md)
+Depends on: #001, #012, #007, #008, #009, #010, #013
+
+A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing "the current task/fix/callers."
+
+## **#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative [C]
+[review-manifest-listings-full-path-clutter](proposal-review-manifest-listings-full-path-clutter.md)
+Depends on: #001, #012, #007, #008, #009, #010, #013
+
+Plan cards already declare `Context:`/`Edits:`/`Creates:` as relative paths (`plan-batch.md`'s own template: `path/a`, `path/b`) -- there is no plan-format change needed here. The leak is entirely in the review backend: `_review_common.py`'s `resolve_ref_paths()` joins each relative token onto `project_root`/`git_root` to actually read the file, and that resolved absolute `Path` is what then flows straight into `build_manifest_section()` (`## Files included (N=...)`), the `--- FILE: {p} ---` bulk-dump delimiters, and the `## Intentionally deleted` section -- nobody re-relativizes it before display. The same pattern repeats in `_review_plan.py`'s tool-use `read_list`/`batch_list` (4 call sites), `_review_code.py`'s equivalent lists, and `millpy-merge-in-subagent.py`'s `conflicting_files` list (which already threads `PROJECT_ROOT` as a separate template field, but still repeats the full path per file). Across a 24-file manifest this is pure repeated-prefix clutter in both the LLM prompt and the persisted review artefact. Expected: state the root once, then list every file relative to it -- reusing the exact relative form the plan card already wrote.
