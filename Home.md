@@ -8,7 +8,7 @@
 The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.
 
 ## **#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps [A]
-[plan-validate-batch-index-drift-and-misc-checks](proposal-plan-validate-batch-index-drift-and-misc-checks.md)
+[plan-validate-batch-index-drift-and-misc-checks](proposal-plan-validate-batch-index-drift-and-misc-checks.md) [active]
 
 Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.
 
