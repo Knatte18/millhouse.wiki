@@ -22,19 +22,6 @@
       "status": null,
       "title": "Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative"
     },
-    "2": {
-      "body": "- Sources: #982 \u2014 _plan_validate: context-completeness flags gitignored scratch path\n  Run 'gh issue view #982' for full detail.\n- Sources: #976 \u2014 _plan_validate: context-completeness false-positives on path literals quoted in Requirements prose\n  Run 'gh issue view #976' for full detail.\n- Sources: #974 \u2014 _plan_validate: context-completeness flags unreadable path mentions in prose\n  Run 'gh issue view #974' for full detail.\n- Sources: #972 \u2014 _plan_validate: context-completeness citation exemption misses \"named X rather than Y\" phrasing\n  Run 'gh issue view #972' for full detail.\n- Sources: #971 \u2014 _plan_validate: context-completeness flags paths named only as prose negations\n  Run 'gh issue view #971' for full detail.\n- Sources: #926 \u2014 _plan_validate: context-completeness fires on paths only quoted as prose inside Requirements\n  Run 'gh issue view #926' for full detail.\n- Sources: #960 \u2014 _plan_validate: context-completeness flags prose cross-references to another card's Creates: target\n  Run 'gh issue view #960' for full detail.\n- Sources: #979 \u2014 review-plan-holistic: reviewer BLOCKs on paths in Requirements prohibitions that _plan_validate deliberately exempts\n  Run 'gh issue view #979' for full detail.",
-      "brief": "Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation (\"no X is involved\") or a forward pointer to a later card's own Creates: target, and citation phrasing (\"named X rather than Y\") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.",
-      "deferred": false,
-      "depends_on": [
-        "plan-validate-context-completeness-missing-symbol-refs"
-      ],
-      "id": 1,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-false-positive-exemptions",
-      "status": null,
-      "title": "_plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose"
-    },
     "24": {
       "body": "- Sources: #963 \u2014 review-plan: reviewer_model records config model, not the dispatched one\n  Run 'gh issue view #963' for full detail.\n- Sources: #922 \u2014 review finalize: reviewer_model in review files records configured model, never the dispatched one\n  Run 'gh issue view #922' for full detail.\n- Sources: #924 \u2014 review-plan: reviewer's own Verdict/frontmatter disagrees with the blocking-count-derived JSON envelope verdict\n  Run 'gh issue view #924' for full detail.\n- Sources: #912 \u2014 millpy-review-plan.py: finalized review file keeps the reviewer's own `verdict:` even when it contradicts the envelope it emits\n  Run 'gh issue view #912' for full detail.\n- Sources: #910 \u2014 millpy-review-plan: persisted review file keeps reviewer's REQUEST_CHANGES while envelope reports APPROVE\n  Run 'gh issue view #910' for full detail.\n- Sources: #949 \u2014 review-plan brief: mechanism claims are not required to be source-verified, and a wrong one propagated 3 rounds\n  Run 'gh issue view #949' for full detail.",
       "brief": "Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.",
@@ -180,6 +167,19 @@
       "slug": "mill-merge-finalize-codeguide-bugs",
       "status": "done",
       "title": "mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs"
+    },
+    "48": {
+      "body": "- Sources: #982 \u2014 _plan_validate: context-completeness flags gitignored scratch path\n  Run 'gh issue view #982' for full detail.\n- Sources: #976 \u2014 _plan_validate: context-completeness false-positives on path literals quoted in Requirements prose\n  Run 'gh issue view #976' for full detail.\n- Sources: #974 \u2014 _plan_validate: context-completeness flags unreadable path mentions in prose\n  Run 'gh issue view #974' for full detail.\n- Sources: #972 \u2014 _plan_validate: context-completeness citation exemption misses \"named X rather than Y\" phrasing\n  Run 'gh issue view #972' for full detail.\n- Sources: #971 \u2014 _plan_validate: context-completeness flags paths named only as prose negations\n  Run 'gh issue view #971' for full detail.\n- Sources: #926 \u2014 _plan_validate: context-completeness fires on paths only quoted as prose inside Requirements\n  Run 'gh issue view #926' for full detail.\n- Sources: #960 \u2014 _plan_validate: context-completeness flags prose cross-references to another card's Creates: target\n  Run 'gh issue view #960' for full detail.\n- Sources: #979 \u2014 review-plan-holistic: reviewer BLOCKs on paths in Requirements prohibitions that _plan_validate deliberately exempts\n  Run 'gh issue view #979' for full detail.",
+      "brief": "Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation (\"no X is involved\") or a forward pointer to a later card's own Creates: target, and citation phrasing (\"named X rather than Y\") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.",
+      "deferred": false,
+      "depends_on": [
+        "plan-validate-context-completeness-missing-symbol-refs"
+      ],
+      "id": 1,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-false-positive-exemptions",
+      "status": "active",
+      "title": "_plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose"
     }
   }
 }
