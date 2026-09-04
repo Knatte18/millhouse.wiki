@@ -38,7 +38,7 @@ Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, lett
 Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.
 
 ## **#008:** millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording [A]
-[review-plan-verdict-envelope-model-bugs](proposal-review-plan-verdict-envelope-model-bugs.md)
+[review-plan-verdict-envelope-model-bugs](proposal-review-plan-verdict-envelope-model-bugs.md) [active]
 
 Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.
 
