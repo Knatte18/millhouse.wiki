@@ -22,11 +22,6 @@ The pre-done-gate halt path omits the builder-lock release instruction, and two 
 
 A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.
 
-## **#006:** mill-plan: review-round cap and skip-check threading bugs [A]
-[mill-plan-review-round-cap-and-skip-check-threading](proposal-mill-plan-review-round-cap-and-skip-check-threading.md) [ready-to-merge]
-
-Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.
-
 ## **#007:** mill-plan: entry-gate, timeline, and script-portability bugs [A]
 [mill-plan-entry-gate-and-misc-bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)
 
@@ -82,6 +77,11 @@ millpy-implement finalize's dirt-check flags its own just-written .out.md as stu
 [plan-validate-verify-command-validation-bugs](proposal-plan-validate-verify-command-validation-bugs.md) [done]
 
 verify-full-suite false-positives on legitimate compound/nested-module test commands (go vet ./..., go -C <dir> test ./..., a repo-wide go test ./... that matches the hub's own done_gate) and has no escape hatch for an overview-level (batch: null) finding or a non-Python remedy row for a dotnet finding. A reviewer can also request a fix that verify-full-suite itself then refuses, costing a review round. Related: CLAUDE.md documents the PYTHONPATH= prefix rule for the sibling verify-not-isolated check as if it applies to every project, but it's only enforced for Python projects.
+
+## **#006:** mill-plan: review-round cap and skip-check threading bugs
+[mill-plan-review-round-cap-and-skip-check-threading](proposal-mill-plan-review-round-cap-and-skip-check-threading.md) [done]
+
+Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.
 
 ## **#008:** millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording
 [review-plan-verdict-envelope-model-bugs](proposal-review-plan-verdict-envelope-model-bugs.md) [done]
