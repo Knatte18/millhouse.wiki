@@ -23,7 +23,7 @@ Two reports of the same gap: the overview Batch Index's verify: can silently div
 The pre-done-gate halt path omits the builder-lock release instruction, and two separate reports say it doesn't reference the already-existing mill-done-gate-fixer agent for the fixer-dispatch step; its Python subprocess snippet also gets blocked by the auto-mode classifier. Two more reports describe the same cleanliness-gate gap from different angles: no recovery path when a task's parent branch is squash-merged and deleted before the child is built. Rounding out the cluster: mill-pause has no guidance for an in-flight Agent dispatch (so the orchestrator wrongly stops it), step 5.5's warm-resume completed notification can be stale, and the ephemeral-scope-violations cleanliness allowlist has no __pycache__/.pyc entry for the one sanctioned Python exception dir.
 
 ## **#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff [A]
-[mill-go-execution-and-bookkeeping-bugs](proposal-mill-go-execution-and-bookkeeping-bugs.md)
+[mill-go-execution-and-bookkeeping-bugs](proposal-mill-go-execution-and-bookkeeping-bugs.md) [active]
 
 A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.
 
