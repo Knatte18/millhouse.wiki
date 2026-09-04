@@ -1,6 +1,5 @@
 - [**#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens [A]](proposal-plan-validate-context-completeness-missing-symbol-refs.md)
 - [**#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps [A]](proposal-plan-validate-batch-index-drift-and-misc-checks.md)
-- [**#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff [A]](proposal-mill-go-execution-and-bookkeeping-bugs.md)
 - [**#007:** mill-plan: entry-gate, timeline, and script-portability bugs [A]](proposal-mill-plan-entry-gate-and-misc-bugs.md)
 - [**#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs [A]](proposal-mill-merge-finalize-codeguide-bugs.md)
 - [**#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability [A]](proposal-implementer-commit-sha-and-status-line-reliability.md)
@@ -14,5 +13,6 @@
 
 - [**#002:** _plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch](proposal-plan-validate-verify-command-validation-bugs.md)
 - [**#004:** mill-go: done-gate halt path and cleanliness-gate recovery are under-documented](proposal-mill-go-done-gate-halt-and-cleanliness-recovery.md)
+- [**#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff](proposal-mill-go-execution-and-bookkeeping-bugs.md)
 - [**#006:** mill-plan: review-round cap and skip-check threading bugs](proposal-mill-plan-review-round-cap-and-skip-check-threading.md)
 - [**#008:** millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording](proposal-review-plan-verdict-envelope-model-bugs.md)

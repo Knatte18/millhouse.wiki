@@ -159,17 +159,6 @@
       "status": "active",
       "title": "mill-plan: entry-gate, timeline, and script-portability bugs"
     },
-    "34": {
-      "body": "- Sources: #927 \u2014 mill-go: fork dispatched for a read-only file read executed live Handoff mutations concurrently\n  Run 'gh issue view #927' for full detail.\n- Sources: #936 \u2014 mill-go: per-batch implement finalize's scope_violations field is silently ignored\n  Run 'gh issue view #936' for full detail.\n- Sources: #973 \u2014 mill-go: no supported mechanism to descope approved-plan batches mid-execution\n  Run 'gh issue view #973' for full detail.\n- Sources: #906 \u2014 mill-go stuck_type:verify self-resolve card numbering can collide across batch files\n  Run 'gh issue view #906' for full detail.\n- Sources: #905 \u2014 mill-go finalize verify replay uses orchestrator PATH, not implementer's, causing spurious stuck_type:verify\n  Run 'gh issue view #905' for full detail.\n- Sources: #980 \u2014 mill-go-base: Entry section step 1 references cfg/wiki_path before they're defined in steps 2-3\n  Run 'gh issue view #980' for full detail.\n- Sources: #941 \u2014 mill-go-base SKILL.md: ${CLAUDE_PLUGIN_ROOT} pre-resolved to a stale literal path, inconsistent with companion .md files and the real env var\n  Run 'gh issue view #941' for full detail.",
-      "brief": "A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 5,
-      "isolated": false,
-      "slug": "mill-go-execution-and-bookkeeping-bugs",
-      "status": "ready-to-merge",
-      "title": "mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff"
-    },
     "35": {
       "body": "- Sources: #929 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails, leaves orphaned .scratch dir on Windows\n  Run 'gh issue view #929' for full detail.\n- Sources: #928 \u2014 millpy-implement.py --stage baseline: verify-baseline scratch worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch dir\n  Run 'gh issue view #928' for full detail.\n- Sources: #918 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch directory\n  Run 'gh issue view #918' for full detail.\n- Sources: #909 \u2014 millpy-implement --stage baseline: verify-baseline temp worktree teardown fails on Windows (WinError 145, locked obj/ dir)\n  Run 'gh issue view #909' for full detail.\n- Sources: #917 \u2014 millpy-implement.py --stage baseline: per-batch temp-checkout baseline undercounts vs. a live worktree\n  Run 'gh issue view #917' for full detail.\n- Sources: #940 \u2014 _bg.check_bg_status: reports worker PID dead while its subprocess.run child is still running (Windows)\n  Run 'gh issue view #940' for full detail.\n- Sources: #959 \u2014 _bg.check_bg_status reports a live millpy-bg worker as 'dead' -- wrong liveness status\n  Run 'gh issue view #959' for full detail.",
       "brief": "The exact same Windows teardown failure reported four times: the disposable verify-baseline worktree fails to tear down (WinError 145, locked obj/ dir), leaving orphaned .scratch directories behind. A fifth, related report says the per-batch temp-checkout baseline undercounts vs. a live worktree. The remaining two reports are also a duplicate pair: _bg.check_bg_status reports a live millpy-bg worker as dead (worker PID reported dead while its subprocess.run child is still running on Windows).",
@@ -180,6 +169,17 @@
       "slug": "mill-go-windows-baseline-teardown-and-bg-liveness",
       "status": "ready-to-merge",
       "title": "millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting"
+    },
+    "36": {
+      "body": "- Sources: #927 \u2014 mill-go: fork dispatched for a read-only file read executed live Handoff mutations concurrently\n  Run 'gh issue view #927' for full detail.\n- Sources: #936 \u2014 mill-go: per-batch implement finalize's scope_violations field is silently ignored\n  Run 'gh issue view #936' for full detail.\n- Sources: #973 \u2014 mill-go: no supported mechanism to descope approved-plan batches mid-execution\n  Run 'gh issue view #973' for full detail.\n- Sources: #906 \u2014 mill-go stuck_type:verify self-resolve card numbering can collide across batch files\n  Run 'gh issue view #906' for full detail.\n- Sources: #905 \u2014 mill-go finalize verify replay uses orchestrator PATH, not implementer's, causing spurious stuck_type:verify\n  Run 'gh issue view #905' for full detail.\n- Sources: #980 \u2014 mill-go-base: Entry section step 1 references cfg/wiki_path before they're defined in steps 2-3\n  Run 'gh issue view #980' for full detail.\n- Sources: #941 \u2014 mill-go-base SKILL.md: ${CLAUDE_PLUGIN_ROOT} pre-resolved to a stale literal path, inconsistent with companion .md files and the real env var\n  Run 'gh issue view #941' for full detail.",
+      "brief": "A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 5,
+      "isolated": false,
+      "slug": "mill-go-execution-and-bookkeeping-bugs",
+      "status": "done",
+      "title": "mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff"
     }
   }
 }
