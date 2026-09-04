@@ -23,7 +23,7 @@ A fork dispatched for a read-only file read executed live Handoff mutations conc
 Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.
 
 ## **#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs [A]
-[mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
+[mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md) [active]
 
 mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.
 

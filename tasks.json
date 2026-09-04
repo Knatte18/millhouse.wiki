@@ -1,16 +1,5 @@
 {
   "_default": {
-    "10": {
-      "body": "- Sources: #977 \u2014 mill-merge-in: crashes on closed-PR re-entry after mill-finalize's cleanup commit removes _mill/status.md\n  Run 'gh issue view #977' for full detail.\n- Sources: #946 \u2014 mill-merge-in: codeguide-update inline-mode docs are staged but never committed\n  Run 'gh issue view #946' for full detail.\n- Sources: #945 \u2014 mill-merge-in: --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get\n  Run 'gh issue view #945' for full detail.\n- Sources: #930 \u2014 mill-finalize: pre-merge _mill/ cleanup silently kills any roadmap citation of _mill/discussion.md\n  Run 'gh issue view #930' for full detail.\n- Sources: #943 \u2014 codeguide-update: resolve_scope.py mis-resolves paths in nested-hub-root layout\n  Run 'gh issue view #943' for full detail.",
-      "brief": "mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 9,
-      "isolated": false,
-      "slug": "mill-merge-finalize-codeguide-bugs",
-      "status": null,
-      "title": "mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs"
-    },
     "11": {
       "body": "- Sources: #978 \u2014 implementer brief: prose commit_sha restatement invites transcription errors\n  Run 'gh issue view #978' for full detail.\n- Sources: #932 \u2014 mill-implementer: self-reported commit_sha truncated to 39 hex chars in JSON report\n  Run 'gh issue view #932' for full detail.\n- Sources: #944 \u2014 mill-implementer: sometimes ends turn on explanatory prose instead of the required final JSON status line\n  Run 'gh issue view #944' for full detail.\n- Sources: #953 \u2014 millpy-merge-in-subagent.py --mode conflicts finalize returns misleading commit_sha\n  Run 'gh issue view #953' for full detail.\n- Sources: #923 \u2014 git-commit: staging race causes moved-file commits to land with stale pre-edit content\n  Run 'gh issue view #923' for full detail.",
       "brief": "The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.",
@@ -158,6 +147,17 @@
       "slug": "mill-go-done-gate-halt-and-cleanliness-recovery",
       "status": "done",
       "title": "mill-go: done-gate halt path and cleanliness-gate recovery are under-documented"
+    },
+    "30": {
+      "body": "- Sources: #977 \u2014 mill-merge-in: crashes on closed-PR re-entry after mill-finalize's cleanup commit removes _mill/status.md\n  Run 'gh issue view #977' for full detail.\n- Sources: #946 \u2014 mill-merge-in: codeguide-update inline-mode docs are staged but never committed\n  Run 'gh issue view #946' for full detail.\n- Sources: #945 \u2014 mill-merge-in: --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get\n  Run 'gh issue view #945' for full detail.\n- Sources: #930 \u2014 mill-finalize: pre-merge _mill/ cleanup silently kills any roadmap citation of _mill/discussion.md\n  Run 'gh issue view #930' for full detail.\n- Sources: #943 \u2014 codeguide-update: resolve_scope.py mis-resolves paths in nested-hub-root layout\n  Run 'gh issue view #943' for full detail.",
+      "brief": "mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 9,
+      "isolated": false,
+      "slug": "mill-merge-finalize-codeguide-bugs",
+      "status": "active",
+      "title": "mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs"
     },
     "4": {
       "body": "- Sources: #965 \u2014 _plan_validate: no check for verify: drift between overview Batch Index and batch file\n  Run 'gh issue view #965' for full detail.\n- Sources: #908 \u2014 _plan_validate.py: overview Batch Index verify: can silently diverge from batch-file frontmatter verify: null, disabling verify replay with no gate catching it\n  Run 'gh issue view #908' for full detail.\n- Sources: #915 \u2014 _plan_validate: requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences\n  Run 'gh issue view #915' for full detail.\n- Sources: #920 \u2014 _plan_validate: no way to cite a large file's exact signature without full Context: cost\n  Run 'gh issue view #920' for full detail.",
