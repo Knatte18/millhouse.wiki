@@ -13,7 +13,7 @@ The exact same gap reported four separate times: the check only fires on path-sh
 Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.
 
 ## **#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff [A]
-[mill-go-execution-and-bookkeeping-bugs](proposal-mill-go-execution-and-bookkeeping-bugs.md) [active]
+[mill-go-execution-and-bookkeeping-bugs](proposal-mill-go-execution-and-bookkeeping-bugs.md) [ready-to-merge]
 
 A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.
 
