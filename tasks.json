@@ -156,7 +156,7 @@
       "id": 2,
       "isolated": false,
       "slug": "plan-validate-verify-command-validation-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch"
     },
     "4": {
