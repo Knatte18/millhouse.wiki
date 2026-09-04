@@ -80,17 +80,6 @@
       "status": "active",
       "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
     },
-    "39": {
-      "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
-      "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
-      "status": "active",
-      "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
-    },
     "40": {
       "body": "- Sources: #969 \u2014 _plan_validate: context-completeness misses bare symbol names, only matches path tokens\n  Run 'gh issue view #969' for full detail.\n- Sources: #966 \u2014 _plan_validate: context-completeness misses Requirements: naming symbols instead of paths\n  Run 'gh issue view #966' for full detail.\n- Sources: #947 \u2014 _plan_validate: context-completeness misses identifiers named in Requirements prose\n  Run 'gh issue view #947' for full detail.\n- Sources: #942 \u2014 _plan_validate: context-completeness only matches path tokens, missing symbol references\n  Run 'gh issue view #942' for full detail.",
       "brief": "The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.",
@@ -180,6 +169,17 @@
       "slug": "review-manifest-listings-full-path-clutter",
       "status": "active",
       "title": "Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative"
+    },
+    "51": {
+      "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
+      "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 13,
+      "isolated": false,
+      "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
+      "status": "ready-to-merge",
+      "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
     }
   }
 }
