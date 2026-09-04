@@ -1,0 +1,1 @@
+- Sources: (reported directly by operator, 2026-09-04 -- no GitHub issue to close)

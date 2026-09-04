@@ -1,3 +1,185 @@
 {
-  "_default": {}
+  "_default": {
+    "1": {
+      "body": "- Sources: #969 \u2014 _plan_validate: context-completeness misses bare symbol names, only matches path tokens\n  Run 'gh issue view #969' for full detail.\n- Sources: #966 \u2014 _plan_validate: context-completeness misses Requirements: naming symbols instead of paths\n  Run 'gh issue view #966' for full detail.\n- Sources: #947 \u2014 _plan_validate: context-completeness misses identifiers named in Requirements prose\n  Run 'gh issue view #947' for full detail.\n- Sources: #942 \u2014 _plan_validate: context-completeness only matches path tokens, missing symbol references\n  Run 'gh issue view #942' for full detail.",
+      "brief": "The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 0,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-missing-symbol-refs",
+      "status": null,
+      "title": "_plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens"
+    },
+    "10": {
+      "body": "- Sources: #977 \u2014 mill-merge-in: crashes on closed-PR re-entry after mill-finalize's cleanup commit removes _mill/status.md\n  Run 'gh issue view #977' for full detail.\n- Sources: #946 \u2014 mill-merge-in: codeguide-update inline-mode docs are staged but never committed\n  Run 'gh issue view #946' for full detail.\n- Sources: #945 \u2014 mill-merge-in: --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get\n  Run 'gh issue view #945' for full detail.\n- Sources: #930 \u2014 mill-finalize: pre-merge _mill/ cleanup silently kills any roadmap citation of _mill/discussion.md\n  Run 'gh issue view #930' for full detail.\n- Sources: #943 \u2014 codeguide-update: resolve_scope.py mis-resolves paths in nested-hub-root layout\n  Run 'gh issue view #943' for full detail.",
+      "brief": "mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 9,
+      "isolated": false,
+      "slug": "mill-merge-finalize-codeguide-bugs",
+      "status": null,
+      "title": "mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs"
+    },
+    "11": {
+      "body": "- Sources: #978 \u2014 implementer brief: prose commit_sha restatement invites transcription errors\n  Run 'gh issue view #978' for full detail.\n- Sources: #932 \u2014 mill-implementer: self-reported commit_sha truncated to 39 hex chars in JSON report\n  Run 'gh issue view #932' for full detail.\n- Sources: #944 \u2014 mill-implementer: sometimes ends turn on explanatory prose instead of the required final JSON status line\n  Run 'gh issue view #944' for full detail.\n- Sources: #953 \u2014 millpy-merge-in-subagent.py --mode conflicts finalize returns misleading commit_sha\n  Run 'gh issue view #953' for full detail.\n- Sources: #923 \u2014 git-commit: staging race causes moved-file commits to land with stale pre-edit content\n  Run 'gh issue view #923' for full detail.",
+      "brief": "The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 10,
+      "isolated": false,
+      "slug": "implementer-commit-sha-and-status-line-reliability",
+      "status": null,
+      "title": "mill-implementer: commit_sha transcription/truncation and final-status-line reliability"
+    },
+    "12": {
+      "body": "- Sources: #929 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails, leaves orphaned .scratch dir on Windows\n  Run 'gh issue view #929' for full detail.\n- Sources: #928 \u2014 millpy-implement.py --stage baseline: verify-baseline scratch worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch dir\n  Run 'gh issue view #928' for full detail.\n- Sources: #918 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch directory\n  Run 'gh issue view #918' for full detail.\n- Sources: #909 \u2014 millpy-implement --stage baseline: verify-baseline temp worktree teardown fails on Windows (WinError 145, locked obj/ dir)\n  Run 'gh issue view #909' for full detail.\n- Sources: #917 \u2014 millpy-implement.py --stage baseline: per-batch temp-checkout baseline undercounts vs. a live worktree\n  Run 'gh issue view #917' for full detail.\n- Sources: #940 \u2014 _bg.check_bg_status: reports worker PID dead while its subprocess.run child is still running (Windows)\n  Run 'gh issue view #940' for full detail.\n- Sources: #959 \u2014 _bg.check_bg_status reports a live millpy-bg worker as 'dead' -- wrong liveness status\n  Run 'gh issue view #959' for full detail.",
+      "brief": "The exact same Windows teardown failure reported four times: the disposable verify-baseline worktree fails to tear down (WinError 145, locked obj/ dir), leaving orphaned .scratch directories behind. A fifth, related report says the per-batch temp-checkout baseline undercounts vs. a live worktree. The remaining two reports are also a duplicate pair: _bg.check_bg_status reports a live millpy-bg worker as dead (worker PID reported dead while its subprocess.run child is still running on Windows).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 11,
+      "isolated": false,
+      "slug": "mill-go-windows-baseline-teardown-and-bg-liveness",
+      "status": null,
+      "title": "millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting"
+    },
+    "13": {
+      "body": "- Sources: #954 \u2014 millpy-implement finalize: dirt-check flags own just-written .out.md as stuck_type:logic\n  Run 'gh issue view #954' for full detail.\n- Sources: #916 \u2014 millpy-fix.py: holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck\n  Run 'gh issue view #916' for full detail.\n- Sources: #956 \u2014 millpy-implement prepare: re-fire without --resume reuses stale session_id/start_sha\n  Run 'gh issue view #956' for full detail.\n- Sources: #955 \u2014 millpy-bg baseline pre-flight: silent death, no diagnostic in log\n  Run 'gh issue view #955' for full detail.",
+      "brief": "millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.",
+      "deferred": false,
+      "depends_on": [
+        "mill-go-execution-and-bookkeeping-bugs",
+        "mill-go-windows-baseline-teardown-and-bg-liveness"
+      ],
+      "id": 12,
+      "isolated": false,
+      "slug": "millpy-implement-fix-stuck-type-false-positives",
+      "status": null,
+      "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
+    },
+    "14": {
+      "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
+      "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 13,
+      "isolated": false,
+      "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
+      "status": null,
+      "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
+    },
+    "15": {
+      "body": "- Sources: #907 \u2014 code-comments skill: prohibit enumerating current consumers/writers of a shared resource\n  Run 'gh issue view #907' for full detail.",
+      "brief": "A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing \"the current task/fix/callers.\"",
+      "deferred": false,
+      "depends_on": [],
+      "id": 14,
+      "isolated": false,
+      "slug": "code-comments-skill-consumer-enumeration-rule",
+      "status": null,
+      "title": "code-comments skill: prohibit enumerating current consumers/writers of a shared resource"
+    },
+    "16": {
+      "body": "- Sources: (reported directly by operator, 2026-09-04 -- no GitHub issue to close)",
+      "brief": "Plan cards already declare `Context:`/`Edits:`/`Creates:` as relative paths (`plan-batch.md`'s own template: `path/a`, `path/b`) -- there is no plan-format change needed here. The leak is entirely in the review backend: `_review_common.py`'s `resolve_ref_paths()` joins each relative token onto `project_root`/`git_root` to actually read the file, and that resolved absolute `Path` is what then flows straight into `build_manifest_section()` (`## Files included (N=...)`), the `--- FILE: {p} ---` bulk-dump delimiters, and the `## Intentionally deleted` section -- nobody re-relativizes it before display. The same pattern repeats in `_review_plan.py`'s tool-use `read_list`/`batch_list` (4 call sites), `_review_code.py`'s equivalent lists, and `millpy-merge-in-subagent.py`'s `conflicting_files` list (which already threads `PROJECT_ROOT` as a separate template field, but still repeats the full path per file). Across a 24-file manifest this is pure repeated-prefix clutter in both the LLM prompt and the persisted review artefact. Expected: state the root once, then list every file relative to it -- reusing the exact relative form the plan card already wrote.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 15,
+      "isolated": false,
+      "slug": "review-manifest-listings-full-path-clutter",
+      "status": null,
+      "title": "Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative"
+    },
+    "2": {
+      "body": "- Sources: #982 \u2014 _plan_validate: context-completeness flags gitignored scratch path\n  Run 'gh issue view #982' for full detail.\n- Sources: #976 \u2014 _plan_validate: context-completeness false-positives on path literals quoted in Requirements prose\n  Run 'gh issue view #976' for full detail.\n- Sources: #974 \u2014 _plan_validate: context-completeness flags unreadable path mentions in prose\n  Run 'gh issue view #974' for full detail.\n- Sources: #972 \u2014 _plan_validate: context-completeness citation exemption misses \"named X rather than Y\" phrasing\n  Run 'gh issue view #972' for full detail.\n- Sources: #971 \u2014 _plan_validate: context-completeness flags paths named only as prose negations\n  Run 'gh issue view #971' for full detail.\n- Sources: #926 \u2014 _plan_validate: context-completeness fires on paths only quoted as prose inside Requirements\n  Run 'gh issue view #926' for full detail.\n- Sources: #960 \u2014 _plan_validate: context-completeness flags prose cross-references to another card's Creates: target\n  Run 'gh issue view #960' for full detail.\n- Sources: #979 \u2014 review-plan-holistic: reviewer BLOCKs on paths in Requirements prohibitions that _plan_validate deliberately exempts\n  Run 'gh issue view #979' for full detail.",
+      "brief": "Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation (\"no X is involved\") or a forward pointer to a later card's own Creates: target, and citation phrasing (\"named X rather than Y\") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.",
+      "deferred": false,
+      "depends_on": [
+        "plan-validate-context-completeness-missing-symbol-refs"
+      ],
+      "id": 1,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-false-positive-exemptions",
+      "status": null,
+      "title": "_plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose"
+    },
+    "3": {
+      "body": "- Sources: #983 \u2014 review-plan: reviewer requests a verify command verify-full-suite refuses\n  Run 'gh issue view #983' for full detail.\n- Sources: #961 \u2014 _plan_validate: verify-full-suite false-positives on a compound command where ./... belongs to go vet\n  Run 'gh issue view #961' for full detail.\n- Sources: #950 \u2014 _plan_validate verify-full-suite: fires on a Go repo-wide 'go test ./...' that matches the hub's own configured pipeline.done_gate\n  Run 'gh issue view #950' for full detail.\n- Sources: #937 \u2014 mill-plan: verify-full-suite escape hatch has no home for an overview-level (batch: null) finding\n  Run 'gh issue view #937' for full detail.\n- Sources: #935 \u2014 _plan_validate: verify-full-suite fix-table row offers only Python remedies for a dotnet test finding\n  Run 'gh issue view #935' for full detail.\n- Sources: #933 \u2014 _plan_validate: verify-full-suite check misses `go -C <dir> test ./...` in nested-module plans\n  Run 'gh issue view #933' for full detail.\n- Sources: #964 \u2014 mill-config: PYTHONPATH= verify rule documented unconditionally but enforced only for Python projects\n  Run 'gh issue view #964' for full detail.",
+      "brief": "verify-full-suite false-positives on legitimate compound/nested-module test commands (go vet ./..., go -C <dir> test ./..., a repo-wide go test ./... that matches the hub's own done_gate) and has no escape hatch for an overview-level (batch: null) finding or a non-Python remedy row for a dotnet finding. A reviewer can also request a fix that verify-full-suite itself then refuses, costing a review round. Related: CLAUDE.md documents the PYTHONPATH= prefix rule for the sibling verify-not-isolated check as if it applies to every project, but it's only enforced for Python projects.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 2,
+      "isolated": false,
+      "slug": "plan-validate-verify-command-validation-bugs",
+      "status": null,
+      "title": "_plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch"
+    },
+    "4": {
+      "body": "- Sources: #965 \u2014 _plan_validate: no check for verify: drift between overview Batch Index and batch file\n  Run 'gh issue view #965' for full detail.\n- Sources: #908 \u2014 _plan_validate.py: overview Batch Index verify: can silently diverge from batch-file frontmatter verify: null, disabling verify replay with no gate catching it\n  Run 'gh issue view #908' for full detail.\n- Sources: #915 \u2014 _plan_validate: requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences\n  Run 'gh issue view #915' for full detail.\n- Sources: #920 \u2014 _plan_validate: no way to cite a large file's exact signature without full Context: cost\n  Run 'gh issue view #920' for full detail.",
+      "brief": "Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 3,
+      "isolated": false,
+      "slug": "plan-validate-batch-index-drift-and-misc-checks",
+      "status": null,
+      "title": "_plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps"
+    },
+    "5": {
+      "body": "- Sources: #968 \u2014 mill-go: pre-done-gate halt omits builder-lock release instruction\n  Run 'gh issue view #968' for full detail.\n- Sources: #967 \u2014 mill-go Handoff: pre-done-gate halt doesn't reference the mill-done-gate-fixer agent\n  Run 'gh issue view #967' for full detail.\n- Sources: #957 \u2014 mill-go handoff: pre-done gate Python subprocess snippet blocked by auto-mode classifier\n  Run 'gh issue view #957' for full detail.\n- Sources: #931 \u2014 mill-go-base Handoff: pipeline.done_gate failure has no documented fixer-dispatch path despite mill-done-gate-fixer already existing\n  Run 'gh issue view #931' for full detail.\n- Sources: #952 \u2014 mill-go cleanliness gates lack dead-parent-branch recovery\n  Run 'gh issue view #952' for full detail.\n- Sources: #951 \u2014 mill-go: cleanliness gate blocks when a task's parent branch is squash-merged and deleted before the child is built\n  Run 'gh issue view #951' for full detail.\n- Sources: #962 \u2014 mill-pause: no guidance for an in-flight Agent dispatch, so the orchestrator wrongly stops it\n  Run 'gh issue view #962' for full detail.\n- Sources: #958 \u2014 mill-go step 5.5 incomplete-recovery: warm-resume completed notification can be stale\n  Run 'gh issue view #958' for full detail.\n- Sources: #975 \u2014 _cleanliness.clean_ephemeral_scope_violations: missing __pycache__/.pyc allowlist entry for the sanctioned Python exception dir\n  Run 'gh issue view #975' for full detail.",
+      "brief": "The pre-done-gate halt path omits the builder-lock release instruction, and two separate reports say it doesn't reference the already-existing mill-done-gate-fixer agent for the fixer-dispatch step; its Python subprocess snippet also gets blocked by the auto-mode classifier. Two more reports describe the same cleanliness-gate gap from different angles: no recovery path when a task's parent branch is squash-merged and deleted before the child is built. Rounding out the cluster: mill-pause has no guidance for an in-flight Agent dispatch (so the orchestrator wrongly stops it), step 5.5's warm-resume completed notification can be stale, and the ephemeral-scope-violations cleanliness allowlist has no __pycache__/.pyc entry for the one sanctioned Python exception dir.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 4,
+      "isolated": false,
+      "slug": "mill-go-done-gate-halt-and-cleanliness-recovery",
+      "status": null,
+      "title": "mill-go: done-gate halt path and cleanliness-gate recovery are under-documented"
+    },
+    "6": {
+      "body": "- Sources: #927 \u2014 mill-go: fork dispatched for a read-only file read executed live Handoff mutations concurrently\n  Run 'gh issue view #927' for full detail.\n- Sources: #936 \u2014 mill-go: per-batch implement finalize's scope_violations field is silently ignored\n  Run 'gh issue view #936' for full detail.\n- Sources: #973 \u2014 mill-go: no supported mechanism to descope approved-plan batches mid-execution\n  Run 'gh issue view #973' for full detail.\n- Sources: #906 \u2014 mill-go stuck_type:verify self-resolve card numbering can collide across batch files\n  Run 'gh issue view #906' for full detail.\n- Sources: #905 \u2014 mill-go finalize verify replay uses orchestrator PATH, not implementer's, causing spurious stuck_type:verify\n  Run 'gh issue view #905' for full detail.\n- Sources: #980 \u2014 mill-go-base: Entry section step 1 references cfg/wiki_path before they're defined in steps 2-3\n  Run 'gh issue view #980' for full detail.\n- Sources: #941 \u2014 mill-go-base SKILL.md: ${CLAUDE_PLUGIN_ROOT} pre-resolved to a stale literal path, inconsistent with companion .md files and the real env var\n  Run 'gh issue view #941' for full detail.",
+      "brief": "A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 5,
+      "isolated": false,
+      "slug": "mill-go-execution-and-bookkeeping-bugs",
+      "status": null,
+      "title": "mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff"
+    },
+    "7": {
+      "body": "- Sources: #981 \u2014 mill-plan: plan-fix rounds re-validate the DAG only, not _plan_validate\n  Run 'gh issue view #981' for full detail.\n- Sources: #970 \u2014 mill-plan: no documented --max-rounds threading for an operator-raised round cap\n  Run 'gh issue view #970' for full detail.\n- Sources: #948 \u2014 mill-plan: no operator path to approve a plan after a max-rounds block\n  Run 'gh issue view #948' for full detail.\n- Sources: #934 \u2014 mill-plan: --skip-check is not threaded across review rounds, so a justified validator exemption dead-ends at the two-pass cap\n  Run 'gh issue view #934' for full detail.\n- Sources: #913 \u2014 mill-plan: verify-full-suite skip-check not carried into Phase: Plan Review prepare\n  Run 'gh issue view #913' for full detail.",
+      "brief": "Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 6,
+      "isolated": false,
+      "slug": "mill-plan-review-round-cap-and-skip-check-threading",
+      "status": null,
+      "title": "mill-plan: review-round cap and skip-check threading bugs"
+    },
+    "8": {
+      "body": "- Sources: #914 \u2014 mill-plan: step 4b/4c omit plan-review-r{N} from the timeline, under-recording review rounds\n  Run 'gh issue view #914' for full detail.\n- Sources: #938 \u2014 mill-plan: entry gate accepts `phase: discussed` while mill-start is still writing discussion.md\n  Run 'gh issue view #938' for full detail.\n- Sources: #919 \u2014 mill-start: Explore-phase fork dispatch lacks mill-plan's scope guardrail\n  Run 'gh issue view #919' for full detail.\n- Sources: #939 \u2014 mill-plan: the self-run _plan_validate snippet fails under plain python3 (pygit2 missing)\n  Run 'gh issue view #939' for full detail.",
+      "brief": "Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 7,
+      "isolated": false,
+      "slug": "mill-plan-entry-gate-and-misc-bugs",
+      "status": null,
+      "title": "mill-plan: entry-gate, timeline, and script-portability bugs"
+    },
+    "9": {
+      "body": "- Sources: #963 \u2014 review-plan: reviewer_model records config model, not the dispatched one\n  Run 'gh issue view #963' for full detail.\n- Sources: #922 \u2014 review finalize: reviewer_model in review files records configured model, never the dispatched one\n  Run 'gh issue view #922' for full detail.\n- Sources: #924 \u2014 review-plan: reviewer's own Verdict/frontmatter disagrees with the blocking-count-derived JSON envelope verdict\n  Run 'gh issue view #924' for full detail.\n- Sources: #912 \u2014 millpy-review-plan.py: finalized review file keeps the reviewer's own `verdict:` even when it contradicts the envelope it emits\n  Run 'gh issue view #912' for full detail.\n- Sources: #910 \u2014 millpy-review-plan: persisted review file keeps reviewer's REQUEST_CHANGES while envelope reports APPROVE\n  Run 'gh issue view #910' for full detail.\n- Sources: #949 \u2014 review-plan brief: mechanism claims are not required to be source-verified, and a wrong one propagated 3 rounds\n  Run 'gh issue view #949' for full detail.",
+      "brief": "Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 8,
+      "isolated": false,
+      "slug": "review-plan-verdict-envelope-model-bugs",
+      "status": null,
+      "title": "millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording"
+    }
+  }
 }
