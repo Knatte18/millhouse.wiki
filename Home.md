@@ -8,12 +8,6 @@ Depends on: #000
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
-## **#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps [A]
-[millpy-implement-fix-stuck-type-false-positives](proposal-millpy-implement-fix-stuck-type-false-positives.md) [ready-to-merge]
-Depends on: #005, #011
-
-millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.
-
 ## **#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource [A]
 [code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md) [active]
 
@@ -80,6 +74,12 @@ The implementer brief asks agents to restate commit_sha in prose as well as in t
 [mill-go-windows-baseline-teardown-and-bg-liveness](proposal-mill-go-windows-baseline-teardown-and-bg-liveness.md) [done]
 
 The exact same Windows teardown failure reported four times: the disposable verify-baseline worktree fails to tear down (WinError 145, locked obj/ dir), leaving orphaned .scratch directories behind. A fifth, related report says the per-batch temp-checkout baseline undercounts vs. a live worktree. The remaining two reports are also a duplicate pair: _bg.check_bg_status reports a live millpy-bg worker as dead (worker PID reported dead while its subprocess.run child is still running on Windows).
+
+## **#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps
+[millpy-implement-fix-stuck-type-false-positives](proposal-millpy-implement-fix-stuck-type-false-positives.md) [done]
+Depends on: #005, #011
+
+millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.
 
 ## **#013:** mill-start: discussion-review timeline gaps and stray orch-review.md scratch file
 [mill-start-discussion-review-timeline-and-orch-review-hygiene](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md) [done]

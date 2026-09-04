@@ -178,7 +178,7 @@
       "id": 12,
       "isolated": false,
       "slug": "millpy-implement-fix-stuck-type-false-positives",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
     }
   }
