@@ -178,7 +178,7 @@
       "id": 0,
       "isolated": false,
       "slug": "plan-validate-context-completeness-missing-symbol-refs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens"
     }
   }

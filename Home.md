@@ -2,10 +2,11 @@
 
 # Layer A
 
-## **#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens [A]
-[plan-validate-context-completeness-missing-symbol-refs](proposal-plan-validate-context-completeness-missing-symbol-refs.md) [ready-to-merge]
+## **#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose [A]
+[plan-validate-context-completeness-false-positive-exemptions](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
+Depends on: #000
 
-The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.
+Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
 ## **#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps [A]
 [plan-validate-batch-index-drift-and-misc-checks](proposal-plan-validate-batch-index-drift-and-misc-checks.md) [active]
@@ -48,15 +49,12 @@ A genuine standalone item -- nothing else in this batch touches the code-comment
 
 Plan cards already declare `Context:`/`Edits:`/`Creates:` as relative paths (`plan-batch.md`'s own template: `path/a`, `path/b`) -- there is no plan-format change needed here. The leak is entirely in the review backend: `_review_common.py`'s `resolve_ref_paths()` joins each relative token onto `project_root`/`git_root` to actually read the file, and that resolved absolute `Path` is what then flows straight into `build_manifest_section()` (`## Files included (N=...)`), the `--- FILE: {p} ---` bulk-dump delimiters, and the `## Intentionally deleted` section -- nobody re-relativizes it before display. The same pattern repeats in `_review_plan.py`'s tool-use `read_list`/`batch_list` (4 call sites), `_review_code.py`'s equivalent lists, and `millpy-merge-in-subagent.py`'s `conflicting_files` list (which already threads `PROJECT_ROOT` as a separate template field, but still repeats the full path per file). Across a 24-file manifest this is pure repeated-prefix clutter in both the LLM prompt and the persisted review artefact. Expected: state the root once, then list every file relative to it -- reusing the exact relative form the plan card already wrote.
 
-# Layer B
-
-## **#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose [B]
-[plan-validate-context-completeness-false-positive-exemptions](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
-Depends on: #000
-
-Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
-
 # Done
+
+## **#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens
+[plan-validate-context-completeness-missing-symbol-refs](proposal-plan-validate-context-completeness-missing-symbol-refs.md) [done]
+
+The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.
 
 ## **#002:** _plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch
 [plan-validate-verify-command-validation-bugs](proposal-plan-validate-verify-command-validation-bugs.md) [done]
