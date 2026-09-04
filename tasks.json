@@ -58,17 +58,6 @@
       "status": "active",
       "title": "_plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens"
     },
-    "19": {
-      "body": "- Sources: #929 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails, leaves orphaned .scratch dir on Windows\n  Run 'gh issue view #929' for full detail.\n- Sources: #928 \u2014 millpy-implement.py --stage baseline: verify-baseline scratch worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch dir\n  Run 'gh issue view #928' for full detail.\n- Sources: #918 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch directory\n  Run 'gh issue view #918' for full detail.\n- Sources: #909 \u2014 millpy-implement --stage baseline: verify-baseline temp worktree teardown fails on Windows (WinError 145, locked obj/ dir)\n  Run 'gh issue view #909' for full detail.\n- Sources: #917 \u2014 millpy-implement.py --stage baseline: per-batch temp-checkout baseline undercounts vs. a live worktree\n  Run 'gh issue view #917' for full detail.\n- Sources: #940 \u2014 _bg.check_bg_status: reports worker PID dead while its subprocess.run child is still running (Windows)\n  Run 'gh issue view #940' for full detail.\n- Sources: #959 \u2014 _bg.check_bg_status reports a live millpy-bg worker as 'dead' -- wrong liveness status\n  Run 'gh issue view #959' for full detail.",
-      "brief": "The exact same Windows teardown failure reported four times: the disposable verify-baseline worktree fails to tear down (WinError 145, locked obj/ dir), leaving orphaned .scratch directories behind. A fifth, related report says the per-batch temp-checkout baseline undercounts vs. a live worktree. The remaining two reports are also a duplicate pair: _bg.check_bg_status reports a live millpy-bg worker as dead (worker PID reported dead while its subprocess.run child is still running on Windows).",
-      "deferred": false,
-      "depends_on": [],
-      "id": 11,
-      "isolated": false,
-      "slug": "mill-go-windows-baseline-teardown-and-bg-liveness",
-      "status": "active",
-      "title": "millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting"
-    },
     "2": {
       "body": "- Sources: #982 \u2014 _plan_validate: context-completeness flags gitignored scratch path\n  Run 'gh issue view #982' for full detail.\n- Sources: #976 \u2014 _plan_validate: context-completeness false-positives on path literals quoted in Requirements prose\n  Run 'gh issue view #976' for full detail.\n- Sources: #974 \u2014 _plan_validate: context-completeness flags unreadable path mentions in prose\n  Run 'gh issue view #974' for full detail.\n- Sources: #972 \u2014 _plan_validate: context-completeness citation exemption misses \"named X rather than Y\" phrasing\n  Run 'gh issue view #972' for full detail.\n- Sources: #971 \u2014 _plan_validate: context-completeness flags paths named only as prose negations\n  Run 'gh issue view #971' for full detail.\n- Sources: #926 \u2014 _plan_validate: context-completeness fires on paths only quoted as prose inside Requirements\n  Run 'gh issue view #926' for full detail.\n- Sources: #960 \u2014 _plan_validate: context-completeness flags prose cross-references to another card's Creates: target\n  Run 'gh issue view #960' for full detail.\n- Sources: #979 \u2014 review-plan-holistic: reviewer BLOCKs on paths in Requirements prohibitions that _plan_validate deliberately exempts\n  Run 'gh issue view #979' for full detail.",
       "brief": "Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation (\"no X is involved\") or a forward pointer to a later card's own Creates: target, and citation phrasing (\"named X rather than Y\") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.",
@@ -180,6 +169,17 @@
       "slug": "mill-go-execution-and-bookkeeping-bugs",
       "status": "ready-to-merge",
       "title": "mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff"
+    },
+    "35": {
+      "body": "- Sources: #929 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails, leaves orphaned .scratch dir on Windows\n  Run 'gh issue view #929' for full detail.\n- Sources: #928 \u2014 millpy-implement.py --stage baseline: verify-baseline scratch worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch dir\n  Run 'gh issue view #928' for full detail.\n- Sources: #918 \u2014 millpy-implement.py --stage baseline: verify-baseline worktree teardown fails on Windows (WinError 145), leaves orphaned .scratch directory\n  Run 'gh issue view #918' for full detail.\n- Sources: #909 \u2014 millpy-implement --stage baseline: verify-baseline temp worktree teardown fails on Windows (WinError 145, locked obj/ dir)\n  Run 'gh issue view #909' for full detail.\n- Sources: #917 \u2014 millpy-implement.py --stage baseline: per-batch temp-checkout baseline undercounts vs. a live worktree\n  Run 'gh issue view #917' for full detail.\n- Sources: #940 \u2014 _bg.check_bg_status: reports worker PID dead while its subprocess.run child is still running (Windows)\n  Run 'gh issue view #940' for full detail.\n- Sources: #959 \u2014 _bg.check_bg_status reports a live millpy-bg worker as 'dead' -- wrong liveness status\n  Run 'gh issue view #959' for full detail.",
+      "brief": "The exact same Windows teardown failure reported four times: the disposable verify-baseline worktree fails to tear down (WinError 145, locked obj/ dir), leaving orphaned .scratch directories behind. A fifth, related report says the per-batch temp-checkout baseline undercounts vs. a live worktree. The remaining two reports are also a duplicate pair: _bg.check_bg_status reports a live millpy-bg worker as dead (worker PID reported dead while its subprocess.run child is still running on Windows).",
+      "deferred": false,
+      "depends_on": [],
+      "id": 11,
+      "isolated": false,
+      "slug": "mill-go-windows-baseline-teardown-and-bg-liveness",
+      "status": "ready-to-merge",
+      "title": "millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting"
     }
   }
 }
