@@ -148,6 +148,17 @@
       "status": "active",
       "title": "millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording"
     },
+    "23": {
+      "body": "- Sources: #981 \u2014 mill-plan: plan-fix rounds re-validate the DAG only, not _plan_validate\n  Run 'gh issue view #981' for full detail.\n- Sources: #970 \u2014 mill-plan: no documented --max-rounds threading for an operator-raised round cap\n  Run 'gh issue view #970' for full detail.\n- Sources: #948 \u2014 mill-plan: no operator path to approve a plan after a max-rounds block\n  Run 'gh issue view #948' for full detail.\n- Sources: #934 \u2014 mill-plan: --skip-check is not threaded across review rounds, so a justified validator exemption dead-ends at the two-pass cap\n  Run 'gh issue view #934' for full detail.\n- Sources: #913 \u2014 mill-plan: verify-full-suite skip-check not carried into Phase: Plan Review prepare\n  Run 'gh issue view #913' for full detail.",
+      "brief": "Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 6,
+      "isolated": false,
+      "slug": "mill-plan-review-round-cap-and-skip-check-threading",
+      "status": "active",
+      "title": "mill-plan: review-round cap and skip-check threading bugs"
+    },
     "4": {
       "body": "- Sources: #965 \u2014 _plan_validate: no check for verify: drift between overview Batch Index and batch file\n  Run 'gh issue view #965' for full detail.\n- Sources: #908 \u2014 _plan_validate.py: overview Batch Index verify: can silently diverge from batch-file frontmatter verify: null, disabling verify replay with no gate catching it\n  Run 'gh issue view #908' for full detail.\n- Sources: #915 \u2014 _plan_validate: requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences\n  Run 'gh issue view #915' for full detail.\n- Sources: #920 \u2014 _plan_validate: no way to cite a large file's exact signature without full Context: cost\n  Run 'gh issue view #920' for full detail.",
       "brief": "Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.",
@@ -158,17 +169,6 @@
       "slug": "plan-validate-batch-index-drift-and-misc-checks",
       "status": null,
       "title": "_plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps"
-    },
-    "7": {
-      "body": "- Sources: #981 \u2014 mill-plan: plan-fix rounds re-validate the DAG only, not _plan_validate\n  Run 'gh issue view #981' for full detail.\n- Sources: #970 \u2014 mill-plan: no documented --max-rounds threading for an operator-raised round cap\n  Run 'gh issue view #970' for full detail.\n- Sources: #948 \u2014 mill-plan: no operator path to approve a plan after a max-rounds block\n  Run 'gh issue view #948' for full detail.\n- Sources: #934 \u2014 mill-plan: --skip-check is not threaded across review rounds, so a justified validator exemption dead-ends at the two-pass cap\n  Run 'gh issue view #934' for full detail.\n- Sources: #913 \u2014 mill-plan: verify-full-suite skip-check not carried into Phase: Plan Review prepare\n  Run 'gh issue view #913' for full detail.",
-      "brief": "Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 6,
-      "isolated": false,
-      "slug": "mill-plan-review-round-cap-and-skip-check-threading",
-      "status": null,
-      "title": "mill-plan: review-round cap and skip-check threading bugs"
     },
     "8": {
       "body": "- Sources: #914 \u2014 mill-plan: step 4b/4c omit plan-review-r{N} from the timeline, under-recording review rounds\n  Run 'gh issue view #914' for full detail.\n- Sources: #938 \u2014 mill-plan: entry gate accepts `phase: discussed` while mill-start is still writing discussion.md\n  Run 'gh issue view #938' for full detail.\n- Sources: #919 \u2014 mill-start: Explore-phase fork dispatch lacks mill-plan's scope guardrail\n  Run 'gh issue view #919' for full detail.\n- Sources: #939 \u2014 mill-plan: the self-run _plan_validate snippet fails under plain python3 (pygit2 missing)\n  Run 'gh issue view #939' for full detail.",
