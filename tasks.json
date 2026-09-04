@@ -137,17 +137,6 @@
       "status": "active",
       "title": "_plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch"
     },
-    "22": {
-      "body": "- Sources: #963 \u2014 review-plan: reviewer_model records config model, not the dispatched one\n  Run 'gh issue view #963' for full detail.\n- Sources: #922 \u2014 review finalize: reviewer_model in review files records configured model, never the dispatched one\n  Run 'gh issue view #922' for full detail.\n- Sources: #924 \u2014 review-plan: reviewer's own Verdict/frontmatter disagrees with the blocking-count-derived JSON envelope verdict\n  Run 'gh issue view #924' for full detail.\n- Sources: #912 \u2014 millpy-review-plan.py: finalized review file keeps the reviewer's own `verdict:` even when it contradicts the envelope it emits\n  Run 'gh issue view #912' for full detail.\n- Sources: #910 \u2014 millpy-review-plan: persisted review file keeps reviewer's REQUEST_CHANGES while envelope reports APPROVE\n  Run 'gh issue view #910' for full detail.\n- Sources: #949 \u2014 review-plan brief: mechanism claims are not required to be source-verified, and a wrong one propagated 3 rounds\n  Run 'gh issue view #949' for full detail.",
-      "brief": "Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 8,
-      "isolated": false,
-      "slug": "review-plan-verdict-envelope-model-bugs",
-      "status": "active",
-      "title": "millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording"
-    },
     "23": {
       "body": "- Sources: #981 \u2014 mill-plan: plan-fix rounds re-validate the DAG only, not _plan_validate\n  Run 'gh issue view #981' for full detail.\n- Sources: #970 \u2014 mill-plan: no documented --max-rounds threading for an operator-raised round cap\n  Run 'gh issue view #970' for full detail.\n- Sources: #948 \u2014 mill-plan: no operator path to approve a plan after a max-rounds block\n  Run 'gh issue view #948' for full detail.\n- Sources: #934 \u2014 mill-plan: --skip-check is not threaded across review rounds, so a justified validator exemption dead-ends at the two-pass cap\n  Run 'gh issue view #934' for full detail.\n- Sources: #913 \u2014 mill-plan: verify-full-suite skip-check not carried into Phase: Plan Review prepare\n  Run 'gh issue view #913' for full detail.",
       "brief": "Plan-fix rounds only re-validate the DAG, not the full _plan_validate gate, letting non-DAG errors slip through to a pushed commit. There's no documented path for an operator-raised --max-rounds cap or for approving a plan after a max-rounds block. --skip-check exemptions aren't threaded across review rounds -- reported once in general and once for the specific verify-full-suite case -- so a justified exemption dead-ends at the two-pass cap either way.",
@@ -158,6 +147,17 @@
       "slug": "mill-plan-review-round-cap-and-skip-check-threading",
       "status": "active",
       "title": "mill-plan: review-round cap and skip-check threading bugs"
+    },
+    "24": {
+      "body": "- Sources: #963 \u2014 review-plan: reviewer_model records config model, not the dispatched one\n  Run 'gh issue view #963' for full detail.\n- Sources: #922 \u2014 review finalize: reviewer_model in review files records configured model, never the dispatched one\n  Run 'gh issue view #922' for full detail.\n- Sources: #924 \u2014 review-plan: reviewer's own Verdict/frontmatter disagrees with the blocking-count-derived JSON envelope verdict\n  Run 'gh issue view #924' for full detail.\n- Sources: #912 \u2014 millpy-review-plan.py: finalized review file keeps the reviewer's own `verdict:` even when it contradicts the envelope it emits\n  Run 'gh issue view #912' for full detail.\n- Sources: #910 \u2014 millpy-review-plan: persisted review file keeps reviewer's REQUEST_CHANGES while envelope reports APPROVE\n  Run 'gh issue view #910' for full detail.\n- Sources: #949 \u2014 review-plan brief: mechanism claims are not required to be source-verified, and a wrong one propagated 3 rounds\n  Run 'gh issue view #949' for full detail.",
+      "brief": "Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 8,
+      "isolated": false,
+      "slug": "review-plan-verdict-envelope-model-bugs",
+      "status": "ready-to-merge",
+      "title": "millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording"
     },
     "4": {
       "body": "- Sources: #965 \u2014 _plan_validate: no check for verify: drift between overview Batch Index and batch file\n  Run 'gh issue view #965' for full detail.\n- Sources: #908 \u2014 _plan_validate.py: overview Batch Index verify: can silently diverge from batch-file frontmatter verify: null, disabling verify replay with no gate catching it\n  Run 'gh issue view #908' for full detail.\n- Sources: #915 \u2014 _plan_validate: requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences\n  Run 'gh issue view #915' for full detail.\n- Sources: #920 \u2014 _plan_validate: no way to cite a large file's exact signature without full Context: cost\n  Run 'gh issue view #920' for full detail.",
