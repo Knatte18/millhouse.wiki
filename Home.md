@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens [A]
-[plan-validate-context-completeness-missing-symbol-refs](proposal-plan-validate-context-completeness-missing-symbol-refs.md)
+[plan-validate-context-completeness-missing-symbol-refs](proposal-plan-validate-context-completeness-missing-symbol-refs.md) [active]
 
 The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.
 
