@@ -178,7 +178,7 @@
       "id": 15,
       "isolated": false,
       "slug": "review-manifest-listings-full-path-clutter",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative"
     }
   }

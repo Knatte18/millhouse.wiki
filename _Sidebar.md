@@ -1,5 +1,4 @@
 - [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose [A]](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
-- [**#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative [A]](proposal-review-manifest-listings-full-path-clutter.md)
 
 - [**#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens](proposal-plan-validate-context-completeness-missing-symbol-refs.md)
 - [**#002:** _plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch](proposal-plan-validate-verify-command-validation-bugs.md)
@@ -15,3 +14,4 @@
 - [**#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps](proposal-millpy-implement-fix-stuck-type-false-positives.md)
 - [**#013:** mill-start: discussion-review timeline gaps and stray orch-review.md scratch file](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md)
 - [**#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource](proposal-code-comments-skill-consumer-enumeration-rule.md)
+- [**#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative](proposal-review-manifest-listings-full-path-clutter.md)
