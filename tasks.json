@@ -121,19 +121,6 @@
       "status": "done",
       "title": "mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs"
     },
-    "48": {
-      "body": "- Sources: #982 \u2014 _plan_validate: context-completeness flags gitignored scratch path\n  Run 'gh issue view #982' for full detail.\n- Sources: #976 \u2014 _plan_validate: context-completeness false-positives on path literals quoted in Requirements prose\n  Run 'gh issue view #976' for full detail.\n- Sources: #974 \u2014 _plan_validate: context-completeness flags unreadable path mentions in prose\n  Run 'gh issue view #974' for full detail.\n- Sources: #972 \u2014 _plan_validate: context-completeness citation exemption misses \"named X rather than Y\" phrasing\n  Run 'gh issue view #972' for full detail.\n- Sources: #971 \u2014 _plan_validate: context-completeness flags paths named only as prose negations\n  Run 'gh issue view #971' for full detail.\n- Sources: #926 \u2014 _plan_validate: context-completeness fires on paths only quoted as prose inside Requirements\n  Run 'gh issue view #926' for full detail.\n- Sources: #960 \u2014 _plan_validate: context-completeness flags prose cross-references to another card's Creates: target\n  Run 'gh issue view #960' for full detail.\n- Sources: #979 \u2014 review-plan-holistic: reviewer BLOCKs on paths in Requirements prohibitions that _plan_validate deliberately exempts\n  Run 'gh issue view #979' for full detail.",
-      "brief": "Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation (\"no X is involved\") or a forward pointer to a later card's own Creates: target, and citation phrasing (\"named X rather than Y\") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.",
-      "deferred": false,
-      "depends_on": [
-        "plan-validate-context-completeness-missing-symbol-refs"
-      ],
-      "id": 1,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-false-positive-exemptions",
-      "status": "active",
-      "title": "_plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose"
-    },
     "51": {
       "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
       "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
@@ -180,6 +167,19 @@
       "slug": "review-manifest-listings-full-path-clutter",
       "status": "done",
       "title": "Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative"
+    },
+    "55": {
+      "body": "- Sources: #982 \u2014 _plan_validate: context-completeness flags gitignored scratch path\n  Run 'gh issue view #982' for full detail.\n- Sources: #976 \u2014 _plan_validate: context-completeness false-positives on path literals quoted in Requirements prose\n  Run 'gh issue view #976' for full detail.\n- Sources: #974 \u2014 _plan_validate: context-completeness flags unreadable path mentions in prose\n  Run 'gh issue view #974' for full detail.\n- Sources: #972 \u2014 _plan_validate: context-completeness citation exemption misses \"named X rather than Y\" phrasing\n  Run 'gh issue view #972' for full detail.\n- Sources: #971 \u2014 _plan_validate: context-completeness flags paths named only as prose negations\n  Run 'gh issue view #971' for full detail.\n- Sources: #926 \u2014 _plan_validate: context-completeness fires on paths only quoted as prose inside Requirements\n  Run 'gh issue view #926' for full detail.\n- Sources: #960 \u2014 _plan_validate: context-completeness flags prose cross-references to another card's Creates: target\n  Run 'gh issue view #960' for full detail.\n- Sources: #979 \u2014 review-plan-holistic: reviewer BLOCKs on paths in Requirements prohibitions that _plan_validate deliberately exempts\n  Run 'gh issue view #979' for full detail.",
+      "brief": "Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation (\"no X is involved\") or a forward pointer to a later card's own Creates: target, and citation phrasing (\"named X rather than Y\") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.",
+      "deferred": false,
+      "depends_on": [
+        "plan-validate-context-completeness-missing-symbol-refs"
+      ],
+      "id": 1,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-false-positive-exemptions",
+      "status": "ready-to-merge",
+      "title": "_plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose"
     }
   }
 }
