@@ -156,7 +156,7 @@
       "id": 8,
       "isolated": false,
       "slug": "review-plan-verdict-envelope-model-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording"
     },
     "4": {
