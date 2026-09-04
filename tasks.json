@@ -148,17 +148,6 @@
       "status": "done",
       "title": "_plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens"
     },
-    "41": {
-      "body": "- Sources: #978 \u2014 implementer brief: prose commit_sha restatement invites transcription errors\n  Run 'gh issue view #978' for full detail.\n- Sources: #932 \u2014 mill-implementer: self-reported commit_sha truncated to 39 hex chars in JSON report\n  Run 'gh issue view #932' for full detail.\n- Sources: #944 \u2014 mill-implementer: sometimes ends turn on explanatory prose instead of the required final JSON status line\n  Run 'gh issue view #944' for full detail.\n- Sources: #953 \u2014 millpy-merge-in-subagent.py --mode conflicts finalize returns misleading commit_sha\n  Run 'gh issue view #953' for full detail.\n- Sources: #923 \u2014 git-commit: staging race causes moved-file commits to land with stale pre-edit content\n  Run 'gh issue view #923' for full detail.",
-      "brief": "The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 10,
-      "isolated": false,
-      "slug": "implementer-commit-sha-and-status-line-reliability",
-      "status": "ready-to-merge",
-      "title": "mill-implementer: commit_sha transcription/truncation and final-status-line reliability"
-    },
     "42": {
       "body": "- Sources: #914 \u2014 mill-plan: step 4b/4c omit plan-review-r{N} from the timeline, under-recording review rounds\n  Run 'gh issue view #914' for full detail.\n- Sources: #938 \u2014 mill-plan: entry gate accepts `phase: discussed` while mill-start is still writing discussion.md\n  Run 'gh issue view #938' for full detail.\n- Sources: #919 \u2014 mill-start: Explore-phase fork dispatch lacks mill-plan's scope guardrail\n  Run 'gh issue view #919' for full detail.\n- Sources: #939 \u2014 mill-plan: the self-run _plan_validate snippet fails under plain python3 (pygit2 missing)\n  Run 'gh issue view #939' for full detail.",
       "brief": "Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.",
@@ -180,6 +169,17 @@
       "slug": "plan-validate-batch-index-drift-and-misc-checks",
       "status": "ready-to-merge",
       "title": "_plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps"
+    },
+    "44": {
+      "body": "- Sources: #978 \u2014 implementer brief: prose commit_sha restatement invites transcription errors\n  Run 'gh issue view #978' for full detail.\n- Sources: #932 \u2014 mill-implementer: self-reported commit_sha truncated to 39 hex chars in JSON report\n  Run 'gh issue view #932' for full detail.\n- Sources: #944 \u2014 mill-implementer: sometimes ends turn on explanatory prose instead of the required final JSON status line\n  Run 'gh issue view #944' for full detail.\n- Sources: #953 \u2014 millpy-merge-in-subagent.py --mode conflicts finalize returns misleading commit_sha\n  Run 'gh issue view #953' for full detail.\n- Sources: #923 \u2014 git-commit: staging race causes moved-file commits to land with stale pre-edit content\n  Run 'gh issue view #923' for full detail.",
+      "brief": "The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 10,
+      "isolated": false,
+      "slug": "implementer-commit-sha-and-status-line-reliability",
+      "status": "done",
+      "title": "mill-implementer: commit_sha transcription/truncation and final-status-line reliability"
     }
   }
 }
