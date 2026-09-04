@@ -1,16 +1,5 @@
 {
   "_default": {
-    "14": {
-      "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
-      "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
-      "status": null,
-      "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
-    },
     "15": {
       "body": "- Sources: #907 \u2014 code-comments skill: prohibit enumerating current consumers/writers of a shared resource\n  Run 'gh issue view #907' for full detail.",
       "brief": "A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing \"the current task/fix/callers.\"",
@@ -180,6 +169,17 @@
       "slug": "millpy-implement-fix-stuck-type-false-positives",
       "status": "active",
       "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
+    },
+    "39": {
+      "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
+      "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 13,
+      "isolated": false,
+      "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
+      "status": "active",
+      "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
     }
   }
 }
