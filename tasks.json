@@ -178,7 +178,7 @@
       "id": 14,
       "isolated": false,
       "slug": "code-comments-skill-consumer-enumeration-rule",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "code-comments skill: prohibit enumerating current consumers/writers of a shared resource"
     }
   }

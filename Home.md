@@ -8,11 +8,6 @@ Depends on: #000
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
-## **#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource [A]
-[code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md) [ready-to-merge]
-
-A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing "the current task/fix/callers."
-
 ## **#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative [A]
 [review-manifest-listings-full-path-clutter](proposal-review-manifest-listings-full-path-clutter.md) [active]
 
@@ -85,3 +80,8 @@ millpy-implement finalize's dirt-check flags its own just-written .out.md as stu
 [mill-start-discussion-review-timeline-and-orch-review-hygiene](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md) [done]
 
 A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.
+
+## **#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource
+[code-comments-skill-consumer-enumeration-rule](proposal-code-comments-skill-consumer-enumeration-rule.md) [done]
+
+A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing "the current task/fix/callers."
