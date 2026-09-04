@@ -66,20 +66,6 @@
       "status": "done",
       "title": "millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting"
     },
-    "38": {
-      "body": "- Sources: #954 \u2014 millpy-implement finalize: dirt-check flags own just-written .out.md as stuck_type:logic\n  Run 'gh issue view #954' for full detail.\n- Sources: #916 \u2014 millpy-fix.py: holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck\n  Run 'gh issue view #916' for full detail.\n- Sources: #956 \u2014 millpy-implement prepare: re-fire without --resume reuses stale session_id/start_sha\n  Run 'gh issue view #956' for full detail.\n- Sources: #955 \u2014 millpy-bg baseline pre-flight: silent death, no diagnostic in log\n  Run 'gh issue view #955' for full detail.",
-      "brief": "millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.",
-      "deferred": false,
-      "depends_on": [
-        "mill-go-execution-and-bookkeeping-bugs",
-        "mill-go-windows-baseline-teardown-and-bg-liveness"
-      ],
-      "id": 12,
-      "isolated": false,
-      "slug": "millpy-implement-fix-stuck-type-false-positives",
-      "status": "active",
-      "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
-    },
     "40": {
       "body": "- Sources: #969 \u2014 _plan_validate: context-completeness misses bare symbol names, only matches path tokens\n  Run 'gh issue view #969' for full detail.\n- Sources: #966 \u2014 _plan_validate: context-completeness misses Requirements: naming symbols instead of paths\n  Run 'gh issue view #966' for full detail.\n- Sources: #947 \u2014 _plan_validate: context-completeness misses identifiers named in Requirements prose\n  Run 'gh issue view #947' for full detail.\n- Sources: #942 \u2014 _plan_validate: context-completeness only matches path tokens, missing symbol references\n  Run 'gh issue view #942' for full detail.",
       "brief": "The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.",
@@ -180,6 +166,20 @@
       "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
       "status": "done",
       "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
+    },
+    "52": {
+      "body": "- Sources: #954 \u2014 millpy-implement finalize: dirt-check flags own just-written .out.md as stuck_type:logic\n  Run 'gh issue view #954' for full detail.\n- Sources: #916 \u2014 millpy-fix.py: holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck\n  Run 'gh issue view #916' for full detail.\n- Sources: #956 \u2014 millpy-implement prepare: re-fire without --resume reuses stale session_id/start_sha\n  Run 'gh issue view #956' for full detail.\n- Sources: #955 \u2014 millpy-bg baseline pre-flight: silent death, no diagnostic in log\n  Run 'gh issue view #955' for full detail.",
+      "brief": "millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.",
+      "deferred": false,
+      "depends_on": [
+        "mill-go-execution-and-bookkeeping-bugs",
+        "mill-go-windows-baseline-teardown-and-bg-liveness"
+      ],
+      "id": 12,
+      "isolated": false,
+      "slug": "millpy-implement-fix-stuck-type-false-positives",
+      "status": "ready-to-merge",
+      "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
     }
   }
 }
