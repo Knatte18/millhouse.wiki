@@ -8,11 +8,6 @@ Depends on: #000
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
-## **#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs [A]
-[mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md) [ready-to-merge]
-
-mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.
-
 ## **#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps [A]
 [millpy-implement-fix-stuck-type-false-positives](proposal-millpy-implement-fix-stuck-type-false-positives.md) [active]
 Depends on: #005, #011
@@ -75,6 +70,11 @@ Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-re
 [review-plan-verdict-envelope-model-bugs](proposal-review-plan-verdict-envelope-model-bugs.md) [done]
 
 Three reports of the same class of bug: a finalized review file's own written verdict (APPROVE/REQUEST_CHANGES) contradicts the blocking-count-derived JSON envelope verdict it emits. Two more reports of a second duplicate bug: reviewer_model records the configured model rather than the actually-dispatched one. The sixth is distinct: the review-plan brief doesn't require mechanism claims to be source-verified, letting a wrong one propagate for 3 rounds.
+
+## **#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs
+[mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md) [done]
+
+mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.
 
 ## **#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability
 [implementer-commit-sha-and-status-line-reliability](proposal-implementer-commit-sha-and-status-line-reliability.md) [done]

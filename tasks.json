@@ -178,7 +178,7 @@
       "id": 9,
       "isolated": false,
       "slug": "mill-merge-finalize-codeguide-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs"
     }
   }
