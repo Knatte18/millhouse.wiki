@@ -225,17 +225,6 @@
       "status": null,
       "title": "_plan_validate.py context-completeness: path-token exemption list gaps"
     },
-    "62": {
-      "body": "- Sources: #1041 \u2014 mill-plan: entry-gate wait trigger omits discussion-gap-fix-r{N}, halting instead of waiting\nRun 'gh issue view #1041' for full detail.\n\n- Sources: #1028 \u2014 mill-plan: entry-gate wait trigger misses mill-start's discussion-gap-fix-r{N} phase\nRun 'gh issue view #1028' for full detail.\n\n- Sources: #1029 \u2014 mill-plan: entry-gate wait races mill-start's commit, breaking discussion_sha pinning\nRun 'gh issue view #1029' for full detail.",
-      "brief": "Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 22,
-      "isolated": false,
-      "slug": "mill-plan-entry-gate-wait-trigger-gaps",
-      "status": null,
-      "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
-    },
     "64": {
       "body": "- Sources: #1035 \u2014 plan templates: plan-batch.md and plan-overview.md state the \"PYTHONPATH= \" verify rule unconditionally, contradicting mill-plan SKILL.md\nRun 'gh issue view #1035' for full detail.\n\n- Sources: #1010 \u2014 mill-plan: template paths are repo-relative (plugins/mill/templates/...) and unresolvable from a task worktree\nRun 'gh issue view #1010' for full detail.\n\n- Sources: #998 \u2014 mill-plan: batch clean-tree gates ('git status --porcelain must be empty') don't account for the current batch's own untracked implementer brief\nRun 'gh issue view #998' for full detail.\n\n- Sources: #994 \u2014 mill-plan: blocked-resume --max-rounds threading is documented for one round only, but every resumed round exceeds the config cap\nRun 'gh issue view #994' for full detail.\n\n- Sources: #988 \u2014 mill-plan: fix-pass steps 4b/4c/4d re-validate the DAG but never re-run _plan_validate before committing\nRun 'gh issue view #988' for full detail.",
       "brief": "Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.",
@@ -347,6 +336,17 @@
       "slug": "millpy-implement-and-done-gate-cli-bugs",
       "status": "active",
       "title": "millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha"
+    },
+    "77": {
+      "body": "- Sources: #1041 \u2014 mill-plan: entry-gate wait trigger omits discussion-gap-fix-r{N}, halting instead of waiting\nRun 'gh issue view #1041' for full detail.\n\n- Sources: #1028 \u2014 mill-plan: entry-gate wait trigger misses mill-start's discussion-gap-fix-r{N} phase\nRun 'gh issue view #1028' for full detail.\n\n- Sources: #1029 \u2014 mill-plan: entry-gate wait races mill-start's commit, breaking discussion_sha pinning\nRun 'gh issue view #1029' for full detail.",
+      "brief": "Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 22,
+      "isolated": false,
+      "slug": "mill-plan-entry-gate-wait-trigger-gaps",
+      "status": "active",
+      "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
     }
   }
 }
