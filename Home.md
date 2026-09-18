@@ -48,7 +48,7 @@ Four unrelated _plan_validate.py bugs, small enough individually to group under 
 Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-flight with no data dependency forcing it; no documented resume procedure for an externally-fixed blocked batch; incomplete-recovery can cold-dispatch a duplicate implementer while the original is still alive; holistic crash-recovery's freshness check assumes one phase-occurrence per round; APPROVE branch's NIT-fix dispatch omits a capture+finalize reminder; TaskOutput liveness probe dumps the full subagent JSONL transcript; a concurrent mill-cleanup can delete the task worktree mid-Handoff.
 
 ## **#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha [A]
-[millpy-implement-and-done-gate-cli-bugs](proposal-millpy-implement-and-done-gate-cli-bugs.md)
+[millpy-implement-and-done-gate-cli-bugs](proposal-millpy-implement-and-done-gate-cli-bugs.md) [active]
 
 Baseline-worktree teardown fails with a Windows file-lock error (WinError 32, leaves a stray .scratch dir -- echoes the already-done WinError-145 task but a different locked file); _done_gate.run_gate's captured reason is tail-truncated, usually dropping the actual go test failure under passing-package noise; millpy-implement --stage finalize silently ignores an orchestrator-supplied --start-sha correction.
 
