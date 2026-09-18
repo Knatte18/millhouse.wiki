@@ -98,11 +98,6 @@ Eight reports of the check firing on Requirements: prose that names a path witho
 
 Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.
 
-## **#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff
-[mill-go-execution-and-bookkeeping-bugs](proposal-mill-go-execution-and-bookkeeping-bugs.md) [done]
-
-A fork dispatched for a read-only file read executed live Handoff mutations concurrently; per-batch implement finalize's scope_violations field is silently ignored; there's no supported mechanism to descope approved-plan batches mid-execution; stuck_type:verify self-resolve card numbering can collide across batch files; finalize verify replay uses the orchestrator's PATH instead of the implementer's, causing spurious stuck_type:verify; and mill-go-base's Entry section references cfg/wiki_path before they're defined, with a companion doc bug where ${CLAUDE_PLUGIN_ROOT} is pre-resolved to a stale literal path.
-
 ## **#007:** mill-plan: entry-gate, timeline, and script-portability bugs
 [mill-plan-entry-gate-and-misc-bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md) [done]
 
@@ -125,7 +120,7 @@ The exact same Windows teardown failure reported four times: the disposable veri
 
 ## **#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps
 [millpy-implement-fix-stuck-type-false-positives](proposal-millpy-implement-fix-stuck-type-false-positives.md) [done]
-Depends on: #005, #011
+Depends on: #???: mill-go-execution-and-bookkeeping-bugs (missing), #011
 
 millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.
 
