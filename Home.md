@@ -23,7 +23,7 @@ The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>
 Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says "identical 7 keyword arguments" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.
 
 ## **#020:** _plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check [A]
-[plan-validate-context-completeness-symbol-branch-bugs](proposal-plan-validate-context-completeness-symbol-branch-bugs.md) [active]
+[plan-validate-context-completeness-symbol-branch-bugs](proposal-plan-validate-context-completeness-symbol-branch-bugs.md) [ready-to-merge]
 
 All 6 items trace to the same function's same underlying flaw -- word_re.search(content) over raw file text with no declaration-form check, plus a len(matches) != 1 ambiguity guard that discards package-qualified references instead of resolving them. Symptoms: package-qualified symbols ignored; backticked JSON keys and a hook-event-name string matched as symbol declarations inside unrelated files; a match inside a comment, not a declaration; common identifiers resolving into a deprecated/out-of-solution source tree. One fix (declaration-form parsing + qualified-name disambiguation + solution-scope filtering) addresses all 6. Spot-checked against commit ae07b506: that commit only touched the path-token branch below; this function is unchanged since before it.
 

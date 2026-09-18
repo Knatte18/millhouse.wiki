@@ -271,17 +271,6 @@
       "status": "active",
       "title": "mill-go-base: orchestration robustness gaps"
     },
-    "72": {
-      "body": "- Sources: #1037 \u2014 _plan_validate: package-qualified symbol ignored by context-completeness\nRun 'gh issue view #1037' for full detail.\n\n- Sources: #1033 \u2014 _plan_validate context-completeness: backticked JSON key names symbol-resolve to unrelated files\nRun 'gh issue view #1033' for full detail.\n\n- Sources: #1030 \u2014 _plan_validate context-completeness: bare property names resolve into deprecated/out-of-solution source trees\nRun 'gh issue view #1030' for full detail.\n\n- Sources: #1023 \u2014 _plan_validate: context-completeness resolves a symbol token to a file where the word only appears in a comment\nRun 'gh issue view #1023' for full detail.\n\n- Sources: #1015 \u2014 _plan_validate: context-completeness resolves symbols to the wrong files\nRun 'gh issue view #1015' for full detail.\n\n- Sources: #1008 \u2014 _plan_validate context-completeness: symbol resolution false-positives on common identifiers\nRun 'gh issue view #1008' for full detail.",
-      "brief": "All 6 items trace to the same function's same underlying flaw -- word_re.search(content) over raw file text with no declaration-form check, plus a len(matches) != 1 ambiguity guard that discards package-qualified references instead of resolving them. Symptoms: package-qualified symbols ignored; backticked JSON keys and a hook-event-name string matched as symbol declarations inside unrelated files; a match inside a comment, not a declaration; common identifiers resolving into a deprecated/out-of-solution source tree. One fix (declaration-form parsing + qualified-name disambiguation + solution-scope filtering) addresses all 6. Spot-checked against commit ae07b506: that commit only touched the path-token branch below; this function is unchanged since before it.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 20,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-symbol-branch-bugs",
-      "status": "active",
-      "title": "_plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check"
-    },
     "79": {
       "body": "- Sources: #993 \u2014 mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation, twice in a row\nRun 'gh issue view #993' for full detail.",
       "brief": "Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing \"Fork echo caution\" section anticipates.",
@@ -347,6 +336,17 @@
       "slug": "plan-validate-misc-check-and-perf-bugs",
       "status": "ready-to-merge",
       "title": "_plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs"
+    },
+    "85": {
+      "body": "- Sources: #1037 \u2014 _plan_validate: package-qualified symbol ignored by context-completeness\nRun 'gh issue view #1037' for full detail.\n\n- Sources: #1033 \u2014 _plan_validate context-completeness: backticked JSON key names symbol-resolve to unrelated files\nRun 'gh issue view #1033' for full detail.\n\n- Sources: #1030 \u2014 _plan_validate context-completeness: bare property names resolve into deprecated/out-of-solution source trees\nRun 'gh issue view #1030' for full detail.\n\n- Sources: #1023 \u2014 _plan_validate: context-completeness resolves a symbol token to a file where the word only appears in a comment\nRun 'gh issue view #1023' for full detail.\n\n- Sources: #1015 \u2014 _plan_validate: context-completeness resolves symbols to the wrong files\nRun 'gh issue view #1015' for full detail.\n\n- Sources: #1008 \u2014 _plan_validate context-completeness: symbol resolution false-positives on common identifiers\nRun 'gh issue view #1008' for full detail.",
+      "brief": "All 6 items trace to the same function's same underlying flaw -- word_re.search(content) over raw file text with no declaration-form check, plus a len(matches) != 1 ambiguity guard that discards package-qualified references instead of resolving them. Symptoms: package-qualified symbols ignored; backticked JSON keys and a hook-event-name string matched as symbol declarations inside unrelated files; a match inside a comment, not a declaration; common identifiers resolving into a deprecated/out-of-solution source tree. One fix (declaration-form parsing + qualified-name disambiguation + solution-scope filtering) addresses all 6. Spot-checked against commit ae07b506: that commit only touched the path-token branch below; this function is unchanged since before it.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 20,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-symbol-branch-bugs",
+      "status": "ready-to-merge",
+      "title": "_plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check"
     }
   }
 }
