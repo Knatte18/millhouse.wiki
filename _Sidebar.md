@@ -16,6 +16,5 @@
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
 
 - [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
-- [**#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps](proposal-millpy-implement-fix-stuck-type-false-positives.md)
 - [**#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource](proposal-code-comments-skill-consumer-enumeration-rule.md)
 - [**#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative](proposal-review-manifest-listings-full-path-clutter.md)

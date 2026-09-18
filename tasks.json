@@ -1,19 +1,5 @@
 {
   "_default": {
-    "52": {
-      "body": "- Sources: #954 \u2014 millpy-implement finalize: dirt-check flags own just-written .out.md as stuck_type:logic\n  Run 'gh issue view #954' for full detail.\n- Sources: #916 \u2014 millpy-fix.py: holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck\n  Run 'gh issue view #916' for full detail.\n- Sources: #956 \u2014 millpy-implement prepare: re-fire without --resume reuses stale session_id/start_sha\n  Run 'gh issue view #956' for full detail.\n- Sources: #955 \u2014 millpy-bg baseline pre-flight: silent death, no diagnostic in log\n  Run 'gh issue view #955' for full detail.",
-      "brief": "millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.",
-      "deferred": false,
-      "depends_on": [
-        "mill-go-execution-and-bookkeeping-bugs",
-        "mill-go-windows-baseline-teardown-and-bg-liveness"
-      ],
-      "id": 12,
-      "isolated": false,
-      "slug": "millpy-implement-fix-stuck-type-false-positives",
-      "status": "done",
-      "title": "millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps"
-    },
     "53": {
       "body": "- Sources: #907 \u2014 code-comments skill: prohibit enumerating current consumers/writers of a shared resource\n  Run 'gh issue view #907' for full detail.",
       "brief": "A genuine standalone item -- nothing else in this batch touches the code-comments skill. Add a rule against comments that enumerate a shared resource's current callers/consumers by name -- that list rots as the codebase evolves, same rationale already applied to comments referencing \"the current task/fix/callers.\"",
