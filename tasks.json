@@ -238,17 +238,6 @@
       "status": null,
       "title": "mill-plan: planning-process documentation/procedure gaps"
     },
-    "67": {
-      "body": "- Sources: #1018 \u2014 millpy-review-plan finalize: reviewer_model records config alias, not the dispatched agent-mode reviewer\nRun 'gh issue view #1018' for full detail.\n\n- Sources: #1003 \u2014 millpy-review-code: holistic reviewer miscounted a 40-char SHA as 39 chars, producing a false BLOCKING finding\nRun 'gh issue view #1003' for full detail.\n\n- Sources: #991 \u2014 mill-reviewer: BLOCKING finding on golden-file content that contradicted the file's actual bytes\nRun 'gh issue view #991' for full detail.\n\n- Sources: #989 \u2014 review-output schema: reviewer_self_id is unreliable \u2014 5 rounds gave 5 different answers, one naming the wrong model generation\nRun 'gh issue view #989' for full detail.",
-      "brief": "millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 27,
-      "isolated": false,
-      "slug": "review-output-reliability-and-attribution-bugs",
-      "status": null,
-      "title": "Review output reliability: metadata misattribution and factual-accuracy failures"
-    },
     "68": {
       "body": "- Sources: #1007 \u2014 _config: config.local.yaml pipeline.max_review_rounds is silently ignored\nRun 'gh issue view #1007' for full detail.\n\n- Sources: #986 \u2014 _treeguard.check_and_restore: raw AttributeError on str worktree/git_root args instead of a clear TypeError guard\nRun 'gh issue view #986' for full detail.",
       "brief": "_config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.",
@@ -347,6 +336,17 @@
       "slug": "mill-plan-entry-gate-wait-trigger-gaps",
       "status": "active",
       "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
+    },
+    "78": {
+      "body": "- Sources: #1018 \u2014 millpy-review-plan finalize: reviewer_model records config alias, not the dispatched agent-mode reviewer\nRun 'gh issue view #1018' for full detail.\n\n- Sources: #1003 \u2014 millpy-review-code: holistic reviewer miscounted a 40-char SHA as 39 chars, producing a false BLOCKING finding\nRun 'gh issue view #1003' for full detail.\n\n- Sources: #991 \u2014 mill-reviewer: BLOCKING finding on golden-file content that contradicted the file's actual bytes\nRun 'gh issue view #991' for full detail.\n\n- Sources: #989 \u2014 review-output schema: reviewer_self_id is unreliable \u2014 5 rounds gave 5 different answers, one naming the wrong model generation\nRun 'gh issue view #989' for full detail.",
+      "brief": "millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 27,
+      "isolated": false,
+      "slug": "review-output-reliability-and-attribution-bugs",
+      "status": "active",
+      "title": "Review output reliability: metadata misattribution and factual-accuracy failures"
     }
   }
 }
