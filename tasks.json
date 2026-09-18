@@ -282,17 +282,6 @@
       "status": null,
       "title": "mill-plan: planning-process documentation/procedure gaps"
     },
-    "65": {
-      "body": "- Sources: #1031 \u2014 mill-go-base: entry-gate wait for phase:planned and step 0.5 baseline pre-flight run sequentially instead of in parallel\nRun 'gh issue view #1031' for full detail.\n\n- Sources: #1013 \u2014 mill-go-base/SKILL.md: no documented procedure to resume a batch blocked-then-externally-fixed\nRun 'gh issue view #1013' for full detail.\n\n- Sources: #1005 \u2014 mill-go-base: holistic crash-recovery assumes 1 phase-occurrence per round, breaks on manual resume\nRun 'gh issue view #1005' for full detail.\n\n- Sources: #1001 \u2014 mill-go: incomplete-recovery cold-dispatches a duplicate implementer while the original is still alive and working in the background\nRun 'gh issue view #1001' for full detail.\n\n- Sources: #997 \u2014 mill-go-base: holistic-review APPROVE branch omits explicit capture+finalize reminder before NIT-fix dispatch\nRun 'gh issue view #997' for full detail.\n\n- Sources: #995 \u2014 mill-go-base: documented TaskOutput liveness probe dumps the full subagent JSONL transcript for local_agent dispatches\nRun 'gh issue view #995' for full detail.\n\n- Sources: #990 \u2014 mill-go: task worktree disappeared mid-Handoff (self-report) right after mill-merge completed\nRun 'gh issue view #990' for full detail.",
-      "brief": "Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-flight with no data dependency forcing it; no documented resume procedure for an externally-fixed blocked batch; incomplete-recovery can cold-dispatch a duplicate implementer while the original is still alive; holistic crash-recovery's freshness check assumes one phase-occurrence per round; APPROVE branch's NIT-fix dispatch omits a capture+finalize reminder; TaskOutput liveness probe dumps the full subagent JSONL transcript; a concurrent mill-cleanup can delete the task worktree mid-Handoff.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 25,
-      "isolated": false,
-      "slug": "mill-go-base-orchestration-robustness-gaps",
-      "status": null,
-      "title": "mill-go-base: orchestration robustness gaps"
-    },
     "66": {
       "body": "- Sources: #1032 \u2014 millpy-implement --stage baseline: worktree teardown fails with WinError 32 file lock, leaves stray .scratch dir\nRun 'gh issue view #1032' for full detail.\n\n- Sources: #1020 \u2014 mill-go/_done_gate: run_gate's captured 'reason' is tail-truncated, usually dropping the actual failure for go test ./... style gates\nRun 'gh issue view #1020' for full detail.\n\n- Sources: #1012 \u2014 millpy-implement.py: finalize --start-sha flag silently ignored, causing false 'no content commit' stuck result\nRun 'gh issue view #1012' for full detail.",
       "brief": "Baseline-worktree teardown fails with a Windows file-lock error (WinError 32, leaves a stray .scratch dir -- echoes the already-done WinError-145 task but a different locked file); _done_gate.run_gate's captured reason is tail-truncated, usually dropping the actual go test failure under passing-package noise; millpy-implement --stage finalize silently ignores an orchestrator-supplied --start-sha correction.",
@@ -347,6 +336,17 @@
       "slug": "mill-start-explore-fork-dispatch-failure",
       "status": null,
       "title": "mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation"
+    },
+    "71": {
+      "body": "- Sources: #1031 \u2014 mill-go-base: entry-gate wait for phase:planned and step 0.5 baseline pre-flight run sequentially instead of in parallel\nRun 'gh issue view #1031' for full detail.\n\n- Sources: #1013 \u2014 mill-go-base/SKILL.md: no documented procedure to resume a batch blocked-then-externally-fixed\nRun 'gh issue view #1013' for full detail.\n\n- Sources: #1005 \u2014 mill-go-base: holistic crash-recovery assumes 1 phase-occurrence per round, breaks on manual resume\nRun 'gh issue view #1005' for full detail.\n\n- Sources: #1001 \u2014 mill-go: incomplete-recovery cold-dispatches a duplicate implementer while the original is still alive and working in the background\nRun 'gh issue view #1001' for full detail.\n\n- Sources: #997 \u2014 mill-go-base: holistic-review APPROVE branch omits explicit capture+finalize reminder before NIT-fix dispatch\nRun 'gh issue view #997' for full detail.\n\n- Sources: #995 \u2014 mill-go-base: documented TaskOutput liveness probe dumps the full subagent JSONL transcript for local_agent dispatches\nRun 'gh issue view #995' for full detail.\n\n- Sources: #990 \u2014 mill-go: task worktree disappeared mid-Handoff (self-report) right after mill-merge completed\nRun 'gh issue view #990' for full detail.",
+      "brief": "Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-flight with no data dependency forcing it; no documented resume procedure for an externally-fixed blocked batch; incomplete-recovery can cold-dispatch a duplicate implementer while the original is still alive; holistic crash-recovery's freshness check assumes one phase-occurrence per round; APPROVE branch's NIT-fix dispatch omits a capture+finalize reminder; TaskOutput liveness probe dumps the full subagent JSONL transcript; a concurrent mill-cleanup can delete the task worktree mid-Handoff.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 25,
+      "isolated": false,
+      "slug": "mill-go-base-orchestration-robustness-gaps",
+      "status": "active",
+      "title": "mill-go-base: orchestration robustness gaps"
     }
   }
 }
