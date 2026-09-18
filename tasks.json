@@ -282,17 +282,6 @@
       "status": "active",
       "title": "_plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check"
     },
-    "75": {
-      "body": "- Sources: #1040 \u2014 _plan_validate: git check-ignore subprocess trace floods orchestrator stdout\nRun 'gh issue view #1040' for full detail.\n\n- Sources: #1000 \u2014 _plan_validate: batch-oversized makes TDD structurally impossible for any large test file\nRun 'gh issue view #1000' for full detail.\n\n- Sources: #999 \u2014 _plan_validate: verify-unrelated-test-file false-positives on a source-only batch verifying its own test file\nRun 'gh issue view #999' for full detail.\n\n- Sources: #992 \u2014 _plan_validate.py: card-field parser fails to detect fenced code blocks, misreads quoted markdown headings as section breaks\nRun 'gh issue view #992' for full detail.",
-      "brief": "Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 23,
-      "isolated": false,
-      "slug": "plan-validate-misc-check-and-perf-bugs",
-      "status": "active",
-      "title": "_plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs"
-    },
     "79": {
       "body": "- Sources: #993 \u2014 mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation, twice in a row\nRun 'gh issue view #993' for full detail.",
       "brief": "Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing \"Fork echo caution\" section anticipates.",
@@ -347,6 +336,17 @@
       "slug": "millpy-implement-and-done-gate-cli-bugs",
       "status": "ready-to-merge",
       "title": "millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha"
+    },
+    "84": {
+      "body": "- Sources: #1040 \u2014 _plan_validate: git check-ignore subprocess trace floods orchestrator stdout\nRun 'gh issue view #1040' for full detail.\n\n- Sources: #1000 \u2014 _plan_validate: batch-oversized makes TDD structurally impossible for any large test file\nRun 'gh issue view #1000' for full detail.\n\n- Sources: #999 \u2014 _plan_validate: verify-unrelated-test-file false-positives on a source-only batch verifying its own test file\nRun 'gh issue view #999' for full detail.\n\n- Sources: #992 \u2014 _plan_validate.py: card-field parser fails to detect fenced code blocks, misreads quoted markdown headings as section breaks\nRun 'gh issue view #992' for full detail.",
+      "brief": "Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 23,
+      "isolated": false,
+      "slug": "plan-validate-misc-check-and-perf-bugs",
+      "status": "ready-to-merge",
+      "title": "_plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs"
     }
   }
 }
