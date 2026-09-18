@@ -103,11 +103,6 @@ Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-re
 
 mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.
 
-## **#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability
-[implementer-commit-sha-and-status-line-reliability](proposal-implementer-commit-sha-and-status-line-reliability.md) [done]
-
-The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.
-
 ## **#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps
 [millpy-implement-fix-stuck-type-false-positives](proposal-millpy-implement-fix-stuck-type-false-positives.md) [done]
 Depends on: #???: mill-go-execution-and-bookkeeping-bugs (missing), #???: mill-go-windows-baseline-teardown-and-bg-liveness (missing)
