@@ -1,16 +1,5 @@
 {
   "_default": {
-    "45": {
-      "body": "- Sources: #914 \u2014 mill-plan: step 4b/4c omit plan-review-r{N} from the timeline, under-recording review rounds\n  Run 'gh issue view #914' for full detail.\n- Sources: #938 \u2014 mill-plan: entry gate accepts `phase: discussed` while mill-start is still writing discussion.md\n  Run 'gh issue view #938' for full detail.\n- Sources: #919 \u2014 mill-start: Explore-phase fork dispatch lacks mill-plan's scope guardrail\n  Run 'gh issue view #919' for full detail.\n- Sources: #939 \u2014 mill-plan: the self-run _plan_validate snippet fails under plain python3 (pygit2 missing)\n  Run 'gh issue view #939' for full detail.",
-      "brief": "Four unrelated mill-plan bugs from the same review area: step 4b/4c omit plan-review-r{N} timeline rows, under-recording review rounds; the entry gate accepts phase: discussed while mill-start is still writing discussion.md; Explore-phase fork dispatch lacks mill-plan's own scope guardrail; and the self-run _plan_validate snippet fails under plain python3 because pygit2 is missing.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 7,
-      "isolated": false,
-      "slug": "mill-plan-entry-gate-and-misc-bugs",
-      "status": "done",
-      "title": "mill-plan: entry-gate, timeline, and script-portability bugs"
-    },
     "46": {
       "body": "- Sources: #965 \u2014 _plan_validate: no check for verify: drift between overview Batch Index and batch file\n  Run 'gh issue view #965' for full detail.\n- Sources: #908 \u2014 _plan_validate.py: overview Batch Index verify: can silently diverge from batch-file frontmatter verify: null, disabling verify replay with no gate catching it\n  Run 'gh issue view #908' for full detail.\n- Sources: #915 \u2014 _plan_validate: requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences\n  Run 'gh issue view #915' for full detail.\n- Sources: #920 \u2014 _plan_validate: no way to cite a large file's exact signature without full Context: cost\n  Run 'gh issue view #920' for full detail.",
       "brief": "Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.",
