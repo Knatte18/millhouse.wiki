@@ -43,7 +43,7 @@ Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -
 Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.
 
 ## **#025:** mill-go-base: orchestration robustness gaps [A]
-[mill-go-base-orchestration-robustness-gaps](proposal-mill-go-base-orchestration-robustness-gaps.md) [active]
+[mill-go-base-orchestration-robustness-gaps](proposal-mill-go-base-orchestration-robustness-gaps.md) [ready-to-merge]
 
 Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-flight with no data dependency forcing it; no documented resume procedure for an externally-fixed blocked batch; incomplete-recovery can cold-dispatch a duplicate implementer while the original is still alive; holistic crash-recovery's freshness check assumes one phase-occurrence per round; APPROVE branch's NIT-fix dispatch omits a capture+finalize reminder; TaskOutput liveness probe dumps the full subagent JSONL transcript; a concurrent mill-cleanup can delete the task worktree mid-Handoff.
 
