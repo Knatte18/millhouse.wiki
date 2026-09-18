@@ -15,7 +15,6 @@
 
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
 
-- [**#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens](proposal-plan-validate-context-completeness-missing-symbol-refs.md)
 - [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
 - [**#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps](proposal-plan-validate-batch-index-drift-and-misc-checks.md)
 - [**#007:** mill-plan: entry-gate, timeline, and script-portability bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)

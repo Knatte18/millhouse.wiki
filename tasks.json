@@ -1,16 +1,5 @@
 {
   "_default": {
-    "40": {
-      "body": "- Sources: #969 \u2014 _plan_validate: context-completeness misses bare symbol names, only matches path tokens\n  Run 'gh issue view #969' for full detail.\n- Sources: #966 \u2014 _plan_validate: context-completeness misses Requirements: naming symbols instead of paths\n  Run 'gh issue view #966' for full detail.\n- Sources: #947 \u2014 _plan_validate: context-completeness misses identifiers named in Requirements prose\n  Run 'gh issue view #947' for full detail.\n- Sources: #942 \u2014 _plan_validate: context-completeness only matches path tokens, missing symbol references\n  Run 'gh issue view #942' for full detail.",
-      "brief": "The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 0,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-missing-symbol-refs",
-      "status": "done",
-      "title": "_plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens"
-    },
     "44": {
       "body": "- Sources: #978 \u2014 implementer brief: prose commit_sha restatement invites transcription errors\n  Run 'gh issue view #978' for full detail.\n- Sources: #932 \u2014 mill-implementer: self-reported commit_sha truncated to 39 hex chars in JSON report\n  Run 'gh issue view #932' for full detail.\n- Sources: #944 \u2014 mill-implementer: sometimes ends turn on explanatory prose instead of the required final JSON status line\n  Run 'gh issue view #944' for full detail.\n- Sources: #953 \u2014 millpy-merge-in-subagent.py --mode conflicts finalize returns misleading commit_sha\n  Run 'gh issue view #953' for full detail.\n- Sources: #923 \u2014 git-commit: staging race causes moved-file commits to land with stale pre-edit content\n  Run 'gh issue view #923' for full detail.",
       "brief": "The implementer brief asks agents to restate commit_sha in prose as well as in the final JSON line, giving two independent chances to transcribe it wrong (prose has been the error site both times observed); self-reported commit_sha has also been seen truncated to 39 hex chars in the JSON report, and the implementer sometimes ends its turn on explanatory prose instead of the required final JSON status line. Related: mill-merge-in-subagent.py's --mode conflicts finalize returns a misleading commit_sha, and git-commit has a staging race that lands moved-file commits with stale pre-edit content.",

@@ -82,14 +82,9 @@ Five distinct mill-plan process/documentation bugs: verify-shape templates state
 
 # Done
 
-## **#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens
-[plan-validate-context-completeness-missing-symbol-refs](proposal-plan-validate-context-completeness-missing-symbol-refs.md) [done]
-
-The exact same gap reported four separate times: the check only fires on path-shaped tokens in a card's Requirements:, so a card naming a bare symbol/function/type (not a path) in a file absent from that card's Context:/Edits: passes the gate silently. One session alone hit this same class of finding in three separate review rounds before it was reported here.
-
 ## **#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose
 [plan-validate-context-completeness-false-positive-exemptions](proposal-plan-validate-context-completeness-false-positive-exemptions.md) [done]
-Depends on: #000
+Depends on: #???: plan-validate-context-completeness-missing-symbol-refs (missing)
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
