@@ -21,7 +21,6 @@
 - [**#007:** mill-plan: entry-gate, timeline, and script-portability bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)
 - [**#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
 - [**#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability](proposal-implementer-commit-sha-and-status-line-reliability.md)
-- [**#011:** millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting](proposal-mill-go-windows-baseline-teardown-and-bg-liveness.md)
 - [**#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps](proposal-millpy-implement-fix-stuck-type-false-positives.md)
 - [**#013:** mill-start: discussion-review timeline gaps and stray orch-review.md scratch file](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md)
 - [**#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource](proposal-code-comments-skill-consumer-enumeration-rule.md)
