@@ -14,5 +14,3 @@
 - [**#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation [A]](proposal-mill-start-explore-fork-dispatch-failure.md)
 
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
-
-- [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
