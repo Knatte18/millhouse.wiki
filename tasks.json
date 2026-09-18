@@ -1,16 +1,5 @@
 {
   "_default": {
-    "51": {
-      "body": "- Sources: #925 \u2014 mill-start: discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md\n  Run 'gh issue view #925' for full detail.\n- Sources: #921 \u2014 mill-start: orch-review.md scratch file left untracked, persists across task branches\n  Run 'gh issue view #921' for full detail.\n- Sources: #911 \u2014 mill-start: discussion-review writes stray _mill/orch-review.md outside .scratch/ convention, invisible to every cleanup gate\n  Run 'gh issue view #911' for full detail.",
-      "brief": "A discussion-gap-fix round appends no timeline row, leaving a phase gap in status.md. Separately, two reports of the same bug: discussion-review writes a stray _mill/orch-review.md outside the .scratch/ convention -- left untracked and persisting across task branches, invisible to every cleanup gate.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 13,
-      "isolated": false,
-      "slug": "mill-start-discussion-review-timeline-and-orch-review-hygiene",
-      "status": "done",
-      "title": "mill-start: discussion-review timeline gaps and stray orch-review.md scratch file"
-    },
     "52": {
       "body": "- Sources: #954 \u2014 millpy-implement finalize: dirt-check flags own just-written .out.md as stuck_type:logic\n  Run 'gh issue view #954' for full detail.\n- Sources: #916 \u2014 millpy-fix.py: holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck\n  Run 'gh issue view #916' for full detail.\n- Sources: #956 \u2014 millpy-implement prepare: re-fire without --resume reuses stale session_id/start_sha\n  Run 'gh issue view #956' for full detail.\n- Sources: #955 \u2014 millpy-bg baseline pre-flight: silent death, no diagnostic in log\n  Run 'gh issue view #955' for full detail.",
       "brief": "millpy-implement finalize's dirt-check flags its own just-written .out.md as stuck_type:logic; millpy-fix.py's holistic-scope finalize never forwards verify baselines, causing false-positive verify/logic stuck; millpy-implement prepare re-fired without --resume reuses a stale session_id/start_sha; and millpy-bg's baseline pre-flight dies silently with no diagnostic in the log. Sequenced after the two clusters that touch the same finalize verify-replay/baseline-dispatch code paths (the PATH bug in mill-go-execution-and-bookkeeping-bugs and the Windows teardown/liveness fixes), so this pass lands on top of both instead of racing them.",
