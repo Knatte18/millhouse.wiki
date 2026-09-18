@@ -93,11 +93,6 @@ Depends on: #000
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
-## **#002:** _plan_validate.py verify: command validation: false positives, missing escape hatches, and a doc/enforcement mismatch
-[plan-validate-verify-command-validation-bugs](proposal-plan-validate-verify-command-validation-bugs.md) [done]
-
-verify-full-suite false-positives on legitimate compound/nested-module test commands (go vet ./..., go -C <dir> test ./..., a repo-wide go test ./... that matches the hub's own done_gate) and has no escape hatch for an overview-level (batch: null) finding or a non-Python remedy row for a dotnet finding. A reviewer can also request a fix that verify-full-suite itself then refuses, costing a review round. Related: CLAUDE.md documents the PYTHONPATH= prefix rule for the sibling verify-not-isolated check as if it applies to every project, but it's only enforced for Python projects.
-
 ## **#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps
 [plan-validate-batch-index-drift-and-misc-checks](proposal-plan-validate-batch-index-drift-and-misc-checks.md) [done]
 
