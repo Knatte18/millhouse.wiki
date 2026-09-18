@@ -88,11 +88,6 @@ Depends on: #???: plan-validate-context-completeness-missing-symbol-refs (missin
 
 Eight reports of the check firing on Requirements: prose that names a path without actually depending on reading it: a gitignored scratch path that only exists locally, a path quoted as a string literal or grep exclusion, a path named only as a negation ("no X is involved") or a forward pointer to a later card's own Creates: target, and citation phrasing ("named X rather than Y") the existing exemption marker list doesn't cover. The eighth is the holistic reviewer's mirror-image bug: it BLOCKs on the exact same-line prohibition paths the validator itself already exempts. All eight point at the same fix locus -- the check's exemption logic.
 
-## **#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps
-[plan-validate-batch-index-drift-and-misc-checks](proposal-plan-validate-batch-index-drift-and-misc-checks.md) [done]
-
-Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.
-
 ## **#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs
 [mill-merge-finalize-codeguide-bugs](proposal-mill-merge-finalize-codeguide-bugs.md) [done]
 

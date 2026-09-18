@@ -1,16 +1,5 @@
 {
   "_default": {
-    "46": {
-      "body": "- Sources: #965 \u2014 _plan_validate: no check for verify: drift between overview Batch Index and batch file\n  Run 'gh issue view #965' for full detail.\n- Sources: #908 \u2014 _plan_validate.py: overview Batch Index verify: can silently diverge from batch-file frontmatter verify: null, disabling verify replay with no gate catching it\n  Run 'gh issue view #908' for full detail.\n- Sources: #915 \u2014 _plan_validate: requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences\n  Run 'gh issue view #915' for full detail.\n- Sources: #920 \u2014 _plan_validate: no way to cite a large file's exact signature without full Context: cost\n  Run 'gh issue view #920' for full detail.",
-      "brief": "Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 3,
-      "isolated": false,
-      "slug": "plan-validate-batch-index-drift-and-misc-checks",
-      "status": "done",
-      "title": "_plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps"
-    },
     "47": {
       "body": "- Sources: #977 \u2014 mill-merge-in: crashes on closed-PR re-entry after mill-finalize's cleanup commit removes _mill/status.md\n  Run 'gh issue view #977' for full detail.\n- Sources: #946 \u2014 mill-merge-in: codeguide-update inline-mode docs are staged but never committed\n  Run 'gh issue view #946' for full detail.\n- Sources: #945 \u2014 mill-merge-in: --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get\n  Run 'gh issue view #945' for full detail.\n- Sources: #930 \u2014 mill-finalize: pre-merge _mill/ cleanup silently kills any roadmap citation of _mill/discussion.md\n  Run 'gh issue view #930' for full detail.\n- Sources: #943 \u2014 codeguide-update: resolve_scope.py mis-resolves paths in nested-hub-root layout\n  Run 'gh issue view #943' for full detail.",
       "brief": "mill-merge-in crashes on closed-PR re-entry once mill-finalize's cleanup commit has already removed _mill/status.md, instead of receiving the already-resolved parent branch explicitly. Separately, codeguide-update's inline-mode docs are staged but never committed, its --recompute-baseline step lacks the extended-timeout/background-dispatch guidance other verify-replay calls get, mill-finalize's pre-merge _mill/ cleanup silently kills roadmap citations of _mill/discussion.md, and resolve_scope.py mis-resolves paths in a nested-hub-root layout.",
