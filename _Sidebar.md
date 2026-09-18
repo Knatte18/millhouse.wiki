@@ -23,7 +23,6 @@
 - [**#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff](proposal-mill-go-execution-and-bookkeeping-bugs.md)
 - [**#006:** mill-plan: review-round cap and skip-check threading bugs](proposal-mill-plan-review-round-cap-and-skip-check-threading.md)
 - [**#007:** mill-plan: entry-gate, timeline, and script-portability bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)
-- [**#008:** millpy-review-plan: verdict/envelope disagreement and reviewer_model mis-recording](proposal-review-plan-verdict-envelope-model-bugs.md)
 - [**#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
 - [**#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability](proposal-implementer-commit-sha-and-status-line-reliability.md)
 - [**#011:** millpy-implement/bg: Windows baseline-worktree teardown (WinError 145) and stale liveness reporting](proposal-mill-go-windows-baseline-teardown-and-bg-liveness.md)
