@@ -315,17 +315,6 @@
       "status": "active",
       "title": "millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha"
     },
-    "77": {
-      "body": "- Sources: #1041 \u2014 mill-plan: entry-gate wait trigger omits discussion-gap-fix-r{N}, halting instead of waiting\nRun 'gh issue view #1041' for full detail.\n\n- Sources: #1028 \u2014 mill-plan: entry-gate wait trigger misses mill-start's discussion-gap-fix-r{N} phase\nRun 'gh issue view #1028' for full detail.\n\n- Sources: #1029 \u2014 mill-plan: entry-gate wait races mill-start's commit, breaking discussion_sha pinning\nRun 'gh issue view #1029' for full detail.",
-      "brief": "Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 22,
-      "isolated": false,
-      "slug": "mill-plan-entry-gate-wait-trigger-gaps",
-      "status": "active",
-      "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
-    },
     "78": {
       "body": "- Sources: #1018 \u2014 millpy-review-plan finalize: reviewer_model records config alias, not the dispatched agent-mode reviewer\nRun 'gh issue view #1018' for full detail.\n\n- Sources: #1003 \u2014 millpy-review-code: holistic reviewer miscounted a 40-char SHA as 39 chars, producing a false BLOCKING finding\nRun 'gh issue view #1003' for full detail.\n\n- Sources: #991 \u2014 mill-reviewer: BLOCKING finding on golden-file content that contradicted the file's actual bytes\nRun 'gh issue view #991' for full detail.\n\n- Sources: #989 \u2014 review-output schema: reviewer_self_id is unreliable \u2014 5 rounds gave 5 different answers, one naming the wrong model generation\nRun 'gh issue view #989' for full detail.",
       "brief": "millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.",
@@ -347,6 +336,17 @@
       "slug": "mill-start-explore-fork-dispatch-failure",
       "status": "ready-to-merge",
       "title": "mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation"
+    },
+    "80": {
+      "body": "- Sources: #1041 \u2014 mill-plan: entry-gate wait trigger omits discussion-gap-fix-r{N}, halting instead of waiting\nRun 'gh issue view #1041' for full detail.\n\n- Sources: #1028 \u2014 mill-plan: entry-gate wait trigger misses mill-start's discussion-gap-fix-r{N} phase\nRun 'gh issue view #1028' for full detail.\n\n- Sources: #1029 \u2014 mill-plan: entry-gate wait races mill-start's commit, breaking discussion_sha pinning\nRun 'gh issue view #1029' for full detail.",
+      "brief": "Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 22,
+      "isolated": false,
+      "slug": "mill-plan-entry-gate-wait-trigger-gaps",
+      "status": "ready-to-merge",
+      "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
     }
   }
 }
