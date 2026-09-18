@@ -16,7 +16,6 @@
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
 
 - [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
-- [**#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
 - [**#012:** millpy-implement/fix.py: stuck-type false positives and session-hygiene gaps](proposal-millpy-implement-fix-stuck-type-false-positives.md)
 - [**#013:** mill-start: discussion-review timeline gaps and stray orch-review.md scratch file](proposal-mill-start-discussion-review-timeline-and-orch-review-hygiene.md)
 - [**#014:** code-comments skill: prohibit enumerating current consumers/writers of a shared resource](proposal-code-comments-skill-consumer-enumeration-rule.md)
