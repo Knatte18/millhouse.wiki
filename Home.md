@@ -98,11 +98,6 @@ Eight reports of the check firing on Requirements: prose that names a path witho
 
 Two reports of the same gap: the overview Batch Index's verify: can silently diverge from a batch file's own frontmatter verify: null, disabling verify replay with nothing catching it. Separately, the requirements-quote-indent-drift check misses under-indented (flattened) Requirements fences, and there's no way to cite a large file's exact signature without paying the full Context: cost.
 
-## **#004:** mill-go: done-gate halt path and cleanliness-gate recovery are under-documented
-[mill-go-done-gate-halt-and-cleanliness-recovery](proposal-mill-go-done-gate-halt-and-cleanliness-recovery.md) [done]
-
-The pre-done-gate halt path omits the builder-lock release instruction, and two separate reports say it doesn't reference the already-existing mill-done-gate-fixer agent for the fixer-dispatch step; its Python subprocess snippet also gets blocked by the auto-mode classifier. Two more reports describe the same cleanliness-gate gap from different angles: no recovery path when a task's parent branch is squash-merged and deleted before the child is built. Rounding out the cluster: mill-pause has no guidance for an in-flight Agent dispatch (so the orchestrator wrongly stops it), step 5.5's warm-resume completed notification can be stale, and the ephemeral-scope-violations cleanliness allowlist has no __pycache__/.pyc entry for the one sanctioned Python exception dir.
-
 ## **#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff
 [mill-go-execution-and-bookkeeping-bugs](proposal-mill-go-execution-and-bookkeeping-bugs.md) [done]
 
