@@ -16,4 +16,3 @@
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
 
 - [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
-- [**#015:** Review prompt/output file listings resolve plan-relative paths to absolute before display, instead of keeping them relative](proposal-review-manifest-listings-full-path-clutter.md)
