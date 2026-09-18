@@ -53,7 +53,7 @@ Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-fl
 Baseline-worktree teardown fails with a Windows file-lock error (WinError 32, leaves a stray .scratch dir -- echoes the already-done WinError-145 task but a different locked file); _done_gate.run_gate's captured reason is tail-truncated, usually dropping the actual go test failure under passing-package noise; millpy-implement --stage finalize silently ignores an orchestrator-supplied --start-sha correction.
 
 ## **#027:** Review output reliability: metadata misattribution and factual-accuracy failures [A]
-[review-output-reliability-and-attribution-bugs](proposal-review-output-reliability-and-attribution-bugs.md) [active]
+[review-output-reliability-and-attribution-bugs](proposal-review-output-reliability-and-attribution-bugs.md) [ready-to-merge]
 
 millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.
 
