@@ -20,7 +20,6 @@
 - [**#003:** _plan_validate.py: Batch Index/batch-file verify: drift, flattened-fence, and large-file-citation gaps](proposal-plan-validate-batch-index-drift-and-misc-checks.md)
 - [**#004:** mill-go: done-gate halt path and cleanliness-gate recovery are under-documented](proposal-mill-go-done-gate-halt-and-cleanliness-recovery.md)
 - [**#005:** mill-go: concurrency, silently-ignored fields, and bookkeeping bugs in execution/handoff](proposal-mill-go-execution-and-bookkeeping-bugs.md)
-- [**#006:** mill-plan: review-round cap and skip-check threading bugs](proposal-mill-plan-review-round-cap-and-skip-check-threading.md)
 - [**#007:** mill-plan: entry-gate, timeline, and script-portability bugs](proposal-mill-plan-entry-gate-and-misc-bugs.md)
 - [**#009:** mill-merge-in/mill-finalize/codeguide-update: cleanup-ordering and path-resolution bugs](proposal-mill-merge-finalize-codeguide-bugs.md)
 - [**#010:** mill-implementer: commit_sha transcription/truncation and final-status-line reliability](proposal-implementer-commit-sha-and-status-line-reliability.md)
