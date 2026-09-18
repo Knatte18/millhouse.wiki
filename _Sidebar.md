@@ -1,4 +1,5 @@
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction [A]](proposal-turn-reduction-audit.md)
+- [**#017:** Auto-approve on review-round cap [A]](proposal-review-cap-auto-approve.md)
 
 - [**#000:** _plan_validate.py context-completeness check: misses bare symbol/identifier references entirely, only matches path tokens](proposal-plan-validate-context-completeness-missing-symbol-refs.md)
 - [**#001:** _plan_validate.py context-completeness check: false positives across gitignored/quoted/negated/citation/cross-reference prose](proposal-plan-validate-context-completeness-false-positive-exemptions.md)
