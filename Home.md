@@ -13,7 +13,7 @@ When a review-round cap is exhausted without convergence, mill-go-base and mill-
 All 6 items trace to the same function's same underlying flaw -- word_re.search(content) over raw file text with no declaration-form check, plus a len(matches) != 1 ambiguity guard that discards package-qualified references instead of resolving them. Symptoms: package-qualified symbols ignored; backticked JSON keys and a hook-event-name string matched as symbol declarations inside unrelated files; a match inside a comment, not a declaration; common identifiers resolving into a deprecated/out-of-solution source tree. One fix (declaration-form parsing + qualified-name disambiguation + solution-scope filtering) addresses all 6. Spot-checked against commit ae07b506: that commit only touched the path-token branch below; this function is unchanged since before it.
 
 ## **#021:** _plan_validate.py context-completeness: path-token exemption list gaps [A]
-[plan-validate-context-completeness-path-branch-gaps](proposal-plan-validate-context-completeness-path-branch-gaps.md) [active]
+[plan-validate-context-completeness-path-branch-gaps](proposal-plan-validate-context-completeness-path-branch-gaps.md) [ready-to-merge]
 
 Distinct from the symbol branch above -- this is the path-shaped-token exemption list, missing three specific phrasings: illustrative filenames in Requirements: prose, an inline literal-value enumeration outside a fence, and a same-line "batch N owns/fixes `path`" cross-batch ownership phrase. Fix: extend the exemption template set, mirroring the existing negation/citation templates ae07b506 already added to this branch.
 
