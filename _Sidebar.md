@@ -1,5 +1,3 @@
-- [**#024:** mill-plan: planning-process documentation/procedure gaps [A]](proposal-mill-plan-planning-process-documentation-gaps.md)
-
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
 - [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
@@ -8,6 +6,7 @@
 - [**#021:** _plan_validate.py context-completeness: path-token exemption list gaps](proposal-plan-validate-context-completeness-path-branch-gaps.md)
 - [**#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit](proposal-mill-plan-entry-gate-wait-trigger-gaps.md)
 - [**#023:** _plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs](proposal-plan-validate-misc-check-and-perf-bugs.md)
+- [**#024:** mill-plan: planning-process documentation/procedure gaps](proposal-mill-plan-planning-process-documentation-gaps.md)
 - [**#025:** mill-go-base: orchestration robustness gaps](proposal-mill-go-base-orchestration-robustness-gaps.md)
 - [**#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha](proposal-millpy-implement-and-done-gate-cli-bugs.md)
 - [**#027:** Review output reliability: metadata misattribution and factual-accuracy failures](proposal-review-output-reliability-and-attribution-bugs.md)
