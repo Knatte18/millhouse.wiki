@@ -46,7 +46,7 @@
       "status": "done",
       "title": "_plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check"
     },
-    "79": {
+    "104": {
       "body": "- Sources: #993 \u2014 mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation, twice in a row\nRun 'gh issue view #993' for full detail.",
       "brief": "Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing \"Fork echo caution\" section anticipates.",
       "deferred": false,
@@ -54,7 +54,7 @@
       "id": 30,
       "isolated": false,
       "slug": "mill-start-explore-fork-dispatch-failure",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation"
     },
     "80": {
