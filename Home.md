@@ -57,11 +57,6 @@ millpy-review-plan --stage finalize records reviewer_model from the configured a
 
 _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.
 
-## **#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction [A]
-[mill-merge-family-doc-gaps](proposal-mill-merge-family-doc-gaps.md) [ready-to-merge]
-
-mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.
-
 ## **#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation [A]
 [mill-start-explore-fork-dispatch-failure](proposal-mill-start-explore-fork-dispatch-failure.md) [ready-to-merge]
 
@@ -81,3 +76,8 @@ Five distinct mill-plan process/documentation bugs: verify-shape templates state
 [mill-finalize-citation-scan-pathspec-magic-bug](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md) [done]
 
 The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>` fails with "Unimplemented pathspec magic '_'" on git 2.53+ when excluding the standard `_mill` task dir. Fix: switch to the long-form `:(exclude)_mill` in mill-finalize Step 3, the mirrored snippet in mill-merge-in, and mill-merge.
+
+## **#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction
+[mill-merge-family-doc-gaps](proposal-mill-merge-family-doc-gaps.md) [done]
+
+mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.

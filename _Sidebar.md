@@ -9,9 +9,9 @@
 - [**#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha [A]](proposal-millpy-implement-and-done-gate-cli-bugs.md)
 - [**#027:** Review output reliability: metadata misattribution and factual-accuracy failures [A]](proposal-review-output-reliability-and-attribution-bugs.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args [A]](proposal-shared-helper-script-validation-gaps.md)
-- [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction [A]](proposal-mill-merge-family-doc-gaps.md)
 - [**#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation [A]](proposal-mill-start-explore-fork-dispatch-failure.md)
 
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
 
 - [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
+- [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
