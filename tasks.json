@@ -22,7 +22,7 @@
       "status": "done",
       "title": "_plan_validate.py context-completeness: path-token exemption list gaps"
     },
-    "64": {
+    "102": {
       "body": "- Sources: #1035 \u2014 plan templates: plan-batch.md and plan-overview.md state the \"PYTHONPATH= \" verify rule unconditionally, contradicting mill-plan SKILL.md\nRun 'gh issue view #1035' for full detail.\n\n- Sources: #1010 \u2014 mill-plan: template paths are repo-relative (plugins/mill/templates/...) and unresolvable from a task worktree\nRun 'gh issue view #1010' for full detail.\n\n- Sources: #998 \u2014 mill-plan: batch clean-tree gates ('git status --porcelain must be empty') don't account for the current batch's own untracked implementer brief\nRun 'gh issue view #998' for full detail.\n\n- Sources: #994 \u2014 mill-plan: blocked-resume --max-rounds threading is documented for one round only, but every resumed round exceeds the config cap\nRun 'gh issue view #994' for full detail.\n\n- Sources: #988 \u2014 mill-plan: fix-pass steps 4b/4c/4d re-validate the DAG but never re-run _plan_validate before committing\nRun 'gh issue view #988' for full detail.",
       "brief": "Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.",
       "deferred": false,
@@ -32,7 +32,7 @@
       "id": 24,
       "isolated": false,
       "slug": "mill-plan-planning-process-documentation-gaps",
-      "status": null,
+      "status": "active",
       "title": "mill-plan: planning-process documentation/procedure gaps"
     },
     "79": {
