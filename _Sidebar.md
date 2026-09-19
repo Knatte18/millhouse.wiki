@@ -1,6 +1,5 @@
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction [A]](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap [A]](proposal-review-cap-auto-approve.md)
-- [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+ [A]](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
 - [**#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate [A]](proposal-mill-plan-done-gate-kwargs-count-drift.md)
 - [**#020:** _plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check [A]](proposal-plan-validate-context-completeness-symbol-branch-bugs.md)
 - [**#021:** _plan_validate.py context-completeness: path-token exemption list gaps [A]](proposal-plan-validate-context-completeness-path-branch-gaps.md)
@@ -14,3 +13,5 @@
 - [**#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation [A]](proposal-mill-start-explore-fork-dispatch-failure.md)
 
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [B]](proposal-mill-plan-planning-process-documentation-gaps.md)
+
+- [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
