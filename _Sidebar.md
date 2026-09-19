@@ -1,6 +1,5 @@
 - [**#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit [A]](proposal-mill-plan-entry-gate-wait-trigger-gaps.md)
 - [**#024:** mill-plan: planning-process documentation/procedure gaps [A]](proposal-mill-plan-planning-process-documentation-gaps.md)
-- [**#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha [A]](proposal-millpy-implement-and-done-gate-cli-bugs.md)
 - [**#027:** Review output reliability: metadata misattribution and factual-accuracy failures [A]](proposal-review-output-reliability-and-attribution-bugs.md)
 
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
@@ -11,6 +10,7 @@
 - [**#021:** _plan_validate.py context-completeness: path-token exemption list gaps](proposal-plan-validate-context-completeness-path-branch-gaps.md)
 - [**#023:** _plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs](proposal-plan-validate-misc-check-and-perf-bugs.md)
 - [**#025:** mill-go-base: orchestration robustness gaps](proposal-mill-go-base-orchestration-robustness-gaps.md)
+- [**#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha](proposal-millpy-implement-and-done-gate-cli-bugs.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
 - [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
 - [**#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation](proposal-mill-start-explore-fork-dispatch-failure.md)
