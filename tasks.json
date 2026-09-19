@@ -101,7 +101,7 @@
       "status": "done",
       "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
     },
-    "81": {
+    "109": {
       "body": "- Sources: #1018 \u2014 millpy-review-plan finalize: reviewer_model records config alias, not the dispatched agent-mode reviewer\nRun 'gh issue view #1018' for full detail.\n\n- Sources: #1003 \u2014 millpy-review-code: holistic reviewer miscounted a 40-char SHA as 39 chars, producing a false BLOCKING finding\nRun 'gh issue view #1003' for full detail.\n\n- Sources: #991 \u2014 mill-reviewer: BLOCKING finding on golden-file content that contradicted the file's actual bytes\nRun 'gh issue view #991' for full detail.\n\n- Sources: #989 \u2014 review-output schema: reviewer_self_id is unreliable \u2014 5 rounds gave 5 different answers, one naming the wrong model generation\nRun 'gh issue view #989' for full detail.",
       "brief": "millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.",
       "deferred": false,
@@ -109,7 +109,7 @@
       "id": 27,
       "isolated": false,
       "slug": "review-output-reliability-and-attribution-bugs",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Review output reliability: metadata misattribution and factual-accuracy failures"
     },
     "95": {
