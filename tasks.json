@@ -19,7 +19,7 @@
       "id": 21,
       "isolated": false,
       "slug": "plan-validate-context-completeness-path-branch-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate.py context-completeness: path-token exemption list gaps"
     },
     "64": {
