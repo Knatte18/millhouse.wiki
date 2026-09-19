@@ -164,7 +164,7 @@
       "id": 16,
       "isolated": false,
       "slug": "turn-reduction-audit",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Audit mill-start/mill-plan/mill-go for turn reduction"
     }
   }

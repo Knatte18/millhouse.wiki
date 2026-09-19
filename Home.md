@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction [A]
-[turn-reduction-audit](proposal-turn-reduction-audit.md) [ready-to-merge]
-
-Mill orchestration is slow mainly from LLM round-trip latency, not script CPU time -- mill-merge alone runs 8-9 steps as separate turns, and the same shape repeats across mill-start, mill-plan, and mill-go-base. This is worse on a Win11 machine running the Cortex EDR, which scans per-process-spawn and per-file-import. A first-pass fork audit found several candidate step sequences (append_phase+git-commit pairs, entry path/config resolution, mill-go-base's Prepare section) that look mechanical enough to collapse into single script calls, plus some borderline cases entangled with operator-facing halts. This task's deliverable is a detailed audit document classifying every step in the three skills as collapsible, borderline, or genuine LLM work -- no implementation yet. Each accepted candidate becomes its own follow-up task.
-
 ## **#017:** Auto-approve on review-round cap [A]
 [review-cap-auto-approve](proposal-review-cap-auto-approve.md) [ready-to-merge]
 
@@ -71,6 +66,11 @@ Depends on: #019
 Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.
 
 # Done
+
+## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction
+[turn-reduction-audit](proposal-turn-reduction-audit.md) [done]
+
+Mill orchestration is slow mainly from LLM round-trip latency, not script CPU time -- mill-merge alone runs 8-9 steps as separate turns, and the same shape repeats across mill-start, mill-plan, and mill-go-base. This is worse on a Win11 machine running the Cortex EDR, which scans per-process-spawn and per-file-import. A first-pass fork audit found several candidate step sequences (append_phase+git-commit pairs, entry path/config resolution, mill-go-base's Prepare section) that look mechanical enough to collapse into single script calls, plus some borderline cases entangled with operator-facing halts. This task's deliverable is a detailed audit document classifying every step in the three skills as collapsible, borderline, or genuine LLM work -- no implementation yet. Each accepted candidate becomes its own follow-up task.
 
 ## **#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+
 [mill-finalize-citation-scan-pathspec-magic-bug](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md) [done]
