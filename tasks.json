@@ -1,16 +1,5 @@
 {
   "_default": {
-    "59": {
-      "body": "- Sources: #1039 \u2014 mill-plan: SKILL.md says \"7 keyword arguments\" for _plan_validate.run but 8 are passed\nRun 'gh issue view #1039' for full detail.\n\n- Sources: #1034 \u2014 mill-plan: Phase: Plan Review steps 4b/4c/4d omit done_gate from the _plan_validate.run kwargs they call \"identical\"\nRun 'gh issue view #1034' for full detail.\n\n- Sources: #1021 \u2014 mill-plan: 4b/4c/4d re-validate with 7 kwargs while Phase: Plan uses 8, dropping done_gate\nRun 'gh issue view #1021' for full detail.\n\n- Sources: #1016 \u2014 mill-plan: 4b/4c/4d full-validate gate says \"identical 7 kwargs\" but Phase: Plan self-run passes 8 (done_gate)\nRun 'gh issue view #1016' for full detail.\n\n- Sources: #1014 \u2014 mill-plan: Phase Plan self-validate passes 8 kwargs to _plan_validate.run but steps 4b/4c/4d specify 7, dropping done_gate\nRun 'gh issue view #1014' for full detail.\n\n- Sources: #1009 \u2014 mill-plan: Phase: Plan Review's full-validate gate drops done_gate, contradicting Phase: Plan's eight-kwarg call\nRun 'gh issue view #1009' for full detail.\n\n- Sources: #1002 \u2014 mill-plan: 4b/4c/4d call _plan_validate.run with 7 kwargs, Phase: Plan uses 8\nRun 'gh issue view #1002' for full detail.",
-      "brief": "Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says \"identical 7 keyword arguments\" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 19,
-      "isolated": false,
-      "slug": "mill-plan-done-gate-kwargs-count-drift",
-      "status": null,
-      "title": "mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says \"7 kwargs\", drops done_gate"
-    },
     "61": {
       "body": "- Sources: #1022 \u2014 _plan_validate context-completeness: no exemption for a path a card names as another batch's job\nRun 'gh issue view #1022' for full detail.\n\n- Sources: #985 \u2014 _plan_validate context-completeness: illustrative filenames in Requirements prose flagged as missing Context\nRun 'gh issue view #985' for full detail.\n\n- Sources: #984 \u2014 plan-validate: context-completeness flags backticked prose tokens as unlisted paths\nRun 'gh issue view #984' for full detail.",
       "brief": "Distinct from the symbol branch above -- this is the path-shaped-token exemption list, missing three specific phrasings: illustrative filenames in Requirements: prose, an inline literal-value enumeration outside a fence, and a same-line \"batch N owns/fixes `path`\" cross-batch ownership phrase. Fix: extend the exemption template set, mirroring the existing negation/citation templates ae07b506 already added to this branch.",
@@ -166,6 +155,17 @@
       "slug": "mill-finalize-citation-scan-pathspec-magic-bug",
       "status": "active",
       "title": "mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+"
+    },
+    "89": {
+      "body": "- Sources: #1039 \u2014 mill-plan: SKILL.md says \"7 keyword arguments\" for _plan_validate.run but 8 are passed\nRun 'gh issue view #1039' for full detail.\n\n- Sources: #1034 \u2014 mill-plan: Phase: Plan Review steps 4b/4c/4d omit done_gate from the _plan_validate.run kwargs they call \"identical\"\nRun 'gh issue view #1034' for full detail.\n\n- Sources: #1021 \u2014 mill-plan: 4b/4c/4d re-validate with 7 kwargs while Phase: Plan uses 8, dropping done_gate\nRun 'gh issue view #1021' for full detail.\n\n- Sources: #1016 \u2014 mill-plan: 4b/4c/4d full-validate gate says \"identical 7 kwargs\" but Phase: Plan self-run passes 8 (done_gate)\nRun 'gh issue view #1016' for full detail.\n\n- Sources: #1014 \u2014 mill-plan: Phase Plan self-validate passes 8 kwargs to _plan_validate.run but steps 4b/4c/4d specify 7, dropping done_gate\nRun 'gh issue view #1014' for full detail.\n\n- Sources: #1009 \u2014 mill-plan: Phase: Plan Review's full-validate gate drops done_gate, contradicting Phase: Plan's eight-kwarg call\nRun 'gh issue view #1009' for full detail.\n\n- Sources: #1002 \u2014 mill-plan: 4b/4c/4d call _plan_validate.run with 7 kwargs, Phase: Plan uses 8\nRun 'gh issue view #1002' for full detail.",
+      "brief": "Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says \"identical 7 keyword arguments\" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 19,
+      "isolated": false,
+      "slug": "mill-plan-done-gate-kwargs-count-drift",
+      "status": "active",
+      "title": "mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says \"7 kwargs\", drops done_gate"
     }
   }
 }
