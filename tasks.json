@@ -13,17 +13,6 @@
       "status": null,
       "title": "mill-plan: planning-process documentation/procedure gaps"
     },
-    "68": {
-      "body": "- Sources: #1007 \u2014 _config: config.local.yaml pipeline.max_review_rounds is silently ignored\nRun 'gh issue view #1007' for full detail.\n\n- Sources: #986 \u2014 _treeguard.check_and_restore: raw AttributeError on str worktree/git_root args instead of a clear TypeError guard\nRun 'gh issue view #986' for full detail.",
-      "brief": "_config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 28,
-      "isolated": false,
-      "slug": "shared-helper-script-validation-gaps",
-      "status": null,
-      "title": "_config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args"
-    },
     "69": {
       "body": "- Sources: #996 \u2014 mill-merge-in/SKILL.md: Step 5.5 brief-staging used absolute path, broke its own regression-lock test\nRun 'gh issue view #996' for full detail.\n\n- Sources: #987 \u2014 mill-merge: cached_task/cached_task_description caching instruction is easy to miss and has no documented recovery path\nRun 'gh issue view #987' for full detail.",
       "brief": "mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.",
@@ -166,6 +155,17 @@
       "slug": "plan-validate-context-completeness-path-branch-gaps",
       "status": "active",
       "title": "_plan_validate.py context-completeness: path-token exemption list gaps"
+    },
+    "91": {
+      "body": "- Sources: #1007 \u2014 _config: config.local.yaml pipeline.max_review_rounds is silently ignored\nRun 'gh issue view #1007' for full detail.\n\n- Sources: #986 \u2014 _treeguard.check_and_restore: raw AttributeError on str worktree/git_root args instead of a clear TypeError guard\nRun 'gh issue view #986' for full detail.",
+      "brief": "_config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 28,
+      "isolated": false,
+      "slug": "shared-helper-script-validation-gaps",
+      "status": "active",
+      "title": "_config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args"
     }
   }
 }

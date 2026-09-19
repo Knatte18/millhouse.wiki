@@ -58,7 +58,7 @@ Baseline-worktree teardown fails with a Windows file-lock error (WinError 32, le
 millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.
 
 ## **#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args [A]
-[shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md)
+[shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md) [active]
 
 _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.
 
