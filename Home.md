@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit [A]
-[mill-plan-entry-gate-wait-trigger-gaps](proposal-mill-plan-entry-gate-wait-trigger-gaps.md) [ready-to-merge]
-
-Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.
-
 ## **#024:** mill-plan: planning-process documentation/procedure gaps [A]
 [mill-plan-planning-process-documentation-gaps](proposal-mill-plan-planning-process-documentation-gaps.md) [active]
 Depends on: #019
@@ -49,6 +44,11 @@ All 6 items trace to the same function's same underlying flaw -- word_re.search(
 [plan-validate-context-completeness-path-branch-gaps](proposal-plan-validate-context-completeness-path-branch-gaps.md) [done]
 
 Distinct from the symbol branch above -- this is the path-shaped-token exemption list, missing three specific phrasings: illustrative filenames in Requirements: prose, an inline literal-value enumeration outside a fence, and a same-line "batch N owns/fixes `path`" cross-batch ownership phrase. Fix: extend the exemption template set, mirroring the existing negation/citation templates ae07b506 already added to this branch.
+
+## **#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit
+[mill-plan-entry-gate-wait-trigger-gaps](proposal-mill-plan-entry-gate-wait-trigger-gaps.md) [done]
+
+Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.
 
 ## **#023:** _plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs
 [plan-validate-misc-check-and-perf-bugs](proposal-plan-validate-misc-check-and-perf-bugs.md) [done]

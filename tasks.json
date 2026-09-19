@@ -90,7 +90,7 @@
       "status": "done",
       "title": "millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha"
     },
-    "80": {
+    "108": {
       "body": "- Sources: #1041 \u2014 mill-plan: entry-gate wait trigger omits discussion-gap-fix-r{N}, halting instead of waiting\nRun 'gh issue view #1041' for full detail.\n\n- Sources: #1028 \u2014 mill-plan: entry-gate wait trigger misses mill-start's discussion-gap-fix-r{N} phase\nRun 'gh issue view #1028' for full detail.\n\n- Sources: #1029 \u2014 mill-plan: entry-gate wait races mill-start's commit, breaking discussion_sha pinning\nRun 'gh issue view #1029' for full detail.",
       "brief": "Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.",
       "deferred": false,
@@ -98,7 +98,7 @@
       "id": 22,
       "isolated": false,
       "slug": "mill-plan-entry-gate-wait-trigger-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit"
     },
     "81": {
