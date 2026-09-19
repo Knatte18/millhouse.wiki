@@ -48,11 +48,6 @@ Baseline-worktree teardown fails with a Windows file-lock error (WinError 32, le
 
 millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.
 
-## **#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args [A]
-[shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md) [ready-to-merge]
-
-_config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.
-
 ## **#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation [A]
 [mill-start-explore-fork-dispatch-failure](proposal-mill-start-explore-fork-dispatch-failure.md) [ready-to-merge]
 
@@ -74,6 +69,11 @@ The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>
 [mill-plan-done-gate-kwargs-count-drift](proposal-mill-plan-done-gate-kwargs-count-drift.md) [done]
 
 Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says "identical 7 keyword arguments" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.
+
+## **#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args
+[shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md) [done]
+
+_config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.
 
 ## **#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction
 [mill-merge-family-doc-gaps](proposal-mill-merge-family-doc-gaps.md) [done]

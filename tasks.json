@@ -164,7 +164,7 @@
       "id": 28,
       "isolated": false,
       "slug": "shared-helper-script-validation-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args"
     }
   }
