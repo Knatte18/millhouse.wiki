@@ -1,16 +1,5 @@
 {
   "_default": {
-    "61": {
-      "body": "- Sources: #1022 \u2014 _plan_validate context-completeness: no exemption for a path a card names as another batch's job\nRun 'gh issue view #1022' for full detail.\n\n- Sources: #985 \u2014 _plan_validate context-completeness: illustrative filenames in Requirements prose flagged as missing Context\nRun 'gh issue view #985' for full detail.\n\n- Sources: #984 \u2014 plan-validate: context-completeness flags backticked prose tokens as unlisted paths\nRun 'gh issue view #984' for full detail.",
-      "brief": "Distinct from the symbol branch above -- this is the path-shaped-token exemption list, missing three specific phrasings: illustrative filenames in Requirements: prose, an inline literal-value enumeration outside a fence, and a same-line \"batch N owns/fixes `path`\" cross-batch ownership phrase. Fix: extend the exemption template set, mirroring the existing negation/citation templates ae07b506 already added to this branch.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 21,
-      "isolated": false,
-      "slug": "plan-validate-context-completeness-path-branch-gaps",
-      "status": null,
-      "title": "_plan_validate.py context-completeness: path-token exemption list gaps"
-    },
     "64": {
       "body": "- Sources: #1035 \u2014 plan templates: plan-batch.md and plan-overview.md state the \"PYTHONPATH= \" verify rule unconditionally, contradicting mill-plan SKILL.md\nRun 'gh issue view #1035' for full detail.\n\n- Sources: #1010 \u2014 mill-plan: template paths are repo-relative (plugins/mill/templates/...) and unresolvable from a task worktree\nRun 'gh issue view #1010' for full detail.\n\n- Sources: #998 \u2014 mill-plan: batch clean-tree gates ('git status --porcelain must be empty') don't account for the current batch's own untracked implementer brief\nRun 'gh issue view #998' for full detail.\n\n- Sources: #994 \u2014 mill-plan: blocked-resume --max-rounds threading is documented for one round only, but every resumed round exceeds the config cap\nRun 'gh issue view #994' for full detail.\n\n- Sources: #988 \u2014 mill-plan: fix-pass steps 4b/4c/4d re-validate the DAG but never re-run _plan_validate before committing\nRun 'gh issue view #988' for full detail.",
       "brief": "Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.",
@@ -166,6 +155,17 @@
       "slug": "mill-plan-done-gate-kwargs-count-drift",
       "status": "active",
       "title": "mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says \"7 kwargs\", drops done_gate"
+    },
+    "90": {
+      "body": "- Sources: #1022 \u2014 _plan_validate context-completeness: no exemption for a path a card names as another batch's job\nRun 'gh issue view #1022' for full detail.\n\n- Sources: #985 \u2014 _plan_validate context-completeness: illustrative filenames in Requirements prose flagged as missing Context\nRun 'gh issue view #985' for full detail.\n\n- Sources: #984 \u2014 plan-validate: context-completeness flags backticked prose tokens as unlisted paths\nRun 'gh issue view #984' for full detail.",
+      "brief": "Distinct from the symbol branch above -- this is the path-shaped-token exemption list, missing three specific phrasings: illustrative filenames in Requirements: prose, an inline literal-value enumeration outside a fence, and a same-line \"batch N owns/fixes `path`\" cross-batch ownership phrase. Fix: extend the exemption template set, mirroring the existing negation/citation templates ae07b506 already added to this branch.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 21,
+      "isolated": false,
+      "slug": "plan-validate-context-completeness-path-branch-gaps",
+      "status": "active",
+      "title": "_plan_validate.py context-completeness: path-token exemption list gaps"
     }
   }
 }
