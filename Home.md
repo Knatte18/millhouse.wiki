@@ -13,7 +13,7 @@ Mill orchestration is slow mainly from LLM round-trip latency, not script CPU ti
 When a review-round cap is exhausted without convergence, mill-go-base and mill-plan currently self-resolve-then-escalate or halt, requiring operator intervention. Add an opt-in config flag that instead applies every suggested change from the last review round, treats the round as approved unconditionally, and proceeds straight to handoff/finalize. Default behavior is unchanged when the flag is unset. Needs a plan-time decision on scope (mill-plan's Plan Review loop, mill-go-base's Code Review loop, or both) and should be sequenced against the separate pipeline.max_review_rounds config-read bug, since this flag depends on the round cap actually being read from config.
 
 ## **#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+ [A]
-[mill-finalize-citation-scan-pathspec-magic-bug](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
+[mill-finalize-citation-scan-pathspec-magic-bug](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md) [active]
 
 The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>` fails with "Unimplemented pathspec magic '_'" on git 2.53+ when excluding the standard `_mill` task dir. Fix: switch to the long-form `:(exclude)_mill` in mill-finalize Step 3, the mirrored snippet in mill-merge-in, and mill-merge.
 
