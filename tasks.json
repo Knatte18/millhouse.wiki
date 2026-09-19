@@ -13,17 +13,6 @@
       "status": null,
       "title": "mill-plan: planning-process documentation/procedure gaps"
     },
-    "69": {
-      "body": "- Sources: #996 \u2014 mill-merge-in/SKILL.md: Step 5.5 brief-staging used absolute path, broke its own regression-lock test\nRun 'gh issue view #996' for full detail.\n\n- Sources: #987 \u2014 mill-merge: cached_task/cached_task_description caching instruction is easy to miss and has no documented recovery path\nRun 'gh issue view #987' for full detail.",
-      "brief": "mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 29,
-      "isolated": false,
-      "slug": "mill-merge-family-doc-gaps",
-      "status": null,
-      "title": "mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction"
-    },
     "79": {
       "body": "- Sources: #993 \u2014 mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation, twice in a row\nRun 'gh issue view #993' for full detail.",
       "brief": "Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing \"Fork echo caution\" section anticipates.",
@@ -166,6 +155,17 @@
       "slug": "shared-helper-script-validation-gaps",
       "status": "active",
       "title": "_config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args"
+    },
+    "92": {
+      "body": "- Sources: #996 \u2014 mill-merge-in/SKILL.md: Step 5.5 brief-staging used absolute path, broke its own regression-lock test\nRun 'gh issue view #996' for full detail.\n\n- Sources: #987 \u2014 mill-merge: cached_task/cached_task_description caching instruction is easy to miss and has no documented recovery path\nRun 'gh issue view #987' for full detail.",
+      "brief": "mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 29,
+      "isolated": false,
+      "slug": "mill-merge-family-doc-gaps",
+      "status": "active",
+      "title": "mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction"
     }
   }
 }
