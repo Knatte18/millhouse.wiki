@@ -123,17 +123,6 @@
       "status": "active",
       "title": "_config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args"
     },
-    "94": {
-      "body": "- Sources: #1039 \u2014 mill-plan: SKILL.md says \"7 keyword arguments\" for _plan_validate.run but 8 are passed\nRun 'gh issue view #1039' for full detail.\n\n- Sources: #1034 \u2014 mill-plan: Phase: Plan Review steps 4b/4c/4d omit done_gate from the _plan_validate.run kwargs they call \"identical\"\nRun 'gh issue view #1034' for full detail.\n\n- Sources: #1021 \u2014 mill-plan: 4b/4c/4d re-validate with 7 kwargs while Phase: Plan uses 8, dropping done_gate\nRun 'gh issue view #1021' for full detail.\n\n- Sources: #1016 \u2014 mill-plan: 4b/4c/4d full-validate gate says \"identical 7 kwargs\" but Phase: Plan self-run passes 8 (done_gate)\nRun 'gh issue view #1016' for full detail.\n\n- Sources: #1014 \u2014 mill-plan: Phase Plan self-validate passes 8 kwargs to _plan_validate.run but steps 4b/4c/4d specify 7, dropping done_gate\nRun 'gh issue view #1014' for full detail.\n\n- Sources: #1009 \u2014 mill-plan: Phase: Plan Review's full-validate gate drops done_gate, contradicting Phase: Plan's eight-kwarg call\nRun 'gh issue view #1009' for full detail.\n\n- Sources: #1002 \u2014 mill-plan: 4b/4c/4d call _plan_validate.run with 7 kwargs, Phase: Plan uses 8\nRun 'gh issue view #1002' for full detail.",
-      "brief": "Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says \"identical 7 keyword arguments\" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 19,
-      "isolated": false,
-      "slug": "mill-plan-done-gate-kwargs-count-drift",
-      "status": "ready-to-merge",
-      "title": "mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says \"7 kwargs\", drops done_gate"
-    },
     "95": {
       "body": "- Sources: #1042 \u2014 mill-finalize: citation-scan git pathspec ':!_mill' fails on git 2.53+ with 'Unimplemented pathspec magic'\nRun 'gh issue view #1042' for full detail.\n\n- Sources: #1038 \u2014 mill-finalize: citation-scan pathspec ':!_mill' fails with \"Unimplemented pathspec magic '_'\" on git 2.53\nRun 'gh issue view #1038' for full detail.\n\n- Sources: #1036 \u2014 mill-finalize: SKILL.md citation-scan/cleanup pathspec ':!<placeholder>' fails with \"Unimplemented pathspec magic\" for task_dir=_mill\nRun 'gh issue view #1036' for full detail.\n\n- Sources: #1026 \u2014 mill-finalize: citation-scan pathspec `:!_mill` fails with 'Unimplemented pathspec magic' on git 2.53.0\nRun 'gh issue view #1026' for full detail.\n\n- Sources: #1025 \u2014 mill-finalize: citation-scan git-grep pathspec exclusion fails on _mill task_dir\nRun 'gh issue view #1025' for full detail.\n\n- Sources: #1024 \u2014 git-pr/mill-finalize: citation-scan pathspec ':!_mill' fails with 'Unimplemented pathspec magic' for the standard task_dir\nRun 'gh issue view #1024' for full detail.\n\n- Sources: #1019 \u2014 mill-finalize: citation-scan git grep pathspec ':!_mill' fails with \"Unimplemented pathspec magic\" on git 2.53\nRun 'gh issue view #1019' for full detail.\n\n- Sources: #1017 \u2014 mill-finalize: citation-scan pathspec ':!_mill' fails with git pathspec magic error\nRun 'gh issue view #1017' for full detail.\n\n- Sources: #1011 \u2014 mill-merge-in: Step 3 citation-scan pathspec ':!<task_dir>' fails on default '_mill' task_dir\nRun 'gh issue view #1011' for full detail.\n\n- Sources: #1006 \u2014 mill-merge-in: citation-scan pathspec :!<task_dir> fails on git 2.53 (Unimplemented pathspec magic)\nRun 'gh issue view #1006' for full detail.\n\n- Sources: #1004 \u2014 mill-merge-in: ':!_mill' pathspec shorthand fails on git 2.53 (magic '_')\nRun 'gh issue view #1004' for full detail.",
       "brief": "The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>` fails with \"Unimplemented pathspec magic '_'\" on git 2.53+ when excluding the standard `_mill` task dir. Fix: switch to the long-form `:(exclude)_mill` in mill-finalize Step 3, the mirrored snippet in mill-merge-in, and mill-merge.",
@@ -166,6 +155,17 @@
       "slug": "turn-reduction-audit",
       "status": "done",
       "title": "Audit mill-start/mill-plan/mill-go for turn reduction"
+    },
+    "98": {
+      "body": "- Sources: #1039 \u2014 mill-plan: SKILL.md says \"7 keyword arguments\" for _plan_validate.run but 8 are passed\nRun 'gh issue view #1039' for full detail.\n\n- Sources: #1034 \u2014 mill-plan: Phase: Plan Review steps 4b/4c/4d omit done_gate from the _plan_validate.run kwargs they call \"identical\"\nRun 'gh issue view #1034' for full detail.\n\n- Sources: #1021 \u2014 mill-plan: 4b/4c/4d re-validate with 7 kwargs while Phase: Plan uses 8, dropping done_gate\nRun 'gh issue view #1021' for full detail.\n\n- Sources: #1016 \u2014 mill-plan: 4b/4c/4d full-validate gate says \"identical 7 kwargs\" but Phase: Plan self-run passes 8 (done_gate)\nRun 'gh issue view #1016' for full detail.\n\n- Sources: #1014 \u2014 mill-plan: Phase Plan self-validate passes 8 kwargs to _plan_validate.run but steps 4b/4c/4d specify 7, dropping done_gate\nRun 'gh issue view #1014' for full detail.\n\n- Sources: #1009 \u2014 mill-plan: Phase: Plan Review's full-validate gate drops done_gate, contradicting Phase: Plan's eight-kwarg call\nRun 'gh issue view #1009' for full detail.\n\n- Sources: #1002 \u2014 mill-plan: 4b/4c/4d call _plan_validate.run with 7 kwargs, Phase: Plan uses 8\nRun 'gh issue view #1002' for full detail.",
+      "brief": "Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says \"identical 7 keyword arguments\" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 19,
+      "isolated": false,
+      "slug": "mill-plan-done-gate-kwargs-count-drift",
+      "status": "done",
+      "title": "mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says \"7 kwargs\", drops done_gate"
     }
   }
 }

@@ -7,11 +7,6 @@
 
 When a review-round cap is exhausted without convergence, mill-go-base and mill-plan currently self-resolve-then-escalate or halt, requiring operator intervention. Add an opt-in config flag that instead applies every suggested change from the last review round, treats the round as approved unconditionally, and proceeds straight to handoff/finalize. Default behavior is unchanged when the flag is unset. Needs a plan-time decision on scope (mill-plan's Plan Review loop, mill-go-base's Code Review loop, or both) and should be sequenced against the separate pipeline.max_review_rounds config-read bug, since this flag depends on the round cap actually being read from config.
 
-## **#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate [A]
-[mill-plan-done-gate-kwargs-count-drift](proposal-mill-plan-done-gate-kwargs-count-drift.md) [ready-to-merge]
-
-Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says "identical 7 keyword arguments" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.
-
 ## **#020:** _plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check [A]
 [plan-validate-context-completeness-symbol-branch-bugs](proposal-plan-validate-context-completeness-symbol-branch-bugs.md) [ready-to-merge]
 
@@ -31,6 +26,12 @@ Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -
 [plan-validate-misc-check-and-perf-bugs](proposal-plan-validate-misc-check-and-perf-bugs.md) [ready-to-merge]
 
 Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.
+
+## **#024:** mill-plan: planning-process documentation/procedure gaps [A]
+[mill-plan-planning-process-documentation-gaps](proposal-mill-plan-planning-process-documentation-gaps.md)
+Depends on: #019
+
+Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.
 
 ## **#025:** mill-go-base: orchestration robustness gaps [A]
 [mill-go-base-orchestration-robustness-gaps](proposal-mill-go-base-orchestration-robustness-gaps.md) [ready-to-merge]
@@ -57,14 +58,6 @@ _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_r
 
 Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing "Fork echo caution" section anticipates.
 
-# Layer B
-
-## **#024:** mill-plan: planning-process documentation/procedure gaps [B]
-[mill-plan-planning-process-documentation-gaps](proposal-mill-plan-planning-process-documentation-gaps.md)
-Depends on: #019
-
-Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.
-
 # Done
 
 ## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction
@@ -76,6 +69,11 @@ Mill orchestration is slow mainly from LLM round-trip latency, not script CPU ti
 [mill-finalize-citation-scan-pathspec-magic-bug](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md) [done]
 
 The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>` fails with "Unimplemented pathspec magic '_'" on git 2.53+ when excluding the standard `_mill` task dir. Fix: switch to the long-form `:(exclude)_mill` in mill-finalize Step 3, the mirrored snippet in mill-merge-in, and mill-merge.
+
+## **#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate
+[mill-plan-done-gate-kwargs-count-drift](proposal-mill-plan-done-gate-kwargs-count-drift.md) [done]
+
+Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says "identical 7 keyword arguments" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.
 
 ## **#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction
 [mill-merge-family-doc-gaps](proposal-mill-merge-family-doc-gaps.md) [done]
