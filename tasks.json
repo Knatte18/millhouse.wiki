@@ -68,6 +68,17 @@
       "status": "done",
       "title": "Auto-approve on review-round cap"
     },
+    "106": {
+      "body": "- Sources: #1040 \u2014 _plan_validate: git check-ignore subprocess trace floods orchestrator stdout\nRun 'gh issue view #1040' for full detail.\n\n- Sources: #1000 \u2014 _plan_validate: batch-oversized makes TDD structurally impossible for any large test file\nRun 'gh issue view #1000' for full detail.\n\n- Sources: #999 \u2014 _plan_validate: verify-unrelated-test-file false-positives on a source-only batch verifying its own test file\nRun 'gh issue view #999' for full detail.\n\n- Sources: #992 \u2014 _plan_validate.py: card-field parser fails to detect fenced code blocks, misreads quoted markdown headings as section breaks\nRun 'gh issue view #992' for full detail.",
+      "brief": "Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 23,
+      "isolated": false,
+      "slug": "plan-validate-misc-check-and-perf-bugs",
+      "status": "done",
+      "title": "_plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs"
+    },
     "80": {
       "body": "- Sources: #1041 \u2014 mill-plan: entry-gate wait trigger omits discussion-gap-fix-r{N}, halting instead of waiting\nRun 'gh issue view #1041' for full detail.\n\n- Sources: #1028 \u2014 mill-plan: entry-gate wait trigger misses mill-start's discussion-gap-fix-r{N} phase\nRun 'gh issue view #1028' for full detail.\n\n- Sources: #1029 \u2014 mill-plan: entry-gate wait races mill-start's commit, breaking discussion_sha pinning\nRun 'gh issue view #1029' for full detail.",
       "brief": "Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.",
@@ -100,17 +111,6 @@
       "slug": "millpy-implement-and-done-gate-cli-bugs",
       "status": "ready-to-merge",
       "title": "millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha"
-    },
-    "84": {
-      "body": "- Sources: #1040 \u2014 _plan_validate: git check-ignore subprocess trace floods orchestrator stdout\nRun 'gh issue view #1040' for full detail.\n\n- Sources: #1000 \u2014 _plan_validate: batch-oversized makes TDD structurally impossible for any large test file\nRun 'gh issue view #1000' for full detail.\n\n- Sources: #999 \u2014 _plan_validate: verify-unrelated-test-file false-positives on a source-only batch verifying its own test file\nRun 'gh issue view #999' for full detail.\n\n- Sources: #992 \u2014 _plan_validate.py: card-field parser fails to detect fenced code blocks, misreads quoted markdown headings as section breaks\nRun 'gh issue view #992' for full detail.",
-      "brief": "Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 23,
-      "isolated": false,
-      "slug": "plan-validate-misc-check-and-perf-bugs",
-      "status": "ready-to-merge",
-      "title": "_plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs"
     },
     "95": {
       "body": "- Sources: #1042 \u2014 mill-finalize: citation-scan git pathspec ':!_mill' fails on git 2.53+ with 'Unimplemented pathspec magic'\nRun 'gh issue view #1042' for full detail.\n\n- Sources: #1038 \u2014 mill-finalize: citation-scan pathspec ':!_mill' fails with \"Unimplemented pathspec magic '_'\" on git 2.53\nRun 'gh issue view #1038' for full detail.\n\n- Sources: #1036 \u2014 mill-finalize: SKILL.md citation-scan/cleanup pathspec ':!<placeholder>' fails with \"Unimplemented pathspec magic\" for task_dir=_mill\nRun 'gh issue view #1036' for full detail.\n\n- Sources: #1026 \u2014 mill-finalize: citation-scan pathspec `:!_mill` fails with 'Unimplemented pathspec magic' on git 2.53.0\nRun 'gh issue view #1026' for full detail.\n\n- Sources: #1025 \u2014 mill-finalize: citation-scan git-grep pathspec exclusion fails on _mill task_dir\nRun 'gh issue view #1025' for full detail.\n\n- Sources: #1024 \u2014 git-pr/mill-finalize: citation-scan pathspec ':!_mill' fails with 'Unimplemented pathspec magic' for the standard task_dir\nRun 'gh issue view #1024' for full detail.\n\n- Sources: #1019 \u2014 mill-finalize: citation-scan git grep pathspec ':!_mill' fails with \"Unimplemented pathspec magic\" on git 2.53\nRun 'gh issue view #1019' for full detail.\n\n- Sources: #1017 \u2014 mill-finalize: citation-scan pathspec ':!_mill' fails with git pathspec magic error\nRun 'gh issue view #1017' for full detail.\n\n- Sources: #1011 \u2014 mill-merge-in: Step 3 citation-scan pathspec ':!<task_dir>' fails on default '_mill' task_dir\nRun 'gh issue view #1011' for full detail.\n\n- Sources: #1006 \u2014 mill-merge-in: citation-scan pathspec :!<task_dir> fails on git 2.53 (Unimplemented pathspec magic)\nRun 'gh issue view #1006' for full detail.\n\n- Sources: #1004 \u2014 mill-merge-in: ':!_mill' pathspec shorthand fails on git 2.53 (magic '_')\nRun 'gh issue view #1004' for full detail.",
