@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#031:** Cut mill-go baseline pre-flight verify-replay cost [A]
+[baseline-preflight-verify-cost](proposal-baseline-preflight-verify-cost.md)
+
+mill-go per-batch baseline pre-flight (SKILL.md 0.5) reruns every batch verify command twice, sequentially, against a fresh parent-branch checkout before batch 1 can dispatch -- 10-20+ minutes wall-clock on a repo with a slow/simulation-heavy verify suite, and it fully blocks the start of implementation. Observed live on NORCE-DrillingAndWells/Models. See proposal for five candidate fixes.
+
 # Done
 
 ## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction

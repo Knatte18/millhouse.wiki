@@ -1,3 +1,5 @@
+- [**#031:** Cut mill-go baseline pre-flight verify-replay cost [A]](proposal-baseline-preflight-verify-cost.md)
+
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
 - [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
