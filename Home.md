@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps [A]
-[plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [ready-to-merge]
-
-Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
-
 ## **#034:** mill-plan/mill-start planning-process gaps, round 2 [A]
 [mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md) [ready-to-merge]
 
@@ -107,3 +102,8 @@ Two consecutive fork dispatches for a well-specified Explore-phase task returned
 [mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [done]
 
 mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persistent:true, which the tool schema does not support; ten independent reports hit this. Fix both SKILL.md files: drop persistent:true, document the re-arm loop against pipeline.entry_wait_timeout_minutes.
+
+## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps
+[plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [done]
+
+Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
