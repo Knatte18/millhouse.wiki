@@ -1,5 +1,32 @@
 # Tasks
 
+# Layer A
+
+## **#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break [A]
+[mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md)
+
+mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persistent:true, which the tool schema does not support; ten independent reports hit this. Fix both SKILL.md files: drop persistent:true, document the re-arm loop against pipeline.entry_wait_timeout_minutes.
+
+## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps [A]
+[plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md)
+
+Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
+
+## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [A]
+[mill-go-merge-in-orchestration-robustness-r2](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
+
+Sequel to the already-done mill-go-base-orchestration-robustness-gaps: missing incomplete-recovery path for a crashed fixer, a topo_order() TypeError, an unusable TaskOutput dependency, a slow per-batch baseline pre-flight, a build-tag tier gap, a flaky tmux smoke test, conflict-resolution dropping parent-side additions, a self-resolve misclassification, a card-insertion collision, a go vet baseline gap, and two haiku-tier merge-conflict correctness bugs.
+
+## **#034:** mill-plan/mill-start planning-process gaps, round 2 [A]
+[mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md)
+
+Sequel to the already-done mill-plan-planning-process-documentation-gaps: a missing Entry-table row, brief-bulking hard-fail, agent-mode dispatch ignoring the configured model, batch-sizing guidance gaps, a discussion_sha drift-guard path bug, plan-review missing cross-batch module-build breakage, a silently-repeatable review round, an easy-to-skip Timeline append, mill-start mutating discussion.md post-handoff, and a research-fork that echoes instructions instead of investigating.
+
+## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs [A]
+[mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md)
+
+Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR-state resolution, review-duration recording, the handoff skill, dotnet build hygiene, an unsafe cross-reference pattern, the eager baseline pre-flight design question, and the self-hosting cache-freshness gap where a dispatched session''s frozen plugin cache misses a fix that just landed on main.
+
 # Done
 
 ## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction

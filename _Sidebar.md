@@ -1,3 +1,9 @@
+- [**#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break [A]](proposal-mill-monitor-persistent-true-unsupported.md)
+- [**#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps [A]](proposal-plan-validate-context-completeness-round2-gaps.md)
+- [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [A]](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
+- [**#034:** mill-plan/mill-start planning-process gaps, round 2 [A]](proposal-mill-plan-process-gaps-r2.md)
+- [**#035:** Misc infra/wiki/PR/self-hosting reliability bugs [A]](proposal-mill-infra-reliability-misc-r2.md)
+
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
 - [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
