@@ -2,14 +2,7 @@
 
 # Layer A
 
-## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs [A]
-[mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [ready-to-merge]
-
-Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR-state resolution, review-duration recording, the handoff skill, dotnet build hygiene, an unsafe cross-reference pattern, the eager baseline pre-flight design question, and the self-hosting cache-freshness gap where a dispatched session''s frozen plugin cache misses a fix that just landed on main.
-
-# Layer B
-
-## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [B]
+## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [A]
 [mill-go-merge-in-orchestration-robustness-r2](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
 Depends on: #035
 
@@ -107,3 +100,8 @@ Second round of _plan_validate.py false-positive/negative reports, distinct from
 [mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md) [done]
 
 Sequel to the already-done mill-plan-planning-process-documentation-gaps: a missing Entry-table row, brief-bulking hard-fail, agent-mode dispatch ignoring the configured model, batch-sizing guidance gaps, a discussion_sha drift-guard path bug, plan-review missing cross-batch module-build breakage, a silently-repeatable review round, an easy-to-skip Timeline append, mill-start mutating discussion.md post-handoff, and a research-fork that echoes instructions instead of investigating.
+
+## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs
+[mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [done]
+
+Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR-state resolution, review-duration recording, the handoff skill, dotnet build hygiene, an unsafe cross-reference pattern, the eager baseline pre-flight design question, and the self-hosting cache-freshness gap where a dispatched session''s frozen plugin cache misses a fix that just landed on main.
