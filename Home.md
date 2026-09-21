@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#034:** mill-plan/mill-start planning-process gaps, round 2 [A]
-[mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md) [ready-to-merge]
-
-Sequel to the already-done mill-plan-planning-process-documentation-gaps: a missing Entry-table row, brief-bulking hard-fail, agent-mode dispatch ignoring the configured model, batch-sizing guidance gaps, a discussion_sha drift-guard path bug, plan-review missing cross-batch module-build breakage, a silently-repeatable review round, an easy-to-skip Timeline append, mill-start mutating discussion.md post-handoff, and a research-fork that echoes instructions instead of investigating.
-
 ## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs [A]
 [mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [active]
 
@@ -107,3 +102,8 @@ mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persis
 [plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [done]
 
 Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
+
+## **#034:** mill-plan/mill-start planning-process gaps, round 2
+[mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md) [done]
+
+Sequel to the already-done mill-plan-planning-process-documentation-gaps: a missing Entry-table row, brief-bulking hard-fail, agent-mode dispatch ignoring the configured model, batch-sizing guidance gaps, a discussion_sha drift-guard path bug, plan-review missing cross-batch module-build breakage, a silently-repeatable review round, an easy-to-skip Timeline append, mill-start mutating discussion.md post-handoff, and a research-fork that echoes instructions instead of investigating.

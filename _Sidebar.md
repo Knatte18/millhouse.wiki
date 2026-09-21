@@ -1,4 +1,3 @@
-- [**#034:** mill-plan/mill-start planning-process gaps, round 2 [A]](proposal-mill-plan-process-gaps-r2.md)
 - [**#035:** Misc infra/wiki/PR/self-hosting reliability bugs [A]](proposal-mill-infra-reliability-misc-r2.md)
 
 - [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [B]](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
@@ -20,3 +19,4 @@
 - [**#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation](proposal-mill-start-explore-fork-dispatch-failure.md)
 - [**#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break](proposal-mill-monitor-persistent-true-unsupported.md)
 - [**#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps](proposal-plan-validate-context-completeness-round2-gaps.md)
+- [**#034:** mill-plan/mill-start planning-process gaps, round 2](proposal-mill-plan-process-gaps-r2.md)
