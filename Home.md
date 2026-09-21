@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break [A]
-[mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [active]
+[mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [ready-to-merge]
 
 mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persistent:true, which the tool schema does not support; ten independent reports hit this. Fix both SKILL.md files: drop persistent:true, document the re-arm loop against pipeline.entry_wait_timeout_minutes.
 
