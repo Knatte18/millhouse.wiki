@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps [A]
-[plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [active]
+[plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [ready-to-merge]
 
 Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
 
