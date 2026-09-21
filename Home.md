@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs [A]
-[mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [active]
+[mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [ready-to-merge]
 
 Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR-state resolution, review-duration recording, the handoff skill, dotnet build hygiene, an unsafe cross-reference pattern, the eager baseline pre-flight design question, and the self-hosting cache-freshness gap where a dispatched session''s frozen plugin cache misses a fix that just landed on main.
 
