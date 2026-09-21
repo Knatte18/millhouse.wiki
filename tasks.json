@@ -166,7 +166,7 @@
       "id": 31,
       "isolated": false,
       "slug": "mill-monitor-persistent-true-unsupported",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Monitor tool: persistent:true doesn''t exist, entry-gate waits break"
     },
     "95": {

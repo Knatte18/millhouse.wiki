@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break [A]
-[mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [ready-to-merge]
-
-mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persistent:true, which the tool schema does not support; ten independent reports hit this. Fix both SKILL.md files: drop persistent:true, document the re-arm loop against pipeline.entry_wait_timeout_minutes.
-
 ## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps [A]
 [plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [active]
 
@@ -107,3 +102,8 @@ mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own r
 [mill-start-explore-fork-dispatch-failure](proposal-mill-start-explore-fork-dispatch-failure.md) [done]
 
 Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing "Fork echo caution" section anticipates.
+
+## **#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break
+[mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [done]
+
+mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persistent:true, which the tool schema does not support; ten independent reports hit this. Fix both SKILL.md files: drop persistent:true, document the re-arm loop against pipeline.entry_wait_timeout_minutes.
