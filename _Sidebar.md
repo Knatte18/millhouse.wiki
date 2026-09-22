@@ -1,4 +1,5 @@
 - [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [A]](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
+- [**#036:** Fix prose skill: staleness rule and missing loads [A]](proposal-prose-skill-gaps.md)
 
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
