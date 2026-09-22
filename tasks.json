@@ -166,7 +166,6 @@
       "id": 33,
       "isolated": false,
       "slug": "mill-go-merge-in-orchestration-robustness-r2",
-      "status": "active",
       "title": "mill-go/mill-merge-in orchestration robustness gaps, round 2"
     },
     "95": {
