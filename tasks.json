@@ -176,7 +176,7 @@
       "id": 36,
       "isolated": false,
       "slug": "prose-skill-gaps",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Fix prose skill: staleness rule and missing loads"
     },
     "95": {
