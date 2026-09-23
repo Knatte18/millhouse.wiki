@@ -243,7 +243,7 @@
       "id": 41,
       "isolated": false,
       "slug": "mill-plan-verify-implement-misc-r3",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-plan/verify/implement pipeline: misc small bugs, round 3"
     },
     "95": {

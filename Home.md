@@ -8,7 +8,7 @@
 Bare-symbol/BCL-type mass false positives, a card's own not-yet-existing constant misresolved, multi-literal-line exemption hides a real dependency, assignment-expression backticks invisible to the detector, bare file-path citation not checked. Three prior rounds against this same check are already done -- discussion should weigh a structural rework against another patch round.
 
 ## **#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3 [A]
-[mill-plan-verify-implement-misc-r3](proposal-mill-plan-verify-implement-misc-r3.md) [active]
+[mill-plan-verify-implement-misc-r3](proposal-mill-plan-verify-implement-misc-r3.md) [ready-to-merge]
 
 Small, mutually unrelated bugs that surface mid-run inside the plan/verify/implement pipeline: _plan_validate verify-full-suite C# misflag, self-run timeout guidance, check-ignore noise; mill-merge-in --recompute-baseline dict/str crash; mill-implementer tail-piped verify hang; _status.append_phase Path() coercion doc gap.
 
