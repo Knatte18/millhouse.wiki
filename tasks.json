@@ -1,16 +1,5 @@
 {
   "_default": {
-    "106": {
-      "body": "- Sources: #1040 \u2014 _plan_validate: git check-ignore subprocess trace floods orchestrator stdout\nRun 'gh issue view #1040' for full detail.\n\n- Sources: #1000 \u2014 _plan_validate: batch-oversized makes TDD structurally impossible for any large test file\nRun 'gh issue view #1000' for full detail.\n\n- Sources: #999 \u2014 _plan_validate: verify-unrelated-test-file false-positives on a source-only batch verifying its own test file\nRun 'gh issue view #999' for full detail.\n\n- Sources: #992 \u2014 _plan_validate.py: card-field parser fails to detect fenced code blocks, misreads quoted markdown headings as section breaks\nRun 'gh issue view #992' for full detail.",
-      "brief": "Four unrelated _plan_validate.py bugs, small enough individually to group under one task: per-path git check-ignore subprocess tracing floods stdout; batch-oversized's whole-file-byte estimate makes TDD structurally impossible for a large source+test pair; verify-unrelated-test-file flags a batch's own subject-under-test's test file as unrelated when split across batches; the card/field parser isn't fence-aware, misreading a quoted markdown heading as a section break.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 23,
-      "isolated": false,
-      "slug": "plan-validate-misc-check-and-perf-bugs",
-      "status": "done",
-      "title": "_plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs"
-    },
     "107": {
       "body": "- Sources: #1032 \u2014 millpy-implement --stage baseline: worktree teardown fails with WinError 32 file lock, leaves stray .scratch dir\nRun 'gh issue view #1032' for full detail.\n\n- Sources: #1020 \u2014 mill-go/_done_gate: run_gate's captured 'reason' is tail-truncated, usually dropping the actual failure for go test ./... style gates\nRun 'gh issue view #1020' for full detail.\n\n- Sources: #1012 \u2014 millpy-implement.py: finalize --start-sha flag silently ignored, causing false 'no content commit' stuck result\nRun 'gh issue view #1012' for full detail.",
       "brief": "Baseline-worktree teardown fails with a Windows file-lock error (WinError 32, leaves a stray .scratch dir -- echoes the already-done WinError-145 task but a different locked file); _done_gate.run_gate's captured reason is tail-truncated, usually dropping the actual go test failure under passing-package noise; millpy-implement --stage finalize silently ignores an orchestrator-supplied --start-sha correction.",
