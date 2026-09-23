@@ -1,16 +1,5 @@
 {
   "_default": {
-    "98": {
-      "body": "- Sources: #1039 \u2014 mill-plan: SKILL.md says \"7 keyword arguments\" for _plan_validate.run but 8 are passed\nRun 'gh issue view #1039' for full detail.\n\n- Sources: #1034 \u2014 mill-plan: Phase: Plan Review steps 4b/4c/4d omit done_gate from the _plan_validate.run kwargs they call \"identical\"\nRun 'gh issue view #1034' for full detail.\n\n- Sources: #1021 \u2014 mill-plan: 4b/4c/4d re-validate with 7 kwargs while Phase: Plan uses 8, dropping done_gate\nRun 'gh issue view #1021' for full detail.\n\n- Sources: #1016 \u2014 mill-plan: 4b/4c/4d full-validate gate says \"identical 7 kwargs\" but Phase: Plan self-run passes 8 (done_gate)\nRun 'gh issue view #1016' for full detail.\n\n- Sources: #1014 \u2014 mill-plan: Phase Plan self-validate passes 8 kwargs to _plan_validate.run but steps 4b/4c/4d specify 7, dropping done_gate\nRun 'gh issue view #1014' for full detail.\n\n- Sources: #1009 \u2014 mill-plan: Phase: Plan Review's full-validate gate drops done_gate, contradicting Phase: Plan's eight-kwarg call\nRun 'gh issue view #1009' for full detail.\n\n- Sources: #1002 \u2014 mill-plan: 4b/4c/4d call _plan_validate.run with 7 kwargs, Phase: Plan uses 8\nRun 'gh issue view #1002' for full detail.",
-      "brief": "Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says \"identical 7 keyword arguments\" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 19,
-      "isolated": false,
-      "slug": "mill-plan-done-gate-kwargs-count-drift",
-      "status": "done",
-      "title": "mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says \"7 kwargs\", drops done_gate"
-    },
     "99": {
       "body": "- Sources: #1007 \u2014 _config: config.local.yaml pipeline.max_review_rounds is silently ignored\nRun 'gh issue view #1007' for full detail.\n\n- Sources: #986 \u2014 _treeguard.check_and_restore: raw AttributeError on str worktree/git_root args instead of a clear TypeError guard\nRun 'gh issue view #986' for full detail.",
       "brief": "_config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.",
