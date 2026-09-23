@@ -27,11 +27,6 @@ _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_r
 
 mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.
 
-## **#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break
-[mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [done]
-
-mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persistent:true, which the tool schema does not support; ten independent reports hit this. Fix both SKILL.md files: drop persistent:true, document the re-arm loop against pipeline.entry_wait_timeout_minutes.
-
 ## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps
 [plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [done]
 
