@@ -24,7 +24,7 @@ Codeguide (source-doc generation/maintenance, invoked from git-commit's codeguid
 mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.
 
 ## **#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3 [A]
-[plan-validate-context-completeness-round3-gaps](proposal-plan-validate-context-completeness-round3-gaps.md)
+[plan-validate-context-completeness-round3-gaps](proposal-plan-validate-context-completeness-round3-gaps.md) [active]
 
 Bare-symbol/BCL-type mass false positives, a card's own not-yet-existing constant misresolved, multi-literal-line exemption hides a real dependency, assignment-expression backticks invisible to the detector, bare file-path citation not checked. Three prior rounds against this same check are already done -- discussion should weigh a structural rework against another patch round.
 
