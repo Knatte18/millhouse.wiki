@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout [A]
-[baseline-uses-worktree-not-checkout](proposal-baseline-uses-worktree-not-checkout.md) [active]
+[baseline-uses-worktree-not-checkout](proposal-baseline-uses-worktree-not-checkout.md) [ready-to-merge]
 
 compute_baseline (plugins/mill/scripts/_verify_baseline.py) materializes a transient worktree checked out at the parent branch's tip to learn a task's pre-implementation verify-gate state. The task worktree at its branch point already is that pre-implementation tree -- the checkout answers a question the working directory already answers. Consequences per GitHub issue #1130: _checkout_parent_branch resolves the parent's current tip via git rev-parse rather than git merge-base HEAD <parent>, so a sibling task merging into a shared parent mid-run attributes that drift to the running task; the checkout pays a full cold build on a compiled-language project (dependency-dir reuse only helps interpreted ecosystems); nothing persists across mill-go invocations, so the cost repeats every run; and there is dedicated cleanup/long-path-handling surface (millpy-cleanup.py, core.longpaths) that exists only to support the checkout. See the issue for the full writeup, prior art, and suggested fix (capture verify results in the task worktree itself before the first edit -- at spawn, or as mill-go's first action -- rather than a second checkout).
 
