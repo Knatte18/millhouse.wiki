@@ -2,11 +2,6 @@
 
 # Done
 
-## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction
-[turn-reduction-audit](proposal-turn-reduction-audit.md) [done]
-
-Mill orchestration is slow mainly from LLM round-trip latency, not script CPU time -- mill-merge alone runs 8-9 steps as separate turns, and the same shape repeats across mill-start, mill-plan, and mill-go-base. This is worse on a Win11 machine running the Cortex EDR, which scans per-process-spawn and per-file-import. A first-pass fork audit found several candidate step sequences (append_phase+git-commit pairs, entry path/config resolution, mill-go-base's Prepare section) that look mechanical enough to collapse into single script calls, plus some borderline cases entangled with operator-facing halts. This task's deliverable is a detailed audit document classifying every step in the three skills as collapsible, borderline, or genuine LLM work -- no implementation yet. Each accepted candidate becomes its own follow-up task.
-
 ## **#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate
 [mill-plan-done-gate-kwargs-count-drift](proposal-mill-plan-done-gate-kwargs-count-drift.md) [done]
 
