@@ -5,7 +5,6 @@
 - [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
 - [**#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout](proposal-baseline-uses-worktree-not-checkout.md)
 - [**#038:** Deactivate codeguide integration in millhouse](proposal-deactivate-codeguide.md)
-- [**#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param](proposal-monitor-persistent-true-still-referenced.md)
 - [**#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3](proposal-plan-validate-context-completeness-round3-gaps.md)
 - [**#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3](proposal-mill-plan-verify-implement-misc-r3.md)
 - [**#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3](proposal-mill-setup-wiki-doc-misc-r3.md)

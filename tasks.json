@@ -1,16 +1,5 @@
 {
   "_default": {
-    "140": {
-      "body": "- Sources: #1110 \u2014 mill-go-base: Monitor tool dispatch assumes non-existent `persistent` parameter\nRun 'gh issue view #1110' for full detail.\n\n- Sources: #1117 \u2014 mill-plan entry-gate wait: skill instructs `persistent: true` on Monitor, but that parameter does not exist in this build\nRun 'gh issue view #1117' for full detail.\n\n- Sources: #1125 \u2014 mill-plan: Monitor `persistent: true` absent from this harness's Monitor schema\nRun 'gh issue view #1125' for full detail.\n\n- Sources: #1126 \u2014 mill-go-base entry-gate wait: Monitor tool has no `persistent: true` parameter, contradicting the documented dispatch pattern\nRun 'gh issue view #1126' for full detail.\n\n- Sources: #1128 \u2014 mill-plan: entry-gate wait instructs Monitor with persistent:true, which is not in the tool schema\nRun 'gh issue view #1128' for full detail.\n\n- Sources: #1132 \u2014 mill-plan: entry-gate wait tells the orchestrator to pass Monitor persistent:true, which the tool does not accept\nRun 'gh issue view #1132' for full detail.\n\n- Sources: #1135 \u2014 mill-go-base: Monitor tool docs reference persistent: true, but the tool schema has no such param\nRun 'gh issue view #1135' for full detail.\n\n- Sources: #1139 \u2014 mill-plan: entry-wait Monitor call uses nonexistent persistent:true; tool caps at 30m\nRun 'gh issue view #1139' for full detail.\n",
-      "brief": "mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 39,
-      "isolated": false,
-      "slug": "monitor-persistent-true-still-referenced",
-      "status": "done",
-      "title": "Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param"
-    },
     "143": {
       "body": "- Sources: #1113 \u2014 wiki task title double-escaped: apostrophe stored as '' instead of ' \nRun 'gh issue view #1113' for full detail.\n\n- Sources: #1138 \u2014 handoff: reading the previous handoff before drafting makes it the template\nRun 'gh issue view #1138' for full detail.\n\n- Sources: #1127 \u2014 mill-setup Phase 4.8 should also reconcile permissions.deny: retire the target-blind Bash(rm -rf:*) rule\nRun 'gh issue view #1127' for full detail.\n\n- Sources: #1111 \u2014 golang-build: golangci-lint install fails in network-restricted sandboxes on unreachable transitive dep host\nRun 'gh issue view #1111' for full detail.\n\n- Sources: #1112 \u2014 wiki-access guard: blocks compliant wiki._client calls on literal junction-name substring\nRun 'gh issue view #1112' for full detail.\n",
       "brief": "Small, mutually unrelated bugs outside the live run path: wiki task title double-escaping, handoff draft-ordering, mill-setup permissions.deny gap, golang-build sandbox lint-install fallback, wiki-access guard hook false positive (location unconfirmed).",
