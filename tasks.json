@@ -1,16 +1,5 @@
 {
   "_default": {
-    "109": {
-      "body": "- Sources: #1018 \u2014 millpy-review-plan finalize: reviewer_model records config alias, not the dispatched agent-mode reviewer\nRun 'gh issue view #1018' for full detail.\n\n- Sources: #1003 \u2014 millpy-review-code: holistic reviewer miscounted a 40-char SHA as 39 chars, producing a false BLOCKING finding\nRun 'gh issue view #1003' for full detail.\n\n- Sources: #991 \u2014 mill-reviewer: BLOCKING finding on golden-file content that contradicted the file's actual bytes\nRun 'gh issue view #991' for full detail.\n\n- Sources: #989 \u2014 review-output schema: reviewer_self_id is unreliable \u2014 5 rounds gave 5 different answers, one naming the wrong model generation\nRun 'gh issue view #989' for full detail.",
-      "brief": "millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 27,
-      "isolated": false,
-      "slug": "review-output-reliability-and-attribution-bugs",
-      "status": "done",
-      "title": "Review output reliability: metadata misattribution and factual-accuracy failures"
-    },
     "110": {
       "body": "- Sources: #1035 \u2014 plan templates: plan-batch.md and plan-overview.md state the \"PYTHONPATH= \" verify rule unconditionally, contradicting mill-plan SKILL.md\nRun 'gh issue view #1035' for full detail.\n\n- Sources: #1010 \u2014 mill-plan: template paths are repo-relative (plugins/mill/templates/...) and unresolvable from a task worktree\nRun 'gh issue view #1010' for full detail.\n\n- Sources: #998 \u2014 mill-plan: batch clean-tree gates ('git status --porcelain must be empty') don't account for the current batch's own untracked implementer brief\nRun 'gh issue view #998' for full detail.\n\n- Sources: #994 \u2014 mill-plan: blocked-resume --max-rounds threading is documented for one round only, but every resumed round exceeds the config cap\nRun 'gh issue view #994' for full detail.\n\n- Sources: #988 \u2014 mill-plan: fix-pass steps 4b/4c/4d re-validate the DAG but never re-run _plan_validate before committing\nRun 'gh issue view #988' for full detail.",
       "brief": "Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.",

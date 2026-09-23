@@ -23,11 +23,6 @@ Depends on: #019
 
 Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.
 
-## **#027:** Review output reliability: metadata misattribution and factual-accuracy failures
-[review-output-reliability-and-attribution-bugs](proposal-review-output-reliability-and-attribution-bugs.md) [done]
-
-millpy-review-plan --stage finalize records reviewer_model from the configured alias, not the actually-dispatched agent-mode reviewer; reviewer_self_id gave five different (one wrong) answers across five rounds with one fixed reviewer; a holistic code reviewer miscounted a valid 40-char SHA as 39 characters; another reviewer raised a BLOCKING finding contradicting the golden file's actual bytes.
-
 ## **#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args
 [shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md) [done]
 
