@@ -33,11 +33,6 @@ Depends on: #035
 
 Sequel to the already-done mill-go-base-orchestration-robustness-gaps: missing incomplete-recovery path for a crashed fixer, a topo_order() TypeError, an unusable TaskOutput dependency, a slow per-batch baseline pre-flight, a build-tag tier gap, a flaky tmux smoke test, conflict-resolution dropping parent-side additions, a self-resolve misclassification, a card-insertion collision, a go vet baseline gap, and two haiku-tier merge-conflict correctness bugs. Depends on mill-infra-reliability-misc-r2: its #1102 proposes dropping/redesigning the eager baseline pre-flight entirely, which would obsolete or reshape the baseline-pre-flight items here (#1089 slow rebuild, #1060 go-vet gap) -- decide #1102 first.
 
-## **#034:** mill-plan/mill-start planning-process gaps, round 2
-[mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md) [done]
-
-Sequel to the already-done mill-plan-planning-process-documentation-gaps: a missing Entry-table row, brief-bulking hard-fail, agent-mode dispatch ignoring the configured model, batch-sizing guidance gaps, a discussion_sha drift-guard path bug, plan-review missing cross-batch module-build breakage, a silently-repeatable review round, an easy-to-skip Timeline append, mill-start mutating discussion.md post-handoff, and a research-fork that echoes instructions instead of investigating.
-
 ## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs
 [mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [done]
 
