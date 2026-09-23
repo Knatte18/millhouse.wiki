@@ -1,16 +1,5 @@
 {
   "_default": {
-    "95": {
-      "body": "- Sources: #1042 \u2014 mill-finalize: citation-scan git pathspec ':!_mill' fails on git 2.53+ with 'Unimplemented pathspec magic'\nRun 'gh issue view #1042' for full detail.\n\n- Sources: #1038 \u2014 mill-finalize: citation-scan pathspec ':!_mill' fails with \"Unimplemented pathspec magic '_'\" on git 2.53\nRun 'gh issue view #1038' for full detail.\n\n- Sources: #1036 \u2014 mill-finalize: SKILL.md citation-scan/cleanup pathspec ':!<placeholder>' fails with \"Unimplemented pathspec magic\" for task_dir=_mill\nRun 'gh issue view #1036' for full detail.\n\n- Sources: #1026 \u2014 mill-finalize: citation-scan pathspec `:!_mill` fails with 'Unimplemented pathspec magic' on git 2.53.0\nRun 'gh issue view #1026' for full detail.\n\n- Sources: #1025 \u2014 mill-finalize: citation-scan git-grep pathspec exclusion fails on _mill task_dir\nRun 'gh issue view #1025' for full detail.\n\n- Sources: #1024 \u2014 git-pr/mill-finalize: citation-scan pathspec ':!_mill' fails with 'Unimplemented pathspec magic' for the standard task_dir\nRun 'gh issue view #1024' for full detail.\n\n- Sources: #1019 \u2014 mill-finalize: citation-scan git grep pathspec ':!_mill' fails with \"Unimplemented pathspec magic\" on git 2.53\nRun 'gh issue view #1019' for full detail.\n\n- Sources: #1017 \u2014 mill-finalize: citation-scan pathspec ':!_mill' fails with git pathspec magic error\nRun 'gh issue view #1017' for full detail.\n\n- Sources: #1011 \u2014 mill-merge-in: Step 3 citation-scan pathspec ':!<task_dir>' fails on default '_mill' task_dir\nRun 'gh issue view #1011' for full detail.\n\n- Sources: #1006 \u2014 mill-merge-in: citation-scan pathspec :!<task_dir> fails on git 2.53 (Unimplemented pathspec magic)\nRun 'gh issue view #1006' for full detail.\n\n- Sources: #1004 \u2014 mill-merge-in: ':!_mill' pathspec shorthand fails on git 2.53 (magic '_')\nRun 'gh issue view #1004' for full detail.",
-      "brief": "The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>` fails with \"Unimplemented pathspec magic '_'\" on git 2.53+ when excluding the standard `_mill` task dir. Fix: switch to the long-form `:(exclude)_mill` in mill-finalize Step 3, the mirrored snippet in mill-merge-in, and mill-merge.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 18,
-      "isolated": false,
-      "slug": "mill-finalize-citation-scan-pathspec-magic-bug",
-      "status": "done",
-      "title": "mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+"
-    },
     "96": {
       "body": "- Sources: #996 \u2014 mill-merge-in/SKILL.md: Step 5.5 brief-staging used absolute path, broke its own regression-lock test\nRun 'gh issue view #996' for full detail.\n\n- Sources: #987 \u2014 mill-merge: cached_task/cached_task_description caching instruction is easy to miss and has no documented recovery path\nRun 'gh issue view #987' for full detail.",
       "brief": "mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.",
