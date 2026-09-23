@@ -16,8 +16,3 @@ Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.ru
 [shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md) [done]
 
 _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_review_rounds (stderr-only warning, wrong key named); _treeguard.check_and_restore has no argument-type guard, raising a raw AttributeError instead of a clear TypeError.
-
-## **#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction
-[mill-merge-family-doc-gaps](proposal-mill-merge-family-doc-gaps.md) [done]
-
-mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.
