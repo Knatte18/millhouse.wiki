@@ -17,12 +17,6 @@ The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>
 
 Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says "identical 7 keyword arguments" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.
 
-## **#024:** mill-plan: planning-process documentation/procedure gaps
-[mill-plan-planning-process-documentation-gaps](proposal-mill-plan-planning-process-documentation-gaps.md) [done]
-Depends on: #019
-
-Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.
-
 ## **#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args
 [shared-helper-script-validation-gaps](proposal-shared-helper-script-validation-gaps.md) [done]
 
