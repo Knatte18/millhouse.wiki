@@ -18,6 +18,26 @@ compute_baseline (plugins/mill/scripts/_verify_baseline.py) materializes a trans
 
 Codeguide (source-doc generation/maintenance, invoked from git-commit's codeguide-sync step and several other mill skills) no longer earns its keep per the user's own benchmarking: Claude's live repo-grepping has gotten good enough that the static-doc benefit codeguide provided is gone, while every commit still pays the cost of resolving and checking whether codeguide is active. Deactivate it across millhouse -- grep the mill plugin for 'codeguide' (git-commit, mill-start, workflow, mill-merge-in, mill-go-base, mill-quick, git-clone, millhouse-issue, code-comments SKILL.md files; _sibling.py, _parent_branch.py; implementer-brief.md, fixer-batch-brief.md, fixer-holistic-brief.md; CLAUDE.md's container layout) and let mill-start's discussion settle, for each call site, whether to delete the call outright or leave a dead-but-harmless no-op, and whether the codeguide plugin/sibling-clone convention should be removed from CLAUDE.md's documented container layout entirely or just stop being invoked. Closes GitHub issue #1137 as moot -- that issue's err.txt artifact comes from codeguide's resolve_scope.py, which stops running once codeguide is deactivated.
 
+## **#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param [A]
+[monitor-persistent-true-still-referenced](proposal-monitor-persistent-true-still-referenced.md)
+
+mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.
+
+## **#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3 [A]
+[plan-validate-context-completeness-round3-gaps](proposal-plan-validate-context-completeness-round3-gaps.md)
+
+Bare-symbol/BCL-type mass false positives, a card's own not-yet-existing constant misresolved, multi-literal-line exemption hides a real dependency, assignment-expression backticks invisible to the detector, bare file-path citation not checked. Three prior rounds against this same check are already done -- discussion should weigh a structural rework against another patch round.
+
+## **#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3 [A]
+[mill-plan-verify-implement-misc-r3](proposal-mill-plan-verify-implement-misc-r3.md)
+
+Small, mutually unrelated bugs that surface mid-run inside the plan/verify/implement pipeline: _plan_validate verify-full-suite C# misflag, self-run timeout guidance, check-ignore noise; mill-merge-in --recompute-baseline dict/str crash; mill-implementer tail-piped verify hang; _status.append_phase Path() coercion doc gap.
+
+## **#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3 [A]
+[mill-setup-wiki-doc-misc-r3](proposal-mill-setup-wiki-doc-misc-r3.md)
+
+Small, mutually unrelated bugs outside the live run path: wiki task title double-escaping, handoff draft-ordering, mill-setup permissions.deny gap, golang-build sandbox lint-install fallback, wiki-access guard hook false positive (location unconfirmed).
+
 # Done
 
 ## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction

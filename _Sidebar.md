@@ -1,6 +1,10 @@
 - [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [A]](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
 - [**#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout [A]](proposal-baseline-uses-worktree-not-checkout.md)
 - [**#038:** Deactivate codeguide integration in millhouse [A]](proposal-deactivate-codeguide.md)
+- [**#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param [A]](proposal-monitor-persistent-true-still-referenced.md)
+- [**#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3 [A]](proposal-plan-validate-context-completeness-round3-gaps.md)
+- [**#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3 [A]](proposal-mill-plan-verify-implement-misc-r3.md)
+- [**#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3 [A]](proposal-mill-setup-wiki-doc-misc-r3.md)
 
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
