@@ -3,7 +3,6 @@
 - [**#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate](proposal-mill-plan-done-gate-kwargs-count-drift.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
 - [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
-- [**#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps](proposal-plan-validate-context-completeness-round2-gaps.md)
 - [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
 - [**#034:** mill-plan/mill-start planning-process gaps, round 2](proposal-mill-plan-process-gaps-r2.md)
 - [**#035:** Misc infra/wiki/PR/self-hosting reliability bugs](proposal-mill-infra-reliability-misc-r2.md)

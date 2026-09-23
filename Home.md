@@ -27,11 +27,6 @@ _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_r
 
 mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.
 
-## **#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps
-[plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [done]
-
-Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
-
 ## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2
 [mill-go-merge-in-orchestration-robustness-r2](proposal-mill-go-merge-in-orchestration-robustness-r2.md) [done]
 Depends on: #035
