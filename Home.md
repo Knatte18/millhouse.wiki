@@ -58,11 +58,6 @@ _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_r
 
 mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.
 
-## **#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation
-[mill-start-explore-fork-dispatch-failure](proposal-mill-start-explore-fork-dispatch-failure.md) [done]
-
-Two consecutive fork dispatches for a well-specified Explore-phase task returned zero grounded findings -- more severe than the skill's existing "Fork echo caution" section anticipates.
-
 ## **#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break
 [mill-monitor-persistent-true-unsupported](proposal-mill-monitor-persistent-true-unsupported.md) [done]
 

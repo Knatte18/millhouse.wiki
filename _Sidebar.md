@@ -9,7 +9,6 @@
 - [**#027:** Review output reliability: metadata misattribution and factual-accuracy failures](proposal-review-output-reliability-and-attribution-bugs.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
 - [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
-- [**#030:** mill-start Explore: Agent(subagent_type: fork) dispatch fails to perform assigned investigation](proposal-mill-start-explore-fork-dispatch-failure.md)
 - [**#031:** Monitor tool: persistent:true doesn''t exist, entry-gate waits break](proposal-mill-monitor-persistent-true-unsupported.md)
 - [**#032:** _plan_validate.py: further context-completeness, fence/indent-drift, and tag-exclusion gaps](proposal-plan-validate-context-completeness-round2-gaps.md)
 - [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
