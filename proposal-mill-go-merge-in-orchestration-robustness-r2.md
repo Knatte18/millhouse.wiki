@@ -22,3 +22,6 @@ Run 'gh issue view #1059' for full detail.
 Run 'gh issue view #1057' for full detail.
 - Sources: #1047 — merge-conflicts subagent (haiku tier): resolution left duplicate/contradictory roadmap entry, self-assessed as correct
 Run 'gh issue view #1047' for full detail.
+
+- Sources: #1136 — mill-go: resume-after-external-fix routes into --stage prepare without --resume-incomplete, corrupting start_sha for a fully-committed batch
+Run 'gh issue view #1136' for full detail.
