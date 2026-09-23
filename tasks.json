@@ -242,7 +242,6 @@
       "id": 39,
       "isolated": false,
       "slug": "monitor-persistent-true-still-referenced",
-      "status": "active",
       "title": "Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param"
     },
     "95": {
