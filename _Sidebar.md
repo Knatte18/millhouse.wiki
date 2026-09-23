@@ -2,7 +2,6 @@
 - [**#038:** Deactivate codeguide integration in millhouse [A]](proposal-deactivate-codeguide.md)
 - [**#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3 [A]](proposal-plan-validate-context-completeness-round3-gaps.md)
 - [**#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3 [A]](proposal-mill-plan-verify-implement-misc-r3.md)
-- [**#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3 [A]](proposal-mill-setup-wiki-doc-misc-r3.md)
 
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
@@ -26,3 +25,4 @@
 - [**#035:** Misc infra/wiki/PR/self-hosting reliability bugs](proposal-mill-infra-reliability-misc-r2.md)
 - [**#036:** Fix prose skill: staleness rule and missing loads](proposal-prose-skill-gaps.md)
 - [**#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param](proposal-monitor-persistent-true-still-referenced.md)
+- [**#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3](proposal-mill-setup-wiki-doc-misc-r3.md)

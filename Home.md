@@ -22,11 +22,6 @@ Bare-symbol/BCL-type mass false positives, a card's own not-yet-existing constan
 
 Small, mutually unrelated bugs that surface mid-run inside the plan/verify/implement pipeline: _plan_validate verify-full-suite C# misflag, self-run timeout guidance, check-ignore noise; mill-merge-in --recompute-baseline dict/str crash; mill-implementer tail-piped verify hang; _status.append_phase Path() coercion doc gap.
 
-## **#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3 [A]
-[mill-setup-wiki-doc-misc-r3](proposal-mill-setup-wiki-doc-misc-r3.md) [ready-to-merge]
-
-Small, mutually unrelated bugs outside the live run path: wiki task title double-escaping, handoff draft-ordering, mill-setup permissions.deny gap, golang-build sandbox lint-install fallback, wiki-access guard hook false positive (location unconfirmed).
-
 # Done
 
 ## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction
@@ -140,3 +135,8 @@ prose/SKILL.md has two gaps. First (closes GitHub issue #1123, broadened per fol
 [monitor-persistent-true-still-referenced](proposal-monitor-persistent-true-still-referenced.md) [done]
 
 mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.
+
+## **#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3
+[mill-setup-wiki-doc-misc-r3](proposal-mill-setup-wiki-doc-misc-r3.md) [done]
+
+Small, mutually unrelated bugs outside the live run path: wiki task title double-escaping, handoff draft-ordering, mill-setup permissions.deny gap, golang-build sandbox lint-install fallback, wiki-access guard hook false positive (location unconfirmed).
