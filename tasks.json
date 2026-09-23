@@ -243,7 +243,7 @@
       "id": 40,
       "isolated": false,
       "slug": "plan-validate-context-completeness-round3-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate context-completeness: further false-positive/false-negative gaps, round 3"
     },
     "95": {
