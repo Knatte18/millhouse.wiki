@@ -7,7 +7,6 @@
 - [**#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit](proposal-mill-plan-entry-gate-wait-trigger-gaps.md)
 - [**#023:** _plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs](proposal-plan-validate-misc-check-and-perf-bugs.md)
 - [**#024:** mill-plan: planning-process documentation/procedure gaps](proposal-mill-plan-planning-process-documentation-gaps.md)
-- [**#025:** mill-go-base: orchestration robustness gaps](proposal-mill-go-base-orchestration-robustness-gaps.md)
 - [**#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha](proposal-millpy-implement-and-done-gate-cli-bugs.md)
 - [**#027:** Review output reliability: metadata misattribution and factual-accuracy failures](proposal-review-output-reliability-and-attribution-bugs.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)

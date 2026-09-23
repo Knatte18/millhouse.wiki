@@ -48,11 +48,6 @@ Depends on: #019
 
 Five distinct mill-plan process/documentation bugs: verify-shape templates state the PYTHONPATH= rule unconditionally, contradicting the skill's language-conditional carve-out; template paths are repo-relative instead of ${CLAUDE_PLUGIN_ROOT}-relative; blocked-resume --max-rounds threading is documented for one round only; fix-pass steps never re-run the full _plan_validate gate before committing (depends on mill-plan-done-gate-kwargs-count-drift landing first, since this fix would otherwise add a new call site using the same wrong 7-kwarg enumeration that task fixes); batch clean-tree gates don't account for the current batch's own untracked implementer brief.
 
-## **#025:** mill-go-base: orchestration robustness gaps
-[mill-go-base-orchestration-robustness-gaps](proposal-mill-go-base-orchestration-robustness-gaps.md) [done]
-
-Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-flight with no data dependency forcing it; no documented resume procedure for an externally-fixed blocked batch; incomplete-recovery can cold-dispatch a duplicate implementer while the original is still alive; holistic crash-recovery's freshness check assumes one phase-occurrence per round; APPROVE branch's NIT-fix dispatch omits a capture+finalize reminder; TaskOutput liveness probe dumps the full subagent JSONL transcript; a concurrent mill-cleanup can delete the task worktree mid-Handoff.
-
 ## **#026:** millpy-implement.py / _done_gate.py: Windows baseline teardown, truncated failure reason, ignored --start-sha
 [millpy-implement-and-done-gate-cli-bugs](proposal-millpy-implement-and-done-gate-cli-bugs.md) [done]
 

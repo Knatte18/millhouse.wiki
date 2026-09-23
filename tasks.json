@@ -1,16 +1,5 @@
 {
   "_default": {
-    "100": {
-      "body": "- Sources: #1031 \u2014 mill-go-base: entry-gate wait for phase:planned and step 0.5 baseline pre-flight run sequentially instead of in parallel\nRun 'gh issue view #1031' for full detail.\n\n- Sources: #1013 \u2014 mill-go-base/SKILL.md: no documented procedure to resume a batch blocked-then-externally-fixed\nRun 'gh issue view #1013' for full detail.\n\n- Sources: #1005 \u2014 mill-go-base: holistic crash-recovery assumes 1 phase-occurrence per round, breaks on manual resume\nRun 'gh issue view #1005' for full detail.\n\n- Sources: #1001 \u2014 mill-go: incomplete-recovery cold-dispatches a duplicate implementer while the original is still alive and working in the background\nRun 'gh issue view #1001' for full detail.\n\n- Sources: #997 \u2014 mill-go-base: holistic-review APPROVE branch omits explicit capture+finalize reminder before NIT-fix dispatch\nRun 'gh issue view #997' for full detail.\n\n- Sources: #995 \u2014 mill-go-base: documented TaskOutput liveness probe dumps the full subagent JSONL transcript for local_agent dispatches\nRun 'gh issue view #995' for full detail.\n\n- Sources: #990 \u2014 mill-go: task worktree disappeared mid-Handoff (self-report) right after mill-merge completed\nRun 'gh issue view #990' for full detail.",
-      "brief": "Seven mill-go-base robustness bugs: serialized entry-gate wait + baseline pre-flight with no data dependency forcing it; no documented resume procedure for an externally-fixed blocked batch; incomplete-recovery can cold-dispatch a duplicate implementer while the original is still alive; holistic crash-recovery's freshness check assumes one phase-occurrence per round; APPROVE branch's NIT-fix dispatch omits a capture+finalize reminder; TaskOutput liveness probe dumps the full subagent JSONL transcript; a concurrent mill-cleanup can delete the task worktree mid-Handoff.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 25,
-      "isolated": false,
-      "slug": "mill-go-base-orchestration-robustness-gaps",
-      "status": "done",
-      "title": "mill-go-base: orchestration robustness gaps"
-    },
     "101": {
       "body": "- Sources: #1022 \u2014 _plan_validate context-completeness: no exemption for a path a card names as another batch's job\nRun 'gh issue view #1022' for full detail.\n\n- Sources: #985 \u2014 _plan_validate context-completeness: illustrative filenames in Requirements prose flagged as missing Context\nRun 'gh issue view #985' for full detail.\n\n- Sources: #984 \u2014 plan-validate: context-completeness flags backticked prose tokens as unlisted paths\nRun 'gh issue view #984' for full detail.",
       "brief": "Distinct from the symbol branch above -- this is the path-shaped-token exemption list, missing three specific phrasings: illustrative filenames in Requirements: prose, an inline literal-value enumeration outside a fence, and a same-line \"batch N owns/fixes `path`\" cross-batch ownership phrase. Fix: extend the exemption template set, mirroring the existing negation/citation templates ae07b506 already added to this branch.",
