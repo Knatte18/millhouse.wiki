@@ -7,11 +7,6 @@
 
 Bare-symbol/BCL-type mass false positives, a card's own not-yet-existing constant misresolved, multi-literal-line exemption hides a real dependency, assignment-expression backticks invisible to the detector, bare file-path citation not checked. Three prior rounds against this same check are already done -- discussion should weigh a structural rework against another patch round.
 
-## **#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3 [A]
-[mill-plan-verify-implement-misc-r3](proposal-mill-plan-verify-implement-misc-r3.md) [ready-to-merge]
-
-Small, mutually unrelated bugs that surface mid-run inside the plan/verify/implement pipeline: _plan_validate verify-full-suite C# misflag, self-run timeout guidance, check-ignore noise; mill-merge-in --recompute-baseline dict/str crash; mill-implementer tail-piped verify hang; _status.append_phase Path() coercion doc gap.
-
 # Done
 
 ## **#016:** Audit mill-start/mill-plan/mill-go for turn reduction
@@ -135,6 +130,11 @@ Codeguide (source-doc generation/maintenance, invoked from git-commit's codeguid
 [monitor-persistent-true-still-referenced](proposal-monitor-persistent-true-still-referenced.md) [done]
 
 mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.
+
+## **#041:** mill-plan/verify/implement pipeline: misc small bugs, round 3
+[mill-plan-verify-implement-misc-r3](proposal-mill-plan-verify-implement-misc-r3.md) [done]
+
+Small, mutually unrelated bugs that surface mid-run inside the plan/verify/implement pipeline: _plan_validate verify-full-suite C# misflag, self-run timeout guidance, check-ignore noise; mill-merge-in --recompute-baseline dict/str crash; mill-implementer tail-piped verify hang; _status.append_phase Path() coercion doc gap.
 
 ## **#042:** mill-setup/wiki/docs/build-env: misc small bugs, round 3
 [mill-setup-wiki-doc-misc-r3](proposal-mill-setup-wiki-doc-misc-r3.md) [done]
