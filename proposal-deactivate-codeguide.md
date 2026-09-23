@@ -17,3 +17,6 @@ The separate plugins/codeguide/ plugin itself (skills codeguide-generate/codegui
 ## Dependencies / open questions
 
 - Whether to also strip codeguide from CLAUDE.md's documented container layout (the 'codeguide/ <- codeguide clone' line and the conventions it implies for new hub setups via mill-setup).
+
+- Sources: #1137 — codeguide/resolve_scope.py: stray '2> err.txt' stderr redirects left in project root trip mill-go's scope-violation gate
+Run 'gh issue view #1137' for full detail.
