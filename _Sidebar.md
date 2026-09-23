@@ -3,4 +3,3 @@
 - [**#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate](proposal-mill-plan-done-gate-kwargs-count-drift.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
 - [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
-- [**#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3](proposal-plan-validate-context-completeness-round3-gaps.md)

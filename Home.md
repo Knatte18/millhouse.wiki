@@ -26,8 +26,3 @@ _config.load_config silently ignores pipeline.max_review_rounds/max_discussion_r
 [mill-merge-family-doc-gaps](proposal-mill-merge-family-doc-gaps.md) [done]
 
 mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own regression-lock test; mill-merge's Entry Step 5 cached_task/cached_task_description caching instruction sits far from its point of use and was skipped in a live run, with no documented recovery path.
-
-## **#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3
-[plan-validate-context-completeness-round3-gaps](proposal-plan-validate-context-completeness-round3-gaps.md) [done]
-
-Bare-symbol/BCL-type mass false positives, a card's own not-yet-existing constant misresolved, multi-literal-line exemption hides a real dependency, assignment-expression backticks invisible to the detector, bare file-path citation not checked. Three prior rounds against this same check are already done -- discussion should weigh a structural rework against another patch round.
