@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout [A]
-[baseline-uses-worktree-not-checkout](proposal-baseline-uses-worktree-not-checkout.md) [ready-to-merge]
-
-compute_baseline (plugins/mill/scripts/_verify_baseline.py) materializes a transient worktree checked out at the parent branch's tip to learn a task's pre-implementation verify-gate state. The task worktree at its branch point already is that pre-implementation tree -- the checkout answers a question the working directory already answers. Consequences per GitHub issue #1130: _checkout_parent_branch resolves the parent's current tip via git rev-parse rather than git merge-base HEAD <parent>, so a sibling task merging into a shared parent mid-run attributes that drift to the running task; the checkout pays a full cold build on a compiled-language project (dependency-dir reuse only helps interpreted ecosystems); nothing persists across mill-go invocations, so the cost repeats every run; and there is dedicated cleanup/long-path-handling surface (millpy-cleanup.py, core.longpaths) that exists only to support the checkout. See the issue for the full writeup, prior art, and suggested fix (capture verify results in the task worktree itself before the first edit -- at spawn, or as mill-go's first action -- rather than a second checkout).
-
 ## **#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3 [A]
 [plan-validate-context-completeness-round3-gaps](proposal-plan-validate-context-completeness-round3-gaps.md) [active]
 
@@ -125,6 +120,11 @@ Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR
 [prose-skill-gaps](proposal-prose-skill-gaps.md) [done]
 
 prose/SKILL.md has two gaps. First (closes GitHub issue #1123, broadened per follow-up discussion): it doesn't forbid prose that names an easily-outdated specific -- not just a countable tally (test counts, runtimes) but any detail a reader could instead derive, like a caller list or a function name cited descriptively; loomyard's prose skill (github.com/Knatte18/loomyard, plugins/scribe/skills/prose/SKILL.md) already has a 'Never pin a count' section to generalize from. Second: prose is not actually loaded where it needs to be -- mill:conversation's own SKILL.md says to load prose first, but every caller that tells an agent to load mill:conversation must say so explicitly too, and several don't (handoff/SKILL.md, the per-batch implementer/fixer dispatch, the reviewer prompt templates). The markdown skill is also superseded by prose but still referenced in mill-go2/SKILL.md and templates/review-output.schema.md. See the proposal for the full audit and the open question about excess filler persisting once loading is fixed.
+
+## **#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout
+[baseline-uses-worktree-not-checkout](proposal-baseline-uses-worktree-not-checkout.md) [done]
+
+compute_baseline (plugins/mill/scripts/_verify_baseline.py) materializes a transient worktree checked out at the parent branch's tip to learn a task's pre-implementation verify-gate state. The task worktree at its branch point already is that pre-implementation tree -- the checkout answers a question the working directory already answers. Consequences per GitHub issue #1130: _checkout_parent_branch resolves the parent's current tip via git rev-parse rather than git merge-base HEAD <parent>, so a sibling task merging into a shared parent mid-run attributes that drift to the running task; the checkout pays a full cold build on a compiled-language project (dependency-dir reuse only helps interpreted ecosystems); nothing persists across mill-go invocations, so the cost repeats every run; and there is dedicated cleanup/long-path-handling surface (millpy-cleanup.py, core.longpaths) that exists only to support the checkout. See the issue for the full writeup, prior art, and suggested fix (capture verify results in the task worktree itself before the first edit -- at spawn, or as mill-go's first action -- rather than a second checkout).
 
 ## **#038:** Deactivate codeguide integration in millhouse
 [deactivate-codeguide](proposal-deactivate-codeguide.md) [done]

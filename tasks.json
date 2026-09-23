@@ -243,7 +243,7 @@
       "id": 37,
       "isolated": false,
       "slug": "baseline-uses-worktree-not-checkout",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout"
     },
     "95": {
