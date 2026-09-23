@@ -17,11 +17,6 @@ The documented citation-scan snippet's short-form exclude pathspec `:!<task_dir>
 
 Phase: Plan's self-validate call passes 8 keyword arguments to _plan_validate.run including done_gate, but steps 4b/4c/4d's re-validate prose says "identical 7 keyword arguments" and omits done_gate -- weakening every fix-pass re-validation gate whenever a hub's pipeline.done_gate is set. Fix: align 4b/4c/4d's enumeration with Phase: Plan's eight kwargs.
 
-## **#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit
-[mill-plan-entry-gate-wait-trigger-gaps](proposal-mill-plan-entry-gate-wait-trigger-gaps.md) [done]
-
-Two duplicate reports that the wait's regex list omits discussion-gap-fix-r{N} -- the same one-phase-short gap issue #821 already fixed for discussion-fix-r{N}. A third, related report: a race where the wait polls status.md on disk for phase: discussed, but Phase: Plan pins discussion_sha from a committed blob, so READY can fire before mill-start's commit lands.
-
 ## **#024:** mill-plan: planning-process documentation/procedure gaps
 [mill-plan-planning-process-documentation-gaps](proposal-mill-plan-planning-process-documentation-gaps.md) [done]
 Depends on: #019

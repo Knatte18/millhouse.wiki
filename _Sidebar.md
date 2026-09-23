@@ -1,7 +1,6 @@
 - [**#016:** Audit mill-start/mill-plan/mill-go for turn reduction](proposal-turn-reduction-audit.md)
 - [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
 - [**#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate](proposal-mill-plan-done-gate-kwargs-count-drift.md)
-- [**#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit](proposal-mill-plan-entry-gate-wait-trigger-gaps.md)
 - [**#024:** mill-plan: planning-process documentation/procedure gaps](proposal-mill-plan-planning-process-documentation-gaps.md)
 - [**#027:** Review output reliability: metadata misattribution and factual-accuracy failures](proposal-review-output-reliability-and-attribution-bugs.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
