@@ -2,12 +2,6 @@
 
 # Layer A
 
-## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2 [A]
-[mill-go-merge-in-orchestration-robustness-r2](proposal-mill-go-merge-in-orchestration-robustness-r2.md) [ready-to-merge]
-Depends on: #035
-
-Sequel to the already-done mill-go-base-orchestration-robustness-gaps: missing incomplete-recovery path for a crashed fixer, a topo_order() TypeError, an unusable TaskOutput dependency, a slow per-batch baseline pre-flight, a build-tag tier gap, a flaky tmux smoke test, conflict-resolution dropping parent-side additions, a self-resolve misclassification, a card-insertion collision, a go vet baseline gap, and two haiku-tier merge-conflict correctness bugs. Depends on mill-infra-reliability-misc-r2: its #1102 proposes dropping/redesigning the eager baseline pre-flight entirely, which would obsolete or reshape the baseline-pre-flight items here (#1089 slow rebuild, #1060 go-vet gap) -- decide #1102 first.
-
 ## **#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout [A]
 [baseline-uses-worktree-not-checkout](proposal-baseline-uses-worktree-not-checkout.md) [active]
 
@@ -125,6 +119,12 @@ mill-plan and mill-go-base entry-gate wait sections instruct Monitor with persis
 [plan-validate-context-completeness-round2-gaps](proposal-plan-validate-context-completeness-round2-gaps.md) [done]
 
 Second round of _plan_validate.py false-positive/negative reports, distinct from the already-done symbol-branch and path-branch tasks: stdlib/BCL/single-letter symbol collisions, own-new-parameter-name and Moves-target misresolution, intra-plan rename chains, missing _test.go forward-reference exemption, fence-detection disagreement with indent-drift, indent-drift missing new-code fences, and over-broad verify-excludes-edited-tagged-test tag widening.
+
+## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2
+[mill-go-merge-in-orchestration-robustness-r2](proposal-mill-go-merge-in-orchestration-robustness-r2.md) [done]
+Depends on: #035
+
+Sequel to the already-done mill-go-base-orchestration-robustness-gaps: missing incomplete-recovery path for a crashed fixer, a topo_order() TypeError, an unusable TaskOutput dependency, a slow per-batch baseline pre-flight, a build-tag tier gap, a flaky tmux smoke test, conflict-resolution dropping parent-side additions, a self-resolve misclassification, a card-insertion collision, a go vet baseline gap, and two haiku-tier merge-conflict correctness bugs. Depends on mill-infra-reliability-misc-r2: its #1102 proposes dropping/redesigning the eager baseline pre-flight entirely, which would obsolete or reshape the baseline-pre-flight items here (#1089 slow rebuild, #1060 go-vet gap) -- decide #1102 first.
 
 ## **#034:** mill-plan/mill-start planning-process gaps, round 2
 [mill-plan-process-gaps-r2](proposal-mill-plan-process-gaps-r2.md) [done]
