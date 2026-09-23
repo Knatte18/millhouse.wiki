@@ -29,14 +29,9 @@ mill-merge-in's Step 5.5 brief-staging used an absolute path, breaking its own r
 
 ## **#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2
 [mill-go-merge-in-orchestration-robustness-r2](proposal-mill-go-merge-in-orchestration-robustness-r2.md) [done]
-Depends on: #035
+Depends on: #???: mill-infra-reliability-misc-r2 (missing)
 
 Sequel to the already-done mill-go-base-orchestration-robustness-gaps: missing incomplete-recovery path for a crashed fixer, a topo_order() TypeError, an unusable TaskOutput dependency, a slow per-batch baseline pre-flight, a build-tag tier gap, a flaky tmux smoke test, conflict-resolution dropping parent-side additions, a self-resolve misclassification, a card-insertion collision, a go vet baseline gap, and two haiku-tier merge-conflict correctness bugs. Depends on mill-infra-reliability-misc-r2: its #1102 proposes dropping/redesigning the eager baseline pre-flight entirely, which would obsolete or reshape the baseline-pre-flight items here (#1089 slow rebuild, #1060 go-vet gap) -- decide #1102 first.
-
-## **#035:** Misc infra/wiki/PR/self-hosting reliability bugs
-[mill-infra-reliability-misc-r2](proposal-mill-infra-reliability-misc-r2.md) [done]
-
-Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR-state resolution, review-duration recording, the handoff skill, dotnet build hygiene, an unsafe cross-reference pattern, the eager baseline pre-flight design question, and the self-hosting cache-freshness gap where a dispatched session''s frozen plugin cache misses a fix that just landed on main.
 
 ## **#036:** Fix prose skill: staleness rule and missing loads
 [prose-skill-gaps](proposal-prose-skill-gaps.md) [done]
