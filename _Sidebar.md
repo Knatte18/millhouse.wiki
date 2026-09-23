@@ -2,7 +2,6 @@
 - [**#017:** Auto-approve on review-round cap](proposal-review-cap-auto-approve.md)
 - [**#018:** mill-finalize/mill-merge-in citation-scan pathspec `:!_mill` fails on git 2.53+](proposal-mill-finalize-citation-scan-pathspec-magic-bug.md)
 - [**#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate](proposal-mill-plan-done-gate-kwargs-count-drift.md)
-- [**#020:** _plan_validate.py _resolve_symbol_files: naive whole-file text search, no declaration-form check](proposal-plan-validate-context-completeness-symbol-branch-bugs.md)
 - [**#022:** mill-plan: entry-gate wait for upstream mill-start misses discussion-gap-fix-r{N} and races the pinning commit](proposal-mill-plan-entry-gate-wait-trigger-gaps.md)
 - [**#023:** _plan_validate.py: subprocess trace noise, batch-oversized TDD cap, unrelated-test-file and fence-unaware parser bugs](proposal-plan-validate-misc-check-and-perf-bugs.md)
 - [**#024:** mill-plan: planning-process documentation/procedure gaps](proposal-mill-plan-planning-process-documentation-gaps.md)
