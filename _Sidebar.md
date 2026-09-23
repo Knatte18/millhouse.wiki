@@ -3,7 +3,6 @@
 - [**#019:** mill-plan: Phase Plan Review's 4b/4c/4d re-validate gate says "7 kwargs", drops done_gate](proposal-mill-plan-done-gate-kwargs-count-drift.md)
 - [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
 - [**#029:** mill-merge / mill-merge-in: brief-staging path bug and easy-to-miss caching instruction](proposal-mill-merge-family-doc-gaps.md)
-- [**#033:** mill-go/mill-merge-in orchestration robustness gaps, round 2](proposal-mill-go-merge-in-orchestration-robustness-r2.md)
 - [**#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout](proposal-baseline-uses-worktree-not-checkout.md)
 - [**#038:** Deactivate codeguide integration in millhouse](proposal-deactivate-codeguide.md)
 - [**#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param](proposal-monitor-persistent-true-still-referenced.md)
