@@ -1,1 +1,0 @@
-- [**#028:** _config.py / _treeguard.py: silently-ignored config keys and unguarded str-vs-Path args](proposal-shared-helper-script-validation-gaps.md)
