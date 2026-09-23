@@ -12,11 +12,6 @@ compute_baseline (plugins/mill/scripts/_verify_baseline.py) materializes a trans
 
 Codeguide (source-doc generation/maintenance, invoked from git-commit's codeguide-sync step and several other mill skills) no longer earns its keep per the user's own benchmarking: Claude's live repo-grepping has gotten good enough that the static-doc benefit codeguide provided is gone, while every commit still pays the cost of resolving and checking whether codeguide is active. Deactivate it across millhouse -- grep the mill plugin for 'codeguide' (git-commit, mill-start, workflow, mill-merge-in, mill-go-base, mill-quick, git-clone, millhouse-issue, code-comments SKILL.md files; _sibling.py, _parent_branch.py; implementer-brief.md, fixer-batch-brief.md, fixer-holistic-brief.md; CLAUDE.md's container layout) and let mill-start's discussion settle, for each call site, whether to delete the call outright or leave a dead-but-harmless no-op, and whether the codeguide plugin/sibling-clone convention should be removed from CLAUDE.md's documented container layout entirely or just stop being invoked. Closes GitHub issue #1137 as moot -- that issue's err.txt artifact comes from codeguide's resolve_scope.py, which stops running once codeguide is deactivated.
 
-## **#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param [A]
-[monitor-persistent-true-still-referenced](proposal-monitor-persistent-true-still-referenced.md) [ready-to-merge]
-
-mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.
-
 ## **#040:** _plan_validate context-completeness: further false-positive/false-negative gaps, round 3 [A]
 [plan-validate-context-completeness-round3-gaps](proposal-plan-validate-context-completeness-round3-gaps.md) [active]
 
@@ -140,3 +135,8 @@ Grab-bag of otherwise-unrelated reliability bugs: wiki client races/failures, PR
 [prose-skill-gaps](proposal-prose-skill-gaps.md) [done]
 
 prose/SKILL.md has two gaps. First (closes GitHub issue #1123, broadened per follow-up discussion): it doesn't forbid prose that names an easily-outdated specific -- not just a countable tally (test counts, runtimes) but any detail a reader could instead derive, like a caller list or a function name cited descriptively; loomyard's prose skill (github.com/Knatte18/loomyard, plugins/scribe/skills/prose/SKILL.md) already has a 'Never pin a count' section to generalize from. Second: prose is not actually loaded where it needs to be -- mill:conversation's own SKILL.md says to load prose first, but every caller that tells an agent to load mill:conversation must say so explicitly too, and several don't (handoff/SKILL.md, the per-batch implementer/fixer dispatch, the reviewer prompt templates). The markdown skill is also superseded by prose but still referenced in mill-go2/SKILL.md and templates/review-output.schema.md. See the proposal for the full audit and the open question about excess filler persisting once loading is fixed.
+
+## **#039:** Monitor tool: persistent:true still referenced in mill-go-base and mill-plan despite no such param
+[monitor-persistent-true-still-referenced](proposal-monitor-persistent-true-still-referenced.md) [done]
+
+mill-go-base/SKILL.md's and mill-plan/SKILL.md's entry-gate-wait sections still instruct calling Monitor with persistent: true, which the real tool schema does not have -- the existing done task on this topic missed these two call sites. #1139 adds the concrete fix: pass timeout_ms: 1800000 (the max) and treat re-arming on each expiry as the normal path.
