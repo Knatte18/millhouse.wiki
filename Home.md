@@ -33,11 +33,6 @@ Depends on: #???: mill-infra-reliability-misc-r2 (missing)
 
 Sequel to the already-done mill-go-base-orchestration-robustness-gaps: missing incomplete-recovery path for a crashed fixer, a topo_order() TypeError, an unusable TaskOutput dependency, a slow per-batch baseline pre-flight, a build-tag tier gap, a flaky tmux smoke test, conflict-resolution dropping parent-side additions, a self-resolve misclassification, a card-insertion collision, a go vet baseline gap, and two haiku-tier merge-conflict correctness bugs. Depends on mill-infra-reliability-misc-r2: its #1102 proposes dropping/redesigning the eager baseline pre-flight entirely, which would obsolete or reshape the baseline-pre-flight items here (#1089 slow rebuild, #1060 go-vet gap) -- decide #1102 first.
 
-## **#036:** Fix prose skill: staleness rule and missing loads
-[prose-skill-gaps](proposal-prose-skill-gaps.md) [done]
-
-prose/SKILL.md has two gaps. First (closes GitHub issue #1123, broadened per follow-up discussion): it doesn't forbid prose that names an easily-outdated specific -- not just a countable tally (test counts, runtimes) but any detail a reader could instead derive, like a caller list or a function name cited descriptively; loomyard's prose skill (github.com/Knatte18/loomyard, plugins/scribe/skills/prose/SKILL.md) already has a 'Never pin a count' section to generalize from. Second: prose is not actually loaded where it needs to be -- mill:conversation's own SKILL.md says to load prose first, but every caller that tells an agent to load mill:conversation must say so explicitly too, and several don't (handoff/SKILL.md, the per-batch implementer/fixer dispatch, the reviewer prompt templates). The markdown skill is also superseded by prose but still referenced in mill-go2/SKILL.md and templates/review-output.schema.md. See the proposal for the full audit and the open question about excess filler persisting once loading is fixed.
-
 ## **#037:** compute_baseline: use the task worktree's own pre-edit state, not a parent-branch checkout
 [baseline-uses-worktree-not-checkout](proposal-baseline-uses-worktree-not-checkout.md) [done]
 
