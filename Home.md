@@ -8,7 +8,7 @@
 test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.
 
 ## **#004:** Auto-name task sessions <slug>:<phase> [A]
-[session-naming](proposal-session-naming.md)
+[session-naming](proposal-session-naming.md) [active]
 
 Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.
 

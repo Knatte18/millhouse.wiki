@@ -39,17 +39,6 @@
       "status": null,
       "title": "_plan_validate and baseline verify gate gaps"
     },
-    "5": {
-      "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
-      "brief": "Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 4,
-      "isolated": false,
-      "slug": "session-naming",
-      "status": null,
-      "title": "Auto-name task sessions <slug>:<phase>"
-    },
     "6": {
       "body": "- Sources: #1147 \u2014 test-millpy-validate-plan: test_cli_uses_resolve_hub_path_not_cwd_for_project_root TypeError on new done_gate kwarg\n  Run 'gh issue view #1147' for full detail.\n\n- Sources: #1146 \u2014 test-mill-go-base-agent-only: BANNED_LITERALS bans 'millpy-bg', but SKILL.md now legitimately uses it\n  Run 'gh issue view #1146' for full detail.\n",
       "brief": "test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.",
@@ -60,6 +49,17 @@
       "slug": "fix-stale-unit-tests",
       "status": "active",
       "title": "Repair two failing unit tests on main"
+    },
+    "7": {
+      "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
+      "brief": "Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 4,
+      "isolated": false,
+      "slug": "session-naming",
+      "status": "active",
+      "title": "Auto-name task sessions <slug>:<phase>"
     }
   }
 }
