@@ -23,7 +23,7 @@ mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent
 # Layer C
 
 ## **#002:** mill-go-base / mill-plan documentation gaps [C]
-[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md)
+[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [active]
 Depends on: #001
 
 Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
