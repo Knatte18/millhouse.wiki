@@ -47,7 +47,7 @@
       "id": 4,
       "isolated": false,
       "slug": "session-naming",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Auto-name task sessions <slug>:<phase>"
     },
     "8": {
