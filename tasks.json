@@ -8,7 +8,7 @@
       "id": 0,
       "isolated": false,
       "slug": "remove-batch-review",
-      "status": null,
+      "status": "active",
       "title": "Remove batch review (plan-review.batch / code-review.batch)"
     }
   }
