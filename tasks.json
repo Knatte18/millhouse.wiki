@@ -21,6 +21,17 @@
       "slug": "monitor-persistent-entry-wait",
       "status": null,
       "title": "Entry-gate wait: drop nonexistent Monitor persistent:true"
+    },
+    "3": {
+      "body": "- Sources: #1150 \u2014 mill-go-base: `inferred` success logging undocumented for the plain finalize success path\n  Run 'gh issue view #1150' for full detail.\n\n- Sources: #1145 \u2014 mill-go stuck-escalation re-fire-fresh has no idempotency guard for Commit: none cards with external side effects\n  Run 'gh issue view #1145' for full detail.\n\n- Sources: #1148 \u2014 mill-plan: plan's 'done_gate is full-suite' Decision doesn't actually get written to mill-config.yaml\n  Run 'gh issue view #1148' for full detail.\n",
+      "brief": "Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 2,
+      "isolated": false,
+      "slug": "mill-go-plan-doc-gaps",
+      "status": null,
+      "title": "mill-go-base / mill-plan documentation gaps"
     }
   }
 }

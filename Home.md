@@ -11,3 +11,8 @@ test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-b
 [monitor-persistent-entry-wait](proposal-monitor-persistent-entry-wait.md)
 
 mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
+
+## **#002:** mill-go-base / mill-plan documentation gaps [A]
+[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md)
+
+Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
