@@ -1,18 +1,5 @@
 {
   "_default": {
-    "12": {
-      "body": "- Sources: #1144 \u2014 verify baseline: compound sh -c verify command hides pre-existing failure behind early-exit && gate\n  Run 'gh issue view #1144' for full detail.\n\n- Sources: #1143 \u2014 _plan_validate.py: requirements-quote-indent-drift errors lack a line-number locator\n  Run 'gh issue view #1143' for full detail.\n\n- Sources: #1142 \u2014 _plan_validate.py: card-numbering check doesn't enforce a 1-based start, unlike the review template's stated criterion\n  Run 'gh issue view #1142' for full detail.\n",
-      "brief": "_plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.",
-      "deferred": false,
-      "depends_on": [
-        "fix-stale-unit-tests"
-      ],
-      "id": 3,
-      "isolated": false,
-      "slug": "plan-verify-gate-gaps",
-      "status": "done",
-      "title": "_plan_validate and baseline verify gate gaps"
-    },
     "14": {
       "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
       "brief": "Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.",
