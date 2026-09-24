@@ -18,8 +18,3 @@ mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent
 Depends on: #001
 
 Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
-
-## **#004:** Auto-name task sessions <slug>:<phase>
-[session-naming](proposal-session-naming.md) [done]
-
-Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.

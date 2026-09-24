@@ -1,16 +1,5 @@
 {
   "_default": {
-    "14": {
-      "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
-      "brief": "Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 4,
-      "isolated": false,
-      "slug": "session-naming",
-      "status": "done",
-      "title": "Auto-name task sessions <slug>:<phase>"
-    },
     "15": {
       "body": "- Sources: #1149 \u2014 mill-go-base entry-gate wait: Monitor tool lacks documented `persistent` param, caps wait at ~30m not the configured timeout\n  Run 'gh issue view #1149' for full detail.\n\n- Sources: #1141 \u2014 mill-plan: entry-gate wait prescribes Monitor persistent:true, which the harness lacks\n  Run 'gh issue view #1141' for full detail.\n\n- Sources: #1140 \u2014 mill-go-base: Entry-gate wait documents Monitor `persistent: true`, a param the tool doesn't have\n  Run 'gh issue view #1140' for full detail.\n",
       "brief": "mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.",
