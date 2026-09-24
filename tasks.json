@@ -23,7 +23,7 @@
       "id": 3,
       "isolated": false,
       "slug": "plan-verify-gate-gaps",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "_plan_validate and baseline verify gate gaps"
     },
     "3": {
