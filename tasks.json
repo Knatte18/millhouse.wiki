@@ -11,19 +11,6 @@
       "status": "done",
       "title": "Remove batch review (plan-review.batch / code-review.batch)"
     },
-    "5": {
-      "body": "Let a skill that runs a task ask its parent session for help when it is stuck or has a question, instead of always going to the user.\n\n## Behaviour\n\n- A skill that runs a task (`mill-start`, `mill-plan`, `mill-go`, `mill-quick`) reads `parent_thread` from `status.md` (added by `status-parent-fields`) and sends its question there with `SendMessage`.\n- When `parent_thread` is not set (for example the orchestrator itself, or a worktree spawned without `--parent`), the skill asks the user directly, exactly as today.\n- Only real blockers and genuine questions go to the parent, not routine choices, so the orchestrator context is not flooded.\n\n## Open points to settle in discussion\n\n- The child must wait for the reply (Monitor, or a message that wakes it). It is unverified whether a message wakes an idle parent session.\n- Autonomous runs (`mill-go` with no human) need a timeout with a fallback to today's \"stuck\" halt, in line with \"autonomous means no menu\".\n- What happens when `parent_thread` names a session that no longer exists (renamed or restarted): fall back to asking the user.\n- Which existing stuck-escalation points in `mill-go-base`, `mill-plan` and `mill-start` are converted, and which stay user-only.\n\n## Depends on\n\n`status-parent-fields` (the field) and, through it, `session-name-short-prefix` (the names).\n",
-      "brief": "A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.",
-      "deferred": false,
-      "depends_on": [
-        "status-parent-fields"
-      ],
-      "id": 3,
-      "isolated": false,
-      "slug": "parent-thread-escalation",
-      "status": null,
-      "title": "Ask the parent session when stuck (parent_thread)"
-    },
     "6": {
       "body": "Session names are machine-global addresses: `ListAgents` shows sessions from every repo (a `lyx:orch` session appeared next to the millhouse ones), and `SendMessage` addresses by name.\nToday a worktree's `.vscode/tasks.json` names sessions `<slug>:<phase>` (no repo part), while the hub's tasks use `<short_name>:<phase>` (e.g. `MH:start`).\nTwo repos with the same slug would collide, and the two styles are inconsistent.\n\n## Scope\n\n- Worktree session names become `<short_name>:<slug>:<phase>` (e.g. `mh:remove-batch-review:plan`).\n  Hub session names stay `<short_name>:<phase>`.\n- Session names are always lower-case: lower-case the short name (`.lower()`) at the one place the session name is assembled, and leave `repo.short_name` in config untouched (it stays e.g. `MH` for the VS Code window title).\n  Slugs and phases are already lower-case.\n  This also avoids depending on whether name lookup in `SendMessage`/`ListAgents` is case-sensitive, which is unverified.\n- Add an `orch` session to the hub's session tasks so the orchestrator is named `<short_name>:orch` (e.g. `mh:orch`), alongside start/plan/go/quick.\n- `resolve_short_name` (`_paths.py`) already falls back to the first two letters of the repo name upper-cased.\n  Make sure every repo ends up with an explicit `repo.short_name`: have `mill-setup` seed/prompt for it and warn when only the derived fallback is in use, since the fallback can be wrong (`lyx` -> `LY`).\n- The short name is already used for the VS Code window title, so it is an established per-repo identity.\n\n## Where\n\n- `plugins/mill/scripts/_vscode_tasks.py` (`build_command`, `render_tasks`, `write_tasks`): the `name` argument and the `<slug>:<phase>` wording in the docstrings; add the `orch` phase and its keybinding wiring if one is wanted.\n- `plugins/mill/scripts/millpy-spawn.py`: pass `<short>:<slug>` (short via `resolve_short_name`) instead of the bare slug when writing the worktree's tasks.json.\n- `plugins/mill/scripts/millpy-session-tasks.py`, `_vscode_keybindings.py`, `plugins/mill/templates/vscode-tasks.json`, `mill-setup/SKILL.md` Phase 7b.\n- Tests: `test-vscode-tasks.py`, `test-millpy-session-tasks.py`, `test-millpy-spawn.py`, `test-vscode-keybindings.py`.\n\n## Care points\n\n- `_validate_name` forbids `\"`, backslash, `$` and backtick; the composite name must still pass it.\n- Existing worktrees keep their old tasks.json until `/mill-session-tasks` is re-run there.\n- Not part of this task: the `parent-thread` field in `status.md` and the ask-your-parent escalation.\n  That builds on these names and is tracked separately.\n",
       "brief": "Session names are machine-global, so worktree sessions <slug>:<phase> can collide across repos. Name them <short_name>:<slug>:<phase> (lower-cased at assembly, config short_name unchanged), add an orch session to the hub tasks (<short_name>:orch), and make sure every repo has an explicit repo.short_name.",
@@ -47,6 +34,19 @@
       "slug": "status-parent-fields",
       "status": "done",
       "title": "status.md: rename parent to parent_branch, add parent_thread"
+    },
+    "8": {
+      "body": "Let a skill that runs a task ask its parent session for help when it is stuck or has a question, instead of always going to the user.\n\n## Behaviour\n\n- A skill that runs a task (`mill-start`, `mill-plan`, `mill-go`, `mill-quick`) reads `parent_thread` from `status.md` (added by `status-parent-fields`) and sends its question there with `SendMessage`.\n- When `parent_thread` is not set (for example the orchestrator itself, or a worktree spawned without `--parent`), the skill asks the user directly, exactly as today.\n- Only real blockers and genuine questions go to the parent, not routine choices, so the orchestrator context is not flooded.\n\n## Open points to settle in discussion\n\n- The child must wait for the reply (Monitor, or a message that wakes it). It is unverified whether a message wakes an idle parent session.\n- Autonomous runs (`mill-go` with no human) need a timeout with a fallback to today's \"stuck\" halt, in line with \"autonomous means no menu\".\n- What happens when `parent_thread` names a session that no longer exists (renamed or restarted): fall back to asking the user.\n- Which existing stuck-escalation points in `mill-go-base`, `mill-plan` and `mill-start` are converted, and which stay user-only.\n\n## Depends on\n\n`status-parent-fields` (the field) and, through it, `session-name-short-prefix` (the names).\n",
+      "brief": "A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.",
+      "deferred": false,
+      "depends_on": [
+        "status-parent-fields"
+      ],
+      "id": 3,
+      "isolated": false,
+      "slug": "parent-thread-escalation",
+      "status": "active",
+      "title": "Ask the parent session when stuck (parent_thread)"
     }
   }
 }

@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#003:** Ask the parent session when stuck (parent_thread) [A]
-[parent-thread-escalation](proposal-parent-thread-escalation.md)
+[parent-thread-escalation](proposal-parent-thread-escalation.md) [active]
 Depends on: #002
 
 A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.
