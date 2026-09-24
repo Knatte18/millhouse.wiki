@@ -1,13 +1,5 @@
 # Tasks
 
-# Layer A
-
-## **#002:** mill-go-base / mill-plan documentation gaps [A]
-[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [ready-to-merge]
-Depends on: #001
-
-Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
-
 # Done
 
 ## **#000:** Repair two failing unit tests on main
@@ -20,6 +12,12 @@ test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-b
 Depends on: #000
 
 mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
+
+## **#002:** mill-go-base / mill-plan documentation gaps
+[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [done]
+Depends on: #001
+
+Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
 
 ## **#003:** _plan_validate and baseline verify gate gaps
 [plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md) [done]
