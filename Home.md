@@ -2,7 +2,7 @@
 
 # Layer A
 
-## **#001:** Prefix session names with repo short name; add MH:orch session [A]
+## **#001:** Prefix session names with repo short name; add mh:orch session [A]
 [session-name-short-prefix](proposal-session-name-short-prefix.md) [active]
 
 Session names are machine-global, so worktree sessions <slug>:<phase> can collide across repos. Name them <short_name>:<slug>:<phase> (lower-cased at assembly, config short_name unchanged), add an orch session to the hub tasks (<short_name>:orch), and make sure every repo has an explicit repo.short_name.

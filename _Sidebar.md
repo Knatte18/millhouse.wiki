@@ -1,4 +1,4 @@
-- [**#001:** Prefix session names with repo short name; add MH:orch session [A]](proposal-session-name-short-prefix.md)
+- [**#001:** Prefix session names with repo short name; add mh:orch session [A]](proposal-session-name-short-prefix.md)
 
 - [**#002:** status.md: rename parent to parent_branch, add parent_thread [B]](proposal-status-parent-fields.md)
 
