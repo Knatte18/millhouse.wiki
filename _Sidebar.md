@@ -1,1 +1,0 @@
-- [**#002:** mill-go-base / mill-plan documentation gaps](proposal-mill-go-plan-doc-gaps.md)
