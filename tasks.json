@@ -10,6 +10,17 @@
       "slug": "remove-batch-review",
       "status": "active",
       "title": "Remove batch review (plan-review.batch / code-review.batch)"
+    },
+    "2": {
+      "body": "Session names are machine-global addresses: `ListAgents` shows sessions from every repo (a `lyx:orch` session appeared next to the millhouse ones), and `SendMessage` addresses by name.\nToday a worktree's `.vscode/tasks.json` names sessions `<slug>:<phase>` (no repo part), while the hub's tasks use `<short_name>:<phase>` (e.g. `MH:start`).\nTwo repos with the same slug would collide, and the two styles are inconsistent.\n\n## Scope\n\n- Worktree session names become `<short_name>:<slug>:<phase>` (e.g. `MH:remove-batch-review:plan`).\n  Hub session names stay `<short_name>:<phase>`.\n- Add an `orch` session to the hub's session tasks so the orchestrator is named `<short_name>:orch` (e.g. `MH:orch`), alongside start/plan/go/quick.\n- `resolve_short_name` (`_paths.py`) already falls back to the first two letters of the repo name upper-cased.\n  Make sure every repo ends up with an explicit `repo.short_name`: have `mill-setup` seed/prompt for it and warn when only the derived fallback is in use, since the fallback can be wrong (`lyx` -> `LY`).\n- The short name is already used for the VS Code window title, so it is an established per-repo identity.\n\n## Where\n\n- `plugins/mill/scripts/_vscode_tasks.py` (`build_command`, `render_tasks`, `write_tasks`): the `name` argument and the `<slug>:<phase>` wording in the docstrings; add the `orch` phase and its keybinding wiring if one is wanted.\n- `plugins/mill/scripts/millpy-spawn.py`: pass `<short>:<slug>` (short via `resolve_short_name`) instead of the bare slug when writing the worktree's tasks.json.\n- `plugins/mill/scripts/millpy-session-tasks.py`, `_vscode_keybindings.py`, `plugins/mill/templates/vscode-tasks.json`, `mill-setup/SKILL.md` Phase 7b.\n- Tests: `test-vscode-tasks.py`, `test-millpy-session-tasks.py`, `test-millpy-spawn.py`, `test-vscode-keybindings.py`.\n\n## Care points\n\n- `_validate_name` forbids `\"`, backslash, `$` and backtick; the composite name must still pass it.\n- Existing worktrees keep their old tasks.json until `/mill-session-tasks` is re-run there.\n- Not part of this task: the `parent-thread` field in `status.md` and the ask-your-parent escalation.\n  That builds on these names and is tracked separately.\n",
+      "brief": "Session names are machine-global, so worktree sessions <slug>:<phase> can collide across repos. Name them <short_name>:<slug>:<phase>, add an orch session to the hub tasks (<short_name>:orch), and make sure every repo has an explicit repo.short_name.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 1,
+      "isolated": false,
+      "slug": "session-name-short-prefix",
+      "status": null,
+      "title": "Prefix session names with repo short name; add MH:orch session"
     }
   }
 }
