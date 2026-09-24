@@ -7,11 +7,6 @@
 
 test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.
 
-## **#001:** Entry-gate wait: drop nonexistent Monitor persistent:true [A]
-[monitor-persistent-entry-wait](proposal-monitor-persistent-entry-wait.md)
-
-mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
-
 ## **#002:** mill-go-base / mill-plan documentation gaps [A]
 [mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md)
 
@@ -26,3 +21,11 @@ _plan_validate should locate indent-drift errors by line and enforce a 1-based c
 [session-naming](proposal-session-naming.md)
 
 Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.
+
+# Layer B
+
+## **#001:** Entry-gate wait: drop nonexistent Monitor persistent:true [B]
+[monitor-persistent-entry-wait](proposal-monitor-persistent-entry-wait.md)
+Depends on: #000
+
+mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
