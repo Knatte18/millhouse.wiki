@@ -21,7 +21,7 @@ Depends on: #000
 mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
 
 ## **#003:** _plan_validate and baseline verify gate gaps [B]
-[plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md)
+[plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md) [active]
 Depends on: #000
 
 _plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.

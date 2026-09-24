@@ -1,5 +1,18 @@
 {
   "_default": {
+    "10": {
+      "body": "- Sources: #1144 \u2014 verify baseline: compound sh -c verify command hides pre-existing failure behind early-exit && gate\n  Run 'gh issue view #1144' for full detail.\n\n- Sources: #1143 \u2014 _plan_validate.py: requirements-quote-indent-drift errors lack a line-number locator\n  Run 'gh issue view #1143' for full detail.\n\n- Sources: #1142 \u2014 _plan_validate.py: card-numbering check doesn't enforce a 1-based start, unlike the review template's stated criterion\n  Run 'gh issue view #1142' for full detail.\n",
+      "brief": "_plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.",
+      "deferred": false,
+      "depends_on": [
+        "fix-stale-unit-tests"
+      ],
+      "id": 3,
+      "isolated": false,
+      "slug": "plan-verify-gate-gaps",
+      "status": "active",
+      "title": "_plan_validate and baseline verify gate gaps"
+    },
     "3": {
       "body": "- Sources: #1150 \u2014 mill-go-base: `inferred` success logging undocumented for the plain finalize success path\n  Run 'gh issue view #1150' for full detail.\n\n- Sources: #1145 \u2014 mill-go stuck-escalation re-fire-fresh has no idempotency guard for Commit: none cards with external side effects\n  Run 'gh issue view #1145' for full detail.\n\n- Sources: #1148 \u2014 mill-plan: plan's 'done_gate is full-suite' Decision doesn't actually get written to mill-config.yaml\n  Run 'gh issue view #1148' for full detail.\n",
       "brief": "Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.",
@@ -12,19 +25,6 @@
       "slug": "mill-go-plan-doc-gaps",
       "status": null,
       "title": "mill-go-base / mill-plan documentation gaps"
-    },
-    "4": {
-      "body": "- Sources: #1144 \u2014 verify baseline: compound sh -c verify command hides pre-existing failure behind early-exit && gate\n  Run 'gh issue view #1144' for full detail.\n\n- Sources: #1143 \u2014 _plan_validate.py: requirements-quote-indent-drift errors lack a line-number locator\n  Run 'gh issue view #1143' for full detail.\n\n- Sources: #1142 \u2014 _plan_validate.py: card-numbering check doesn't enforce a 1-based start, unlike the review template's stated criterion\n  Run 'gh issue view #1142' for full detail.\n",
-      "brief": "_plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.",
-      "deferred": false,
-      "depends_on": [
-        "fix-stale-unit-tests"
-      ],
-      "id": 3,
-      "isolated": false,
-      "slug": "plan-verify-gate-gaps",
-      "status": null,
-      "title": "_plan_validate and baseline verify gate gaps"
     },
     "7": {
       "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
