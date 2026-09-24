@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#002:** status.md: rename parent to parent_branch, add parent_thread [A]
-[status-parent-fields](proposal-status-parent-fields.md) [active]
+[status-parent-fields](proposal-status-parent-fields.md) [ready-to-merge]
 Depends on: #001
 
 Rename status.md's parent (a branch name) to parent_branch, with a legacy fallback in the reader, and add parent_thread: the name of the spawning session, passed to millpy-spawn via --parent.
