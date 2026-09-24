@@ -7,11 +7,6 @@
 
 test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.
 
-## **#003:** _plan_validate and baseline verify gate gaps [A]
-[plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md)
-
-_plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.
-
 ## **#004:** Auto-name task sessions <slug>:<phase> [A]
 [session-naming](proposal-session-naming.md)
 
@@ -24,6 +19,12 @@ Sessions can only be named via claude -n or /rename, so mill should pass -n <slu
 Depends on: #000
 
 mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
+
+## **#003:** _plan_validate and baseline verify gate gaps [B]
+[plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md)
+Depends on: #000
+
+_plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.
 
 # Layer C
 
