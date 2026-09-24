@@ -21,3 +21,8 @@ Undocumented or misleading behaviour: inferred success logging on the plain fina
 [plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md)
 
 _plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.
+
+## **#004:** Auto-name task sessions <slug>:<phase> [A]
+[session-naming](proposal-session-naming.md)
+
+Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.
