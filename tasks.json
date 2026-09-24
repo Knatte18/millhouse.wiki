@@ -19,7 +19,7 @@
       "id": 1,
       "isolated": false,
       "slug": "session-name-short-prefix",
-      "status": null,
+      "status": "active",
       "title": "Prefix session names with repo short name; add MH:orch session"
     }
   }
