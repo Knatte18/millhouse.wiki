@@ -19,7 +19,7 @@
       "id": 0,
       "isolated": false,
       "slug": "remove-batch-review",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Remove batch review (plan-review.batch / code-review.batch)"
     }
   }
