@@ -2,11 +2,6 @@
 
 # Done
 
-## **#000:** Repair two failing unit tests on main
-[fix-stale-unit-tests](proposal-fix-stale-unit-tests.md) [done]
-
-test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.
-
 ## **#002:** mill-go-base / mill-plan documentation gaps
 [mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [done]
 Depends on: #???: monitor-persistent-entry-wait (missing)

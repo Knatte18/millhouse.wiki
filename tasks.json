@@ -1,16 +1,5 @@
 {
   "_default": {
-    "16": {
-      "body": "- Sources: #1147 \u2014 test-millpy-validate-plan: test_cli_uses_resolve_hub_path_not_cwd_for_project_root TypeError on new done_gate kwarg\n  Run 'gh issue view #1147' for full detail.\n\n- Sources: #1146 \u2014 test-mill-go-base-agent-only: BANNED_LITERALS bans 'millpy-bg', but SKILL.md now legitimately uses it\n  Run 'gh issue view #1146' for full detail.\n",
-      "brief": "test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 0,
-      "isolated": false,
-      "slug": "fix-stale-unit-tests",
-      "status": "done",
-      "title": "Repair two failing unit tests on main"
-    },
     "17": {
       "body": "- Sources: #1150 \u2014 mill-go-base: `inferred` success logging undocumented for the plain finalize success path\n  Run 'gh issue view #1150' for full detail.\n\n- Sources: #1145 \u2014 mill-go stuck-escalation re-fire-fresh has no idempotency guard for Commit: none cards with external side effects\n  Run 'gh issue view #1145' for full detail.\n\n- Sources: #1148 \u2014 mill-plan: plan's 'done_gate is full-suite' Decision doesn't actually get written to mill-config.yaml\n  Run 'gh issue view #1148' for full detail.\n",
       "brief": "Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.",
