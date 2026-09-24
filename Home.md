@@ -16,3 +16,8 @@ mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent
 [mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md)
 
 Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
+
+## **#003:** _plan_validate and baseline verify gate gaps [A]
+[plan-verify-gate-gaps](proposal-plan-verify-gate-gaps.md)
+
+_plan_validate should locate indent-drift errors by line and enforce a 1-based card start (or the review template should be reworded), and the baseline verify computation should not record zero failures when a compound && command short-circuits early.
