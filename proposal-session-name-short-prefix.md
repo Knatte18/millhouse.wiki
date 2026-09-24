@@ -4,9 +4,12 @@ Two repos with the same slug would collide, and the two styles are inconsistent.
 
 ## Scope
 
-- Worktree session names become `<short_name>:<slug>:<phase>` (e.g. `MH:remove-batch-review:plan`).
+- Worktree session names become `<short_name>:<slug>:<phase>` (e.g. `mh:remove-batch-review:plan`).
   Hub session names stay `<short_name>:<phase>`.
-- Add an `orch` session to the hub's session tasks so the orchestrator is named `<short_name>:orch` (e.g. `MH:orch`), alongside start/plan/go/quick.
+- Session names are always lower-case: lower-case the short name (`.lower()`) at the one place the session name is assembled, and leave `repo.short_name` in config untouched (it stays e.g. `MH` for the VS Code window title).
+  Slugs and phases are already lower-case.
+  This also avoids depending on whether name lookup in `SendMessage`/`ListAgents` is case-sensitive, which is unverified.
+- Add an `orch` session to the hub's session tasks so the orchestrator is named `<short_name>:orch` (e.g. `mh:orch`), alongside start/plan/go/quick.
 - `resolve_short_name` (`_paths.py`) already falls back to the first two letters of the repo name upper-cased.
   Make sure every repo ends up with an explicit `repo.short_name`: have `mill-setup` seed/prompt for it and warn when only the derived fallback is in use, since the fallback can be wrong (`lyx` -> `LY`).
 - The short name is already used for the VS Code window title, so it is an established per-repo identity.
