@@ -13,6 +13,19 @@
       "status": "active",
       "title": "_plan_validate and baseline verify gate gaps"
     },
+    "11": {
+      "body": "- Sources: #1149 \u2014 mill-go-base entry-gate wait: Monitor tool lacks documented `persistent` param, caps wait at ~30m not the configured timeout\n  Run 'gh issue view #1149' for full detail.\n\n- Sources: #1141 \u2014 mill-plan: entry-gate wait prescribes Monitor persistent:true, which the harness lacks\n  Run 'gh issue view #1141' for full detail.\n\n- Sources: #1140 \u2014 mill-go-base: Entry-gate wait documents Monitor `persistent: true`, a param the tool doesn't have\n  Run 'gh issue view #1140' for full detail.\n",
+      "brief": "mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.",
+      "deferred": false,
+      "depends_on": [
+        "fix-stale-unit-tests"
+      ],
+      "id": 1,
+      "isolated": false,
+      "slug": "monitor-persistent-entry-wait",
+      "status": "ready-to-merge",
+      "title": "Entry-gate wait: drop nonexistent Monitor persistent:true"
+    },
     "3": {
       "body": "- Sources: #1150 \u2014 mill-go-base: `inferred` success logging undocumented for the plain finalize success path\n  Run 'gh issue view #1150' for full detail.\n\n- Sources: #1145 \u2014 mill-go stuck-escalation re-fire-fresh has no idempotency guard for Commit: none cards with external side effects\n  Run 'gh issue view #1145' for full detail.\n\n- Sources: #1148 \u2014 mill-plan: plan's 'done_gate is full-suite' Decision doesn't actually get written to mill-config.yaml\n  Run 'gh issue view #1148' for full detail.\n",
       "brief": "Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.",
@@ -47,19 +60,6 @@
       "slug": "fix-stale-unit-tests",
       "status": "ready-to-merge",
       "title": "Repair two failing unit tests on main"
-    },
-    "9": {
-      "body": "- Sources: #1149 \u2014 mill-go-base entry-gate wait: Monitor tool lacks documented `persistent` param, caps wait at ~30m not the configured timeout\n  Run 'gh issue view #1149' for full detail.\n\n- Sources: #1141 \u2014 mill-plan: entry-gate wait prescribes Monitor persistent:true, which the harness lacks\n  Run 'gh issue view #1141' for full detail.\n\n- Sources: #1140 \u2014 mill-go-base: Entry-gate wait documents Monitor `persistent: true`, a param the tool doesn't have\n  Run 'gh issue view #1140' for full detail.\n",
-      "brief": "mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.",
-      "deferred": false,
-      "depends_on": [
-        "fix-stale-unit-tests"
-      ],
-      "id": 1,
-      "isolated": false,
-      "slug": "monitor-persistent-entry-wait",
-      "status": "active",
-      "title": "Entry-gate wait: drop nonexistent Monitor persistent:true"
     }
   }
 }

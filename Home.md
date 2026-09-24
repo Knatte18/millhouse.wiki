@@ -15,7 +15,7 @@ Sessions can only be named via claude -n or /rename, so mill should pass -n <slu
 # Layer B
 
 ## **#001:** Entry-gate wait: drop nonexistent Monitor persistent:true [B]
-[monitor-persistent-entry-wait](proposal-monitor-persistent-entry-wait.md) [active]
+[monitor-persistent-entry-wait](proposal-monitor-persistent-entry-wait.md) [ready-to-merge]
 Depends on: #000
 
 mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.
