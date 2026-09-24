@@ -10,6 +10,17 @@
       "slug": "fix-stale-unit-tests",
       "status": null,
       "title": "Repair two failing unit tests on main"
+    },
+    "2": {
+      "body": "- Sources: #1149 \u2014 mill-go-base entry-gate wait: Monitor tool lacks documented `persistent` param, caps wait at ~30m not the configured timeout\n  Run 'gh issue view #1149' for full detail.\n\n- Sources: #1141 \u2014 mill-plan: entry-gate wait prescribes Monitor persistent:true, which the harness lacks\n  Run 'gh issue view #1141' for full detail.\n\n- Sources: #1140 \u2014 mill-go-base: Entry-gate wait documents Monitor `persistent: true`, a param the tool doesn't have\n  Run 'gh issue view #1140' for full detail.\n",
+      "brief": "mill-plan and mill-go-base tell the orchestrator to call Monitor with persistent: true, but the harness has no such parameter and caps the wait at ~30m, well under entry_wait_timeout_minutes.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 1,
+      "isolated": false,
+      "slug": "monitor-persistent-entry-wait",
+      "status": null,
+      "title": "Entry-gate wait: drop nonexistent Monitor persistent:true"
     }
   }
 }

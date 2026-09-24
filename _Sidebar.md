@@ -1,1 +1,2 @@
 - [**#000:** Repair two failing unit tests on main [A]](proposal-fix-stale-unit-tests.md)
+- [**#001:** Entry-gate wait: drop nonexistent Monitor persistent:true [A]](proposal-monitor-persistent-entry-wait.md)
