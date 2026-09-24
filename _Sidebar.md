@@ -1,3 +1,2 @@
 - [**#000:** Repair two failing unit tests on main](proposal-fix-stale-unit-tests.md)
-- [**#001:** Entry-gate wait: drop nonexistent Monitor persistent:true](proposal-monitor-persistent-entry-wait.md)
 - [**#002:** mill-go-base / mill-plan documentation gaps](proposal-mill-go-plan-doc-gaps.md)
