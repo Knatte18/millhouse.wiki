@@ -45,7 +45,7 @@
       "id": 2,
       "isolated": false,
       "slug": "status-parent-fields",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "status.md: rename parent to parent_branch, add parent_thread"
     }
   }
