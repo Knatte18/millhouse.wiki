@@ -45,7 +45,7 @@
       "id": 1,
       "isolated": false,
       "slug": "session-name-short-prefix",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Prefix session names with repo short name; add mh:orch session"
     }
   }
