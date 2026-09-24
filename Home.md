@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#002:** mill-go-base / mill-plan documentation gaps [A]
-[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [active]
+[mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [ready-to-merge]
 Depends on: #001
 
 Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.

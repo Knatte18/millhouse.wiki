@@ -13,19 +13,6 @@
       "status": "done",
       "title": "_plan_validate and baseline verify gate gaps"
     },
-    "13": {
-      "body": "- Sources: #1150 \u2014 mill-go-base: `inferred` success logging undocumented for the plain finalize success path\n  Run 'gh issue view #1150' for full detail.\n\n- Sources: #1145 \u2014 mill-go stuck-escalation re-fire-fresh has no idempotency guard for Commit: none cards with external side effects\n  Run 'gh issue view #1145' for full detail.\n\n- Sources: #1148 \u2014 mill-plan: plan's 'done_gate is full-suite' Decision doesn't actually get written to mill-config.yaml\n  Run 'gh issue view #1148' for full detail.\n",
-      "brief": "Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.",
-      "deferred": false,
-      "depends_on": [
-        "monitor-persistent-entry-wait"
-      ],
-      "id": 2,
-      "isolated": false,
-      "slug": "mill-go-plan-doc-gaps",
-      "status": "active",
-      "title": "mill-go-base / mill-plan documentation gaps"
-    },
     "14": {
       "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
       "brief": "Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.",
@@ -60,6 +47,19 @@
       "slug": "fix-stale-unit-tests",
       "status": "done",
       "title": "Repair two failing unit tests on main"
+    },
+    "17": {
+      "body": "- Sources: #1150 \u2014 mill-go-base: `inferred` success logging undocumented for the plain finalize success path\n  Run 'gh issue view #1150' for full detail.\n\n- Sources: #1145 \u2014 mill-go stuck-escalation re-fire-fresh has no idempotency guard for Commit: none cards with external side effects\n  Run 'gh issue view #1145' for full detail.\n\n- Sources: #1148 \u2014 mill-plan: plan's 'done_gate is full-suite' Decision doesn't actually get written to mill-config.yaml\n  Run 'gh issue view #1148' for full detail.\n",
+      "brief": "Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.",
+      "deferred": false,
+      "depends_on": [
+        "monitor-persistent-entry-wait"
+      ],
+      "id": 2,
+      "isolated": false,
+      "slug": "mill-go-plan-doc-gaps",
+      "status": "ready-to-merge",
+      "title": "mill-go-base / mill-plan documentation gaps"
     }
   }
 }
