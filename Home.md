@@ -2,11 +2,6 @@
 
 # Layer A
 
-## **#000:** Repair two failing unit tests on main [A]
-[fix-stale-unit-tests](proposal-fix-stale-unit-tests.md) [ready-to-merge]
-
-test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.
-
 ## **#002:** mill-go-base / mill-plan documentation gaps [A]
 [mill-go-plan-doc-gaps](proposal-mill-go-plan-doc-gaps.md) [active]
 Depends on: #001
@@ -14,6 +9,11 @@ Depends on: #001
 Undocumented or misleading behaviour: inferred success logging on the plain finalize path, re-dispatch idempotency for Commit: none cards with external side effects, and the plan done_gate Decision that never reaches mill-config.yaml.
 
 # Done
+
+## **#000:** Repair two failing unit tests on main
+[fix-stale-unit-tests](proposal-fix-stale-unit-tests.md) [done]
+
+test-millpy-validate-plan mock lacks the new done_gate kwarg, and test-mill-go-base-agent-only still bans the literal millpy-bg, which SKILL.md now legitimately uses.
 
 ## **#001:** Entry-gate wait: drop nonexistent Monitor persistent:true
 [monitor-persistent-entry-wait](proposal-monitor-persistent-entry-wait.md) [done]
