@@ -39,7 +39,7 @@
       "status": "active",
       "title": "mill-go-base / mill-plan documentation gaps"
     },
-    "7": {
+    "14": {
       "body": "- Sources: #1151 \u2014 Name task sessions automatically by slug and phase (mill-start / mill-plan / mill-go)\n  Run 'gh issue view #1151' for full detail.\n",
       "brief": "Sessions can only be named via claude -n or /rename, so mill should pass -n <slug>:<phase> where it launches claude, or print the ready command where it only tells the user to open the next session.",
       "deferred": false,
@@ -47,7 +47,7 @@
       "id": 4,
       "isolated": false,
       "slug": "session-naming",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Auto-name task sessions <slug>:<phase>"
     },
     "8": {
