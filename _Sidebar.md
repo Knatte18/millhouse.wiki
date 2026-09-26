@@ -4,6 +4,5 @@
 - [**#001:** Prefix session names with repo short name; add mh:orch session](proposal-session-name-short-prefix.md)
 - [**#002:** status.md: rename parent to parent_branch, add parent_thread](proposal-status-parent-fields.md)
 - [**#003:** Ask the parent session when stuck (parent_thread)](proposal-parent-thread-escalation.md)
-- [**#005:** mill-go-base: take the subagent report from the SubagentHandback message](proposal-subagent-handback-report.md)
 - [**#006:** millpy-implement finalize/resume fixes and the red integration suites](proposal-implement-recovery-and-integration-tests.md)
 - [**#009:** mill-start --orch: notify the parent when discussion.md is ready](proposal-orch-wait-notify-parent.md)

@@ -31,15 +31,9 @@ Depends on: #002
 
 A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.
 
-## **#005:** mill-go-base: take the subagent report from the SubagentHandback message
-[subagent-handback-report](proposal-subagent-handback-report.md) [done]
-Depends on: #???: ask-thread-skill (missing)
-
-Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
-
 ## **#006:** millpy-implement finalize/resume fixes and the red integration suites
 [implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md) [done]
-Depends on: #005
+Depends on: #???: subagent-handback-report (missing)
 
 Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
