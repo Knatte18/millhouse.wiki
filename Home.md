@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#006:** millpy-implement finalize/resume fixes and the red integration suites [A]
-[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md)
+[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md) [active]
 Depends on: #005
 
 Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
