@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#004:** Skill: ask another thread for help (default parent_thread) [A]
+[ask-thread-skill](proposal-ask-thread-skill.md)
+
+An on-demand skill, /ask-thread [thread-name], that makes the session send all its questions to another named session (default: status.md parent_thread) over the messaging channel, in batches with recommendations, and follow the answers; falls back to asking the user.
+
 # Done
 
 ## **#000:** Remove batch review (plan-review.batch / code-review.batch)

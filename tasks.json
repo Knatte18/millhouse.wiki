@@ -47,6 +47,17 @@
       "slug": "parent-thread-escalation",
       "status": "done",
       "title": "Ask the parent session when stuck (parent_thread)"
+    },
+    "9": {
+      "body": "A small on-demand skill that tells the running session to take every question to another session over the messaging channel instead of asking the user, and to follow the answer.\n\n## Behaviour\n\n- Invoked as `/ask-thread [thread-name]` (final skill name to be settled in discussion; keep it short).\n- With no argument the target is the session named in `status.md` `parent_thread`.\n  With an argument, the target is that session name instead, so any live named session can act as the advisor (`mh:orch`, a dedicated `mh:review`, a peer task session).\n- From then on, for the rest of the session, questions and blockers go to the target with `SendMessage`, in numbered batches, each question with the asker's own recommendation and the alternatives.\n  The target can answer briefly (accept/override per number).\n- The asker treats the answer as the decision and continues, instead of asking the user.\n- Fallbacks: no `parent_thread` and no argument, target not found in `ListAgents`, or no reply within a timeout -> ask the user directly, exactly as today.\n\n## Why a skill\n\nThe mechanic is switched on per session (by the user, by spawn, or by another skill), so it belongs in its own on-demand skill with a short name, not inlined in `mill-start`/`mill-plan`/`mill-go`.\n\n## Relation to other tasks\n\n- `parent-thread-escalation` builds the send / wait / timeout / fallback machinery for stuck escalations.\n  This task should reuse that machinery, and it may make sense for that machinery to be exposed through this skill; settle in discussion which side owns the shared code.\n- The file-based `--orch` flow (`orch-wait` / `orch-review`) stays for now; replacing it with a messaging dialogue is a separate, later decision.\n\n## Open points for discussion\n\n- Does a message wake an idle target session, and can the asker wait for the reply?\n  Unverified; test before relying on it.\n- Whether spawn (`--parent <name> --follow`) can switch the skill on for a new task, so the user does not have to invoke it per session.\n- How long the target's context may grow before it needs a restart; answers should stay short.\n- Exact name of the skill and how it is indexed in `SKILLS.md`.\n",
+      "brief": "An on-demand skill, /ask-thread [thread-name], that makes the session send all its questions to another named session (default: status.md parent_thread) over the messaging channel, in batches with recommendations, and follow the answers; falls back to asking the user.",
+      "deferred": false,
+      "depends_on": [],
+      "id": 4,
+      "isolated": false,
+      "slug": "ask-thread-skill",
+      "status": null,
+      "title": "Skill: ask another thread for help (default parent_thread)"
     }
   }
 }
