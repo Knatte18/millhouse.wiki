@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#005:** mill-go-base: take the subagent report from the SubagentHandback message [A]
-[subagent-handback-report](proposal-subagent-handback-report.md) [active]
+[subagent-handback-report](proposal-subagent-handback-report.md) [ready-to-merge]
 Depends on: #004
 
 Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.

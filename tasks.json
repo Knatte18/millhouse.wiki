@@ -58,7 +58,7 @@
       "id": 5,
       "isolated": false,
       "slug": "subagent-handback-report",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "mill-go-base: take the subagent report from the SubagentHandback message"
     },
     "3": {
