@@ -2,24 +2,16 @@
 
 # Layer A
 
-## **#005:** mill-go-base: take the subagent report from the SubagentHandback message [A]
-[subagent-handback-report](proposal-subagent-handback-report.md) [ready-to-merge]
-Depends on: #004
+## **#006:** millpy-implement finalize/resume fixes and the red integration suites [A]
+[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md)
+Depends on: #005
 
-Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
+Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
 ## **#007:** plan validator and wiki-guard hook false positives [A]
 [tooling-false-positives](proposal-tooling-false-positives.md) [active]
 
 _plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.
-
-# Layer B
-
-## **#006:** millpy-implement finalize/resume fixes and the red integration suites [B]
-[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md)
-Depends on: #005
-
-Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
 # Done
 
@@ -50,6 +42,12 @@ A task's skills send blockers and questions to the session named in status.md pa
 Depends on: #003
 
 Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
+
+## **#005:** mill-go-base: take the subagent report from the SubagentHandback message
+[subagent-handback-report](proposal-subagent-handback-report.md) [done]
+Depends on: #004
+
+Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
 
 ## **#008:** Post-merge teardown: keep PR notes, remove checkpoint branches
 [merge-teardown-hygiene](proposal-merge-teardown-hygiene.md) [done]
