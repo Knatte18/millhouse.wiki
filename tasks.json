@@ -11,17 +11,6 @@
       "status": "active",
       "title": "plan validator and wiki-guard hook false positives"
     },
-    "17": {
-      "body": "- Sources: #1156 \u2014 mill-finalize: pre-merge cleanup deletes _mill/pr-notes.md before git-pr reads it\n  Run 'gh issue view #1156' for full detail.\n\n- Sources: #1152 \u2014 mill-checkpoint-* branches are never removed and pile up\n  Run 'gh issue view #1152' for full detail.\n",
-      "brief": "mill-finalize's pre-merge cleanup deletes _mill/pr-notes.md before git-pr builds the PR body, and mill-checkpoint-<branch> branches created by mill-merge-in are never removed.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 8,
-      "isolated": false,
-      "slug": "merge-teardown-hygiene",
-      "status": "done",
-      "title": "Post-merge teardown: keep PR notes, remove checkpoint branches"
-    },
     "18": {
       "body": "- Sources: #1157 \u2014 mill-go-base: Agent-mode dispatch says read the subagent report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty (seen on implementer and reviewer dispatches)\n  Run 'gh issue view #1157' for full detail.\n\n- Sources: #1155 \u2014 mill-go-base Agent-mode dispatch: subagent report arrives as SubagentHandback message, not in task-notification payload\n  Run 'gh issue view #1155' for full detail.\n\n- Sources: #1153 \u2014 mill-go-base agent dispatch: report arrives as hand-back message, not notification\n  Run 'gh issue view #1153' for full detail.\n",
       "brief": "Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.",

@@ -43,11 +43,6 @@ Depends on: #005
 
 Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
-## **#008:** Post-merge teardown: keep PR notes, remove checkpoint branches
-[merge-teardown-hygiene](proposal-merge-teardown-hygiene.md) [done]
-
-mill-finalize's pre-merge cleanup deletes _mill/pr-notes.md before git-pr builds the PR body, and mill-checkpoint-<branch> branches created by mill-merge-in are never removed.
-
 ## **#009:** mill-start --orch: notify the parent when discussion.md is ready
 [orch-wait-notify-parent](proposal-orch-wait-notify-parent.md) [done]
 

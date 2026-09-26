@@ -6,5 +6,4 @@
 - [**#003:** Ask the parent session when stuck (parent_thread)](proposal-parent-thread-escalation.md)
 - [**#005:** mill-go-base: take the subagent report from the SubagentHandback message](proposal-subagent-handback-report.md)
 - [**#006:** millpy-implement finalize/resume fixes and the red integration suites](proposal-implement-recovery-and-integration-tests.md)
-- [**#008:** Post-merge teardown: keep PR notes, remove checkpoint branches](proposal-merge-teardown-hygiene.md)
 - [**#009:** mill-start --orch: notify the parent when discussion.md is ready](proposal-orch-wait-notify-parent.md)
