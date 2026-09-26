@@ -31,15 +31,9 @@ Depends on: #002
 
 A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.
 
-## **#004:** Unify ask-parent into ask-thread: ask any named session, default parent
-[ask-thread-skill](proposal-ask-thread-skill.md) [done]
-Depends on: #003
-
-Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
-
 ## **#005:** mill-go-base: take the subagent report from the SubagentHandback message
 [subagent-handback-report](proposal-subagent-handback-report.md) [done]
-Depends on: #004
+Depends on: #???: ask-thread-skill (missing)
 
 Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
 
