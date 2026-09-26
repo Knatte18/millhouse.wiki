@@ -6,7 +6,7 @@
 [ask-thread-skill](proposal-ask-thread-skill.md)
 Depends on: #003
 
-An on-demand skill, /ask-thread [thread-name], that makes the session send all its questions to another named session (default: status.md parent_thread) over the messaging channel, in batches with recommendations, and follow the answers; falls back to asking the user.
+An on-demand skill, /ask-thread [thread-name], that makes the session send its questions (any question, free-text) to another named session (default: status.md parent_thread) in batches with recommendations, and follow the free-text answers; reuses the ask-parent machinery in an open mode; falls back to asking the user.
 
 # Done
 
