@@ -2,12 +2,6 @@
 
 # Layer A
 
-## **#006:** millpy-implement finalize/resume fixes and the red integration suites [A]
-[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md) [ready-to-merge]
-Depends on: #005
-
-Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
-
 ## **#007:** plan validator and wiki-guard hook false positives [A]
 [tooling-false-positives](proposal-tooling-false-positives.md) [active]
 
@@ -48,6 +42,12 @@ Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thre
 Depends on: #004
 
 Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
+
+## **#006:** millpy-implement finalize/resume fixes and the red integration suites
+[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md) [done]
+Depends on: #005
+
+Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
 ## **#008:** Post-merge teardown: keep PR notes, remove checkpoint branches
 [merge-teardown-hygiene](proposal-merge-teardown-hygiene.md) [done]

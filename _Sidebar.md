@@ -1,4 +1,3 @@
-- [**#006:** millpy-implement finalize/resume fixes and the red integration suites [A]](proposal-implement-recovery-and-integration-tests.md)
 - [**#007:** plan validator and wiki-guard hook false positives [A]](proposal-tooling-false-positives.md)
 
 - [**#000:** Remove batch review (plan-review.batch / code-review.batch)](proposal-remove-batch-review.md)
@@ -7,5 +6,6 @@
 - [**#003:** Ask the parent session when stuck (parent_thread)](proposal-parent-thread-escalation.md)
 - [**#004:** Unify ask-parent into ask-thread: ask any named session, default parent](proposal-ask-thread-skill.md)
 - [**#005:** mill-go-base: take the subagent report from the SubagentHandback message](proposal-subagent-handback-report.md)
+- [**#006:** millpy-implement finalize/resume fixes and the red integration suites](proposal-implement-recovery-and-integration-tests.md)
 - [**#008:** Post-merge teardown: keep PR notes, remove checkpoint branches](proposal-merge-teardown-hygiene.md)
 - [**#009:** mill-start --orch: notify the parent when discussion.md is ready](proposal-orch-wait-notify-parent.md)
