@@ -58,7 +58,7 @@
       "id": 4,
       "isolated": false,
       "slug": "ask-thread-skill",
-      "status": null,
+      "status": "active",
       "title": "Unify ask-parent into ask-thread: ask any named session, default parent"
     }
   }
