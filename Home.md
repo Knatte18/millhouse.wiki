@@ -2,11 +2,11 @@
 
 # Layer A
 
-## **#004:** Unify ask-parent into ask-thread: ask any named session, default parent [A]
-[ask-thread-skill](proposal-ask-thread-skill.md) [ready-to-merge]
-Depends on: #003
+## **#005:** mill-go-base: take the subagent report from the SubagentHandback message [A]
+[subagent-handback-report](proposal-subagent-handback-report.md)
+Depends on: #004
 
-Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
+Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
 
 ## **#007:** plan validator and wiki-guard hook false positives [A]
 [tooling-false-positives](proposal-tooling-false-positives.md) [active]
@@ -20,15 +20,7 @@ mill-finalize's pre-merge cleanup deletes _mill/pr-notes.md before git-pr builds
 
 # Layer B
 
-## **#005:** mill-go-base: take the subagent report from the SubagentHandback message [B]
-[subagent-handback-report](proposal-subagent-handback-report.md)
-Depends on: #004
-
-Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
-
-# Layer C
-
-## **#006:** millpy-implement finalize/resume fixes and the red integration suites [C]
+## **#006:** millpy-implement finalize/resume fixes and the red integration suites [B]
 [implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md)
 Depends on: #005
 
@@ -57,3 +49,9 @@ Rename status.md's parent (a branch name) to parent_branch, with a legacy fallba
 Depends on: #002
 
 A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.
+
+## **#004:** Unify ask-parent into ask-thread: ask any named session, default parent
+[ask-thread-skill](proposal-ask-thread-skill.md) [done]
+Depends on: #003
+
+Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
