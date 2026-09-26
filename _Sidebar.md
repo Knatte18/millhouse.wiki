@@ -1,1 +1,1 @@
-- [**#000:** mill-merge: run the deterministic path as one script [A]](proposal-mill-merge-script.md)
+- [**#000:** mill-merge: run the deterministic path as one script](proposal-mill-merge-script.md)

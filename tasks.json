@@ -8,7 +8,7 @@
       "id": 0,
       "isolated": false,
       "slug": "mill-merge-script",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "mill-merge: run the deterministic path as one script"
     }
   }
