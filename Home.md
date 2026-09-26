@@ -8,11 +8,6 @@ Depends on: #003
 
 Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
 
-## **#006:** millpy-implement finalize/resume fixes and the red integration suites [A]
-[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md)
-
-Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
-
 ## **#007:** plan validator and wiki-guard hook false positives [A]
 [tooling-false-positives](proposal-tooling-false-positives.md)
 
@@ -30,6 +25,14 @@ mill-finalize's pre-merge cleanup deletes _mill/pr-notes.md before git-pr builds
 Depends on: #004
 
 Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
+
+# Layer C
+
+## **#006:** millpy-implement finalize/resume fixes and the red integration suites [C]
+[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md)
+Depends on: #005
+
+Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
 # Done
 

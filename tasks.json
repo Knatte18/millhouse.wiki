@@ -17,7 +17,9 @@
       "body": "- Sources: #1163 \u2014 millpy-implement finalize: 'Commit: none' cards cause false stuck_type incomplete\n  Run 'gh issue view #1163' for full detail.\n\n- Sources: #1162 \u2014 millpy-implement: --resume-incomplete prepare leaves re-rendered brief uncommitted, finalize fails dirty\n  Run 'gh issue view #1162' for full detail.\n\n- Sources: #1160 \u2014 integration_tests: five suites fail on main tip (c1acaa03)\n  Run 'gh issue view #1160' for full detail.\n",
       "brief": "Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.",
       "deferred": false,
-      "depends_on": [],
+      "depends_on": [
+        "subagent-handback-report"
+      ],
       "id": 6,
       "isolated": false,
       "slug": "implement-recovery-and-integration-tests",
