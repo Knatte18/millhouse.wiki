@@ -2,12 +2,6 @@
 
 # Done
 
-## **#003:** Ask the parent session when stuck (parent_thread)
-[parent-thread-escalation](proposal-parent-thread-escalation.md) [done]
-Depends on: #???: status-parent-fields (missing)
-
-A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.
-
 ## **#007:** plan validator and wiki-guard hook false positives
 [tooling-false-positives](proposal-tooling-false-positives.md) [done]
 

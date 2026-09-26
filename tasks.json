@@ -1,18 +1,5 @@
 {
   "_default": {
-    "8": {
-      "body": "Let a skill that runs a task ask its parent session for help when it is stuck or has a question, instead of always going to the user.\n\n## Behaviour\n\n- A skill that runs a task (`mill-start`, `mill-plan`, `mill-go`, `mill-quick`) reads `parent_thread` from `status.md` (added by `status-parent-fields`) and sends its question there with `SendMessage`.\n- When `parent_thread` is not set (for example the orchestrator itself, or a worktree spawned without `--parent`), the skill asks the user directly, exactly as today.\n- Only real blockers and genuine questions go to the parent, not routine choices, so the orchestrator context is not flooded.\n\n## Open points to settle in discussion\n\n- The child must wait for the reply (Monitor, or a message that wakes it). It is unverified whether a message wakes an idle parent session.\n- Autonomous runs (`mill-go` with no human) need a timeout with a fallback to today's \"stuck\" halt, in line with \"autonomous means no menu\".\n- What happens when `parent_thread` names a session that no longer exists (renamed or restarted): fall back to asking the user.\n- Which existing stuck-escalation points in `mill-go-base`, `mill-plan` and `mill-start` are converted, and which stay user-only.\n\n## Depends on\n\n`status-parent-fields` (the field) and, through it, `session-name-short-prefix` (the names).\n",
-      "brief": "A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.",
-      "deferred": false,
-      "depends_on": [
-        "status-parent-fields"
-      ],
-      "id": 3,
-      "isolated": false,
-      "slug": "parent-thread-escalation",
-      "status": "done",
-      "title": "Ask the parent session when stuck (parent_thread)"
-    },
     "9": {
       "body": "- Sources: #1158 \u2014 _plan_validate context-completeness: BCL and qualified symbols resolve to wrong repo files\n  Run 'gh issue view #1158' for full detail.\n\n- Sources: #1161 \u2014 wiki-guard hook: false positive on wiki suffix inside quoted command text\n  Run 'gh issue view #1161' for full detail.\n",
       "brief": "_plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.",

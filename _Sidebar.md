@@ -1,2 +1,1 @@
-- [**#003:** Ask the parent session when stuck (parent_thread)](proposal-parent-thread-escalation.md)
 - [**#007:** plan validator and wiki-guard hook false positives](proposal-tooling-false-positives.md)
