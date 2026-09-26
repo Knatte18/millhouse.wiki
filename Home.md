@@ -18,6 +18,11 @@ Agent-mode dispatch reads the implementer/reviewer report from the task-notifica
 
 Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
 
+## **#007:** plan validator and wiki-guard hook false positives [A]
+[tooling-false-positives](proposal-tooling-false-positives.md)
+
+_plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.
+
 # Done
 
 ## **#000:** Remove batch review (plan-review.batch / code-review.batch)
