@@ -8,6 +8,11 @@ Depends on: #003
 
 Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
 
+## **#005:** mill-go-base: take the subagent report from the SubagentHandback message [A]
+[subagent-handback-report](proposal-subagent-handback-report.md)
+
+Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.
+
 # Done
 
 ## **#000:** Remove batch review (plan-review.batch / code-review.batch)
