@@ -2,6 +2,7 @@
 - [**#005:** mill-go-base: take the subagent report from the SubagentHandback message [A]](proposal-subagent-handback-report.md)
 - [**#006:** millpy-implement finalize/resume fixes and the red integration suites [A]](proposal-implement-recovery-and-integration-tests.md)
 - [**#007:** plan validator and wiki-guard hook false positives [A]](proposal-tooling-false-positives.md)
+- [**#008:** Post-merge teardown: keep PR notes, remove checkpoint branches [A]](proposal-merge-teardown-hygiene.md)
 
 - [**#000:** Remove batch review (plan-review.batch / code-review.batch)](proposal-remove-batch-review.md)
 - [**#001:** Prefix session names with repo short name; add mh:orch session](proposal-session-name-short-prefix.md)

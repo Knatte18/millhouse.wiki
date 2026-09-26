@@ -23,6 +23,11 @@ Finalize counts a Commit: none card as a missing commit and returns a false inco
 
 _plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.
 
+## **#008:** Post-merge teardown: keep PR notes, remove checkpoint branches [A]
+[merge-teardown-hygiene](proposal-merge-teardown-hygiene.md)
+
+mill-finalize's pre-merge cleanup deletes _mill/pr-notes.md before git-pr builds the PR body, and mill-checkpoint-<branch> branches created by mill-merge-in are never removed.
+
 # Done
 
 ## **#000:** Remove batch review (plan-review.batch / code-review.batch)
