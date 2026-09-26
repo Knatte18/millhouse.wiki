@@ -36,8 +36,3 @@ A task's skills send blockers and questions to the session named in status.md pa
 Depends on: #???: subagent-handback-report (missing)
 
 Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
-
-## **#009:** mill-start --orch: notify the parent when discussion.md is ready
-[orch-wait-notify-parent](proposal-orch-wait-notify-parent.md) [done]
-
-In mill-start --orch, orch-wait sends one SendMessage to parent_thread saying discussion.md is ready for review (run /orch-review <slug>) before it waits for orch-review.md, so the orchestrator no longer has to pre-arm orch-review; failures fall back to today's behaviour. Also record in harness-tool-contracts.md that messages reach idle listed peers.
