@@ -9,7 +9,7 @@ Depends on: #003
 Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
 
 ## **#007:** plan validator and wiki-guard hook false positives [A]
-[tooling-false-positives](proposal-tooling-false-positives.md)
+[tooling-false-positives](proposal-tooling-false-positives.md) [active]
 
 _plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.
 
