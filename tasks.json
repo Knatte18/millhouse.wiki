@@ -69,7 +69,7 @@
       "id": 9,
       "isolated": false,
       "slug": "orch-wait-notify-parent",
-      "status": null,
+      "status": "active",
       "title": "mill-start --orch: notify the parent when discussion.md is ready"
     },
     "3": {
