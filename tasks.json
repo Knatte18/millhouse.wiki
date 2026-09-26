@@ -56,7 +56,7 @@
       "id": 7,
       "isolated": false,
       "slug": "tooling-false-positives",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "plan validator and wiki-guard hook false positives"
     }
   }
