@@ -6,7 +6,7 @@
 [ask-thread-skill](proposal-ask-thread-skill.md)
 Depends on: #003
 
-Rename the merged ask-parent skill to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, free-text answers, default target status.md parent_thread), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
+Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
 
 # Done
 
