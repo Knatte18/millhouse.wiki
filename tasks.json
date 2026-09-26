@@ -1,15 +1,3 @@
 {
-  "_default": {
-    "9": {
-      "body": "- Sources: #1158 \u2014 _plan_validate context-completeness: BCL and qualified symbols resolve to wrong repo files\n  Run 'gh issue view #1158' for full detail.\n\n- Sources: #1161 \u2014 wiki-guard hook: false positive on wiki suffix inside quoted command text\n  Run 'gh issue view #1161' for full detail.\n",
-      "brief": "_plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.",
-      "deferred": false,
-      "depends_on": [],
-      "id": 7,
-      "isolated": false,
-      "slug": "tooling-false-positives",
-      "status": "done",
-      "title": "plan validator and wiki-guard hook false positives"
-    }
-  }
+  "_default": {}
 }

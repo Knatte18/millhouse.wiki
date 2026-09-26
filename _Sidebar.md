@@ -1,1 +1,0 @@
-- [**#007:** plan validator and wiki-guard hook false positives](proposal-tooling-false-positives.md)
