@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#004:** Unify ask-parent into ask-thread: ask any named session, default parent [A]
-[ask-thread-skill](proposal-ask-thread-skill.md) [active]
+[ask-thread-skill](proposal-ask-thread-skill.md) [ready-to-merge]
 Depends on: #003
 
 Rename ask-parent to ask-thread and make it usable directly as /ask-thread [thread-name] (free-text questions in batches, default target status.md parent_thread); the reply is one message back with an optional file attachment (message carries the path), while the automatic pre-halt use keeps retry/approve/halt; one skill, one shared send/wait/timeout mechanism.
