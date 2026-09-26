@@ -45,7 +45,7 @@
       "id": 3,
       "isolated": false,
       "slug": "parent-thread-escalation",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Ask the parent session when stuck (parent_thread)"
     }
   }
