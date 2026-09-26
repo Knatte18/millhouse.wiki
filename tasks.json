@@ -4,7 +4,9 @@
       "body": "- Sources: #1157 \u2014 mill-go-base: Agent-mode dispatch says read the subagent report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty (seen on implementer and reviewer dispatches)\n  Run 'gh issue view #1157' for full detail.\n\n- Sources: #1155 \u2014 mill-go-base Agent-mode dispatch: subagent report arrives as SubagentHandback message, not in task-notification payload\n  Run 'gh issue view #1155' for full detail.\n\n- Sources: #1153 \u2014 mill-go-base agent dispatch: report arrives as hand-back message, not notification\n  Run 'gh issue view #1153' for full detail.\n",
       "brief": "Agent-mode dispatch reads the implementer/reviewer report from the task-notification payload, but the harness delivers it as a separate SubagentHandback message and the notification result is empty. Document the hand-back message as the report source, define the order of the two events, and stop waiting for a notification that adds nothing.",
       "deferred": false,
-      "depends_on": [],
+      "depends_on": [
+        "ask-thread-skill"
+      ],
       "id": 5,
       "isolated": false,
       "slug": "subagent-handback-report",
