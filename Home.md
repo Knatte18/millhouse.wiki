@@ -13,11 +13,6 @@ Finalize counts a Commit: none card as a missing commit and returns a false inco
 
 _plan_validate context-completeness resolves BCL types and qualified Type.Member symbols to wrong repo files (framework types must never resolve to repo files, Type.Member resolves via Type, members the card's own Edits: file declares count as covered); the PreToolUse Bash hook that guards the wiki matches the .wiki substring anywhere in the command, including quoted text and heredocs, and should block only commands that actually read or write the wiki clone.
 
-## **#009:** mill-start --orch: notify the parent when discussion.md is ready [A]
-[orch-wait-notify-parent](proposal-orch-wait-notify-parent.md) [ready-to-merge]
-
-In mill-start --orch, orch-wait sends one SendMessage to parent_thread saying discussion.md is ready for review (run /orch-review <slug>) before it waits for orch-review.md, so the orchestrator no longer has to pre-arm orch-review; failures fall back to today's behaviour. Also record in harness-tool-contracts.md that messages reach idle listed peers.
-
 # Done
 
 ## **#000:** Remove batch review (plan-review.batch / code-review.batch)
@@ -58,3 +53,8 @@ Agent-mode dispatch reads the implementer/reviewer report from the task-notifica
 [merge-teardown-hygiene](proposal-merge-teardown-hygiene.md) [done]
 
 mill-finalize's pre-merge cleanup deletes _mill/pr-notes.md before git-pr builds the PR body, and mill-checkpoint-<branch> branches created by mill-merge-in are never removed.
+
+## **#009:** mill-start --orch: notify the parent when discussion.md is ready
+[orch-wait-notify-parent](proposal-orch-wait-notify-parent.md) [done]
+
+In mill-start --orch, orch-wait sends one SendMessage to parent_thread saying discussion.md is ready for review (run /orch-review <slug>) before it waits for orch-review.md, so the orchestrator no longer has to pre-arm orch-review; failures fall back to today's behaviour. Also record in harness-tool-contracts.md that messages reach idle listed peers.
