@@ -58,7 +58,7 @@
       "id": 8,
       "isolated": false,
       "slug": "merge-teardown-hygiene",
-      "status": "ready-to-merge",
+      "status": "done",
       "title": "Post-merge teardown: keep PR notes, remove checkpoint branches"
     },
     "3": {
