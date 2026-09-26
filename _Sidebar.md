@@ -1,3 +1,2 @@
-- [**#002:** status.md: rename parent to parent_branch, add parent_thread](proposal-status-parent-fields.md)
 - [**#003:** Ask the parent session when stuck (parent_thread)](proposal-parent-thread-escalation.md)
 - [**#007:** plan validator and wiki-guard hook false positives](proposal-tooling-false-positives.md)
