@@ -2,14 +2,9 @@
 
 # Done
 
-## **#001:** Prefix session names with repo short name; add mh:orch session
-[session-name-short-prefix](proposal-session-name-short-prefix.md) [done]
-
-Session names are machine-global, so worktree sessions <slug>:<phase> can collide across repos. Name them <short_name>:<slug>:<phase> (lower-cased at assembly, config short_name unchanged), add an orch session to the hub tasks (<short_name>:orch), and make sure every repo has an explicit repo.short_name.
-
 ## **#002:** status.md: rename parent to parent_branch, add parent_thread
 [status-parent-fields](proposal-status-parent-fields.md) [done]
-Depends on: #001
+Depends on: #???: session-name-short-prefix (missing)
 
 Rename status.md's parent (a branch name) to parent_branch, with a legacy fallback in the reader, and add parent_thread: the name of the spawning session, passed to millpy-spawn via --parent.
 
