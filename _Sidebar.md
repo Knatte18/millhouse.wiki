@@ -1,5 +1,6 @@
 - [**#006:** millpy-implement finalize/resume fixes and the red integration suites [A]](proposal-implement-recovery-and-integration-tests.md)
 - [**#007:** plan validator and wiki-guard hook false positives [A]](proposal-tooling-false-positives.md)
+- [**#009:** mill-start --orch: notify the parent when discussion.md is ready [A]](proposal-orch-wait-notify-parent.md)
 
 - [**#000:** Remove batch review (plan-review.batch / code-review.batch)](proposal-remove-batch-review.md)
 - [**#001:** Prefix session names with repo short name; add mh:orch session](proposal-session-name-short-prefix.md)
