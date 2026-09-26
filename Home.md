@@ -30,9 +30,3 @@ Rename status.md's parent (a branch name) to parent_branch, with a legacy fallba
 Depends on: #002
 
 A task's skills send blockers and questions to the session named in status.md parent_thread via SendMessage, falling back to asking the user when it is unset; needs a wait mechanism and an autonomous-run timeout.
-
-## **#006:** millpy-implement finalize/resume fixes and the red integration suites
-[implement-recovery-and-integration-tests](proposal-implement-recovery-and-integration-tests.md) [done]
-Depends on: #???: subagent-handback-report (missing)
-
-Finalize counts a Commit: none card as a missing commit and returns a false incomplete; --resume-incomplete prepare re-renders the tracked brief without committing it so finalize fails dirty; mill-go-base's blocked-batch resume procedure should say to use --resume-incomplete when preserve_start_sha=True. Also repair the five integration suites that fail on main (test-spawn, test-plan-assets, test-merge, test-go-assets, test-agent-mode-commit-target), two of which exercise millpy-implement, so the fixes can be verified by them.
