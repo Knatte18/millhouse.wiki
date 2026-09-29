@@ -17,15 +17,18 @@ With both mill and scribe installed, every session sees two copies of the same c
 - Rewrite every `mill:<generic-skill>` reference to `scribe:<skill>` (plus the mill layer where the mill-specific rules are needed).
   Find them with `grep -rn "mill:\(prose\|conversation\|code-quality\|code-comments\|testing\|handoff\)"`; they sit in mill SKILL.md files, `doc/`, `.claude/skills/mill-pool/SKILL.md`, and Python (`_inplace.py`, `tools/mdreflow/mdreflow.py`, `unit_tests/test-load-directive-convention.py`).
   The load-directive test must enforce the new load order, not the old one.
-- Remove the `golang` plugin (`plugins/golang`) and its marketplace entry, since all its skills now live in scribe.
-  `csharp` and `python` plugins stay.
+- Move the language plugins' skills to scribe: `plugins/csharp/skills/csharp-{build,comments,testing}` and `plugins/python/skills/python-{build,comments,testing}` go to `plugins/scribe/skills/` in the scribe repo (`/home/knatte/Code/scribe`, remote `Knatte18/scribe`), next to the existing `golang-*`.
+  Make them repo-agnostic on the way (no mill paths, no `mill:` references; point at `scribe:code-quality` / `scribe:testing` where they build on them), add them to scribe's `skills/INDEX.md`, bump the scribe plugin version, commit and push in the scribe repo.
+  Operate on it with `git -C`, never `cd`.
+- Remove the `golang`, `csharp` and `python` plugins (`plugins/{golang,csharp,python}`) and their marketplace entries from millhouse, and rewrite references such as `csharp:csharp-build` / `python:python-build` (skills, `mill-config.yaml` + its template, docs, CLAUDE.md) to `scribe:<skill>`.
 - `mill-setup`: check that `scribe@scribe` is installed and enabled; when not, tell the operator the two commands (`/plugin marketplace add Knatte18/scribe`, `/plugin install scribe@scribe`).
   First check whether a Claude Code plugin manifest can declare a dependency on another plugin; use that if it exists, the check otherwise.
 - Update `SKILLS.md` / `INDEX.md` indexes and any `update-plugins.sh` plugin list.
 
 ## Out of scope
 
-- Editing the scribe repo; if a mill rule turns out to be generic and missing from scribe, list it in the discussion as a follow-up for scribe instead.
+- Editing scribe's existing skills; if a mill rule turns out to be generic and missing from scribe, list it in the discussion as a follow-up for scribe instead.
+  Adding the csharp/python skills is the only scribe change in scope.
 - loomyard's removal of its own `plugins/scribe` (the loomyard orchestrator does that).
 
 ## Care points
