@@ -19,7 +19,7 @@
       "id": 1,
       "isolated": false,
       "slug": "scribe-migration",
-      "status": null,
+      "status": "active",
       "title": "Migrate mill's generic skills to the shared scribe plugin"
     }
   }
