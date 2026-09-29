@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#001:** Migrate mill's generic skills to the shared scribe plugin [A]
+[scribe-migration](proposal-scribe-migration.md)
+
+Issue #1170, millhouse side: delete mill's generic prose/conversation/code-quality/code-comments/testing/handoff and the golang plugin, keep a thin mill-specific layer building on scribe:<skill>, rewrite mill:<skill> references to scribe:<skill>, and make mill-setup check scribe@scribe is installed.
+
 # Done
 
 ## **#000:** mill-merge: run the deterministic path as one script
