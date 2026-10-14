@@ -2,14 +2,7 @@
 
 # Layer A
 
-## **#002:** Drop the eager verify-baseline pre-flight [A]
-[drop-verify-baseline-preflight](proposal-drop-verify-baseline-preflight.md) [ready-to-merge]
-
-millpy-implement --stage baseline runs before batch 1 of every task, records which tests already fail on the parent, and lets the batch gates waive exactly those. That keeps implementation going on a broken parent with the regression gate switched off for the reddest tests. The owner's principle is that such tests should not exist: a verify that fails on parent is a stop condition, not a fact to work around. Remove the mechanism outright -- not lazily, and with no cheaper replacement check, since whatever already keeps the parent green is the thing that should. In NORCE-DrillingAndWells/Models the field has never been non-empty in 156 recorded values; in millhouse it has fired six times, each time disabling the gate for already-red tests. Scope note: mill-go-base section 0.55 (done_gate_baseline_preflight) shares the name but is a different mechanism and stays.
-
-# Layer B
-
-## **#003:** Instrument and bound the verify runner [B]
+## **#003:** Instrument and bound the verify runner [A]
 [verify-runner-instrumentation](proposal-verify-runner-instrumentation.md)
 Depends on: #002
 
@@ -26,3 +19,8 @@ Replace the 591-line mill-merge SKILL.md turn-by-turn path with millpy-merge.py 
 [scribe-migration](proposal-scribe-migration.md) [done]
 
 Issue #1170, millhouse side: delete mill's generic prose/conversation/code-quality/code-comments/testing/handoff, move the csharp and python plugins' skills into scribe and drop the golang/csharp/python plugins, keep a thin mill-specific layer building on scribe:<skill>, rewrite mill:<skill> references to scribe:<skill>, and make mill-setup check scribe@scribe is installed.
+
+## **#002:** Drop the eager verify-baseline pre-flight
+[drop-verify-baseline-preflight](proposal-drop-verify-baseline-preflight.md) [done]
+
+millpy-implement --stage baseline runs before batch 1 of every task, records which tests already fail on the parent, and lets the batch gates waive exactly those. That keeps implementation going on a broken parent with the regression gate switched off for the reddest tests. The owner's principle is that such tests should not exist: a verify that fails on parent is a stop condition, not a fact to work around. Remove the mechanism outright -- not lazily, and with no cheaper replacement check, since whatever already keeps the parent green is the thing that should. In NORCE-DrillingAndWells/Models the field has never been non-empty in 156 recorded values; in millhouse it has fired six times, each time disabling the gate for already-red tests. Scope note: mill-go-base section 0.55 (done_gate_baseline_preflight) shares the name but is a different mechanism and stays.
