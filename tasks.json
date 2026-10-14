@@ -43,7 +43,7 @@
       "id": 2,
       "isolated": false,
       "slug": "drop-verify-baseline-preflight",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Drop the eager verify-baseline pre-flight"
     }
   }
