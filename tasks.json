@@ -43,7 +43,7 @@
       "id": 3,
       "isolated": false,
       "slug": "verify-runner-instrumentation",
-      "status": "active",
+      "status": "ready-to-merge",
       "title": "Instrument and bound the verify runner"
     }
   }
