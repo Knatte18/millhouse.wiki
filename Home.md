@@ -7,6 +7,11 @@
 
 millpy-implement --stage baseline runs before batch 1 of every task, records which tests already fail on the parent, and lets the batch gates waive exactly those. That keeps implementation going on a broken parent with the regression gate switched off for the reddest tests. The owner's principle is that such tests should not exist: a verify that fails on parent is a stop condition, not a fact to work around. Remove the mechanism outright -- not lazily, and with no cheaper replacement check, since whatever already keeps the parent green is the thing that should. In NORCE-DrillingAndWells/Models the field has never been non-empty in 156 recorded values; in millhouse it has fired six times, each time disabling the gate for already-red tests. Scope note: mill-go-base section 0.55 (done_gate_baseline_preflight) shares the name but is a different mechanism and stays.
 
+## **#003:** Instrument and bound the verify runner [A]
+[verify-runner-instrumentation](proposal-verify-runner-instrumentation.md)
+
+A single dotnet test took 87 minutes in NORCE-DrillingAndWells/Models and the cause is still unknown. A doubled run, a cold worktree, machine contention and a dead worker were each checked and ruled out; heartbeats arrived every 30 seconds and the worker PID stayed alive, which is the entire extent of what the logs can say. The log then died with the worktree at teardown. The same runner drives the batch gates, the merge-in recompute and the done-gate, so the blind spot outlives the pre-flight that is being removed separately. Add START and END lines per command with wall time and exit code, make the heartbeat name the running command and its elapsed time, copy timing and summary lines into state that survives teardown, and introduce a generous default timeout that fails the gate loudly rather than degrading quietly.
+
 # Done
 
 ## **#000:** mill-merge: run the deterministic path as one script
