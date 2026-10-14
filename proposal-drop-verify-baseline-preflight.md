@@ -37,8 +37,11 @@ but the pre-flight was still the first *test* run in that worktree, and that tur
 Measured afterwards in a freshly spawned worktree of the same repo:
 restore and build took 36 seconds, the first `dotnet test` then took 17 m 28 s,
 and an immediately repeated run in the same worktree took 2 m 23 s.
-The first test run after a fresh build is roughly seven times slower, cause not established —
-Windows Defender scanning newly written assemblies, or another first-load effect, are the leading suspects.
+A follow-up measurement in that same worktree isolated what the penalty attaches to:
+deleting every `bin/` and `obj/`, rebuilding, and running the suite twice gave 2 m 19 s and 2 m 16 s.
+Fresh assemblies on an already-exercised path cost nothing.
+What the slow run had that the others did not was being the first execution from that worktree path at all —
+consistent with the machine's Cortex XDR evaluating an unknown path once, though that is not proven.
 
 Part of the 87 minutes is therefore that penalty, and the rest is still unexplained.
 Explaining it is the companion instrumentation task's job, not this one's.
