@@ -32,17 +32,18 @@ for a `dotnet test` that takes about two minutes.
 The 87-minute run did a single verify command
 (`module_wide: skipped (no module-wide verify configured)`, `per_batch: computed 1`) —
 no doubling and no contention from other worktrees.
-The cause has since been traced, and it is not mill's: a `[SetUpFixture]` in that repo's test project regenerates
-gitignored fixture data on a cold worktree by shelling out to `dotnet run` and reading its stdout to EOF.
-MSBuild nodes started with `/nodeReuse:true` inherit the pipe and outlive the child,
-so the read blocks for their idle timeout — about 15 minutes — on the first verify in any fresh worktree,
-whoever runs it.
-That repo is fixing it.
+The worktree was not cold in the build sense — a sibling session had built the solution in it 17 minutes earlier —
+but the pre-flight was still the first *test* run in that worktree, and that turns out to matter.
+Measured afterwards in a freshly spawned worktree of the same repo:
+restore and build took 36 seconds, the first `dotnet test` then took 17 m 28 s,
+and an immediately repeated run in the same worktree took 2 m 23 s.
+The first test run after a fresh build is roughly seven times slower, cause not established —
+Windows Defender scanning newly written assemblies, or another first-load effect, are the leading suspects.
 
-The timings therefore say nothing about whether this mechanism should exist, and removing the pre-flight would not
-have saved those minutes: the cost falls on a worktree's first verify, which is batch 1's gate once the pre-flight
-is gone.
-The saving from this task is one suite run per task.
+Part of the 87 minutes is therefore that penalty, and the rest is still unexplained.
+Explaining it is the companion instrumentation task's job, not this one's.
+Note what the penalty means for this task: removing the pre-flight moves that first-run cost to batch 1's first verify rather than eliminating it.
+The saving is one suite run per task.
 The case for removal rests on what the mechanism does to the gate, not on the clock.
 
 ## What needs to happen
