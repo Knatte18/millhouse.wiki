@@ -3,7 +3,7 @@
 # Layer A
 
 ## **#003:** Instrument and bound the verify runner [A]
-[verify-runner-instrumentation](proposal-verify-runner-instrumentation.md)
+[verify-runner-instrumentation](proposal-verify-runner-instrumentation.md) [active]
 Depends on: #002
 
 A single dotnet test took 87 minutes in NORCE-DrillingAndWells/Models, and establishing why took two days and three sessions of transcript archaeology because the runner logged nothing but a bare heartbeat and then died with the worktree. The cause sits in that repo: a SetUpFixture regenerates gitignored fixture data on a cold worktree via dotnet run and reads stdout to EOF, while MSBuild nodes started with nodeReuse inherit the pipe and outlive the child, blocking the read for their ~15-minute idle timeout on any worktree first run. They are fixing it. What belongs here is the two days: wall time per command plus a heartbeat naming the running command would have shown it immediately. Mill has the same exposure -- its runner uses subprocess.run(capture_output=True), which waits for pipe EOF rather than child exit. Add START and END lines per command with wall time and exit code, a first-run-in-this-worktree flag, a heartbeat that names the command and its elapsed time, timing lines that survive teardown, a default timeout that fails the gate loudly, and either file redirection or MSBUILDDISABLENODEREUSE=1 for the verify subprocess.
