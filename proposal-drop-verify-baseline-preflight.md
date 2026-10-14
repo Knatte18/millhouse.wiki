@@ -31,12 +31,20 @@ Issue #1191 measured the pre-flight at 22, 87 and 7 minutes in NORCE-DrillingAnd
 for a `dotnet test` that takes about two minutes.
 The 87-minute run did a single verify command
 (`module_wide: skipped (no module-wide verify configured)`, `per_batch: computed 1`) —
-no doubling, no contention from other worktrees, and the worktree was not cold:
-a sibling session had already built the solution in it 17 minutes earlier.
-A cold `dotnet test` in a freshly spawned worktree of that repo, with a warm global NuGet cache, was measured afterwards at 36 seconds,
-so a cold build does not explain the gap either.
-That run remains unexplained, and explaining it is the separate instrumentation task's job, not this one's.
-What this task removes is the unconditional cost, not the anomaly.
+no doubling and no contention from other worktrees.
+The worktree was not cold in the build sense — a sibling session had built the solution in it 17 minutes earlier —
+but the pre-flight was still the first *test* run in that worktree, and that turns out to matter.
+Measured afterwards in a freshly spawned worktree of the same repo:
+restore and build took 36 seconds, the first `dotnet test` then took 17 m 28 s,
+and an immediately repeated run in the same worktree took 2 m 23 s.
+The first test run after a fresh build is roughly seven times slower, cause not established —
+Windows Defender scanning newly written assemblies, or another first-load effect, are the leading suspects.
+
+Part of the 87 minutes is therefore that penalty, and the rest is still unexplained.
+Explaining it is the companion instrumentation task's job, not this one's.
+Note what the penalty means for this task: removing the pre-flight moves that first-run cost to batch 1's first verify rather than eliminating it.
+The saving is one suite run per task.
+The case for removal rests on what the mechanism does to the gate, not on the clock.
 
 ## What needs to happen
 
