@@ -1,5 +1,12 @@
 # Tasks
 
+# Layer A
+
+## **#002:** Drop the eager verify-baseline pre-flight [A]
+[drop-verify-baseline-preflight](proposal-drop-verify-baseline-preflight.md)
+
+millpy-implement --stage baseline runs before batch 1 of every task, records which tests already fail on the parent, and lets the batch gates waive exactly those. That keeps implementation going on a broken parent with the regression gate switched off for the reddest tests. The owner's principle is that such tests should not exist: a verify that fails on parent is a stop condition, not a fact to work around. Remove the mechanism outright -- not lazily, and with no cheaper replacement check, since whatever already keeps the parent green is the thing that should. In NORCE-DrillingAndWells/Models the field has never been non-empty in 156 recorded values; in millhouse it has fired six times, each time disabling the gate for already-red tests. Scope note: mill-go-base section 0.55 (done_gate_baseline_preflight) shares the name but is a different mechanism and stays.
+
 # Done
 
 ## **#000:** mill-merge: run the deterministic path as one script
